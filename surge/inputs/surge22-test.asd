@@ -1,7 +1,7 @@
 (asdf:defsystem #:surge22-test
   :name "Surge 2.2 Tests"
   :author "Michael Elhadad"
-  :license "GPL"
+  :license "MIT"
   :description "Tests for the SURGE Generation Grammar for English - FUF Platform for Natural Language Generation / Syntactic Realization."
   :depends-on (#:surge22)
   :serial t

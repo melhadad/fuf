@@ -1,7 +1,7 @@
 (asdf:defsystem #:fuf54
   :name "FUF and SURGE"
   :author "Michael Elhadad"
-  :license "GPL"
+  :license "MIT"
   :description "Functional Unification Formalism -- platform for Natural Language Generation / Syntactic Realization."
   :components ((:file "fug54")
 	       (:file "vars"

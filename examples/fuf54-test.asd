@@ -1,7 +1,7 @@
 (asdf:defsystem #:fuf54-test
   :name "FUF Examples and Tests"
   :author "Michael Elhadad"
-  :license "GPL"
+  :license "MIT"
   :description "Tests for Functional Unification Formalism -- Platform for Natural Language Generation / Syntactic Realization."
   :depends-on (#:fuf54)
   :serial t

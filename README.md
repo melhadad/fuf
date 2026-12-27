@@ -10,7 +10,7 @@ Systemic Unification-based Realization Grammar for English
 FUF 5.4 and SURGE 2.2
 
 
-All the material included in this package is Copyright 1987-2017 by
+All the material included in this package is Copyright 1987-2027 by
 
           Michael Elhadad
           Ben Gurion University
@@ -27,5 +27,9 @@ It maps "deep syntax / lexicalized semantic" input specifications to fluent Engl
 SURGE is written in FUF.
 FUF is an interpreter written in CommonLisp.
 
-The package includes a Dockerfile to build a container that includes a Jupyter notebook to interact with SURGE.
-See [Installation Instructions](install-fuf.md).
+To try it, download a prebuilt version for Mac, Windows or Linux, with no Lisp installation needed.
+A Jupyter notebook is included, and a Dockerfile is provided. See the [instructions](install-fuf.md).
+
+## License
+
+Released under the [MIT License](LICENSE). The file `src/psgraph.lisp`, by Joseph Bates, is not part of FUF and is not under copyright.

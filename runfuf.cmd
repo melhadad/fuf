@@ -1,1 +1,1 @@
-docker run -it -p 8888:8888 -v c:/notebooks:/root/notebooks fuf:5.4 jupyter notebook --no-browser --NotebookApp.token='' --ip '*' --port 8888
+docker run --rm -p 127.0.0.1:8888:8888 -v c:/notebooks:/home/surge/work fuf

@@ -2,7 +2,7 @@
 
 All the material included in this package is 
 
-          Copyright (C) 1987-2014 by
+          Copyright (C) 1987-2027 by
           Michael Elhadad
           Ben Gurion University
           Dept. Computer Science
@@ -10,7 +10,7 @@ All the material included in this package is
           <http://www.cs.bgu.ac.il/~elhadad/>
           elhadad@cs.bgu.ac.il
 
-License agreement can be found in file LICENSE.
+Released under the MIT License. See the file LICENSE.
 
 This distribution contains SURGE 2.2, a large generation grammar of English
 written in FUF.

@@ -1,53 +1,23 @@
-# fuf Dockerfile 
-# Derived from https://github.com/melhadad/cl-jupyter-docker
-FROM python:3.6
-ENV HOME /root
+# FUF 5.4 and SURGE 2.2 in a Jupyter notebook
+#   docker build -t fuf .
+#   docker run --rm -p 127.0.0.1:8888:8888 fuf
+FROM python:3.13-slim-trixie
+LABEL description="FUF and SURGE text generation system with a Jupyter notebook"
 
-LABEL version="5.4"
-LABEL description="A FUF/SURGE Dockerfile built on top of cl-jupyter - providing a Jupyter notebook interface with sbcl 1.3.13 / python 3.6"
+RUN apt-get update && apt-get install -y --no-install-recommends sbcl && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir "jupyterlab>=4,<5" "ipykernel>=6,<8"
 
-MAINTAINER Michael Elhadad <michael.elhadad@gmail.com>
+COPY . /opt/fuf
+RUN cd /tmp && sbcl --non-interactive --no-userinit --load /opt/fuf/tools/build.lisp > build.log 2>&1 \
+      || { tail -50 build.log; exit 1; } ; \
+    mv surge /usr/local/bin/surge && rm -rf build.log /root/.cache && \
+    python /opt/fuf/notebook/start-notebook.py --install-kernel /usr/local/bin/surge
 
-# -----------------------
-# zeromq with libsodium for encrypted communication
-# https://github.com/ogomezm/zeromq-container
-# MAINTAINER Oscar Gómez
-RUN apt-get update && apt-get install -y git build-essential libtool autoconf automake pkg-config unzip libkrb5-dev curl wget
-RUN cd /tmp && git clone git://github.com/jedisct1/libsodium.git && cd libsodium && git checkout e2a30a && ./autogen.sh && ./configure && make check && make install && ldconfig
-RUN cd /tmp && git clone --depth 1 git://github.com/zeromq/libzmq.git && cd libzmq && ./autogen.sh && ./configure && make
+RUN useradd --create-home surge
+USER surge
+WORKDIR /home/surge
+RUN cp /opt/fuf/notebook/SURGE-2.2.ipynb . && cp -r /opt/fuf/surge/inputs inputs && mkdir work
 
-RUN cd /tmp/libzmq && make install && ldconfig
-RUN rm /tmp/* -rf
-
-# -----------------------
-# sbcl with quicklist
-RUN wget http://prdownloads.sourceforge.net/sbcl/sbcl-1.3.13-x86-64-linux-binary.tar.bz2 -O /tmp/sbcl.tar.bz2 && \
-    mkdir /tmp/sbcl && \
-    tar jxvf /tmp/sbcl.tar.bz2 --strip-components=1 -C /tmp/sbcl/ && \
-    cd /tmp/sbcl && \
-    sh install.sh && \
-    cd /tmp \
-    rm -rf /tmp/sbcl/
-	
-WORKDIR /tmp/
-RUN wget http://beta.quicklisp.org/quicklisp.lisp
-RUN sbcl --non-interactive --load quicklisp.lisp --eval "(quicklisp-quickstart:install)" --eval "(setq  ql-util::*do-not-prompt* t)" --eval "(ql:add-to-init-file)"
-
-# -----------------------
-# cl-jupyter
-RUN pip3 install ipython
-RUN pip3 install jupyter
-
-WORKDIR /root
-RUN cd /root && git clone https://github.com/fredokun/cl-jupyter.git && cd cl-jupyter && python3 ./install-cl-jupyter.py && sbcl --load ./cl-jupyter.lisp
-
-# -----------------------
-# fuf and surge
-WORKDIR /root/quicklisp/local-projects
-RUN git clone https://github.com/melhadad/fuf.git
-RUN echo "(ql:quickload :surge22) (in-package :fug5)" >> /root/.sbclrc
-
-WORKDIR /root
 EXPOSE 8888
-CMD jupyter notebook --no-browser --NotebookApp.token='' --ip '*' --port 8888
-
+# No password: the documented "docker run" command only accepts connections from this computer
+CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--IdentityProvider.token=", "SURGE-2.2.ipynb"]

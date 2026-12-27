@@ -1,330 +1,181 @@
-# Installing FUF and SURGE
+# Installing and Using FUF and SURGE
 
-This page explains how to install the FUF and SURGE text generation system (syntactic realization),
-with special attention to a Windows platform.
+The same instructions, with an introduction to the system, are at <https://bgunlp.github.io/fuf/>.
 
-## Docker Installation
+## Prebuilt versions (December 2026)
 
-The easiest way to install this software is to use Docker containers.
-A Dockerfile is provided in the package.
+This is the quickest way to try FUF and SURGE. Each download is a single program with everything included, so you do not need to install Lisp.
 
-If you have docker installed on your platform - assuming you cloned this git repository in a folder named fuf.
+| System | Download | Requires |
+|---|---|---|
+| Mac | [surge-mac-arm64](https://bgunlp.github.io/fuf/surge-mac-arm64-2026-12-27.zip) (12 MB) | Apple silicon (M1 or later), macOS 12 or later |
+| Windows | [surge-windows-x64](https://bgunlp.github.io/fuf/surge-windows-x64-2026-12-27.zip) (13 MB) | 64-bit Windows 10 or later |
+| Linux | [surge-linux-x64](https://bgunlp.github.io/fuf/surge-linux-x64-2026-12-27.zip) (13 MB) | 64-bit Intel or AMD processor, glibc 2.35 or later (such as Ubuntu 22.04) |
 
-If you use git - then just clone this repository into a folder fuf.
-Else download this repository as a [zip file](https://github.com/melhadad/fuf/archive/master.zip) - and extract it to a folder fuf.
+All three were built on December 27, 2026, with SBCL 2.6.11 (released November 29, 2026). They contain FUF 5.4, SURGE 2.2, the SURGE test inputs and a notebook.
 
-Then build the docker container:
-```
-$ docker build fuf --tag fuf:5.4
-....
-```
-The container build is a one-time operation - it takes about 15 minutes.
-
-Once the container is built - you can start it using this command:
+**Mac.** In Terminal, enter:
 
 ```
-$ docker run -it -p 8888:8888 -v /user/me/notebooks:/root/notebooks fuf:5.4 jupyter notebook --no-browser --NotebookApp.token='' --ip '*' --port 8888
+curl -LO https://bgunlp.github.io/fuf/surge-mac-arm64-2026-12-27.zip
+unzip surge-mac-arm64-2026-12-27.zip
+cd surge-mac
+./surge
 ```
 
-This will run a Jupyter container on http://localhost:8888 without any password (you can choose a different port by changing the port mapping parameter -p 8888:8888 to -p anotherport:8888).  
+If you download the file with a browser instead, macOS may refuse to open the program because it is not signed by a registered developer. To allow it, run `xattr -d com.apple.quarantine surge` in the `surge-mac` folder.
 
-The Jupyter notebook runs a CommonLisp kernel (using sbcl 1.3.13) that comes pre-loaded with FUF and SURGE.
+**Windows.** Download the file, right-click it and choose *Extract All*. Then open the `surge-windows` folder and double-click `surge.exe`. Windows may show a warning because the program is not signed. To continue, choose *More info*, then *Run anyway*.
 
-Once the container is running - connect your browser to: [http://localhost:8888](http://localhost:8888) and start a new SBCL Lisp kernel.
+**Linux.** In a terminal, enter:
 
-An example notebook is available on [http://localhost:8888/tree/quicklisp/local-projects/fuf/SURGE-2.2.ipynb](http://localhost:8888/tree/quicklisp/local-projects/fuf/SURGE-2.2.ipynb).
-
-
-## Manual Installation
-
-If you cannot use Docker, the following steps explain how to install Lisp, Emacs, FUF and SURGE.
-
-To make things portable and easy, all the instructions are given so that the whole installation of Lisp, Emacs, Slime, Quicklisp
-and FUF/SURGE are all put in a single folder.  We will call this folder c:\home\ for illustration.
-
-We assume you have git installed and the commandline command "git clone" works.
-If you need to install it - check [git install](http://git-scm.com/book/en/Getting-Started-Installing-Git).
-
-The tree of main folders eventually present will be:
 ```
-C:\home\
-                .emacs
-                .sbclrc
-                sbcl.cmd
-                emacs.cmd
-                quicklisp.lisp
-        \emacs
-        \sbcl
-        \slime
-        \quicklisp
-	          \local-projects\fuf
+curl -LO https://bgunlp.github.io/fuf/surge-linux-x64-2026-12-27.zip
+unzip surge-linux-x64-2026-12-27.zip
+cd surge-linux
+./surge
 ```
 
+**On all systems**, try one of the included tests at the `*` prompt:
 
-## Pre-requisites
-
-### SBCL Common Lisp Compiler
-
-Download the [SBCL Common Lisp compiler](http://www.sbcl.org/platform-table.html).
-  
-* The download is about 10 MB - choose your platform (Windows, Linux, MacOS).
-  * Under Windows, just run the setup file (msi) -- direct it to the HOME
-    folder, e.g.: `C:\Home\sbcl-1.2.1\`
-  * Create a batch file to execute SBCL simply -- in a file sbcl.cmd
-    under c:\Home:
-```
-@set HOME=c:\home
-@"%HOME%\sbcl-1.2.1\sbcl.exe" --core "%HOME%\sbcl-1.2.1\sbcl.core" %*
+```lisp
+(test :item 't1)
 ```
 
-### Emacs
+You can then go straight to [Generate a sentence](#generate-a-sentence). To leave, enter `(sb-ext:exit)`.
 
-* If you are on Windows, download the
-  [Emacs](http://ftp.gnu.org/gnu/emacs/windows/) text editor
-  (which is the best environment to program in Lisp).
-  Version 24.3 as of September 2014 is about 47MB.
-  Direct download is available
-  [here](http://ftp.gnu.org/gnu/emacs/windows/emacs-24.3-bin-i386.zip).
-  * Unzip this folder under c:\home\emacs-24.3
-* If you are on MacOS or Linux, Emacs is most probably already installed.
-* Create a batch file c:\home\emacs.cmd with the following content:
+## Notebook
+
+The prebuilt versions include a Jupyter notebook with examples: testing inputs, turning a sentence into questions, and generating a clause in every tense. You need [Python](https://www.python.org/downloads/) 3.9 or later, but not Docker or Lisp.
+
+Open a terminal in the unzipped folder (`surge-mac`, `surge-windows` or `surge-linux`) and enter:
+
+| System | Command |
+|---|---|
+| Mac, Linux | `python3 start-notebook.py` |
+| Windows | `py start-notebook.py` |
+
+The notebook opens in your browser. The first run needs an internet connection and takes a minute or two, because it downloads Jupyter into a folder called `jupyter` next to the program. Nothing is installed elsewhere. To stop the notebook, press Ctrl+C in the terminal.
+
+On Ubuntu and Debian, you may first need to run `sudo apt install python3-venv`.
+
+## Docker
+
+If you prefer [Docker](https://docs.docker.com/get-started/get-docker/), you can run the same notebook in a container. This also works on systems without a prebuilt version, such as Intel Macs. Build the image once, which takes a few minutes:
+
 ```
-@set HOME=c:\home
-@%HOME%\emacs-24.3\bin\runemacs %*
-```
-  This causes the ~/ variable under Emacs to be bound to c:\home.
-
-### Install EliEmacs Mode
-
-Eliemacs from Eli Barzilay is a very good configuration package for Emacs.
-
-* In a command shell, do:
-```
-  cd c:\home
-  git clone https://github.com/elibarzilay/eliemacs.git
-  copy eliemacs\eliemacs.elc
+docker build -t fuf https://github.com/melhadad/fuf.git
 ```
 
-* Edit the file ~/.emacs with the following line:
+Then start it, and open [http://localhost:8888](http://localhost:8888) in your browser:
+
 ```
-;; Adjust this based on the size of your screen
-(setq window-configurations
-      (lambda (frame)
-        `(fn: "Consolas-20" w: 86 h: 22 x: 0 y: -28)))
-(setq visible-bell 1)
-;; No welcome screen
-(setq fake-initial-key 27)
-(load "~/eliemacs.elc")
+docker run --rm -p 127.0.0.1:8888:8888 fuf
 ```
 
-### Slime Emacs Mode
+The notebook has no password, so keep `127.0.0.1` in the command: it blocks connections from other computers. Your changes are lost when the container stops. To keep your own notebooks, share a folder with the container and save them in `work`:
 
-* Install the SLIME Emacs mode to interact between Emacs and Common Lisp:
-  * If you use git, do:
 ```
-    git clone https://github.com/slime/slime.git
-```
-  * Else download [Slime](http://common-lisp.net/project/slime/)
-
-  * Uncompress the contents of the slime.tgz file into "C:\home\slime".
-
-  * Edit "~/.emacs" and add these lines:
-```
-(add-to-list 'load-path "~/slime/")  ;; your SLIME directory
-(setq inferior-lisp-program "sbcl")  ;; your Lisp system
-(require 'slime)
-(slime-setup '(slime-fancy))
+docker run --rm -p 127.0.0.1:8888:8888 -v "$PWD/notebooks:/home/surge/work" fuf
 ```
 
+To use the Lisp prompt instead of the notebook, run `docker run --rm -it fuf surge`.
 
-### Quicklisp
+## Install from source
 
-Quicklisp is a package manager for Common Lisp.
-FUF/SURGE is packaged as a Quicklisp compatible package.
+1. Install [SBCL](https://www.sbcl.org/platform-table.html), a Common Lisp compiler. On macOS with Homebrew, use `brew install sbcl`.
+2. Get the source, which is on [GitHub](https://github.com/melhadad/fuf). Either unzip [fuf54.zip](https://bgunlp.github.io/fuf/fuf54.zip) in your home folder, or run `git clone https://github.com/melhadad/fuf.git` there. Both create a folder called `fuf`.
+3. Start `sbcl` and enter:
 
-* Download [quicklisp.lisp](http://beta.quicklisp.org/quicklisp.lisp)
-  into c:\home
-* Install quicklisp by typing the following 4 commands:
-```
-cd c:\home
-sbcl --load quicklisp.lisp
-
--- Inside the CommonLisp shell type then:
-(quicklisp-quickstart:install)
-(ql:add-to-init-file)
-(ql:quickload "quicklisp-slime-helper")
-```
-
-* Add to your .emacs file the following line:
-```
-(load (expand-file-name "~/quicklisp/slime-helper.el"))
-```
-
-## Installing FUF and SURGE
-
-* Clone the FUF git into c:\home\quicklisp\local-projects:
-```
-cd c:\home\quicklisp\local-projects
-git clone https://github.com/melhadad/fuf.git
-```
-
-## Loading and Testing FUF
-
-* Start emacs
-* Start lisp inside emacs: invoke the command "M-x slime"
-  (that is, type "escape x slime enter")
-* Load FUF: `(ql:quickload :fuf54)`
-* Load FUF tests: `(ql:quickload :fuf54-test)`
-* Go into the FUF package: `(in-package :fug5)`
-
-## Loading and Testing SURGE
-
-* Load SURGE: `(ql:quickload :surge22)`
-* Load FUF tests: `(ql:quickload :surge22-test)`
-* Go into the FUF package: `(in-package :fug5)`
-
-## Start Up with SURGE pre-loaded
-
-* Edit your ~/.sbclrc file with this content:
-```
-;;; The following lines added by ql:add-to-init-file:
-#-quicklisp
-(let ((quicklisp-init (merge-pathnames "quicklisp/setup.lisp"
-                                       (user-homedir-pathname))))
-  (when (probe-file quicklisp-init)
-    (load quicklisp-init)))
-
-(ql:quickload :surge22)
+```lisp
+(require :asdf)
+(asdf:initialize-source-registry
+  '(:source-registry (:tree (:home "fuf"))
+                     :inherit-configuration))
+(asdf:load-system :surge22)
 (in-package :fug5)
 ```
 
-## Running Specific FUF or SURGE Tests
+The first load compiles the system and prints many warnings, which you can ignore.
 
-In general, when you use SURGE, you want to prepare input specifications
-for sentences. The following process can be used to prepare and test your
-input specifications:
+To avoid retyping the first two commands, put them in a file called `.sbclrc` in your home folder.
 
-* Create input structures (best is to start from an example similar
-  to one found in "surge/inputs")
-* The macro "def-test" is used to associate a SURGE input specification
-  (an FD) with the expected sentence. For example:
+These steps were tested with SBCL 2.6.11 on macOS.
+
+## Generate a sentence
+
+Use `uni-string` to turn an input into a sentence:
+
+```lisp
+(uni-string
+  '((cat clause)
+    (tense past)
+    (proc ((type ascriptive) (mode attributive)))
+    (partic ((carrier ((lex "car") (cat common)
+                       (distance near)))
+             (attribute ((lex "expensive") (cat ap)))))))
 ```
-(def-test t1
+
+The easiest way to write a new input is to start from a similar one in `fuf/surge/inputs`.
+
+## Test your inputs
+
+`def-test` pairs an input with the sentence you expect:
+
+```lisp
+(def-test my-test
   "This car is expensive."
   ((cat clause)
-   (proc ((type ascriptive)
-	  (mode attributive)))        ;; default
-   (partic ((carrier ((lex "car")
-                      (cat common)
+   (proc ((type ascriptive) (mode attributive)))
+   (partic ((carrier ((lex "car") (cat common)
                       (distance near)))
-	    (attribute ((lex "expensive")
-	                (cat ap)))))))
+            (attribute ((lex "expensive") (cat ap)))))))
+
+(test :item 'my-test)
 ```
 
-Keep your test pairs in a development file and add the line
-(in-package "FUG5") at the beginning of your file.
+If you keep tests in a file, start it with `(in-package :fug5)`. A successful test ends like this:
 
-* To test the interpretation of your input specification, use the
-  `fug5:test` function:
 ```
-(fug5:test :item 't1)
-```
-
-* If everything works fine, you will see the following input:
-```
-CL-USER> (fug5:test :item 't1)
-
-====================
-FUG5::T1 --> "This car is expensive."
-
-[Used 88 backtracking points - 19 wrong branches - 8 undos]
-
-[Used 89 backtracking points - 19 wrong branches - 8 undos]
+MY-TEST --> "This car is expensive."
+[Used 117 backtracking points - 32 wrong branches - 9 undos]
 OK
-====================
-
 1 test run - 1 correct.
 ```
 
-* If the name of the test you invoke does not exist
-  (no correspond def-test was entered), you will see:
-```
-(fug5:test :item 'd1)
+Otherwise, the output shows what went wrong:
 
-====================
-D1 --> NIL
+| Output | Meaning |
+|---|---|
+| `Expected NIL` | No test has this name. |
+| `Instead "<fail>"` | The input is not compatible with what SURGE expects. |
+| `Instead` followed by another sentence | The input is valid but describes a different sentence. |
+| `Unification stopped after 2001 backtracking points` | The search was too long. The input is too complex, or it leads the grammar into an exhaustive search. |
 
-[Used 1 backtracking points - 0 wrong branches - 0 undos]
+## Debug an input
 
-[Used 1 backtracking points - 0 wrong branches - 0 undos]
-Expected NIL
-Instead  "<fail>"
-====================
+Tracing shows each step of the unification:
 
-1 test run - 0 correct.
-The following tests are incorrect: (D1)
-```
-
-* If the input specification is not good, you will see a message similar
-  to this:
-```
-FUG5::T146 --> "The Denver Nuggets surprisingly beat the Celtics."
-
-[Used 90 backtracking points - 21 wrong branches - 10 undos]
-
-[Used 110 backtracking points - 37 wrong branches - 14 undos]
-Expected "The Denver Nuggets surprisingly beat the Celtics."
-Instead  "Denver Nuggets surprisingly beat Celtics."
-====================
-
+```lisp
+(trace-on)
+(trace-level 30)  ; least detail
+(trace-level 0)   ; most detail
+(trace-off)
 ```
 
-* Sometimes, the grammar will get exhausted trying many alternatives without
-  terminating the search process. The test macro limits the search space to up
-  to 2000 backtracking points.  When the input you specified is too complex
-  or causes the grammar to search over this limit, you will see the
-  following message:
+## Run the included tests
 
-```
-====================
-FUG5::A4 --> "John takes a book from Mary."
-;;; Unification stopped after 2001 backtracking points.
-Expected "John takes a book from Mary."
-Instead  "Mary <unknown cat FUG5::VERB-GROUP: take><unknown cat FUG5::NP: book><unknown cat FUG5::PP: nil><unknown cat FUG5::PP: nil>."
-====================
+Loading a test system also runs its tests:
+
+```lisp
+(asdf:load-system :surge22-test)  ; SURGE
+(asdf:load-system :fuf54-test)    ; FUF example grammars
 ```
 
-* At other times, the input you enter is not compatible with the
-  expectations of SURGE. In this case, you will see:
-```
-====================
-FUG5::T97 --> "The person to whom John will give a blue book."
-Expected "The person to whom John will give a blue book."
-Instead  "<fail>"
-====================
-```
+All 646 SURGE tests pass with SBCL 2.6.11. A few tests of the older FUF example grammars fail.
 
-## Debugging your SURGE Input Specifications
+## Use Emacs
 
-In any case when the input specification fails to produce the sentence you expect,
-you want to find out the reason for the failure. To get information on the
-unification process, use the function:
+For a more comfortable environment, use Emacs with [SLIME](https://slime.common-lisp.dev/), which you can install through [Quicklisp](https://www.quicklisp.org/beta/). Start Lisp with `M-x slime`, then enter the same commands as above.
 
-```
-(fug5:trace-on)
-```
-And to remove the trace info, use:
-```
-(fug5:trace-off)
-```
-This produces lots of information.  You can control the verbosity of the trace
-by using:
-
-```
-(fug5:trace-level 30)  ;; minimum level of trace detail
-...
-(fug5:trace-level 0)   ;; maximum level of trace detail
-```
-
-
-Last modified 19 Sep 2014 - Michael Elhadad
+Last modified December 27, 2026 - Michael Elhadad

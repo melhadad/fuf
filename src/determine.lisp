@@ -43,14 +43,9 @@
 ;;;
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
-;;; Copyright (c) 1987-2014 by Michael Elhadad. all rights reserved.
+;;; Copyright (c) 1987-2027 by Michael Elhadad.
 ;;;
-;;; Permission to use, copy, and/or distribute for any purpose and
-;;; without fee is hereby granted, provided that both the above copyright
-;;; notice and this permission notice appear in all copies and derived works.
-;;; Fees for distribution or use of this software or derived works may only
-;;; be charged with express written permission of the copyright holder.
-;;; THIS SOFTWARE IS PROVIDED ``AS IS'' WITHOUT EXPRESS OR IMPLIED WARRANTY.
+;;; Released under the MIT License. See the file LICENSE.
 ;;; -----------------------------------------------------------------------
 
 
@@ -187,7 +182,8 @@
     (funcall success fd fail frame)
     (let ((test (test-test (car tests)))
 	  (path (test-path (car tests))))
-      (if (eval `(let ((path ',path) (%frame% ,frame)) ,test))
+      (if (eval `(let ((path ',path) (%frame% ,frame))
+                   (declare (ignorable path %frame%)) ,test))
 	(progn
 	  (trace-format *trace-determine* frame 5
 			"TEST succeeds: ~s at level ~s"

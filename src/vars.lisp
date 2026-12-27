@@ -4,6 +4,8 @@
 ;;; Description:  Global variables used in FUF
 ;;; Author:       Michael Elhadad
 ;;; Created:      11 Feb 1992
+;;; Modified:     27 Dec 2026: Removed the automatic copier of struct path, a
+;;;               duplicate of copy-path (error in recent SBCL).
 ;;; Modified:     20 Jul 1992: move defstructs here to ease compilation.
 ;;;               01 Jun 1993: make path-equal work for 2 symbols
 ;;;               09 Jun 1993: add ^~ notation in paths to escape from
@@ -13,14 +15,9 @@
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
-;;; Copyright (c) 1987-2014 by Michael Elhadad. all rights reserved.
+;;; Copyright (c) 1987-2027 by Michael Elhadad.
 ;;;
-;;; Permission to use, copy, and/or distribute for any purpose and
-;;; without fee is hereby granted, provided that both the above copyright
-;;; notice and this permission notice appear in all copies and derived works.
-;;; Fees for distribution or use of this software or derived works may only
-;;; be charged with express written permission of the copyright holder.
-;;; THIS SOFTWARE IS PROVIDED ``AS IS'' WITHOUT EXPRESS OR IMPLIED WARRANTY.
+;;; Released under the MIT License. See the file LICENSE.
 ;;; -----------------------------------------------------------------------
 
 (in-package "FUG5")
@@ -55,7 +52,7 @@
 
 (defstruct (path
 	    (:print-function print-path)
-	    (:copier copy-path))
+	    (:copier nil))      ; copy-path is defined below
   l)
 
 (defun print-path (path stream depth)

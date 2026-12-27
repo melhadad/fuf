@@ -24,14 +24,9 @@
 ;;;
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
-;;; Copyright (c) 1987-2014 by Michael Elhadad. all rights reserved.
+;;; Copyright (c) 1987-2027 by Michael Elhadad.
 ;;;
-;;; Permission to use, copy, and/or distribute for any purpose and
-;;; without fee is hereby granted, provided that both the above copyright
-;;; notice and this permission notice appear in all copies and derived works.
-;;; Fees for distribution or use of this software or derived works may only
-;;; be charged with express written permission of the copyright holder.
-;;; THIS SOFTWARE IS PROVIDED ``AS IS'' WITHOUT EXPRESS OR IMPLIED WARRANTY.
+;;; Released under the MIT License. See the file LICENSE.
 ;;; -----------------------------------------------------------------------
 
 (defpackage "FUG5"
@@ -393,100 +388,41 @@
     (load "test.lisp")
     (cd cur)))
 
-(defun warranty ()
-  (format t
-    "
-			    NO WARRANTY
-
-  BECAUSE THE PROGRAM IS LICENSED FREE OF CHARGE, THERE IS NO WARRANTY
-FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW.  EXCEPT WHEN
-OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES
-PROVIDE THE PROGRAM ``AS IS'' WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED
-OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.  THE ENTIRE RISK AS
-TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU.  SHOULD THE
-PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING,
-REPAIR OR CORRECTION.
-
-  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
-WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MAY MODIFY AND/OR
-REDISTRIBUTE THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES,
-INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING
-OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED
-TO LOSS OF DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY
-YOU OR THIRD PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER
-PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE
-POSSIBILITY OF SUCH DAMAGES.
-    ")
-  (values))
-
 (defun license ()
-  (format t
-    "
-;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
-;;;
-;;; Copyright (c) 1987-2011 by Michael Elhadad. all rights reserved.
-;;;
-;;; ================================================================
-;;;         General License Agreement and Lack of Warranty
-;;; ================================================================
-;;;
-;;; This software is distributed in the hope that it will be useful
-;;; but WITHOUT ANY WARRANTY. The author does not accept responsibility to
-;;; anyone for the consequences of using it or for whether it serves any
-;;; particular purpose or works at all. No warranty is made about the
-;;; software or its performance.
-;;;
-;;; Use and copying of this software and the preparation of derivative
-;;; works based on this software are permitted, so long as the following
-;;; conditions are met:
-;;; 	o  The copyright notice and this entire notice are included intact
-;;; 	   and prominently carried on all copies.
-;;; 	o  No fees or compensation are charged for use, copies, or
-;;; 	   access to this software. You may charge a nominal
-;;; 	   distribution fee for the physical act of transferring a
-;;; 	   copy, but you may not charge for the program itself.
-;;; 	o  If you modify this software, you must cause the modified
-;;; 	   file(s) to carry prominent notices (a Change Log)
-;;; 	   describing the changes, who made the changes, and the date
-;;; 	   of those changes.
-;;; 	o  Any work distributed or published that in whole or in part
-;;; 	   contains or is a derivative of this software or any part
-;;; 	   thereof is subject to the terms of this agreement. The
-;;; 	   aggregation of another unrelated program with this software
-;;; 	   or its derivative on a volume of storage or distribution
-;;; 	   medium does not bring the other program under the scope
-;;; 	   of these terms.
-;;;
-;;; This software is made available AS IS, and is distributed without
-;;; warranty of any kind, either expressed or implied.
-;;;
-;;; In no event will the author or his institutions be liable to you
-;;; for damages, including lost profits, lost monies, or other special,
-;;; incidental or consequential damages arising out of the use or
-;;; inability to use (including but not limited to loss of data or data
-;;; being rendered inaccurate or losses sustained by third parties or a
-;;; failure of the program to operate as documented) the program, even if
-;;; you have been advised of the possibility of such damanges, or for any
-;;; claim by any other party.
-;;;
-;;; The current version of this software may be obtained at http://www.cs.bgu.ac.il/surge
-;;;
-;;; Please send bug reports, comments, questions and suggestions to
-;;; elhadad@cs.bgu.ac..il.
-;;; I would also appreciate receiving any changes or improvements you may
-;;; make.
-;;;
-    ")
+  (format t "~a" "
+MIT License
+
+Copyright (c) 1987-2027 Michael Elhadad
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the \"Software\"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+")
   (values))
+
+(defun warranty ()
+  (license))
 
 
 (format t
     "
-    FUF Version 5.4, Copyright (C) 1987-2011 Michael Elhadad.
-    FUF comes with absolutely no warranty; for details type (fug5::warranty).
-    This is free software, and you are welcome to redistribute it
-    under certain conditions, type (fug5::license) for details.
+    FUF Version 5.4, Copyright (C) 1987-2027 Michael Elhadad.
+    Released under the MIT License, without warranty.
+    For the terms, type (fug5::license).
 
 ")
 

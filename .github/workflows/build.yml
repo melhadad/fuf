@@ -1,0 +1,113 @@
+name: Build downloads
+# Run by hand from the Actions tab, for example after a new SBCL release
+# (update the version and checksums below), or when this recipe changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: [.github/workflows/build.yml]
+permissions:
+  contents: read
+env:
+  SBCL: 2.6.11
+  SOURCE_SHA256: 198009fd584aa45e4a580d3f73957d50f549c4e9d98f51b08709d407ebbe634f
+  MSI_SHA256: 6e95e95b6b86f479d91d72b58cd4d693d9cce734320f1875f8c88703364bc4e4
+  BOOT_SHA256: 83d8b74f08d2254c59b9790bc1f669e09099457b884720ececbf45f4b46d1776
+  MACOSX_DEPLOYMENT_TARGET: "12.0"
+defaults: {run: {shell: bash}}
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {system: linux, os: ubuntu-latest, container: "ubuntu:22.04"}
+          - {system: mac, os: macos-latest, container: ""}
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
+    timeout-minutes: 30
+    steps:
+      - if: matrix.system == 'linux'
+        run: apt-get update && apt-get install -y --no-install-recommends sbcl build-essential curl bzip2 zip ca-certificates
+      - if: matrix.system == 'mac'
+        run: brew install sbcl
+      - uses: actions/checkout@v7
+      - name: Compile SBCL, without optional libraries
+        run: |
+          mkdir /tmp/sbcl-src && cd /tmp/sbcl-src
+          build() { # version sha256 host-command
+            curl -fsSL --retry 3 -o "$1.tar.bz2" "https://downloads.sourceforge.net/project/sbcl/sbcl/$1/sbcl-$1-source.tar.bz2"
+            echo "$2  $1.tar.bz2" | shasum -a 256 -c
+            tar xjf "$1.tar.bz2"
+            (cd "sbcl-$1" && SOURCE_DATE_EPOCH=$(date +%s) sh make.sh --xc-host="$3" < /dev/null > "../$1.log" 2>&1) || { tail -40 "$1.log"; exit 1; }
+          }
+          HOST="sbcl --no-userinit --no-sysinit --disable-debugger"
+          if [ "${{ matrix.system }}" = linux ]; then
+            # Ubuntu 22.04's SBCL is too old to compile the current version, so go through 2.4.0
+            build 2.4.0 "$BOOT_SHA256" "$HOST"
+            B=/tmp/sbcl-src/sbcl-2.4.0
+            HOST="$B/src/runtime/sbcl --core $B/output/sbcl.core --no-userinit --no-sysinit --disable-debugger"
+          fi
+          build "$SBCL" "$SOURCE_SHA256" "$HOST"
+      - name: Build and package
+        run: |
+          export BUILD_DATE="$(LC_ALL=C date '+%B %d, %Y' | sed 's/ 0/ /')"
+          R="$GITHUB_WORKSPACE"; S="/tmp/sbcl-src/sbcl-$SBCL"
+          mkdir /tmp/surge-build && cp -R "$R" /tmp/surge-build/fuf && cd /tmp/surge-build
+          HOME=/tmp/surge-build SBCL_HOME="$S/obj/sbcl-home" "$S/src/runtime/sbcl" --core "$S/output/sbcl.core" --noinform --non-interactive --no-userinit --no-sysinit --load fuf/tools/build.lisp > build.log 2>&1 || { tail -50 build.log; exit 1; }
+          bash fuf/tools/package.sh ${{ matrix.system }} "$S/COPYING" "$R/out"
+      - uses: actions/upload-artifact@v7
+        with: {name: "${{ matrix.system }}", path: out/*.zip, if-no-files-found: error}
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and package
+        run: |
+          export BUILD_DATE="$(date '+%B %-d, %Y')"
+          R="$(pwd)"; mkdir -p /c/surge-build && cp -R "$R" /c/surge-build/fuf && cd /c/surge-build
+          curl -fsSL --retry 3 -o s.msi "https://downloads.sourceforge.net/project/sbcl/sbcl/$SBCL/sbcl-$SBCL-x86-64-windows-binary.msi"
+          echo "$MSI_SHA256 *s.msi" | sha256sum -c
+          MSYS_NO_PATHCONV=1 powershell -Command "Start-Process msiexec -Wait -ArgumentList '/a C:\\surge-build\\s.msi /qn TARGETDIR=C:\\surge-build\\sbcl'"
+          EXE="$(find sbcl -iname sbcl.exe | head -1)"; CORE="$(find sbcl -iname sbcl.core | head -1)"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/sbcl/sbcl/sbcl-$SBCL/COPYING" -o COPYING
+          (
+            export SBCL_HOME="$(cygpath -m "$(pwd)/$(dirname "$CORE")")"
+            mkdir -p appdata; export LOCALAPPDATA='C:\surge-build\appdata' APPDATA='C:\surge-build\appdata' USERPROFILE='C:\surge-build' HOME='C:\surge-build'
+            "$EXE" --core "$CORE" --noinform --non-interactive --no-userinit --no-sysinit --load C:/surge-build/fuf/tools/build.lisp > build.log 2>&1 || { tail -50 build.log; exit 1; }
+          )
+          bash fuf/tools/package.sh windows COPYING "$R/out"
+      - uses: actions/upload-artifact@v7
+        with: {name: windows, path: out/*.zip, if-no-files-found: error}
+  # Test each download, and its notebook, on a fresh machine without Lisp
+  test:
+    needs: [unix, windows]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, system: linux, exe: surge, python: python3}
+          - {os: ubuntu-latest, system: linux, exe: surge, python: python3}
+          - {os: macos-latest, system: mac, exe: surge, python: python3}
+          - {os: windows-latest, system: windows, exe: surge.exe, python: py}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: "${{ matrix.system }}", path: dl}
+      - name: Program
+        run: |
+          cd dl && 7z x -y ./*.zip > /dev/null && cd surge-${{ matrix.system }} && ls -l
+          ./${{ matrix.exe }} < ../../tools/smoke.lisp > ../out.txt 2>&1 || { tail -40 ../out.txt; exit 1; }
+          grep -E "tests? run|car was" ../out.txt
+          grep -q '"This car was expensive."' ../out.txt && grep -q "646 tests run - 646 correct" ../out.txt
+          ! grep -aoE "runneradmin|/Users/runner|/home/runner" ${{ matrix.exe }}
+      - name: Notebook
+        run: |
+          cd dl/surge-${{ matrix.system }}
+          ${{ matrix.python }} start-notebook.py nbconvert --to notebook --execute --output done.ipynb SURGE-2.2.ipynb
+          grep -o "646 tests run - 646 correct" done.ipynb
+          P=jupyter/bin/python; [ -x $P ] || P=jupyter/Scripts/python.exe
+          PYTHONUTF8=1 $P ../../tools/check_notebook.py

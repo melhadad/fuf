@@ -3,14 +3,14 @@
 			----------------------------
 
 ======================================================================
-All the material included in this package is Copyright 1987-2011 by
+All the material included in this package is Copyright 1987-2027 by
           Michael Elhadad
           Ben Gurion University
           Dept. of Computer Science
           Beer Sheva, 84105  ISRAEL
           http://www.cs.bgu.ac.il/~elhadad
 
-License agreement can be found in file LICENSE.
+Released under the MIT License. See the file LICENSE.
 ======================================================================
 
 This directory contains examples of grammars written in FUF, with example
