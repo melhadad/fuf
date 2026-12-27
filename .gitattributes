@@ -1,0 +1,6 @@
+# The Lisp source must keep Unix line endings, also on Windows
+*.lisp text eol=lf
+*.asd  text eol=lf
+*.py   text eol=lf
+*.sh   text eol=lf
+*.cmd  text eol=crlf
