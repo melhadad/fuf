@@ -128,7 +128,13 @@
       (alt adverb-interrogative
            (:wait aux-specified)
 	  (((adverb none))
+	   ;; The first verb is an aux or "be": the adverb remains after the subject
+	   ;; Has Ruth already opened the letter?  Who was never seen?
+	   ;; Is Ruth always tired?
 	   ((aux given))
+	   ((simple no))
+	   ((voice passive) (copula no))
+	   ((event ((lex "be"))))
 	   ;; No aux: front adverb "who never owned this book"
 	   ((aux none)
 	    (adverb ((gap yes)
@@ -916,7 +922,21 @@
 			    ;; special case: I am not a tree.
 			    ;; or else there is only an adverb:
 			    ;; "I never do it."
-			    (pattern (dots adverb event notf dots))))
+			    ;; A finite "be" comes first: I am never tired.
+			    ;; Not at the end of a relative clause:
+			    ;; The house where your mother currently is.
+			    (alt be-notf
+			      (((ending given)
+				(pattern (dots adverb event notf dots)))
+			       ((event ((lex "be")))
+				(alt be-last
+				  ((({^ generic-mood} relative)
+				    ({^ scope} ((synt-funct #(under subject))))
+				    (pattern (dots event notf adverb dots)))
+				   (({^ generic-mood} relative)
+				    (pattern (dots adverb event notf dots)))
+				   ((pattern (dots event notf adverb dots))))))
+			       ((pattern (dots adverb event notf dots)))))))
 			  )))
 		      )))
 		  )))
