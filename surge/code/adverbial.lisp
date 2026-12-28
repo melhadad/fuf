@@ -17,6 +17,7 @@
 ;;;                              comparison and co-event, adv for addition, distance
 ;;;                              and result, list for location
 ;;;                            - By my car, by the noon train (means-determiner)
+;;;                            - No comma before a final co-event with a binder
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -681,19 +682,30 @@
 ;;
 (make-disjunct co-event)
 
+;; At the end of the sentence a comma comes before a clause without a binder only:
+;; Cook slowly, stirring consistently.  Ruth opened the letter without reading it.
+;; (punctuation ((before ","))) in the co-event asks for one.
 (def-alt cat-co-event-disjunct
   (((cat clause)
     (alt co-event-habitual (:index habitual)
       (((habitual none)
 	(mood ((alt co-event-mood
                     (present-participle past-participle verbless))))
-	(binder ((alt co-event-binder (none ((lex given)))))))
+	(alt co-event-binder
+	  (((binder none))
+	   ((binder ((lex given)))
+	    (:& no-comma-before)))))
        ((habitual #(under yes))
 	(mood ((alt co-event-habitual-mood (bound-adverbial verbless))))
-	(binder ((lex ((alt (given "whenever"))))))))))
+	(binder ((lex ((alt (given "whenever"))))))
+	(:& no-comma-before)))))
    ;; With her back to the door, Ruth opened the letter.  (after SURGE 2.3)
    ((cat pp)
-    (prep ((lex ((alt (given "with")))))))))
+    (prep ((lex ((alt (given "with"))))))
+    (:& no-comma-before))))
+
+(def-conj no-comma-before
+  (punctuation ((before ((alt (given none)))))))
 
 (make-map-circum co-event disjunct)
 

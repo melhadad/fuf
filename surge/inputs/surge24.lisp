@@ -2092,6 +2092,7 @@
 ;; ADVERBIALS
 ;; ============================================================
 ;; time2 and location2: a second time or place.
+;; At the end a co-event has a comma only if it is a clause without a binder.
 ;; More categories for manner, means, comparison, co-event, addition, result, distance and
 ;; for the time of relaters.  code/adverbial.lisp.
 
@@ -2180,6 +2181,83 @@
                             (qualifier ((cat pp)
                                         (prep ((lex "to")))
                                         (np ((cat common) (lex "door")))))))))))))
+
+(def-test circum-co-event-binder
+  "Ruth opened the letter without reading it."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((co-event ((cat clause)
+                       (mood present-participle)
+                       (binder ((lex "without")))
+                       (controlled {^ partic agent})
+                       (proc ((type material) (lex "read")))
+                       (partic ((agent ((index {^5 partic agent index})))
+                                (affected ((cat personal-pronoun) (gender neuter)))))))))))
+
+(def-test circum-co-event-participle
+  "Ruth sat in the garden, reading a letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sit")))
+   (partic ((agent ((cat proper) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (co-event ((cat clause)
+                       (mood present-participle)
+                       (position end)
+                       (controlled {^ partic agent})
+                       (proc ((type material) (lex "read")))
+                       (partic ((agent ((index {^5 partic agent index})))
+                                (affected ((cat common) (definite no) (lex "letter")))))))))))
+
+(def-test circum-co-event-pp-end
+  "Ruth opened the letter with her back to the door."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))
+   (circum ((co-event ((cat pp)
+                       (position end)
+                       (np ((cat common)
+                            (lex "back")
+                            (possessor ((cat personal-pronoun) (gender feminine)))
+                            (qualifier ((cat pp)
+                                        (prep ((lex "to")))
+                                        (np ((cat common) (lex "door")))))))))))))
+
+(def-test circum-co-event-habitual
+  "Ruth sings whenever she is happy."
+  ((cat clause)
+   (proc ((type material) (effective no) (lex "sing")))
+   (partic ((agent ((cat proper)
+                    (gender feminine)
+                    (lex "Ruth")
+                    (index ((gender feminine)))))))
+   (circum ((co-event ((cat clause)
+                       (habitual yes)
+                       (position end)
+                       (proc ((type ascriptive)))
+                       (partic ((carrier ((cat personal-pronoun)
+                                          (index {^5 partic agent index})))
+                                (attribute ((cat ap) (lex "happy")))))))))))
+
+(def-test circum-co-event-comma
+  "Ruth opened the letter, without reading it."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((co-event ((cat clause)
+                       (mood present-participle)
+                       (binder ((lex "without")))
+                       (punctuation ((before ",")))
+                       (controlled {^ partic agent})
+                       (proc ((type material) (lex "read")))
+                       (partic ((agent ((index {^5 partic agent index})))
+                                (affected ((cat personal-pronoun) (gender neuter)))))))))))
 
 (def-test circum-addition-adverb
   "Ruth slept too."
