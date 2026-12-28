@@ -331,7 +331,8 @@
     ;; Cf Winograd p.514
     ;; (definite yes) - another, a first option, a last option
     ;; Cf Quirk p.143 4.22
-    (alt (((ordinal ((value ((alt (1 + last <>))))))
+    (alt (((ordinal ((alt (((lex given))	;; a word: the last two letters
+			   ((value ((alt (1 + last <>)))))))))
 	   (number plural)
 	   (countable yes))
 	  ((cardinal none)
@@ -436,7 +437,7 @@
 		({^ distance} none)
 		({^ full-quantifier} indef)
 		(lex "most")))))
--	   ((evaluative #(under yes))
+	   ((evaluative #(under yes))
 	    (alt quant-cppos-eval-dir (:index evaluation)
 	      (((evaluation +)
 		({^ definite} no)
@@ -752,6 +753,9 @@
 	 (((head-denotation #(under zero-article-thing))
 	   (det ((lex ""))))
           ((head-denotation #(under article-thing))
+	   (det ((lex "the"))))
+          ;; twice the price
+          ((head-denotation #(under quantity))
 	   (det ((lex "the"))))
 	  ((head-cat proper)
 	   (alt number-proper (:index number)
