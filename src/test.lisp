@@ -224,7 +224,7 @@
 	   (uni (cons '(mood yes-no) tfd) :limit *test-limit*))
 	 (when (and polarity passive)
            (format t "~%-----------------------~%")
-           (format t "Yes-no Passive~%")
+           (format t "Negative Passive~%")
 	   (uni (u '((proc ((voice passive))) (polarity negative)) tfd)
 		:limit *test-limit*))
 	 (when (and polarity question)

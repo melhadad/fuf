@@ -1046,7 +1046,7 @@
 		    (binder ((lex "of")))
 		    (controlled {^ partic agent})
 		    (process ((type material) (effective no) (lex "play")))
-		    (partic ((agent ((index {^5 partic carrier index})))
+		    (partic ((agent ((index {^5 carrier index})))
 			     (range ((cat common)
 				     (denotation zero-article-thing)
 				     (lex "forward")))))))))))))))))
@@ -1293,14 +1293,14 @@
 ;; Tests: comparison as verbless clause
 ;;        means as adverb
 (def-test c36
-  "They treated him homeopatically as if afraid of conventional treatments."
+  "They treated him homeopathically as if afraid of conventional treatments."
   ((cat clause)
    (tense past)
    (process ((type material) (lex "treat")))
    (partic ((agent ((cat personal-pronoun) (number plural)))
 	    (affected ((cat personal-pronoun) (gender masculine)))))
    (pred-modif
-    ((means ((cat adv) (lex "homeopatically")))
+    ((means ((cat adv) (lex "homeopathically")))
      (comparison
       ((cat clause)
        (mood verbless)
@@ -1321,14 +1321,14 @@
 
 ;; Tests: comparison as past-participle clause
 (def-test c37
-  "They treated him homeopatically as if frightened by conventional treatments."
+  "They treated him homeopathically as if frightened by conventional treatments."
   ((cat clause)
    (tense past)
    (process ((type material) (lex "treat")))
    (partic ((agent ((cat personal-pronoun) (number plural)))
 	    (affected ((cat personal-pronoun) (gender masculine)))))
    (pred-modif
-    ((means ((cat adv) (lex "homeopatically")))
+    ((means ((cat adv) (lex "homeopathically")))
      (comparison
       ((cat clause)
        (mood past-participle)
@@ -1347,14 +1347,14 @@
 
 ;; Tests: comparison as present-participle clause
 (def-test c38
-  "They treated him homeopatically as if distrusting conventional treatments."
+  "They treated him homeopathically as if distrusting conventional treatments."
   ((cat clause)
    (tense past)
    (process ((type material) (lex "treat")))
    (partic ((agent ((cat personal-pronoun) (number plural)))
 	    (affected ((cat personal-pronoun) (gender masculine)))))
    (pred-modif
-    ((means ((cat adv) (lex "homeopatically")))
+    ((means ((cat adv) (lex "homeopathically")))
      (comparison
       ((cat clause)
        (mood present-participle)
@@ -1433,7 +1433,7 @@
   "The first team winning two games will be the team to take the title recognized by the WSL."
 ((cat clause)
  (tense future)
- (process ((type ascriptive) (relation-mode equative)))
+ (process ((type ascriptive) (mode equative)))
  (partic
   ((identified ((cat common)
 		(ordinal ((value 1)))
@@ -1495,7 +1495,6 @@
    (relaters ((cond ((lex "then")))))
    (circum ((condition ((cat clause)
 			(position front)
-			(then yes)
 			(proc ((type ascriptive)))
 			(partic ((carrier ((cat common) (lex "compartment")))
 				 (attribute ((cat ap) (lex "dirty")))))))))))
@@ -1598,10 +1597,9 @@
        (position front)
        (mood present-participle)
        (binder ((lex "before")))
-       (process ((type material) (lex "jump")))
+       (process ((type material) (effective no) (lex "jump")))
        (controlled {^ partic agent})
        (partic ((agent ((cat pronoun)
-                        (effective no)
 			(index {^5 partic processor index})))))))))))
 
 (def-test c46
@@ -1655,7 +1653,7 @@
             (partic ((agent ((head ((cat person-name)
                                     (first-name ((lex "Iron")))
                                     (last-name ((lex "Mike")))))))
-                     (affected ((index {^5 partic processor})))))))))))
+                     (affected ((index {^5 partic agent index})))))))))))
 
 (store-verbs '(("find" "finds" "found" "finding" "found")))
 
@@ -1861,7 +1859,6 @@
    (circum
     ((condition
       ((cat clause)
-       (then no)
        (position front)
        (proc ((type temporal) (lex "last")))
        (partic ((carrier ((cat common) (lex "film") (definite yes)))
