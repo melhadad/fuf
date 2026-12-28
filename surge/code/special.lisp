@@ -134,6 +134,7 @@
 (def-conj date
 
   (cat #(under date))
+  (complex none)
 
   ;; Possible patterns
   ;; June
@@ -288,6 +289,7 @@
 ;; hour and minute are cardinals, period is am or pm.
 (def-conj absolute-time
   (cat #(under absolute-time))
+  (complex none)
   (pattern (clock period-name))
   (cset ((= hour minute)))
   (clock ((pattern (hour minute))

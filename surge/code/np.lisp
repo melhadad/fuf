@@ -105,6 +105,7 @@
 
 (def-conj measure
   (cat #(under measure))
+  (complex none)
   (quantity ((alt quantity-type (((cat cardinal))
 				 ((cat compound-cardinal))
 				 ((cat ordinal))

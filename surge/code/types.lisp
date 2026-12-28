@@ -109,7 +109,7 @@
 
 ;; A single complex construct handles all the similarities between complex
 ;; constructs and handles the recursion.
-(define-feature-type complex (clause verb-group np ap pp np-head adj
+(define-feature-type complex (clause verb-group np ap pp np-head adj adv
 				     cardinal ordinal))
 
 ;; The NP hierarchy

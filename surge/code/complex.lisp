@@ -101,7 +101,12 @@
   (distinct given)    ;; fail if nothing specified
   (alt conj-type (:index complex)
       (((complex conjunction)
-	(conjunction ((cat conj))))
+	(conjunction ((cat conj)))
+	;; Before the first conjunct: both Ruth and Peter, either Ruth or Peter  (after SURGE 2.3)
+	(alt pre-conj (:index pre-conj)
+	  (((pre-conj none))
+	   ((pre-conj given)
+	    (pre-conj ((cat conj)))))))
        ((complex apposition)
 	(restrictive ((alt (no yes)))))))
 
@@ -118,8 +123,15 @@
 	       (scope {^2 scope})
 	       (restrictive {^2 restrictive}))))
      ((cat np)
-      (common ((syntax ((case {^3 syntax case}))))))
+      ;; Ruth's and Peter's cars, but with (joint yes): Ruth and Peter's car
+      (alt joint-possessor
+        (((joint #(under yes))
+	  (syntax ((case #(under possessive))))
+	  (common ((syntax ((case objective)))))
+	  (punctuation ((append-after "'s"))))
+	 ((common ((syntax ((case {^3 syntax case})))))))))
      ((cat verb-group))
+     ((cat adv))
      ((cat ap))
      ((cat ordinal))
      ;; ten to 15 dollars
@@ -139,6 +151,8 @@
      (:! old-circum)
      (:! predicate-modifiers)
      (:! circumstantials)
+     ;; However, Ruth slept and Peter left.  (after SURGE 2.3)
+     (:& relaters)
      ;; 12 Oct 97: ME & YD Removed old alt on mood -- put full mood here.
      ;; This fixes the bug:
      ;; "Near is the hour [when] bears bite people and dogs bite cats."
@@ -180,7 +194,7 @@
     (alt complex-type (:index complex)
       (((complex conjunction)
 	(constituent1 ((punctuation ((after ((alt (given none))))))))
-	(pattern (dots start constituent1 conjunction constituent2
+	(pattern (dots start pre-conj constituent1 conjunction constituent2
                        stop-kernel dots)))
        ((complex apposition)
 	(alt apposition-restrictive
@@ -203,15 +217,20 @@
     (number plural)
     (constituent {^ distinct car})
     (constituent ((cat ((alt (given {^ ^ common cat}))))))
-    (constituent ((:! constituent-cat)
-		  (punctuation ((after ((alt (given ","))))))))
+    (constituent ((:! constituent-cat)))
+    ;; No commas in a restrictive apposition: my friend the doctor Peter
+    (alt list-comma
+      (((complex apposition)
+	(restrictive #(under yes))
+	(constituent ((punctuation ((after ((alt (given none)))))))))
+       ((constituent ((punctuation ((after ((alt (given ",")))))))))))
     (rest ((cat {^ ^ cat})
 	   (complex {^ ^ complex})
 	   (common {^ ^ common})
 	   (restrictive {^ ^ restrictive})
 	   (conjunction {^ ^ conjunction})
 	   (distinct {^ ^ distinct cdr})))
-    (pattern (dots start constituent rest stop-kernel dots))
+    (pattern (dots start pre-conj constituent rest stop-kernel dots))
     (cset ((+ constituent rest) (- common start stop-kernel))))))
 
 
@@ -258,6 +277,8 @@
    ;; CANNOT HAVE JUST ((cat complex)) to catch all other cats, because
    ;; this would also work for clause and nps and remove the constraint...
    ((cat verb-group))
+   ((cat #(under list)))
+   ((cat adv))
    ((cat ap))
    ((cat pp))
    ((cat np-head))
