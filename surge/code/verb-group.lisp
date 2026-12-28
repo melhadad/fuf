@@ -108,6 +108,12 @@
         ((aux none)
          (cset ((- aux))))))
 
+  ;; The letter has been carefully opened.
+  (alt internal-adverb (:index internal-adverb)
+    (((internal-adverb none))
+     ((internal-adverb given)
+      (pattern (dots internal-adverb event dots)))))
+
   ;; Put everything together. Notf and adverb have already been placed.
   ;; For interrogative, the tensed-feature has been fronted, so
   ;; don't put it here
@@ -929,16 +935,16 @@
 			    ;; The house where your mother currently is.
 			    (alt be-notf
 			      (((ending given)
-				(pattern (dots adverb event notf dots)))
+				(pattern (dots adverb dots event notf dots)))
 			       ((event ((lex "be")))
 				(alt be-last
 				  ((({^ generic-mood} relative)
 				    ({^ scope} ((synt-funct #(under subject))))
 				    (pattern (dots event notf adverb dots)))
 				   (({^ generic-mood} relative)
-				    (pattern (dots adverb event notf dots)))
+				    (pattern (dots adverb dots event notf dots)))
 				   ((pattern (dots event notf adverb dots))))))
-			       ((pattern (dots adverb event notf dots)))))))
+			       ((pattern (dots adverb dots event notf dots)))))))
 			  )))
 		      )))
 		  )))

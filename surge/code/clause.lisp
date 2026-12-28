@@ -40,9 +40,9 @@
                  front-adverbial-1 front-adverbial-2
                  dots start dots stop-kernel
                  end-adverbial-1 end-adverbial-2 end-adverbial-3
-                 end-adverbial-4 end-adverbial-5))
+                 end-adverbial-4 end-adverbial-5 end-addressee))
   (cset ((- stop-header start stop-kernel)))
-  (pattern (dots stop-kernel dots (* {^ final-adverbial})))
+  (pattern (dots stop-kernel dots (* {^ final-adverbial}) end-addressee))
   ;;  (cset ((- final-adverbial)))
   ;;  (pattern (dots stop-header (* {^ next-to-header}) dots))
   ;;  (cset ((- next-to-header)))
@@ -79,6 +79,9 @@
   ;; sentence-adjuncts  : central movable optional syntactic constituents
   ;; predicate-adjuncts : non-movable optional syntactic constituents
   ;; relaters           : if, then, firstly
+  ;; interjection       : Oh, the letter is open.  With (emphatic yes): Oh!
+  ;; response           : Yes, the letter is open.
+  ;; addressee          : Ruth, open the letter.  With (position end): Open the letter, Ruth.
   ;; headers            : news-genre - time - location - ...
   ;;
   ;; Processing of semantic arguments:
@@ -137,6 +140,7 @@
 				(transitive #(under no))))))))
 	      ((partic any)))))))
 
+  (:! reflexive-process)
   (:! transitivity)
   (:! voice)
   (:& voice-synt-roles)
@@ -174,10 +178,8 @@
   (:! circumstantials)
   (:& relaters)
   (:& clause-pattern)
-  (alt adverb (:index adverb)
-    (((adverb none))
-     ((adverb given)
-      (adverb ((cat adv))))))
+  (:! clause-frame)
+  (:& adverbs)
 
   ;; DISPLACED CONSTITUENT PROCESSING
   ;; for interrogative and relative mood, the constituent under scope
@@ -224,6 +226,7 @@
   (verb ((cat verb-group)
 	 (modality {^ ^ modality})
 	 (adverb {^ ^ adverb})
+	 (internal-adverb {^ ^ internal-adverb})
 	 (epistemic-modality {^ ^ epistemic-modality})
 	 (deontic-modality {^ ^ deontic-modality})
 	 (tense  {^ ^ tense})
@@ -241,17 +244,149 @@
     (((verb ((particle none))))
      ((verb ((particle given)))
       (particle ((cat adv)
-		 (lex {^ ^ verb particle}))))))
+		 (lex {^ ^ verb particle})))
+      (:! particle-position))))
 
   ;; Default constituent ordering
-  (pattern
-   (dots start {^ synt-roles subject} dots
-         process dots
-	 {^ synt-roles iobject} dots
-	 {^ synt-roles object} dots
-	 particle dots
-	 {^ synt-roles subj-comp} {^ synt-roles obj-comp} dots
-	 {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots)))
+  (alt verb-fronted (:index verb-fronted)
+    (;; ``I know,'' said Ruth.
+     ((verb-fronted #(under yes))
+      (pattern
+       (dots start process dots
+	     {^ synt-roles subject} dots
+	     {^ synt-roles iobject} dots
+	     {^ synt-roles object} dots
+	     {^ synt-roles subj-comp} {^ synt-roles obj-comp} dots
+	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots)))
+     ((pattern
+       (dots start {^ synt-roles subject} dots
+	     process dots
+	     {^ synt-roles iobject} dots
+	     {^ synt-roles object} dots
+	     {^ synt-roles subj-comp} {^ synt-roles obj-comp} dots
+	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots))))))
+
+
+;; ============================================================
+;; AROUND THE CLAUSE
+;; ============================================================
+;; Interjection, response and addressee, as in SURGE 2.3 (Charles Callaway):
+;; Oh, yes, Ruth, the letter is open.
+
+(def-alt clause-frame
+  (((interjection none)
+    (response none)
+    (addressee none))
+   ((alt (((interjection given))
+	  ((response given))
+	  ((addressee given))))
+    (:! interjection)
+    (:! response)
+    (:! addressee)
+    (pattern (dots stop-header interjection response front-addressee dots start dots)))))
+
+(def-alt interjection (:index interjection)
+  (((interjection none))
+   ((interjection given)
+    (interjection
+     ((cat ((alt (given phrase))))
+      (alt emphatic (:index emphatic)
+	(;; The linearizer starts a new sentence after !
+	 ((emphatic #(under yes))
+	  (punctuation ((after "!"))))
+	 ((punctuation ((after ((alt (given ","))))))))))))))
+
+(def-alt response (:index response)
+  (((response none))
+   ((response given)
+    (response ((cat ((alt (given phrase))))
+	       (punctuation ((after ((alt (given ",")))))))))))
+
+(def-alt addressee (:index addressee)
+  (((addressee none))
+   ((addressee given)
+    (addressee ((cat ((alt (given np))))))
+    (alt addressee-position (:index (addressee position))
+      (((addressee ((position #(under end))
+		    (punctuation ((before ((alt (given ","))))))))
+	(end-addressee {^ addressee}))
+       ((addressee ((position front)
+		    (punctuation ((after ((alt (given ","))))))))
+	(front-addressee {^ addressee})))))))
+
+
+;; ============================================================
+;; ADVERBS OF THE VERB GROUP
+;; ============================================================
+;; pre-adverb      : Ruth probably has opened the letter.
+;; adverb          : Ruth has already opened the letter.     (placed in the verb group)
+;; internal-adverb : The letter has been carefully opened.   (placed in the verb group)
+;; post-adverb     : Ruth looked carefully at the letter.
+;; They are adverbs, unless the input gives another category (after SURGE 2.3).
+
+(def-conj adverbs
+  (alt adverb (:index adverb)
+    (((adverb none))
+     ((adverb given)
+      (adverb ((cat ((alt (given adv)))))))))
+  (alt internal-adverb (:index internal-adverb)
+    (((internal-adverb none))
+     ((internal-adverb given)
+      (internal-adverb ((cat ((alt (given adv)))))))))
+  (alt pre-adverb (:index pre-adverb)
+    (((pre-adverb none))
+     ((pre-adverb given)
+      (pre-adverb ((cat ((alt (given adv))))))
+      (pattern (dots {^ synt-roles subject} dots pre-adverb process dots stop-kernel dots)))))
+  (alt post-adverb (:index post-adverb)
+    (((post-adverb none))
+     ((post-adverb given)
+      (post-adverb ((cat ((alt (given adv))))))
+      (pattern (dots process dots post-adverb dots {^ synt-roles iobject} dots stop-kernel dots))))))
+
+
+;; Where is the particle?  (particle-position front) in the process puts it before the object,
+;; as in SURGE 2.3.
+;; (stop-kernel keeps the object apart from the final-adverbial of clause-pattern.)
+(def-alt particle-position
+  (:wait (({^ synt-roles object cat} given)))
+  (;; Ruth pointed out that the letter was open.
+   ((synt-roles ((object ((cat #(under clause))))))
+    (pattern (dots process dots particle dots {^ synt-roles object} dots stop-kernel dots)))
+   ;; Ruth picked it up.
+   ((synt-roles ((object ((cat #(under pronoun))))))
+    (pattern (dots {^ synt-roles object} dots particle dots {^ synt-roles subj-comp} dots stop-kernel dots)))
+   ;; Ruth picked up the letter.
+   ((process ((particle-position #(under front))))
+    (pattern (dots process dots particle dots {^ synt-roles object} dots stop-kernel dots)))
+   ;; Ruth picked the letter up.
+   ((process ((particle-position end)))
+    (pattern (dots {^ synt-roles object} dots particle dots {^ synt-roles subj-comp} dots stop-kernel dots)))))
+
+
+;; ============================================================
+;; REFLEXIVE VERBS
+;; ============================================================
+;; (reflexive yes) in the process: the object is the reflexive pronoun of the subject (after SURGE 2.3).
+;; Ruth hurt herself.  The participant can be left out in material and mental processes.
+
+(def-alt reflexive-process (:index (process reflexive))
+  (((process ((reflexive none))))
+   ((process ((reflexive #(under no)))))
+   ((process ((reflexive #(under yes))))
+    (alt reflexive-role
+      (((process ((type #(under material))))
+	(partic ((affected ((cat personal-pronoun))))))
+       ((process ((type #(under mental))))
+	(partic ((phenomenon ((cat personal-pronoun))))))
+       ((process ((type given))))))
+    (synt-roles
+     ((object ((cat personal-pronoun)
+	       (case reflexive)
+	       (person {^2 subject person})
+	       (number {^2 subject number})
+	       (gender {^2 subject gender})
+	       (animate {^2 subject animate}))))))))
 
 
 
@@ -325,12 +460,15 @@
     ;; + ADDRESS, DATE JR-11-21-92
     ;; + participles JR-1-30-93
     ;; + phrases JR-3-8-95
+    ;; + clauses 28-12-26: The problem is that Ruth is tired.  The plan is to open the letter.
     (:index cat)
   (:wait cat)
   (none
    ((cat ap))
    ((cat #(under np)))
    ((cat #(under pp)))
+   ((cat #(under clause))
+    (mood ((alt (given bound-nominal)))))
    ((cat #(under list)))
    ;; JR-1-30-93: added
    ((cat #(under verb))
@@ -348,12 +486,15 @@
     ;; + ADDRESS, DATE JR-11-21-92
     ;; + participles JR-1-30-93
     ;; + phrases JR-3-8-95
+    ;; + clauses 28-12-26: Ruth made Peter open the letter.  (after SURGE 2.3)
     (:index cat)
   (:wait cat)
   (none
    ((cat ap))
    ((cat #(under np)))
    ((cat #(under pp)))
+   ((cat #(under clause))
+    (mood ((alt (given bare-infinitive)))))
    ((cat #(under list)))
    ;; JR-1-30-93: added
    ((cat #(under verb))

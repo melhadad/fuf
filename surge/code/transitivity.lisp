@@ -224,8 +224,16 @@
     (alt verb-be-attributive
 	(:demo "What verb for ascriptive attributive?")
       (((process ((lex "be")
-		  (subject-clause infinitive)
-		  (object-clause none))))
+		  (object-clause none)))
+	;; To open the letter was a mistake.
+	(alt be-attributive-subject
+	  (;; Opening the letter was a mistake.
+	   ((participants ((carrier ((mood #(under present-participle))))))
+	    (process ((subject-clause present-participle))))
+	   ;; That the letter was open is obvious.
+	   ((participants ((carrier ((mood #(under bound-nominal))))))
+	    (process ((subject-clause that))))
+	   ((process ((subject-clause infinitive)))))))
        ((process ((lex given)))))))
    ((process ((mode equative)))
     ;; So that relatives and questions select "which" and no "what"
@@ -235,9 +243,24 @@
     (alt verb-be-equative
 	(:demo "What verb for ascriptive equative?")
       (((process ((lex "be")
-		  (copula yes)
-		  (subject-clause that)
-		  (object-clause present-participle))))
+		  (copula yes)))
+	(alt be-equative-subject
+	  (;; Opening letters is my job.
+	   ((participants ((identified ((mood #(under present-participle))))))
+	    (process ((subject-clause present-participle))))
+	   ;; To open the letter was a mistake.
+	   ((participants ((identified ((mood #(under infinitive))))))
+	    (process ((subject-clause infinitive))))
+	   ((process ((subject-clause that))))))
+	(alt be-equative-object
+	  (;; The problem is that the letter is open.
+	   ((participants ((identifier ((mood #(under bound-nominal))))))
+	    (process ((object-clause that))))
+	   ;; The plan is to open the letter.
+	   ((participants ((identifier ((mood #(under infinitive))))))
+	    (process ((object-clause infinitive))))
+	   ;; The plan is opening the letter.
+	   ((process ((object-clause present-participle)))))))
        ((process ((lex given)))))))))
 
 
