@@ -110,6 +110,13 @@
 	((qualifier ((cat pp) (synt-funct qualifier)))
 	 (pattern (quantity unit dots qualifier)))))
 
+  ;; The verb agrees with the number of the measure, which is that of the
+  ;; quantity: "20 points were scored".
+  ;; For one amount, give (number singular): "3 kilometers is a long way".
+  (alt measure-number
+    (((number given))
+     ((number {^ quantity number}))))
+
   ;; Measure used as a classifier does not put an s on unit
   (alt measure-unit-number
     (((synt-funct ((:! np-functions)))
