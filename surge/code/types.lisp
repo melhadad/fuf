@@ -21,6 +21,10 @@
 ;;;                            Added possessive-relative
 ;;;               19 May 1996: Package all defs in one function
 ;;;                            (reset-surge-types)
+;;;               28 Dec 2026: SURGE 2.4 VERSION
+;;;                            Added object-case, possessive-determiner,
+;;;                            wh-nominal, wh-ever-nominal, absolute-time and
+;;;                            utterance; complex adv
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;

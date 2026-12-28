@@ -1,0 +1,2336 @@
+;;; -*- Mode:Lisp; Syntax:Common-Lisp; Package: FUG5 -*-
+;;; -----------------------------------------------------------------------
+;;; File:         surge24.lisp
+;;; Description:  Inputs for what is new in SURGE 2.4
+;;; Created:      28 Dec 2026
+;;; Package:      FUG5
+;;; -----------------------------------------------------------------------
+
+(in-package "FUG5")
+
+;; Most of the new features come from SURGE 2.3 (Charles Callaway, 2005).
+;; The code is new; the names of the features are the same where they could be.
+
+;; ============================================================
+;; BUGS OF SURGE 2.2
+;; ============================================================
+;; The FDs were right and the sentences wrong.
+
+(def-test ordinal-word
+  "The last two letters."
+  ((cat common)
+   (lex "letter")
+   (number plural)
+   (ordinal ((lex "last")))
+   (cardinal ((value 2)))))
+
+(def-test singular-team
+  "Utah Jazz has won."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "win")))
+   (partic ((agent ((cat compound-proper)
+                    (head ((cat team-name)
+                           (home ((lex "Utah")))
+                           (franchise ((lex "Jazz")))))))))))
+
+(def-test question-adverb
+  "Has Ruth already opened the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present-perfect)
+   (adverb ((lex "already")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test question-adverb-wh
+  "What has Ruth already opened?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (tense present-perfect)
+   (adverb ((lex "already")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((animate no)))))))
+
+(def-test wh-noun-attribute
+  "What did Ruth become?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic attribute})
+   (proc ((type ascriptive) (lex "become")))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat common) (definite no) (lex "nurse")))))))
+
+(def-test addressee
+  "Peter told Ruth a story."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (addressee ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (verbalization ((cat common) (definite no) (lex "story")))))))
+
+(def-test addressee-that
+  "Peter told Ruth that the letter is open."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "tell") (object-clause that)))
+   (partic ((sayer ((cat proper) (lex "Peter")))
+            (addressee ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (mood bound-nominal)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test addressee-to
+  "Peter told a story to Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "tell") (dative-prep "to")))
+   (dative-move no)
+   (partic ((sayer ((cat proper) (lex "Peter")))
+            (addressee ((cat proper) (lex "Ruth")))
+            (verbalization ((cat common) (definite no) (lex "story")))))))
+
+(def-test partitive-number
+  "Two of the nurses are tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((value 2) (digit no)))
+                      (part-of ((cat common) (number plural) (lex "nurse")))))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test measure-number
+  "20 points were scored by Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effect-type creative) (voice passive) (lex "score")))
+   (partic ((agent ((cat proper) (animate yes) (lex "Peter")))
+            (created ((cat measure) (quantity ((value 20))) (unit ((lex "point")))))))))
+
+(def-test adverb-with-be
+  "Ruth is always tired."
+  ((cat clause)
+   (adverb ((lex "always")))
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test a-an
+  "An American nurse."
+  ((cat common) (definite no) (lex "nurse") (describer ((lex "American")))))
+
+(def-test a-an-hour
+  "An hour."
+  ((cat common) (definite no) (lex "hour")))
+
+(def-test a-an-university
+  "A university."
+  ((cat common) (definite no) (lex "university")))
+
+(def-test another
+  "Another letter."
+  ((cat common) (definite no) (status "other") (lex "letter")))
+
+(def-test for-who
+  "For whom did Ruth open the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum behalf})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test participle-pronoun-subject
+  "Her opening the letter surprised Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "surprise") (subject-clause present-participle)))
+   (partic ((agent ((cat clause)
+                    (mood present-participle)
+                    (proc ((type material) (lex "open")))
+                    (partic ((agent ((cat personal-pronoun)
+                                     (gender feminine)
+                                     (animate yes)))
+                             (affected ((cat common) (lex "letter")))))))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test apposition-comma
+  "Ruth, my sister, opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common)
+                    (complex apposition)
+                    (restrictive no)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat common)
+                                 (lex "sister")
+                                 (possessor ((cat personal-pronoun) (person first))))))))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test reflexive-gender
+  "Peter hurt himself."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "hurt")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat personal-pronoun) (case reflexive) (gender masculine)))))))
+
+(def-test multiplier-one
+  "Twice the price."
+  ((cat common) (lex "price") (multiplier ((value 2)))))
+
+(def-test spelling-quizzes
+  "The quizzes."
+  ((cat common) (number plural) (lex "quiz")))
+
+(def-test spelling-stomachs
+  "The stomachs."
+  ((cat common) (number plural) (lex "stomach")))
+
+(def-test spelling-worse
+  "Ruth is worse."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "bad") (comparative yes)))))))
+
+(def-test possessor-with-qualifier
+  "The king of England's car."
+  ((cat common)
+   (lex "car")
+   (possessor ((cat common)
+               (lex "king")
+               (qualifier ((cat pp)
+                           (prep ((lex "of")))
+                           (np ((cat proper) (lex "England")))))))))
+
+(def-test possessor-with-qualifier-s
+  "The king of the Netherlands' car."
+  ((cat common)
+   (lex "car")
+   (possessor ((cat common)
+               (lex "king")
+               (qualifier ((cat pp)
+                           (prep ((lex "of")))
+                           (np ((cat common) (lex "Netherlands")))))))))
+
+;; ============================================================
+;; CONTRACTIONS
+;; ============================================================
+;; (formality informal) on a clause contracts its negation, auxiliaries and pronouns.
+;; *contractions* in src/lexicon.lisp, CONTRACT in src/linearize3.lisp.
+
+(def-test informal-not
+  "Ruth didn't open the letter."
+  ((cat clause)
+   (formality informal)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test informal-not-question
+  "Didn't Ruth open the letter?"
+  ((cat clause)
+   (formality informal)
+   (mood yes-no)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test informal-is
+  "She's tired."
+  ((cat clause)
+   (formality informal)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test informal-is-not
+  "She isn't tired."
+  ((cat clause)
+   (formality informal)
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test informal-am-not
+  "I'm not tired."
+  ((cat clause)
+   (formality informal)
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test informal-am-not-question
+  "Aren't I right?"
+  ((cat clause)
+   (formality informal)
+   (mood yes-no)
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first)))
+            (attribute ((cat ap) (lex "right")))))))
+
+(def-test informal-main-have
+  "She has a letter."
+  ((cat clause)
+   (formality informal)
+   (proc ((type possessive)))
+   (partic ((possessor ((cat personal-pronoun) (gender feminine)))
+            (possessed ((cat common) (lex "letter") (definite no)))))))
+
+(def-test informal-has
+  "She's opened the letter."
+  ((cat clause)
+   (formality informal)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test informal-who-has
+  "Who's opened the letter?"
+  ((cat clause)
+   (formality informal)
+   (mood wh)
+   (scope {^ partic agent})
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (animate yes)))
+            (affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test informal-what-has
+  "What's she opened?"
+  ((cat clause)
+   (formality informal)
+   (mood wh)
+   (scope {^ partic affected})
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test informal-is-last
+  "What is she?"
+  ((cat clause)
+   (formality informal)
+   (mood wh)
+   (scope {^ partic attribute})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+            (attribute ((cat common) (lex "queen")))))))
+
+(def-test informal-what-is
+  "What's the problem?"
+  ((cat clause)
+   (formality informal)
+   (mood wh)
+   (scope {^ partic attribute})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "problem")))
+            (attribute ((cat common) (lex "delay")))))))
+
+(def-test informal-is-first
+  "Is she tired?"
+  ((cat clause)
+   (formality informal)
+   (mood yes-no)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test informal-will
+  "She'll open the letter."
+  ((cat clause)
+   (formality informal)
+   (tense future)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test informal-will-not
+  "She won't open the letter."
+  ((cat clause)
+   (formality informal)
+   (tense future)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test informal-had
+  "She'd opened the letter."
+  ((cat clause)
+   (formality informal)
+   (tense past-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test informal-had-not
+  "She hadn't opened the letter."
+  ((cat clause)
+   (formality informal)
+   (tense past-perfect)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test informal-relative
+  "The man who opened it is tired."
+  ((cat clause)
+   (formality informal)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (animate yes)
+                      (lex "man")
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (scope {^ partic agent})
+                                  (tense past)
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((affected ((cat personal-pronoun)
+                                                      (gender neuter)))))))))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test informal-relative-is
+  "The man who's tired is old."
+  ((cat clause)
+   (formality informal)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "man")
+                      (animate yes)
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (scope {^ partic carrier})
+                                  (proc ((type ascriptive)))
+                                  (partic ((attribute ((cat ap) (lex "tired")))))))))
+            (attribute ((cat ap) (lex "old")))))))
+
+(def-test informal-there
+  "There's a letter."
+  ((cat clause)
+   (formality informal)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (lex "letter") (definite no)))))))
+
+(def-test informal-embedded
+  "I know what it is."
+  ((cat clause)
+   (formality informal)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal)
+                         (binder ((lex "what")))
+                         (controlled {^ partic attribute})
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat personal-pronoun) (gender neuter)))
+                                  (attribute ((cat common) (lex "letter")))))))))))
+
+(def-test informal-embedded-adverb
+  "I know what it is now."
+  ((cat clause)
+   (formality informal)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal)
+                         (binder ((lex "what")))
+                         (controlled {^ partic attribute})
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat personal-pronoun) (gender neuter)))
+                                  (attribute ((cat common) (lex "letter")))))
+                         (circum ((time ((cat adv) (lex "now")))))))))))
+
+(def-test informal-imperative
+  "Don't open the letter."
+  ((cat clause)
+   (formality informal)
+   (mood imperative)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test informal-part
+  "I do not know that she isn't tired."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (formality informal)
+                         (mood bound)
+                         (polarity negative)
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+                                  (attribute ((cat ap) (lex "tired")))))))))
+   (polarity negative)))
+
+;; ============================================================
+;; PUNCTUATION, CAPITALS AND NUMBERS
+;; ============================================================
+;; (end-punctuation X) at the top of the FD: "!", "...", none.
+;; (capitalize X) at the top of the FD, or under punctuation for one constituent:
+;; title, every-word, all-words, no.
+;; (punctuation ((before X) (after X))): quotes and brackets. A comma or a period goes
+;; before a closing quote and after a closing bracket.
+;; (punctuation ((append-before X) (append-after X))): signs written next to the word.
+;; Of a cardinal: (percent yes), (prefix "$"), (number-units "million"), (format comma).
+
+(def-test mark-exclamation
+  "Ruth opened the letter!"
+  ((cat clause)
+   (end-punctuation "!")
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (definite yes)))))))
+
+(def-test capitals-title
+  "The Queen Opened an Honest Letter from the King"
+  ((cat clause)
+   (end-punctuation none)
+   (capitalize title)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "queen")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (definite no)
+                       (describer ((lex "honest")))
+                       (qualifier ((cat pp)
+                                   (prep ((lex "from")))
+                                   (np ((cat common) (lex "king")))))))))))
+
+(def-test capitals-every-word
+  "The Queen Opened An Honest Letter From The King"
+  ((cat clause)
+   (end-punctuation none)
+   (capitalize every-word)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "queen")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (definite no)
+                       (describer ((lex "honest")))
+                       (qualifier ((cat pp)
+                                   (prep ((lex "from")))
+                                   (np ((cat common) (lex "king")))))))))))
+
+(def-test capitals-all-words
+  "THE QUEEN OPENED AN HONEST LETTER FROM THE KING"
+  ((cat clause)
+   (end-punctuation none)
+   (capitalize all-words)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "queen")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (definite no)
+                       (describer ((lex "honest")))
+                       (qualifier ((cat pp)
+                                   (prep ((lex "from")))
+                                   (np ((cat common) (lex "king")))))))))))
+
+(def-test capitals-no
+  "the queen opened a letter."
+  ((cat clause)
+   (capitalize no)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "queen")))
+            (affected ((cat common) (lex "letter") (definite no)))))))
+
+(def-test capitals-inside
+  "iPhone."
+  ((cat proper) (lex "iPhone")))
+
+(def-test quotes-end
+  "Ruth read ``The House of Cards.''"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "read")))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "house")
+                       (definite yes)
+                       (qualifier ((cat pp)
+                                   (prep ((lex "of")))
+                                   (np ((cat common)
+                                        (lex "card")
+                                        (number plural)
+                                        (definite no)))))
+                       (punctuation ((before "``") (after "''") (capitalize title)))))))))
+
+(def-test quotes-middle
+  "Ruth read \"The House of Cards\" yesterday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "read")))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "house")
+                       (definite yes)
+                       (qualifier ((cat pp)
+                                   (prep ((lex "of")))
+                                   (np ((cat common)
+                                        (lex "card")
+                                        (number plural)
+                                        (definite no)))))
+                       (punctuation ((before "\"") (after "\"") (capitalize title)))))))
+   (circum ((time ((cat adv) (lex "yesterday")))))))
+
+(def-test quotes-question
+  "Did Ruth read \"the house\"?"
+  ((cat clause)
+   (mood yes-no)
+   (tense past)
+   (proc ((type material) (lex "read")))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "house")
+                       (definite yes)
+                       (punctuation ((before "\"") (after "\"")))))))))
+
+(def-test brackets
+  "Ruth read (the house) yesterday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "read")))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "house")
+                       (definite yes)
+                       (punctuation ((before "(") (after ")")))))))
+   (circum ((time ((cat adv) (lex "yesterday")))))))
+
+(def-test number-percent
+  "23% of the letters are open."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat cardinal) (value 23) (percent yes)))
+                      (part-of ((cat common) (lex "letter") (number plural)))))
+            (attribute ((lex "open")))))))
+
+(def-test number-percent-word
+  "Five percent of the letters."
+  ((cat partitive)
+   (part ((cat cardinal) (value 5) (percent yes) (digit no)))
+   (part-of ((cat common) (lex "letter") (number plural)))))
+
+(def-test number-comma
+  "12,000 letters."
+  ((cat common) (lex "letter") (definite no) (cardinal ((value 12000) (format comma)))))
+
+(def-test number-million
+  "Five million letters."
+  ((cat common)
+   (lex "letter")
+   (definite no)
+   (cardinal ((value 5) (number-units "million")))))
+
+(def-test number-million-digits
+  "2.5 million letters."
+  ((cat common)
+   (lex "letter")
+   (definite no)
+   (cardinal ((value 2.5) (number-units "million")))))
+
+(def-test number-dollars
+  "An $8 letter."
+  ((cat common)
+   (lex "letter")
+   (definite no)
+   (number singular)
+   (classifier ((cat cardinal) (value 8) (prefix "$")))))
+
+(def-test number-append-before
+  "An $80 letter."
+  ((cat common)
+   (lex "letter")
+   (definite no)
+   (number singular)
+   (classifier ((lex "80") (punctuation ((append-before "$")))))))
+
+(def-test number-append-after
+  "An 80F letter."
+  ((cat common)
+   (lex "letter")
+   (definite no)
+   (number singular)
+   (classifier ((lex "80") (punctuation ((append-after "F")))))))
+
+;; ============================================================
+;; CLAUSES
+;; ============================================================
+;; At the front: interjection, response, and addressee, which can also be at the end
+;; with (position end).
+;; Adverbs: pre-adverb, adverb, internal-adverb, post-adverb, from the subject to the end
+;; of the verb group.
+;; Of the process: (particle-position front), (reflexive yes).
+;; (verb-fronted yes): the verb before the subject.
+;; A clause can be a carrier, an attribute, an identified and an identifier.
+
+(def-test response
+  "Yes, Ruth opened the letter."
+  ((cat clause)
+   (tense past)
+   (response ((lex "yes")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test interjection
+  "Oh, Ruth opened the letter."
+  ((cat clause)
+   (tense past)
+   (interjection ((lex "oh")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test interjection-emphatic
+  "Oh! The queen opened the letter."
+  ((cat clause)
+   (tense past)
+   (interjection ((lex "oh") (emphatic yes)))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "queen"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test address
+  "Ruth, open the letter."
+  ((cat clause)
+   (mood imperative)
+   (addressee ((cat proper) (lex "Ruth")))
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))))
+
+(def-test address-end
+  "Open the letter, Ruth."
+  ((cat clause)
+   (mood imperative)
+   (addressee ((cat proper) (lex "Ruth") (position end)))
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))))
+
+(def-test address-question
+  "Oh, yes, Peter, did Ruth open the letter yesterday?"
+  ((cat clause)
+   (mood yes-no)
+   (tense past)
+   (interjection ((lex "oh")))
+   (response ((lex "yes")))
+   (addressee ((cat proper) (lex "Peter")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat adv) (lex "yesterday")))))))
+
+(def-test address-end-adverbials
+  "In order to read it, Ruth opened the letter yesterday, Peter."
+  ((cat clause)
+   (tense past)
+   (addressee ((cat proper) (lex "Peter") (position end)))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat adv) (lex "yesterday")))
+            (purpose ((cat clause)
+                      (mood infinitive)
+                      (proc ((type material) (lex "read")))
+                      (partic ((affected ((cat personal-pronoun) (gender neuter)))))))))))
+
+(def-test particle-end
+  "Ruth picked the letter up."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "pick") (particle "up")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test particle-front
+  "Ruth picked up the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "pick") (particle "up") (particle-position front)))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test particle-front-pronoun
+  "Ruth picked it up."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "pick") (particle "up") (particle-position front)))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (affected ((cat personal-pronoun) (gender neuter)))))))
+
+(def-test particle-no-object
+  "The plane took off yesterday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "take") (particle "off")))
+   (partic ((agent ((cat common) (lex "plane")))))
+   (circum ((time ((cat adv) (lex "yesterday")))))))
+
+(def-test particle-passive
+  "The letter was picked up by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "pick") (particle "up") (voice passive)))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test particle-question
+  "What did Ruth pick up?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (tense past)
+   (proc ((type material) (lex "pick") (particle "up")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test adverb-before
+  "Ruth probably has opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (pre-adverb ((lex "probably")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test adverb-three
+  "Ruth probably has already carefully opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (pre-adverb ((lex "probably")))
+   (adverb ((lex "already")))
+   (internal-adverb ((lex "carefully")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test adverb-inside-passive
+  "The letter has been carefully opened."
+  ((cat clause)
+   (tense present-perfect)
+   (internal-adverb ((lex "carefully")))
+   (proc ((type material) (lex "open") (voice passive)))
+   (partic ((affected ((cat common) (lex "letter")))))))
+
+(def-test adverb-inside
+  "Ruth never carefully opened the letter."
+  ((cat clause)
+   (tense past)
+   (adverb ((lex "never")))
+   (internal-adverb ((lex "carefully")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test adverb-after
+  "Ruth looked carefully at the letter."
+  ((cat clause)
+   (tense past)
+   (post-adverb ((lex "carefully")))
+   (proc ((type lexical)
+             (lex "look")
+             (subcat ((1 {^3 lex-roles agent}) (2 {^3 lex-roles target})))))
+   (lex-roles ((agent ((cat proper) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test adverb-pp
+  "Ruth had in the end opened the letter."
+  ((cat clause)
+   (tense past-perfect)
+   (adverb ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "end")))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))))
+
+(def-test verb-first
+  "Said Ruth."
+  ((cat clause)
+   (tense past)
+   (verb-fronted yes)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))))))
+
+(def-test reflexive-verb
+  "Ruth hurt herself."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "hurt") (reflexive yes)))
+   (partic ((agent ((cat proper) (gender feminine) (animate yes) (lex "Ruth")))))))
+
+(def-test reflexive-verb-plural
+  "We hurt ourselves."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "hurt") (reflexive yes)))
+   (partic ((agent ((cat personal-pronoun) (person first) (number plural)))))))
+
+(def-test reflexive-verb-second
+  "You like yourself."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "like") (reflexive yes)))
+   (partic ((processor ((cat personal-pronoun) (person second)))))))
+
+(def-test reflexive-verb-composite
+  "Ruth made herself happy."
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type ascriptive) (reflexive yes)))
+   (partic ((agent ((cat proper) (gender feminine) (animate yes) (lex "Ruth")))
+            (affected ((cat personal-pronoun)))
+            (attribute ((cat ap) (lex "happy")))))))
+
+(def-test clause-as-attribute
+  "The plan is to open the letter."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "plan")))
+            (attribute ((cat clause)
+                        (mood to-infinitive)
+                        (proc ((type material) (lex "open")))
+                        (partic ((affected ((cat common) (lex "letter")))))))))))
+
+(def-test clause-as-identifier
+  "The plan is to open the letter."
+  ((cat clause)
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat common) (lex "plan")))
+            (identifier ((cat clause)
+                         (mood to-infinitive)
+                         (proc ((type material) (lex "open")))
+                         (partic ((affected ((cat common) (lex "letter")))))))))))
+
+(def-test clause-as-identifier-that
+  "The problem is that the letter is open."
+  ((cat clause)
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat common) (lex "problem")))
+            (identifier ((cat clause)
+                         (mood bound-nominal)
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat common) (lex "letter")))
+                                  (attribute ((cat ap) (lex "open")))))))))))
+
+(def-test clause-as-carrier
+  "That the letter is open is obvious."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat clause)
+                      (mood bound-nominal)
+                      (proc ((type ascriptive)))
+                      (partic ((carrier ((cat common) (lex "letter")))
+                               (attribute ((cat ap) (lex "open")))))))
+            (attribute ((cat ap) (lex "obvious")))))))
+
+(def-test clause-as-carrier-participle
+  "Opening the letter was a mistake."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat clause)
+                      (mood present-participle)
+                      (proc ((type material) (lex "open")))
+                      (partic ((affected ((cat common) (lex "letter")))))))
+            (attribute ((cat common) (definite no) (lex "mistake")))))))
+
+(def-test clause-as-attribute-made
+  "Ruth made Peter open the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type ascriptive)))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (affected ((cat proper) (lex "Peter")))
+            (attribute ((cat clause)
+                        (proc ((type material) (lex "open")))
+                        (controlled {^ partic agent})
+                        (partic ((agent ((cat proper) (lex "Peter")))
+                                 (affected ((cat common) (lex "letter")))))))))))
+
+;; ============================================================
+;; EMBEDDED QUESTIONS
+;; ============================================================
+;; (mood wh-nominal) and (mood wh-ever-nominal), with a scope as in (mood wh): code/mood.lisp.
+;; (interrogative yes) on an adjective or an adverb: how tired, how quickly.
+;; The binder of a clause can be of any category.
+
+(def-test wh-nominal-attribute
+  "I know what love is."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (scope {^ partic attribute})
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat common) (lex "love") (countable no)))
+                                  (attribute ((cat common) (lex "feeling")))))))))))
+
+(def-test wh-nominal-subject
+  "I know who opened the letter."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (scope {^ partic agent})
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((animate yes)))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test wh-nominal-object
+  "I know what Ruth opened."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (scope {^ partic affected})
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper) (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter") (animate no)))))))))))
+
+(def-test wh-nominal-as-carrier
+  "What they did next was surprising."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat clause)
+                      (mood wh-nominal)
+                      (tense past)
+                      (scope {^ partic affected})
+                      (proc ((type material) (lex "do")))
+                      (partic ((agent ((cat personal-pronoun) (number plural)))
+                               (affected ((animate no)))))
+                      (circum ((time ((cat adv) (lex "next")))))))
+            (attribute ((cat ap) (lex "surprising")))))))
+
+(def-test wh-nominal-as-attribute
+  "The question is who opened the letter."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "question")))
+            (attribute ((cat clause)
+                        (mood wh-nominal)
+                        (scope {^ partic agent})
+                        (tense past)
+                        (proc ((type material) (lex "open")))
+                        (partic ((agent ((animate yes)))
+                                 (affected ((cat common) (lex "letter")))))))))))
+
+(def-test wh-ever-nominal-subject
+  "Peter helps whoever sleeps."
+  ((cat clause)
+   (proc ((type mental) (lex "help")))
+   (partic ((processor ((cat proper) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood wh-ever-nominal)
+                         (scope {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((animate yes)))))))))))
+
+(def-test wh-nominal-where
+  "I know where Ruth sleeps."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (scope {^ circum location})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper) (lex "Ruth")))))
+                         (circum ((location ((cat pp)
+                                             (prep ((lex "in")))
+                                             (np ((cat common) (lex "garden")))))))))))))
+
+(def-test wh-nominal-where-is
+  "I know where Ruth usually is."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (scope {^ partic location})
+                         (adverb ((lex "usually")))
+                         (proc ((type locative)))
+                         (partic ((located ((cat proper) (lex "Ruth")))
+                                  (location ((cat pp)
+                                             (prep ((lex "in")))
+                                             (np ((cat common) (lex "garden")))))))))))))
+
+(def-test wh-nominal-long-distance
+  "I know who you think opened the letter."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (scope {^ partic phenomenon partic agent})
+                         (proc ((type mental) (lex "think")))
+                         (partic ((processor ((cat personal-pronoun) (person second)))
+                                  (phenomenon ((cat clause)
+                                               (mood bound-nominal)
+                                               (tense past)
+                                               (proc ((type material) (lex "open")))
+                                               (partic ((agent ((animate yes)))
+                                                        (affected ((cat common)
+                                                                   (lex "letter")))))))))))))))
+
+(def-test how-adjective
+  "How tired is Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic attribute})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired") (interrogative yes)))))))
+
+(def-test how-adjective-embedded
+  "I know how tired Ruth is."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (scope {^ partic attribute})
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat proper) (lex "Ruth")))
+                                  (attribute ((cat ap) (lex "tired") (interrogative yes)))))))))))
+
+(def-test how-adjective-exclamation
+  "How tired Ruth is!"
+  ((cat clause)
+   (mood wh-nominal)
+   (end-punctuation "!")
+   (scope {^ partic attribute})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired") (interrogative yes)))))))
+
+(def-test how-adverb
+  "How quickly did Ruth open the letter?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ circum manner})
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))
+   (circum ((manner ((cat adv) (lex "quickly") (interrogative yes)))))))
+
+(def-test how-adverb-embedded
+  "How quickly Ruth opened the letter."
+  ((cat clause)
+   (mood wh-nominal)
+   (scope {^ circum manner})
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))
+   (circum ((manner ((cat adv) (lex "quickly") (interrogative yes)))))))
+
+(def-test how-often
+  "How often does Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ circum frequency})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((frequency ((cat adv) (lex "often") (interrogative yes)))))))
+
+(def-test how-long
+  "How long did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ pred-modif duration})
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (pred-modif ((duration ((cat adv) (lex "long") (interrogative yes)))))))
+
+(def-test how-far
+  "How far did Ruth run?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ pred-modif distance})
+   (tense past)
+   (proc ((type material) (effective no) (lex "run")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (pred-modif ((distance ((cat adv) (lex "far") (interrogative yes)))))))
+
+(def-test binder-np
+  "Peter left the day Ruth arrived."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "leave")))
+   (partic ((agent ((cat proper) (lex "Peter")))))
+   (circum ((time ((cat clause)
+                   (mood bound-adverbial)
+                   (tense past)
+                   (binder ((cat common) (lex "day")))
+                   (proc ((type material) (effective no) (lex "arrive")))
+                   (partic ((agent ((cat proper) (lex "Ruth")))))))))))
+
+;; ============================================================
+;; ADJECTIVE, ADVERB AND PREPOSITIONAL PHRASES
+;; ============================================================
+;; Adjectives and adverbs share degree-phrase in code/gr-modular.lisp: modifier and
+;; qualifier of any category, post-modifier, comparative, superlative.
+;; -er or more, by the form of the word: INFLECTED-DEGREE-P in src/linearize3.lisp;
+;; (inflected yes) or (inflected no) overrides it.
+;; The object of a preposition can be a clause, an adverb or a prepositional phrase.
+
+(def-test ap-enough
+  "Ruth is old enough to open the letter."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (lex "Ruth")))
+            (attribute ((cat ap)
+                        (lex "old")
+                        (post-modifier ((lex "enough")))
+                        (qualifier ((cat clause)
+                                    (mood to-infinitive)
+                                    (proc ((type material) (lex "open")))
+                                    (partic ((affected ((cat common) (lex "letter")))))))))))))
+
+(def-test ap-qualifier-measure
+  "The letter is worth ten dollars."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "letter")))
+            (attribute ((cat ap)
+                        (lex "worth")
+                        (qualifier ((cat measure)
+                                    (quantity ((value 10)))
+                                    (unit ((lex "dollar")))))))))))
+
+(def-test ap-qualifier-pronoun
+  "The letter is worth it."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "letter")))
+            (attribute ((cat ap) (lex "worth") (qualifier ((cat pronoun)))))))))
+
+(def-test ap-qualifier-adverb
+  "The house is available here."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "house")))
+            (attribute ((cat ap) (lex "available") (qualifier ((cat adv) (lex "here")))))))))
+
+(def-test ap-qualifier-question
+  "Ruth is sure who opened the letter."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (lex "Ruth")))
+            (attribute ((cat ap)
+                        (lex "sure")
+                        (qualifier ((cat clause)
+                                    (mood wh-nominal)
+                                    (scope {^ partic agent})
+                                    (tense past)
+                                    (proc ((type material) (lex "open")))
+                                    (partic ((agent ((animate yes)))
+                                             (affected ((cat common) (lex "letter")))))))))))))
+
+(def-test ap-qualifier-for-to
+  "It is easy for Peter to open the letter."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender neuter)))
+            (attribute ((cat ap)
+                        (lex "easy")
+                        (qualifier ((cat clause)
+                                    (mood for-to-infinitive)
+                                    (proc ((type material) (lex "open")))
+                                    (partic ((agent ((cat proper)
+                                                     (animate yes)
+                                                     (gender masculine)
+                                                     (lex "Peter")))
+                                             (affected ((cat common) (lex "letter")))))))))))))
+
+(def-test ap-measure
+  "Ruth is three years old."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap)
+                        (lex "old")
+                        (modifier ((cat measure)
+                                   (quantity ((value 3)))
+                                   (unit ((lex "year")))))))))))
+
+(def-test ap-measure-describer
+  "A three year old boy."
+  ((cat common)
+   (definite no)
+   (lex "boy")
+   (describer ((cat ap)
+               (lex "old")
+               (modifier ((cat measure) (quantity ((value 3))) (unit ((lex "year")))))))))
+
+(def-test ap-modifier-adverb
+  "A very long letter."
+  ((cat common)
+   (definite no)
+   (lex "letter")
+   (describer ((cat ap) (lex "long") (modifier ((cat adv) (lex "very")))))))
+
+(def-test ap-modifier-modified
+  "Ruth is not very old."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (lex "Ruth")))
+            (attribute ((cat ap)
+                        (lex "old")
+                        (modifier ((cat adv)
+                                   (lex "very")
+                                   (modifier ((cat adv) (lex "not")))))))))))
+
+(def-test ap-superlative-most
+  "The most beautiful garden."
+  ((cat common) (lex "garden") (describer ((cat ap) (lex "beautiful") (superlative yes)))))
+
+(def-test advp-more
+  "Ruth ran more slowly than Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "run")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((manner ((cat adv)
+                     (lex "slowly")
+                     (comparative yes)
+                     (comparison ((np ((cat proper) (lex "Peter")))))))))))
+
+(def-test advp-comparative-modifier
+  "Ruth ran much faster than Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "run")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((manner ((cat adv)
+                     (lex "fast")
+                     (comparative yes)
+                     (modifier ((lex "much")))
+                     (comparison ((np ((cat proper) (lex "Peter")))))))))))
+
+(def-test advp-as
+  "Ruth ran as fast as Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "run")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((manner ((cat adv)
+                     (lex "fast")
+                     (comparative yes)
+                     (polarity equal)
+                     (comparison ((np ((cat proper) (lex "Peter")))))))))))
+
+(def-test advp-superlative
+  "Ruth ran fastest."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "run")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((manner ((cat adv) (lex "fast") (superlative yes)))))))
+
+(def-test advp-enough
+  "Ruth ran fast enough."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "run")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((manner ((cat adv) (lex "fast") (post-modifier ((lex "enough")))))))))
+
+(def-test pp-clause
+  "Ruth left without opening the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "leave")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((manner ((cat pp)
+                     (prep ((lex "without")))
+                     (np ((cat clause)
+                          (proc ((type material) (lex "open")))
+                          (partic ((affected ((cat common) (lex "letter")))))))))))))
+
+(def-test pp-adverb
+  "Until recently."
+  ((cat pp) (prep ((lex "until"))) (np ((cat adv) (lex "recently")))))
+
+(def-test pp-pp
+  "From under the table."
+  ((cat pp)
+   (prep ((lex "from")))
+   (np ((cat pp) (prep ((lex "under"))) (np ((cat common) (lex "table")))))))
+
+(def-test pp-measure
+  "Three days after the game."
+  ((cat pp)
+   (prep ((lex "after")
+          (adverb ((cat measure) (quantity ((value 3))) (unit ((lex "day")))))))
+   (np ((cat common) (lex "game")))))
+
+(def-test pp-modifier
+  "Soon after the game."
+  ((cat pp)
+   (prep ((lex "after") (adverb ((lex "soon")))))
+   (np ((cat common) (lex "game")))))
+
+(def-test advp-complement
+  "The sun rises very soon after the sky turns."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (agentive no) (lex "rise")))
+   (partic ((affected ((cat common) (lex "sun")))))
+   (circum ((time ((cat adv-p)
+                   (head ((lex "soon") (modifier ((lex "very")))))
+                   (compl ((cat clause)
+                           (mood bound)
+                           (binder ((lex "after")))
+                           (proc ((agentive no)
+                                     (effective yes)
+                                     (effect-type dispositive)
+                                     (type material)
+                                     (lex "turn")))
+                           (partic ((affected ((cat common) (lex "sky")))))))))))))
+
+;; ============================================================
+;; NOUN PHRASES
+;; ============================================================
+;; Names can have a describer, classifier, qualifier, possessor, distance, status, ordinal and
+;; cardinal, (definite no) and (determiner none).
+;; A relative clause after a name is not restrictive, unless it has (restrictive yes).
+;; adverb: before the determiner.
+;; Qualifiers of any category; date, measure and partitive as possessors; date and
+;; absolute-time as classifiers.
+
+(def-test name-describer
+  "The old Ruth."
+  ((cat proper) (lex "Ruth") (describer ((lex "old")))))
+
+(def-test name-describer-no-determiner
+  "Old Ruth."
+  ((cat proper) (lex "Ruth") (describer ((lex "old"))) (determiner none)))
+
+(def-test name-classifier
+  "Shannon Hotel."
+  ((cat proper) (lex "Hotel") (classifier ((cat proper) (lex "Shannon")))))
+
+(def-test name-full
+  "The famous Shannon Hotel in Ireland."
+  ((cat proper)
+   (lex "Hotel")
+   (describer ((lex "famous")))
+   (classifier ((cat proper) (lex "Shannon")))
+   (qualifier ((cat pp) (prep ((lex "in"))) (np ((cat proper) (lex "Ireland")))))))
+
+(def-test name-relative
+  "Ruth, who opened the letter, is tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper)
+                      (lex "Ruth")
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (scope {^ partic agent})
+                                  (tense past)
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((agent ((animate yes)))
+                                           (affected ((cat common) (lex "letter")))))))))
+            (attribute ((lex "tired")))))))
+
+(def-test name-relative-restrictive
+  "The Ruth who opened the letter is tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper)
+                      (lex "Ruth")
+                      (qualifier ((cat clause)
+                                  (restrictive yes)
+                                  (mood relative)
+                                  (scope {^ partic agent})
+                                  (tense past)
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((agent ((animate yes)))
+                                           (affected ((cat common) (lex "letter")))))))))
+            (attribute ((lex "tired")))))))
+
+(def-test name-possessor
+  "My Ruth."
+  ((cat proper) (lex "Ruth") (possessor ((cat personal-pronoun) (person first)))))
+
+(def-test name-indefinite
+  "A Ruth."
+  ((cat proper) (lex "Ruth") (definite no)))
+
+(def-test name-near
+  "This Ruth."
+  ((cat proper) (lex "Ruth") (distance near)))
+
+(def-test name-plural
+  "The Smiths."
+  ((cat proper) (lex "Smith") (number plural)))
+
+(def-test name-cardinal
+  "The two Smiths."
+  ((cat proper) (lex "Smith") (cardinal ((value 2)))))
+
+(def-test name-ordinal
+  "A second Ruth."
+  ((cat proper) (lex "Ruth") (ordinal ((value 2))) (definite no)))
+
+(def-test name-status
+  "The same Ruth."
+  ((cat proper) (lex "Ruth") (status "same")))
+
+(def-test name-each
+  "Each Monday."
+  ((cat proper) (lex "Monday") (total +)))
+
+(def-test name-title-qualifier
+  "Dr. Smith of London."
+  ((cat compound-proper)
+   (head ((cat person-name) (title ((lex "Dr."))) (last-name ((lex "Smith")))))
+   (qualifier ((cat pp) (prep ((lex "of"))) (np ((cat proper) (lex "London")))))))
+
+(def-test np-adverb
+  "Only Ruth opened almost all the letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth") (adverb ((lex "only")))))
+            (affected ((cat common)
+                       (lex "letter")
+                       (adverb ((lex "almost")))
+                       (total +)
+                       (number plural)))))))
+
+(def-test np-adverb-common
+  "Even the letter."
+  ((cat common) (lex "letter") (adverb ((lex "even")))))
+
+(def-test np-adverb-pronoun
+  "Even I."
+  ((cat personal-pronoun) (person first) (adverb ((lex "even")))))
+
+(def-test np-qualifier-np
+  "Five dollars a share."
+  ((cat common)
+   (lex "dollar")
+   (cardinal ((value 5)))
+   (definite no)
+   (qualifier ((cat common) (definite no) (lex "share")))))
+
+(def-test np-qualifier-adverb
+  "The room upstairs."
+  ((cat common) (lex "room") (qualifier ((cat adv) (lex "upstairs")))))
+
+(def-test np-qualifier-ago
+  "Six years ago."
+  ((cat common)
+   (lex "year")
+   (cardinal ((value 6)))
+   (definite no)
+   (qualifier ((cat adv) (lex "ago")))))
+
+(def-test np-qualifier-namely
+  "The queen, namely Ruth."
+  ((cat common)
+   (lex "queen")
+   (qualifier ((cat pp)
+               (restrictive no)
+               (prep ((lex "namely")))
+               (np ((cat proper) (lex "Ruth")))))))
+
+(def-test np-qualifier-brackets
+  "The queen (in London)."
+  ((cat common)
+   (lex "queen")
+   (qualifier ((cat pp)
+               (restrictive no)
+               (punctuation ((before "(") (after ")")))
+               (prep ((lex "in")))
+               (np ((cat proper) (lex "London")))))))
+
+(def-test np-qualifier-participle
+  "The idea of opening the letter."
+  ((cat common)
+   (lex "idea")
+   (qualifier ((cat pp)
+               (prep ((lex "of")))
+               (np ((cat clause)
+                    (mood present-participle)
+                    (proc ((type material) (lex "open")))
+                    (partic ((affected ((cat common) (lex "letter")))))))))))
+
+(def-test np-qualifier-that
+  "The fact that Ruth opened the letter."
+  ((cat common)
+   (lex "fact")
+   (qualifier ((cat clause)
+               (mood bound-nominal)
+               (tense past)
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((cat common) (lex "letter")))))))))
+
+(def-test np-qualifier-question
+  "The question who opened the letter."
+  ((cat common)
+   (lex "question")
+   (qualifier ((cat clause)
+               (mood wh-nominal)
+               (scope {^ partic agent})
+               (tense past)
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((animate yes))) (affected ((cat common) (lex "letter")))))))))
+
+(def-test np-qualifier-when
+  "Their luck when it comes to money."
+  ((cat common)
+   (lex "luck")
+   (possessor ((cat personal-pronoun) (number plural)))
+   (qualifier ((cat clause)
+               (mood bound-adverbial)
+               (binder ((lex "when")))
+               (proc ((type material) (effective no) (lex "come")))
+               (partic ((agent ((cat personal-pronoun)))))
+               (pred-modif ((destination ((cat pp)
+                                          (prep ((lex "to")))
+                                          (np ((cat common)
+                                               (countable no)
+                                               (definite no)
+                                               (lex "money")))))))))))
+
+(def-test np-classifier-date
+  "A Monday meeting."
+  ((cat common)
+   (definite no)
+   (lex "meeting")
+   (classifier ((cat date) (day-name ((lex "Monday")))))))
+
+(def-test np-classifier-time
+  "A 5 p.m. meeting."
+  ((cat common)
+   (definite no)
+   (lex "meeting")
+   (classifier ((cat absolute-time) (hour ((value 5))) (period pm)))))
+
+(def-test np-range
+  "10 to 15 letters."
+  ((cat common)
+   (definite no)
+   (lex "letter")
+   (cardinal ((complex conjunction)
+              (conjunction ((lex "to")))
+              (distinct ~(((cat cardinal) (value 10) (digit yes))
+                          ((cat cardinal) (value 15))))))))
+
+(def-test np-range-or
+  "Two or three letters."
+  ((cat common)
+   (definite no)
+   (lex "letter")
+   (cardinal ((complex conjunction)
+              (conjunction ((lex "or")))
+              (distinct ~(((cat cardinal) (value 2)) ((cat cardinal) (value 3))))))))
+
+(def-test np-range-measure
+  "From 10 to 15 dollars."
+  ((cat pp)
+   (prep ((lex "from")))
+   (np ((cat measure)
+        (quantity ((complex conjunction)
+                   (conjunction ((lex "to")))
+                   (distinct ~(((cat cardinal) (value 10) (digit yes))
+                               ((cat cardinal) (value 15))))))
+        (unit ((lex "dollar")))))))
+
+(def-test np-possessor-date
+  "Monday's letter."
+  ((cat common) (lex "letter") (possessor ((cat date) (day-name ((lex "Monday")))))))
+
+(def-test np-possessor-measure
+  "Three days' work."
+  ((cat common)
+   (lex "work")
+   (possessor ((cat measure) (quantity ((value 3))) (unit ((lex "day")))))))
+
+(def-test np-possessor-partitive
+  "One of the nurses' car."
+  ((cat common)
+   (lex "car")
+   (possessor ((cat partitive)
+               (part ((cat cardinal) (value 1)))
+               (part-of ((cat common) (number plural) (lex "nurse")))))))
+
+(def-test partitive-percent-mass
+  "23% of the sugar is sweet."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat cardinal) (value 23) (percent yes)))
+                      (part-of ((cat common) (countable no) (definite yes) (lex "sugar")))))
+            (attribute ((lex "sweet")))))))
+
+(def-test partitive-cup
+  "A cup of tea is sweet."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (lex "cup") (definite no)))
+                      (part-of ((cat common) (countable no) (definite no) (lex "tea")))))
+            (attribute ((lex "sweet")))))))
+
+;; ============================================================
+;; DATES AND TIMES
+;; ============================================================
+;; Of a date: modifier, qualifier, and a cardinal as day-num.
+;; absolute-time: hour, minute, period (am or pm).  code/special.lisp.
+
+(def-test date-modifier
+  "Early June."
+  ((cat date) (month ((lex "June"))) (modifier ((lex "early")))))
+
+(def-test date-modifier-year
+  "Around 1999."
+  ((cat date) (year ((value 1999))) (modifier ((lex "around")))))
+
+(def-test date-modifier-day
+  "Last Friday night."
+  ((cat date)
+   (day-name ((lex "Friday")))
+   (day-part ((lex "night")))
+   (modifier ((cat adj) (lex "last")))))
+
+(def-test date-cardinal
+  "June 13."
+  ((cat date) (month ((lex "June"))) (day-num ((cat cardinal) (value 13)))))
+
+(def-test date-cardinal-year
+  "June 13, 1999."
+  ((cat date)
+   (month ((lex "June")))
+   (day-num ((cat cardinal) (value 13)))
+   (year ((value 1999)))))
+
+(def-test date-cardinal-full
+  "Friday, June 13, 1999."
+  ((cat date)
+   (day-name ((lex "Friday")))
+   (month ((lex "June")))
+   (day-num ((cat cardinal) (value 13)))
+   (year ((value 1999)))))
+
+(def-test date-range
+  "June 13 to 15."
+  ((cat date)
+   (month ((lex "June")))
+   (day-num ((cat cardinal)
+             (complex conjunction)
+             (conjunction ((lex "to")))
+             (distinct ~(((value 13)) ((value 15))))))))
+
+(def-test date-qualifier
+  "June of last year."
+  ((cat date)
+   (month ((lex "June")))
+   (qualifier ((cat pp)
+               (prep ((lex "of")))
+               (np ((cat common)
+                    (determiner none)
+                    (describer ((lex "last")))
+                    (lex "year")))))))
+
+(def-test date-night
+  "Friday the 13th, at night."
+  ((cat date)
+   (day-name ((lex "Friday")))
+   (day-num ((value 13)))
+   (day-part ((lex "night")))))
+
+(def-test date-evening
+  "Friday the 13th, in the evening."
+  ((cat date)
+   (day-name ((lex "Friday")))
+   (day-num ((value 13)))
+   (day-part ((lex "evening")))))
+
+(def-test date-front
+  "On June 13, 1999, Ruth left."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "leave")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((time ((cat pp)
+                   (position front)
+                   (prep ((lex "on")))
+                   (np ((cat date)
+                        (month ((lex "June")))
+                        (day-num ((cat cardinal) (value 13)))
+                        (year ((value 1999)))))))))))
+
+(def-test time-period
+  "5:05 p.m."
+  ((cat absolute-time) (hour ((value 5))) (minute ((value 5))) (period pm)))
+
+(def-test time-24-hours
+  "17:45."
+  ((cat absolute-time) (hour ((value 17))) (minute ((value 45)))))
+
+(def-test time-period-end
+  "Ruth left at 5 p.m."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "leave")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "at")))
+                   (np ((cat absolute-time) (hour ((value 5))) (period pm)))))))))
+
+;; ============================================================
+;; COORDINATION AND APPOSITION
+;; ============================================================
+;; pre-conj: a word before the first conjunct.
+;; (joint yes) on a conjoined possessor: one 's at the end.
+;; Adverbs, dates and measures can be conjoined; relaters of a conjunction of clauses.
+;; code/complex.lisp.
+
+(def-test both-and
+  "Both Ruth and Peter."
+  ((cat np)
+   (complex conjunction)
+   (pre-conj ((lex "both")))
+   (distinct ~(((cat proper) (lex "Ruth")) ((cat proper) (lex "Peter"))))))
+
+(def-test either-or
+  "Either Ruth, Peter or Mary."
+  ((cat np)
+   (complex conjunction)
+   (pre-conj ((lex "either")))
+   (conjunction ((lex "or")))
+   (distinct ~(((cat proper) (lex "Ruth"))
+               ((cat proper) (lex "Peter"))
+               ((cat proper) (lex "Mary"))))))
+
+(def-test neither-nor
+  "Neither Ruth nor Peter is tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat np)
+                      (complex conjunction)
+                      (pre-conj ((lex "neither")))
+                      (conjunction ((lex "nor")))
+                      (distinct ~(((cat proper) (lex "Ruth"))
+                                  ((cat proper) (lex "Peter"))))))
+            (attribute ((lex "tired")))))))
+
+(def-test either-or-clause
+  "Either Ruth slept or Peter left."
+  ((cat clause)
+   (complex conjunction)
+   (pre-conj ((lex "either")))
+   (conjunction ((lex "or")))
+   (distinct ~(((tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper) (lex "Ruth"))))))
+               ((tense past)
+                (proc ((type material) (effective no) (lex "leave")))
+                (partic ((agent ((cat proper) (lex "Peter"))))))))))
+
+(def-test either-or-pp
+  "Either in Paris or near the sea."
+  ((cat pp)
+   (complex conjunction)
+   (conjunction ((lex "or")))
+   (pre-conj ((lex "either")))
+   (distinct ~(((prep ((lex "in"))) (np ((cat proper) (lex "Paris"))))
+               ((prep ((lex "near"))) (np ((cat common) (lex "sea"))))))))
+
+(def-test both-and-ap
+  "Both old and tired."
+  ((cat ap)
+   (complex conjunction)
+   (pre-conj ((lex "both")))
+   (distinct ~(((lex "old")) ((lex "tired"))))))
+
+(def-test joint-possessor
+  "Ruth and Peter's car."
+  ((cat common)
+   (lex "car")
+   (possessor ((cat np)
+               (complex conjunction)
+               (joint yes)
+               (distinct ~(((cat proper) (lex "Ruth")) ((cat proper) (lex "Peter"))))))))
+
+(def-test separate-possessors
+  "Ruth's and Peter's cars."
+  ((cat common)
+   (lex "car")
+   (number plural)
+   (possessor ((cat np)
+               (complex conjunction)
+               (distinct ~(((cat proper) (lex "Ruth")) ((cat proper) (lex "Peter"))))))))
+
+(def-test conjunction-relater
+  "However, Ruth slept and Peter left."
+  ((cat clause)
+   (complex conjunction)
+   (relaters ((time ((cat adv) (lex "however")))))
+   (distinct ~(((tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper) (lex "Ruth"))))))
+               ((tense past)
+                (proc ((type material) (effective no) (lex "leave")))
+                (partic ((agent ((cat proper) (lex "Peter"))))))))))
+
+(def-test conjunction-adverbs
+  "Ruth opened the letter slowly and very carefully."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))
+   (circum ((manner ((cat adv)
+                     (complex conjunction)
+                     (distinct ~(((lex "slowly"))
+                                 ((lex "carefully") (modifier ((lex "very"))))))))))))
+
+(def-test conjunction-adverbs-three
+  "Ruth opened the letter slowly, quietly and carefully."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))
+   (circum ((manner ((cat adv)
+                     (complex conjunction)
+                     (distinct ~(((lex "slowly")) ((lex "quietly")) ((lex "carefully"))))))))))
+
+(def-test conjunction-dates
+  "Monday or Tuesday."
+  ((cat date)
+   (complex conjunction)
+   (conjunction ((lex "or")))
+   (distinct ~(((day-name ((lex "Monday")))) ((day-name ((lex "Tuesday"))))))))
+
+(def-test conjunction-dates-pp
+  "On Monday and Tuesday."
+  ((cat pp)
+   (prep ((lex "on")))
+   (np ((cat date)
+        (complex conjunction)
+        (distinct ~(((day-name ((lex "Monday")))) ((day-name ((lex "Tuesday"))))))))))
+
+(def-test conjunction-measures
+  "Three dollars or two pounds."
+  ((cat measure)
+   (complex conjunction)
+   (conjunction ((lex "or")))
+   (distinct ~(((quantity ((value 3))) (unit ((lex "dollar"))))
+               ((quantity ((value 2))) (unit ((lex "pound"))))))))
+
+(def-test apposition-three
+  "My friend the painter Peter Smith."
+  ((cat np)
+   (complex apposition)
+   (restrictive yes)
+   (distinct ~(((cat common)
+                (possessor ((cat personal-pronoun) (person first)))
+                (lex "friend"))
+               ((cat common) (lex "painter"))
+               ((cat person-name)
+                (first-name ((lex "Peter")))
+                (last-name ((lex "Smith"))))))))
+
+(def-test apposition-three-commas
+  "My friend, the doctor, Peter."
+  ((cat np)
+   (complex apposition)
+   (restrictive no)
+   (distinct ~(((cat common)
+                (possessor ((cat personal-pronoun) (person first)))
+                (lex "friend"))
+               ((cat common) (lex "doctor"))
+               ((cat proper) (lex "Peter"))))))
+
+;; ============================================================
+;; ADVERBIALS
+;; ============================================================
+;; time2 and location2: a second time or place.
+;; More categories for manner, means, comparison, co-event, addition, result, distance and
+;; for the time of relaters.  code/adverbial.lisp.
+
+(def-test circum-time2
+  "Ruth slept on Monday at noon."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((time ((cat pp)
+                   (position end)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))))
+            (time2 ((cat pp)
+                    (position end)
+                    (prep ((lex "at")))
+                    (np ((cat common) (determiner none) (lex "noon")))))))))
+
+(def-test circum-time2-front
+  "On Monday, Ruth slept at noon."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "at")))
+                   (np ((cat common) (determiner none) (lex "noon")))))
+            (time2 ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test circum-location2
+  "Ruth slept in a cafe in Paris."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (position end)
+                       (prep ((lex "in")))
+                       (np ((cat common) (definite no) (lex "cafe")))))
+            (location2 ((cat pp)
+                        (position end)
+                        (prep ((lex "in")))
+                        (np ((cat proper) (lex "Paris")))))))))
+
+(def-test circum-location-list
+  "Ruth slept in a cafe in Paris."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((location ((cat list)
+                       (distinct ~(((cat pp)
+                                    (prep ((lex "in")))
+                                    (np ((cat common) (definite no) (lex "cafe"))))
+                                   ((cat pp)
+                                    (prep ((lex "in")))
+                                    (np ((cat proper) (lex "Paris"))))))))))))
+
+(def-test circum-relater-np
+  "This time, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat common) (distance near) (lex "time")))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))))
+
+(def-test circum-distance
+  "Ruth ran far."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "run")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (pred-modif ((distance ((cat adv) (lex "far")))))))
+
+(def-test circum-co-event-pp
+  "With her back to the door, Ruth opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))
+   (circum ((co-event ((cat pp)
+                       (position front)
+                       (np ((cat common)
+                            (lex "back")
+                            (possessor ((cat personal-pronoun) (gender feminine)))
+                            (qualifier ((cat pp)
+                                        (prep ((lex "to")))
+                                        (np ((cat common) (lex "door")))))))))))))
+
+(def-test circum-addition-adverb
+  "Ruth slept too."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((addition ((cat adv) (lex "too")))))))
+
+(def-test circum-means-possessor
+  "Ruth came by her car."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "come")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (pred-modif ((means ((cat pp)
+                        (np ((cat common)
+                             (possessor ((cat personal-pronoun) (gender feminine)))
+                             (lex "car")))))))))
+
+(def-test circum-means-definite
+  "Ruth came by the noon train."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "come")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (pred-modif ((means ((cat pp)
+                        (np ((cat common)
+                             (definite yes)
+                             (classifier ((lex "noon")))
+                             (lex "train")))))))))
+
+(def-test circum-manner-np
+  "Ruth opened the letter this way."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth"))) (affected ((cat common) (lex "letter")))))
+   (circum ((manner ((cat common) (distance near) (lex "way")))))))
+
+(def-test circum-manner-participle
+  "Ruth left smiling."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "leave")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((manner ((cat clause)
+                     (mood present-participle)
+                     (proc ((type material) (effective no) (lex "smile")))
+                     (controlled {^ partic agent})
+                     (partic ((agent ((index {^5 partic agent index})))))))))))
+
+(def-test circum-manner-as
+  "Ruth slept as she had promised."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((manner ((cat clause)
+                     (mood bound-adverbial)
+                     (tense past-perfect)
+                     (proc ((type material) (effective no) (lex "promise")))
+                     (partic ((agent ((cat personal-pronoun) (gender feminine)))))))))))
+
+(def-test circum-comparison
+  "Ruth sings like a bird."
+  ((cat clause)
+   (proc ((type material) (effective no) (lex "sing")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (pred-modif ((comparison ((cat pp) (np ((cat common) (definite no) (lex "bird")))))))))
+
+(def-test circum-result-infinitive
+  "Ruth woke, only to lose the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "wake")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((result ((cat clause)
+                     (mood to-infinitive)
+                     (binder ((lex "only")))
+                     (proc ((type material) (lex "lose")))
+                     (partic ((affected ((cat common) (lex "letter")))))))))))
+
+(def-test locative-attribute
+  "Ruth went home alone."
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type locative) (lex "go")))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (location ((cat adv) (lex "home")))
+            (attribute ((cat ap) (lex "alone")))))))
+
+(def-test locative-attribute-pp
+  "Ruth arrived in Paris tired."
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type locative) (lex "arrive")))
+   (partic ((agent ((cat proper) (lex "Ruth")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat proper) (lex "Paris")))))
+            (attribute ((cat ap) (lex "tired")))))))
+
+;; ============================================================
+;; DIRECT SPEECH
+;; ============================================================
+;; (quoted yes) on an object; (position front) puts it before the subject and (verb-fronted yes)
+;; on the clause puts the verb before the subject; (emphatic yes): "!".
+;; (cat utterance): utt1, sayer, utt2, for a sentence that the speaker interrupts.
+
+(def-test quoted
+  "Ruth said, ``The letter is open.''"
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test quoted-question
+  "Ruth asked, ``Is the letter open?''"
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "ask")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (mood yes-no)
+                            (quoted yes)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test quoted-front
+  "``The letter is open,'' Ruth said."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-verb
+  "``The letter is open,'' said Ruth."
+  ((cat clause)
+   (tense past)
+   (verb-fronted yes)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-question
+  "``Is the letter open?'' asked Ruth."
+  ((cat clause)
+   (tense past)
+   (verb-fronted yes)
+   (proc ((type verbal) (lex "ask")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (mood yes-no)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-imperative
+  "``Open the letter!'' shouted Ruth."
+  ((cat clause)
+   (tense past)
+   (verb-fronted yes)
+   (proc ((type verbal) (lex "shout")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (mood imperative)
+                            (emphatic yes)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type material) (lex "open")))
+                            (partic ((affected ((cat common) (lex "letter")))))))))))
+
+(def-test quoted-front-adverb
+  "``Yes,'' said Ruth."
+  ((cat clause)
+   (tense past)
+   (verb-fronted yes)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat adv) (lex "yes") (quoted yes) (position front)))))))
+
+(def-test quoted-front-addressee
+  "``The letter is open,'' Ruth told Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (addressee ((cat proper) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-thought
+  "``The letter is open,'' Ruth thought."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (quoted yes)
+                         (position front)
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat common) (lex "letter")))
+                                  (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-time
+  "``The letter is open,'' Ruth said yesterday."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (circum ((time ((cat adv) (lex "yesterday")))))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test utterance-interrupted
+  "``The letter,'' said Ruth, ``is open.''"
+  ((cat utterance)
+   (utt1 ((cat common) (lex "letter")))
+   (sayer ((tense past)
+           (proc ((type verbal) (lex "say")))
+           (partic ((sayer ((cat proper) (lex "Ruth")))))))
+   (utt2 ((cat clause)
+          (proc ((type ascriptive)))
+          (partic ((carrier ((gap yes) (cat common) (lex "letter")))
+                   (attribute ((lex "open")))))))))
+
+(def-test utterance-one
+  "``I know it,'' said Ruth."
+  ((cat utterance)
+   (utt1 ((proc ((type mental) (lex "know")))
+          (partic ((processor ((cat personal-pronoun) (person first)))))))
+   (sayer ((tense past)
+           (proc ((type verbal) (lex "say")))
+           (partic ((sayer ((cat proper) (lex "Ruth")))))))))
+
+(def-test utterance-two
+  "``I know it,'' said Ruth. ``The letter is open.''"
+  ((cat utterance)
+   (utt1 ((proc ((type mental) (lex "know")))
+          (partic ((processor ((cat personal-pronoun) (person first)))))))
+   (sayer ((tense past)
+           (proc ((type verbal) (lex "say")))
+           (partic ((sayer ((cat proper) (lex "Ruth")))))))
+   (utt2 ((punctuation ((before ".``") (capitalize yes)))
+          (cat clause)
+          (proc ((type ascriptive)))
+          (partic ((carrier ((cat common) (lex "letter"))) (attribute ((lex "open")))))))))

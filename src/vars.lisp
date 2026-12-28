@@ -6,6 +6,8 @@
 ;;; Created:      11 Feb 1992
 ;;; Modified:     27 Dec 2026: Removed the automatic copier of struct path, a
 ;;;               duplicate of copy-path (error in recent SBCL).
+;;;               28 Dec 2026: added the variables of the morphology: a/an,
+;;;                            spelling, comparison, contractions, quotes.
 ;;; Modified:     20 Jul 1992: move defstructs here to ease compilation.
 ;;;               01 Jun 1993: make path-equal work for 2 symbols
 ;;;               09 Jun 1993: add ^~ notation in paths to escape from

@@ -7,6 +7,9 @@
 ;;; Modified:      5 Jul 1995 SURGE 2.2 VERSION
 ;;;                5 Nov 1995 Moved person-name here
 ;;;               12 Oct 1997 Date bug fix from Victor Essers (VE)
+;;;               28 Dec 2026 SURGE 2.4 VERSION - after SURGE 2.3 (Charles
+;;;                           Callaway): absolute-time; dates with modifier and
+;;;                           qualifier, June 13, 1999, June 13 to 15
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;

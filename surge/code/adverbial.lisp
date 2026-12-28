@@ -8,6 +8,15 @@
 ;;; Created:      26 Nov 1992
 ;;; Modified:      5 Jul 1995: SURGE 2.2 VERSION
 ;;;               22 Apr 1996: Added matter to fset of predicate-modifiers
+;;;               28 Dec 2026: SURGE 2.4 VERSION
+;;;                            - for whom, with whom, against whom (not who)
+;;;                            - Added location2 and, after SURGE 2.3 (Charles
+;;;                              Callaway), time2
+;;;                            - More categories after SURGE 2.3: np for time of
+;;;                              relaters, np and clause for manner, pp for
+;;;                              comparison and co-event, adv for addition, distance
+;;;                              and result, list for location
+;;;                            - By my car, by the noon train (means-determiner)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -68,7 +77,7 @@
 (def-alt circumstantials
   (((circum none))
    ((circum given)
-    ;; Location2 and time2 are for a second adverbial of the same role (after SURGE 2.3):
+    ;; Time2 (from SURGE 2.3) and location2 are for a second adverbial of the same role:
     ;; Ruth slept on Monday at noon.
     (circum ((fset (location location2 distance origin time time2 duration frequency
 		    co-event reason result purpose behalf
@@ -405,7 +414,7 @@
 
 (make-map-circum location sent-adjunct)
 
-;; A second location  (after SURGE 2.3)
+;; A second location, like time2
 (make-sent-adjunct location2)
 
 (def-alt cat-location2-sent-adjunct

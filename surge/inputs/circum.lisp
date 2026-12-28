@@ -5,7 +5,7 @@
 ;;;               & other SURGE additions necessary in the NBA domain
 ;;; Author      : Jacques Robin
 ;;; Created     : 11/1/91
-;;; Modified    :
+;;; Modified    : 28 Dec 2026 Paths to index, spelling (homeopathically)
 ;;; Language    : FUF
 ;;; ------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)

@@ -5,6 +5,8 @@
 ;;; Author:       Jacques Robin
 ;;; Created:      18 Jan 1993
 ;;; Modified:      5 Jul 1995 SURGE 2.2 VERSION
+;;;               28 Dec 2026 SURGE 2.4 VERSION
+;;;                           Utah Jazz, in the singular, needs no determiner
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;

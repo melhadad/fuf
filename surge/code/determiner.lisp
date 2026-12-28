@@ -14,6 +14,10 @@
 ;;;                          Add compound cardinal and ordinal
 ;;;                          "10 XX in a row" "10th straight XX"
 ;;;                          Add possessive-relative case (whose car is that?)
+;;;               28 Dec 26: SURGE 2.4 VERSION
+;;;                          The last two letters, with last as lex of ordinal
+;;;                          Twice the price
+;;;                          Possessors: date (after SURGE 2.3), measure, partitive
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;

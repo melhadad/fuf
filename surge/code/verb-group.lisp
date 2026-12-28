@@ -9,6 +9,10 @@
 ;;;                           - Fixed problem of wh/inversion in
 ;;;                             long-distance (Who do you think won?) use do.
 ;;;                             (embedded no).
+;;;               28 Dec 2026 SURGE 2.4 VERSION
+;;;                           - Place of the adverb with have and be:
+;;;                             Has Ruth already left?  Ruth is always tired.
+;;;                           - Added internal-adverb (after SURGE 2.3)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;

@@ -14,6 +14,12 @@
 ;;;                              explanations on how to add conjoinable cats.
 ;;;                            - Added punctuation choice of others than comma
 ;;;               12 Oct 1997: - Added alt mood in complex clause.
+;;;               28 Dec 2026: SURGE 2.4 VERSION
+;;;                            - A comma after the second part of an apposition
+;;;                              too; none in a restrictive apposition of 3
+;;;                            - Ruth and Peter's car with (joint yes)
+;;;                            - After SURGE 2.3 (Charles Callaway): pre-conj (both,
+;;;                              either, neither); relaters; complex adv
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;

@@ -19,6 +19,7 @@
 ;;;                           (Murugan Kannan <kannan@steve.iit.edu>)
 ;;;               01 Dec 95 - load linearize2 (with HTML support)
 ;;;               08 Jul 14 - added test3, get-test-result, uni-fd-string
+;;;               28 Dec 26 - export store-adjs, store-articles, store-words
 ;;; Package:      FUG5
 ;;; -----------------------------------------------------------------------
 ;;;

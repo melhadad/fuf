@@ -45,6 +45,12 @@
 ;;;                          Plural of compounds, verbs with a particle.
 ;;;                          Pronouns: animate follows from gender; yourselves.
 ;;;                          Fixed morph-fraction for halves.
+;;;                          -er or more by the form of the word (inflected-degree-p).
+;;;                          After SURGE 2.3 (Charles Callaway):
+;;;                          contractions with (formality informal); quotes;
+;;;                          end-punctuation; capitalize title, every-word, all-words;
+;;;                          append-before, append-after and join in punctuation;
+;;;                          prefix, percent, number-units and format of numbers.
 ;;; Package:      FUG5
 ;;; Status:       Experimental
 ;;; -----------------------------------------------------------------------
@@ -127,14 +133,15 @@
   "Applies FUNCTION to every word of STRINGS; one string may have several words (New York).
    The second argument of FUNCTION tells whether the word is the first or the last one."
   (let* ((words (mapcar #'split-words strings))
-	 (spoken (remove-if-not #'spoken-p (apply #'append words)))
-	 (edges (list (first spoken) (car (last spoken)))))
+	 (total (count-if #'spoken-p (apply #'append words)))
+	 (n 0))
     (mapcar #'(lambda (words)
 		(format nil "~{~a~^ ~}"
 			(mapcar #'(lambda (word)
-				    (if (spoken-p word)
-					(funcall function word (member word edges :test #'eq))
-				      word))
+				    (cond ((spoken-p word)
+					   (incf n)
+					   (funcall function word (or (= n 1) (= n total))))
+					  (t word)))
 				words)))
 	    words)))
 

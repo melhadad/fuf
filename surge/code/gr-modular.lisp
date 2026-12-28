@@ -16,6 +16,11 @@
 ;;;               24 Sep 96 - added call to date and address in np.
 ;;;               31 Mar 97 - added support for comparative/superlative (Yael)
 ;;;               31 Aug 14 - completed support for comp/superlative
+;;;               28 Dec 26 - SURGE 2.4 VERSION
+;;;                           added degree-phrase, for adjectives and adverbs;
+;;;                           after SURGE 2.3 (Charles Callaway): adverb phrases,
+;;;                           post-modifier, more categories of modifiers, qualifiers
+;;;                           and objects of prepositions, cat utterance
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;

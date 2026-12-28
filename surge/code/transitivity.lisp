@@ -11,6 +11,12 @@
 ;;;               09 Jan 1992: add question and relative info for each role.
 ;;;               05 Jul 1995: SURGE 2.2 VERSION
 ;;;               12 May 1996: Allow all combinations of partic for verbal
+;;;               28 Dec 2026: SURGE 2.4 VERSION
+;;;                            - Peter told Ruth a story: addressee before
+;;;                              verbalization
+;;;                            - What did she become? (what for a noun)
+;;;                            - The mood of clauses with "be" can be given
+;;;                            - He went home alone (after SURGE 2.3)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;

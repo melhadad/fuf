@@ -19,6 +19,13 @@
 ;;;                              to avoid confusion with main-clauses.
 ;;;                5 Nov 1995: moved person-name to special.l
 ;;;                            made address and date as np-types.
+;;;               28 Dec 2026: SURGE 2.4 VERSION
+;;;                            - The verb agrees with measures and partitives
+;;;                            - After SURGE 2.3 (Charles Callaway): names with
+;;;                              describer, classifier, qualifier and possessor;
+;;;                              adverb before the determiner; more categories of
+;;;                              qualifiers and classifiers; 's at the end of the
+;;;                              phrase
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;

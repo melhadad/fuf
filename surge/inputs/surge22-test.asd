@@ -12,6 +12,8 @@
                (:file "np-tests")
                (:file "inputex")
                (:file "t")
+               (:file "surge24")
+               (:file "words")
                (:file "test")))
 
 (defmethod asdf:perform :after ((o asdf:load-op)

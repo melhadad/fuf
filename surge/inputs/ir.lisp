@@ -5995,8 +5995,7 @@
 ;; Discourse Segment example
 ;; ============================================================
 
-;; Should be (mood wh-nominal) for embedded clause.
-;; not yet implemented.
+;; This can also be done with (mood wh-nominal): see wh-nominal-attribute in surge24.lisp.
 (def-test t421a
   "I know what love is."
   ((cat clause)

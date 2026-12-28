@@ -23,6 +23,8 @@
 ;;;                              - partic-less clauses
 ;;;                              (e.g. non-effective imperative)
 ;;;                            - Copy agentless under process
+;;;               28 Dec 2026: SURGE 2.4 VERSION
+;;;                            - An iobject keeps the case that is given (herself)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;

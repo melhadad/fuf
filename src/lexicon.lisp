@@ -10,6 +10,8 @@
 ;;;                           bad, little, many, much...; run/ran/run.
 ;;;                         - lists for a/an, for doubled consonants, for -oes,
 ;;;                           for compounds and for verbs with a particle.
+;;;                         - lists for -er or more, for contractions and for
+;;;                           the small words of titles.
 ;;; Package:      FUG5
 ;;; Status:       Experimental
 ;;; -----------------------------------------------------------------------

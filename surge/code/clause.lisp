@@ -25,6 +25,13 @@
 ;;;                           alt by-obj-cat
 ;;;               12 May 96 - changed object-subcat to allow wh-clauses
 ;;;                           as in "Ask him what it is".
+;;;               28 Dec 26 - SURGE 2.4 VERSION
+;;;                         - An object keeps the case that is given (himself)
+;;;                         - After SURGE 2.3 (Charles Callaway): interjection,
+;;;                           response, addressee; pre-adverb, internal-adverb,
+;;;                           post-adverb; particle-position; verb-fronted;
+;;;                           reflexive verbs; clauses as complements; direct
+;;;                           speech (def-conj quotation)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
