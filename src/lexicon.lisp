@@ -427,6 +427,13 @@
       '("man" "child" "foot" "tooth" "mouse" "wife" "knife" "shelf" "wolf" "loaf" "fish" "deer"
 	"sheep"))
 
+(setq *irreg-degrees*
+      ;; (word er/more): words compared in another way than their form says (INFLECTED-DEGREE-P in
+      ;; linearize3.lisp).
+      '(("clever" "er") ("early" "er")
+	("fun" "more") ("known" "more") ("like" "more") ("lost" "more") ("real" "more")
+	("right" "more") ("torn" "more") ("worn" "more") ("worth" "more") ("wrong" "more")))
+
 (setq *irreg-articles*
       ;; (word a/an): words that sound different from what their first letter says.
       ;; What can be told by a rule (numbers, u as in university, letters read one by one as in NBA) is
@@ -553,6 +560,10 @@
   (mapc #'(lambda (x) (lexstore (car x) 'a-an (cadr x)))
 	list))
 
+(defun store-degrees (list)
+  (mapc #'(lambda (x) (lexstore (car x) 'degree (cadr x)))
+	list))
+
 (defun store-words (property words)
   "Note that each of WORDS has PROPERTY (doubles-final or oes)."
   (mapc #'(lambda (word) (lexstore word property t))
@@ -586,6 +597,7 @@
   (store-verbs *irreg-verbs*)
   (store-adjs *irreg-adjs*)
   (store-articles *irreg-articles*)
+  (store-degrees *irreg-degrees*)
   (store-words 'doubles-final *doubling-words*)
   (store-words 'oes *words-in-oes*)
   (store-pronouns))

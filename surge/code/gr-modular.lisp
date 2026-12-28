@@ -50,6 +50,174 @@
 (defvar *realize-grammar* nil
   "A functional unification grammar for syntactic realization.")
 
+;; ============================================================
+;; ADJECTIVE AND ADVERB PHRASES
+;; ============================================================
+;; What the phrases around an adjective (07 CAT AP) and an adverb (12 CAT ADV) have in common:
+;; modifier, classifier, head, qualifier, and the comparative and superlative.
+;; Adverb phrases, post-modifier and the categories of modifier and qualifier are after SURGE 2.3.
+
+(def-alt inflected
+  ;; Is the comparative made with an ending (taller) or with more (more beautiful)?
+  ;; Inflected says it, and if it does not, the form of the word.
+  (((inflected #(under yes)))
+   ((control (inflected-degree-p #@{^ lex} #@{^ generic-cat}))
+    (inflected yes))))
+
+(def-conj degree-phrase
+  ;; Superlative: yes/no
+  ;; Comparative: yes/no
+  ;; Inflected: yes/no (yes: er/est no: more/most)
+  (head ((concept {^ ^ concept})
+         (polarity {^ ^ polarity})
+         (comparative {^ ^ comparative})
+         (superlative {^ ^ superlative})
+         (inflected {^ ^ inflected})
+         (lex {^ ^ lex})))
+
+  ;; Superlative and comparative are mutually exclusive
+  ;; Add intensifier (more / less / most / least)
+  ;; if negative or adj not inflected
+  (alt ap-comparative-superlative
+       (((comparative no)
+         (superlative no)
+         (as none)
+         (the none)
+         (polarity none))
+        ((comparative yes)
+         (the none)
+         (superlative no)
+         (alt ap-comparative-polarity
+              (((polarity positive)
+                (as none)
+                (alt ap-comparative-pos-inflected
+                     (((:! inflected)) ;; taller
+                      ((inflected no)
+                       (intensifier ((cat phrase) (lex "more")))))))
+               ((polarity #(under negative))
+                (as none)
+                (intensifier ((cat phrase) (lex "less"))))
+               ((polarity #(under equal))
+                (as ((cat phrase) (lex "as")))
+                ))))
+        ((superlative yes)
+         (comparative no)
+         (as none)
+         ;; When ap is a describer - no "the" and no comparison
+         ;; Describer: the [tallest] man
+         ;; Not describer:
+         ;; He is [by far the tallest of all men].
+         ;; The play [most talked about].
+         ;; Adverbs have no "the": Ruth ran fastest.
+         (alt ap-superlative-the
+              (((generic-cat adv)
+                (the none))
+               ((synt-funct describer)
+                (the none)
+                (comparison none))
+               ((the ((cat phrase) (lex "the"))))))
+         (alt ap-superlative-polarity
+              (((polarity positive)
+                (alt ap-superlative-positive-inflected
+                     (((:! inflected)) ;; tallest
+                      ((inflected no)
+                       (intensifier ((cat phrase) (lex "most")))))))
+               ((polarity #(under negative))
+                (intensifier ((cat phrase) (lex "least")))))))))
+
+  ;; Modifiers (or intensifiers) to superlatives and comparatives
+  ;; can only be: most, least, more and less (and some more...)
+  ;; here assume a superlative cannot have a classifier.
+
+  ;; "light blue" (light is the classifier)
+  (alt ap-classifier
+       (((classifier none))
+        ((classifier given)
+         (superlative no)
+         (classifier ((cat ((alt (adj #(under np-head)))))
+                      (synt-funct classifier))))))
+
+  ;; "visible in the cutaway view" (qualifier)
+  (alt ap-qualifier
+       (((qualifier none))
+        ((qualifier given)
+         (qualifier
+          ((alt adj-qualifier-cat
+                (((cat pp))
+                 ;; JR-added 20 Jan 93
+                 ;; difficult to solve
+                 ;; capable of playing
+                 ;; glad that you are here
+                 ;; easy for Peter to open, sure who opened it
+                 ((cat clause)
+                  (mood ((alt (present-participle
+                               to-infinitive
+                               bound-nominal-declarative
+                               for-to-infinitive
+                               wh-nominal)))))
+                 ;; worth ten dollars, visible each day, available here
+                 ;; (after SURGE 2.3)
+                 ((cat #(under np))
+                  (syntax ((case objective))))
+                 ((cat #(under adv)))
+                 ((cat #(under list))))))))))
+
+  ;; modifier is an adverb: can be intensifier detensifier adv-p
+  ;; Any other category must be given: three years old, a lot better
+  ;; (after SURGE 2.3)
+  (alt ap-modifier
+       (((modifier none))
+        ((modifier given)
+         (modifier ((cat ((alt (given adv))))))
+         ;; He is three years old, but: a three year old boy
+         (opt ap-modifier-measure
+              ((synt-funct #(under describer))
+               (modifier ((cat #(under measure))
+                          (synt-funct classifier))))))))
+
+  ;; old enough to vote, quickly enough  (after SURGE 2.3)
+  (alt ap-post-modifier
+       (((post-modifier none))
+        ((post-modifier given)
+         (post-modifier ((cat ((alt (given adv)))))))))
+
+  ;; Comparison - for comparative and superlative, follow the qualifier
+  ;; Use "than" as prep (as opposed to conj across clauses):
+  ;; He is taller than her. (Objective = prep)
+  ;; He is taller than she is. (Subjective = conj of 2 clauses)
+  ;; He is the tallest of all men. (as AP)
+  ;; He is as tall as heavy.
+  ;; He is as tall as John.
+  ;; He is [modifier very much]
+  ;;       as
+  ;;       [classifier light]
+  ;;       [head blue]
+  ;;       [qualifier under heavy light]
+  ;;       [comparison as the sky].
+  (alt ap-comparison
+       (((comparison given)
+         (alt ap-comparison-comparative
+              (((comparative yes)
+                (alt ap-comparison-as
+                     (((polarity ((alt (positive #(under negative)))))
+                       (comparison
+                        ((cat pp)
+                         (prep
+                          ((lex ((alt (given "than")))))))))
+                      ((polarity #(under equal))
+                       (comparison
+                        ((cat pp)
+                         (prep ((lex "as")))))))))
+               ((superlative yes)
+                (comparison ((cat pp)
+                             (prep ((lex ((alt (given "of")))))))))))
+         (pattern (modifier as the classifier intensifier
+                            head post-modifier qualifier comparison)))
+        ((comparison none)
+         (pattern (modifier as the classifier intensifier
+                            head post-modifier qualifier))))))
+
+
 (def-grammar gr ()
   ;; These are completely determined by the morphology features
   ;; they are not unified with the grammar
@@ -274,139 +442,8 @@
        ((cat simple-ap)
         (complex none)
         (generic-cat ap)
-        #+ignore(fset (cat generic-cat lex
-                   concept polarity comparative superlative
-                   inflected intensifier as the
-                   head classifier qualifier modifier comparison
-                   ;; from embedding phrase:
-                   question-pronoun synt-funct))
-        (head ((cat adj)
-               ;; Superlative: yes/no
-               ;; Comparative: yes/no
-               ;; Inflected: yes/no (yes: er/est no: more/most)
-               (concept {^ ^ concept})
-               (polarity {^ ^ polarity})
-               (comparative {^ ^ comparative})
-               (superlative {^ ^ superlative})
-               (inflected {^ ^ inflected})
-               (lex {^ ^ lex})))
-
-        ;; Superlative and compartive are mutually exclusive
-        ;; Add intensifier (more / less / most / least)
-        ;; if negative or adj not inflected
-        (alt ap-comparative-superlative
-             (((comparative no)
-               (superlative no)
-               (as none)
-               (the none)
-               (polarity none))
-              ((comparative yes)
-               (the none)
-               (superlative no)
-               (alt ap-comparative-polarity
-                    (((polarity positive)
-                      (as none)
-                      (alt ap-comparative-pos-inflected
-                           (((inflected yes))
-                            ((inflected no)
-                             (intensifier ((cat phrase) (lex "more")))))))
-                     ((polarity #(under negative))
-                      (as none)
-                      (intensifier ((cat phrase) (lex "less"))))
-                     ((polarity #(under equal))
-                      (as ((cat phrase) (lex "as")))
-                      ))))
-              ((superlative yes)
-               (comparative no)
-               (as none)
-               ;; When ap is a describer - no "the" and no comparison
-               ;; Describer: the [tallest] man
-               ;; Not describer:
-               ;; He is [by far the tallest of all men].
-               ;; The play [most talked about].
-               (alt ap-superlative-the
-                    (((synt-funct describer)
-                      (the none)
-                      (comparison none))
-                     ((the ((cat phrase) (lex "the"))))))
-               (alt ap-superlative-polarity
-                    (((polarity positive)
-                      (alt ap-superlative-positive-inflected
-                           (((inflected yes)) ;; tallest
-                            ((inflected no)
-                             (intensifier ((cat phrase) (lex "most")))))))
-                     ((polarity #(under negative))
-                      (intensifier ((cat phrase) (lex "least")))))))))
-
-        ;; Modifiers (or intensifiers) to superlatives and comparatives
-        ;; can only be: most, least, more and less (and some more...)
-        ;; here assume a superlative cannot have a classifier.
-
-        ;; "light blue" (light is the classifier)
-        (alt ap-classifier
-             (((classifier none))
-              ((classifier given)
-               (superlative no)
-               (classifier ((cat ((alt (adj #(under np-head)))))
-                            (synt-funct classifier))))))
-
-        ;; "visible in the cutaway view" (qualifier)
-        (alt ap-qualifier
-             (((qualifier none))
-              ((qualifier given)
-               (qualifier
-                ((alt adj-qualifier-cat
-                      (((cat pp))
-                       ;; JR-added 20 Jan 93
-                       ;; difficult to solve
-                       ;; capable of playing
-                       ;; glad that you are here
-                       ((cat clause)
-                        (mood ((alt (present-participle
-                                     to-infinitive
-                                     bound-nominal-declarative))))))))))))
-
-        ;; modifier is an adverb: can be intensifier detensifier adv-p
-        (alt ap-modifier
-             (((modifier none))
-              ((modifier given)
-               (modifier ((cat adv))))))
-
-        ;; Comparison - for comparative and superlative, follow the qualifier
-        ;; Use "than" as prep (as opposed to conj across clauses):
-        ;; He is taller than her. (Objective = prep)
-        ;; He is taller than she is. (Subjective = conj of 2 clauses)
-        ;; He is the tallest of all men. (as AP)
-        ;; He is as tall as heavy.
-        ;; He is as tall as John.
-        ;; He is [modifier very much]
-        ;;       as
-        ;;       [classifier light]
-        ;;       [head blue]
-        ;;       [qualifier under heavy light]
-        ;;       [comparison as the sky].
-        (alt ap-comparison
-             (((comparison given)
-               (alt ap-comparison-comparative
-                    (((comparative yes)
-                      (alt ap-comparison-as
-                           (((polarity ((alt (positive #(under negative)))))
-                             (comparison
-                              ((cat pp)
-                               (prep
-                                ((lex ((alt (given "than")))))))))
-                            ((polarity #(under equal))
-                             (comparison
-                              ((cat pp)
-                               (prep ((lex "as")))))))))
-                     ((superlative yes)
-                      (comparison ((cat pp)
-                                   (prep ((lex ((alt (given "of")))))))))))
-               (pattern (modifier as the classifier intensifier
-                                  head qualifier comparison)))
-              ((comparison none)
-               (pattern (modifier as the classifier intensifier
-                                  head qualifier))))))
+        (head ((cat adj)))
+        (:& degree-phrase))
 
 
        ;; ==============================================================
@@ -421,7 +458,17 @@
         (alt prep-object-case
              (((np ((case #(under object-case)))))
               ((np ((syntax ((case objective))))))))
-        (np ((cat ((alt (np #(under date))))))))
+        (alt prep-object
+             (((np ((cat ((alt (np #(under date))))))))
+              ;; Other categories must be given  (after SURGE 2.3)
+              ;; without opening the letter, about who opened it
+              ((np ((cat #(under clause))
+                    (mood ((alt (given present-participle)))))))
+              ;; until recently
+              ((np ((cat #(under adv)))))
+              ;; from under the table
+              ((np ((cat #(under pp)))))
+              ((np ((cat #(under list))))))))
 
        ;;==============================================================
        ;; 09 CAT DET : Determiners ------------------------------------
@@ -478,7 +525,8 @@
         (alt adv-prep
              (((adverb none))
               ((adverb given)
-               (adverb ((cat adv)))
+               ;; three days after the game
+               (adverb ((cat ((alt (given adv))))))
                (head ((cat prep) (lex {^2 lex})))
                (pattern (adverb head))))))
 
@@ -492,9 +540,28 @@
                (lex ((ralt ("very" "extremely")))))
               ((cat #(under adv-p))
                (pattern (head compl))
-               (cset (compl))
+               (cset (head compl))
                (head ((cat adv))))
-              ((cat adv)))))
+              ((cat adv)
+               ;; A word, or a phrase like that of an adjective:
+               ;; very slowly, more slowly than Peter, quickly enough
+               (alt adv-structure
+                    (;; the word inside a phrase
+                     ((synt-funct #(under head)))
+                     ((alt adv-phrase
+                           (((modifier given))
+                            ((modifier none) (post-modifier given))
+                            ((modifier none) (post-modifier none) (qualifier given))
+                            ((modifier none) (post-modifier none) (qualifier none)
+                             (comparison given))
+                            ((modifier none) (post-modifier none) (qualifier none)
+                             (comparison none) (comparative #(under yes)))
+                            ((modifier none) (post-modifier none) (qualifier none)
+                             (comparison none) (superlative #(under yes)))))
+                      (head ((cat adv) (synt-funct head)))
+                      (:& degree-phrase))
+                     ((modifier none) (post-modifier none) (qualifier none)
+                      (comparison none) (comparative no) (superlative no))))))))
 
        ;; ==============================================================
        ;; 13 MISCELLANEOUS CATEGORIES IGNORED BY THE GRAMMAR AND RECOGNIZED

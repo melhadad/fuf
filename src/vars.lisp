@@ -230,6 +230,8 @@ to be refreshed.")
   past, present-participle and past-participle forms")
 (defvar *irreg-adjs* nil
   "List of adjectives paired with comparative and superlative forms")
+(defvar *irreg-degrees* nil
+  "List of adjectives and adverbs paired with er or more: how they are compared against the rule")
 (defvar *irreg-articles* nil
   "List of words paired with the indefinite article (a or an) they take against the rule")
 (defvar *doubling-words* nil

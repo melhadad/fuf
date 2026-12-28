@@ -1240,6 +1240,21 @@
         ;; as tall as / less tall / more intelligent / most intelligent
         (t word)))
         
+(defun INFLECTED-DEGREE-P (word &optional cat)
+  "Does WORD take -er and -est (taller, happier, sooner), or more and most (more careful, more slowly)?
+   Words of one syllable take the endings, and words of two that end in y and ow (happier, narrower).
+   Adverbs in ly (CAT is adv) do not. If both are possible the answer is no (more common).
+   Exceptions are in the list *irreg-degrees* of the lexicon."
+  (and (stringp word)
+       (let ((exception (lexfetch word 'degree))
+	     (count (syllables (string-right-trim "e" word))))	; large has one syllable
+	 (cond (exception (string= exception "er"))
+	       ((lexfetch word 'comparative) t)
+	       ((and (eq cat 'adv) (ends-with word "ly")) nil)
+	       ((< count 2) t)
+	       (t (and (= count 2)
+		       (or (ends-in-consonant+y word) (ends-with word "ow"))))))))
+
 (defun FORM-ADJ (word ending)
   "changes in spelling:
    1. final base consonants are doubled when preceding vowel is stressed and
