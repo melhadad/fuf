@@ -196,7 +196,7 @@
 ;; ------------------------------------------------------------
 ;; Rules:
 ;; 0/ deal with "an empty" "an RST relation"
-;; 1/ don't put spaces before closing brackets.
+;; 1/ don't put spaces before closing brackets, and filter out ",)" into ")".
 ;; 2/ don't put spaces after opening brackets.
 ;; 3/ don't put spaces before punctuation.
 ;; 4/ filter out ",p" into "p" for every punctuation p
@@ -241,9 +241,10 @@
 		  (list "an")		; another
 		(list article " "))))
 	   ;; Rules 1 and 2
-	   ((or (bracket-open-char (char x 0))
-		(bracket-close-char (char y 0)))
+	   ((bracket-open-char (char x 0))
 	    (list x))
+	   ((bracket-close-char (char y 0))
+	    (list (if (equal (last-char x) #\,) (butlast-char x) x)))
 	   ;; Rule 4
 	   ((and (equal (last-char x) #\,)
 		 (punctuation (char y 0)))

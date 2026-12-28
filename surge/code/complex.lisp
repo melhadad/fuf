@@ -183,7 +183,9 @@
        ((complex apposition)
 	(alt apposition-restrictive
 	    (((restrictive no)
-	      (constituent1 ((punctuation ((after ","))))))
+	      ;; Ruth, my sister, opened the letter.
+	      (constituent1 ((punctuation ((after ",")))))
+	      (constituent2 ((punctuation ((after ((alt (given ",")))))))))
 	     ((restrictive yes)
 	      (constituent1 ((punctuation ((after none))))))
 	     ((constituent1 ((punctuation ((after given))))))))
