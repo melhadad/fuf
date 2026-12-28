@@ -122,7 +122,9 @@
      ((cat verb-group))
      ((cat ap))
      ((cat ordinal))
-     ((cat cardinal))
+     ;; ten to 15 dollars
+     ((cat cardinal)
+      (number plural))
      ((cat pp))
      ((cat np-head))
      ((cat partitive))

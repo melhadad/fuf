@@ -310,6 +310,9 @@
 	 (quote (when (closing-quote-p (car ending)) (list (pop ending)))))
     (cond ((and ending (punctuation-word (car ending)) (not (equal (car ending) ",")))
 	   words)
+	  ;; at 5 p.m. has its period
+	  ((and ending (equal end ".") (eql (last-char (car ending)) #\.))
+	   words)
 	  (t
 	   (when (equal (car ending) ",") (pop ending))
 	   (append (reverse ending)
@@ -688,7 +691,7 @@
 		       :prefix (incr-gdp 'prefix fd path)
 		       :units (incr-gdp 'number-units fd path)
 		       :percent (check-yes (incr-gdp 'percent fd path))
-		       :comma (eq (incr-gdp 'format fd path) 'comma)))
+		       :format (incr-gdp 'format fd path)))
        (fraction
 	(morph-fraction lex
 			(incr-gdp 'num fd path)
@@ -1168,17 +1171,17 @@
 
 
 ;; Worth checking the rules spelled out in http://www.dailywritingtips.com/10-rules-for-writing-numbers-and-numerals/
-(defun MORPH-NUMERIC (lex ord-or-card value digit &key prefix units percent comma)
+(defun MORPH-NUMERIC (lex ord-or-card value digit &key prefix units percent format)
   "Return a string given a number - either ordinal or cardinal.
    PREFIX comes before the number ($5) and UNITS after it (5 million).
-   PERCENT: 5%, five percent. COMMA: 12,000."
-  (let ((number (spell-number lex ord-or-card value digit comma)))
+   PERCENT: 5%, five percent. FORMAT: comma for 12,000, two-digits for 05."
+  (let ((number (spell-number lex ord-or-card value digit format)))
     (string-append (if (stringp prefix) prefix "")
 		   number
 		   (if (stringp units) (string-append " " units) "")
 		   (cond ((not percent) "") ((eq digit 'no) " percent") (t "%")))))
 
-(defun SPELL-NUMBER (lex ord-or-card value digit comma)
+(defun SPELL-NUMBER (lex ord-or-card value digit format)
   ;; Lucky common-lisp does all for us!!!
   (cond ((and (stringp lex)
 	      (not (numberp value))     ;; if value is given use it
@@ -1193,7 +1196,8 @@
 	   (roman (format nil "~@R" value))
 	   (t  (case ord-or-card
 		 (ordinal (format-ordinal value))
-		 (t (format nil (if comma "~:d" "~s") value))))))
+		 (t (format nil (case format (comma "~:d") (two-digits "~2,'0d") (t "~s"))
+			    value))))))
 	((numberp value)
 	 (format nil "~s" value))
 	((stringp value) value)
@@ -1274,11 +1278,13 @@
 ;; ------------------------------------------------------------
 
 (defun list-punctuation (punctuation path lstring)
-  "Punctuation is an fd with 5 relevant features: before, after,
-       append-before, append-after and capitalize.
+  "Punctuation is an fd with 6 relevant features: before, after,
+       append-before, append-after, join and capitalize.
        The value of both before and after must be a string of
        punctuation. The strings in append-before and append-after are
-       joined to the first and to the last word: 90F.
+       joined to the first and to the last word: 90F.  For 's after an s it is
+       the apostrophe only: the king of the Netherlands' car.
+       The string in join is put between the words in the place of a space: 5:05.
        Capitalize can be yes or no, or one of the methods of the function
        capitalize: title, every-word, all-words.  Default is no.
        Path is the path from the root of the total fd to punctuation.
@@ -1292,7 +1298,10 @@
 	       (after  (incr-gdp 'after  punctuation path))
 	       (append-before (incr-gdp 'append-before punctuation path))
 	       (append-after  (incr-gdp 'append-after  punctuation path))
+	       (join (incr-gdp 'join punctuation path))
 	       (capitalize (incr-gdp 'capitalize punctuation path)))
+	   (when (and lstring (stringp join))
+	     (setq lstring (list (join-words lstring join))))
 	   (when capitalize
 	     (when (member capitalize '(title every-word all-words))
 	       (setq lstring (choose-articles lstring)))
@@ -1305,13 +1314,22 @@
 		       (car (mark-article (list (string-append append-before (unmark-article word)))
 					  (article-mark word))))))
 	     (when (and last (stringp append-after))
-	       (setf (nth last lstring) (string-append (nth last lstring) append-after))))
+	       (let ((word (nth last lstring)))
+		 (setf (nth last lstring)
+		       (string-append word (if (and (equal append-after "'s") (ends-with word "s"))
+					       "'"
+					     append-after))))))
 	   (when (stringp before)
 	     (setq lstring (cons before lstring)))
 	   (when (stringp after)
 	     (setq lstring (append lstring (list after))))
 	   lstring))))
 
+
+(defun JOIN-WORDS (words separator)
+  "One string with SEPARATOR between the WORDS."
+  (let ((strings (remove-if-not #'stringp words)))
+    (reduce #'(lambda (a b) (string-append a separator b)) strings)))
 
 (defun trim-lstring (lstring)
   (remove "" lstring :test #'string-equal))

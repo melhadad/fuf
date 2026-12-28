@@ -90,6 +90,16 @@
 			     (/= #@{^ value} 1)))))
 	(part-of ((cat ((alt (#(under common) #(under measure)))))
 		  (number plural)))))
+  ;; The verb agrees with the number of the partitive: that of the part (two of the letters are open,
+  ;; a cup of tea is ready), but after a fraction or a percentage that of the whole
+  ;; (23% of the letters are open, half of the sugar is here).
+  (alt partitive-number
+    (((number given))
+     ((part ((cat fraction)))
+      (number {^ part-of number}))
+     ((part ((percent given)))
+      (number {^ part-of number}))
+     ((number {^ part number}))))
   )
 
 
@@ -269,13 +279,18 @@
   ;; - describer: an embedded list of describers.
   ;; - classifier: an embedded list of classifiers.
   ;; - qualifiers: an embedded list of qualifiers.
+  ;; - adverb: before everything else: only Ruth, almost all the letters, not every letter.
 
   (cat #(under np))
   (complex none)
   ;; GENERAL NP =================================================
   ;; General structure: head, syntax, semantics, determiner.
-  (pattern (dots head dots))
+  (pattern (adverb dots head dots))
   (generic-cat np)
+  (alt np-adverb (:index adverb)
+    (((adverb none))
+     ((adverb given)
+      (adverb ((cat ((alt (given adv)))))))))
 
   (:& np-propagate)
 
@@ -328,7 +343,7 @@
 	 (((gap given) (determiner none))
           ((determiner ((head-cat common)))
            (:! np-determiner)
-	   (pattern (determiner dots)))
+	   (pattern (adverb determiner dots)))
 	  ((determiner none))))
     (alt np-head
      (((gap given)
@@ -393,9 +408,9 @@
          ((determiner-given yes)
           (:! np-determiner)
           (determiner ((head-cat pronoun)))
-	  (pattern (determiner head dots)))
+	  (pattern (adverb determiner head dots)))
 	 ((determiner none)
-	  (pattern (head dots)))))
+	  (pattern (adverb head dots)))))
     (cset ((- head)))        ;; do not recurse on head
     (head ((cat pronoun)     ;; known to morphology plus its args.
 	   ;; (fset (cat pronoun-type case gender animate feature semr kind
@@ -435,8 +450,12 @@
    ;; PROPER NOUNS -------------------------------------------
    ((cat proper)
     (np-type proper)
-    (syntax ((person third)
-	     (definite yes)))
+    ;; No is for names used like common nouns: every Monday, another Ruth  (after SURGE 2.3)
+    (syntax ((person third)))
+    (alt proper-definite
+      (((syntax ((definite yes))))
+       ((syntax ((definite #(under no))))
+	(countable ((alt (yes #(under no))))))))
     (:! proper-type))))
 
 
@@ -486,25 +505,51 @@
     (syntax ((person third) (definite no)))
     (alt (((semantics ((describer none))))
 	  ((semantics ((describer given)))
-	   (pattern (head describer dots))))))
+	   (pattern (adverb head describer dots))))))
    ))
 
 
 (def-alt proper-type (:index cat)
   (((cat basic-proper)
-    (describer none)
-    (qualifier none)
-    (classifier none)
+    ;; Describer, classifier and qualifier are after SURGE 2.3:
+    ;; the famous Shannon Hotel, my old Ruth, Ruth of England.
+    ;; Ruth, who opened the letter, is tired, but the Ruth who opened it is not:
+    ;; after a name a clause does not restrict, if nothing else is given.
+    (alt basic-proper-qualifier
+	(((qualifier none))
+	 ((qualifier ((cat #(under clause))
+		      (restrictive #(under yes))))
+	  (denotation article-thing))
+	 ((qualifier ((cat #(under clause))
+		      (restrictive no))))
+	 ((qualifier given))))
     (alt basic-proper-determiner
-	(((determiner none)
-          ;; number plural requires det for proper
-          ;; The Smiths
+	(;; Ruth, Ruth of England, but:
+	 ;; the Smiths, the old Ruth, my Ruth, this Ruth, a Ruth
+	 ((determiner none)
           (number singular)
           (denotation none)
-	  (pattern (head)))
-	((determiner ((head-cat proper)))
+	  (syntax ((definite yes)))
+	  (describer none)
+	  (possessor none)
+	  (distance none)
+	  (total none)
+	  (status none)
+	  (ordinal none)
+	  (cardinal none))
+	((determiner ((head-cat proper)
+		      (alt basic-proper-describer
+			   (;; the old Ruth, the same Ruth, the second Ruth
+			    (({^ describer} none)
+			     ({^ status} none)
+			     ({^ ordinal} none)
+			     (head-describer no))
+			    ((head-describer yes))))))
          (:! np-determiner)
-         (pattern (determiner head)))))
+         (pattern (adverb determiner dots head dots)))
+	;; ancient Rome: with a describer the determiner must be refused
+	((determiner none)
+	 (describer given))))
     (head ((cat noun)
 	   (lex given)
 	   ;; Only the ones accepted by morphology + the generic
@@ -538,14 +583,15 @@
 			   ((({^ describer} none)
 			     (head-describer no))
 			    ((head-describer yes))))))
-	  (pattern (determiner describer head qualifier)))
+	  (pattern (adverb determiner describer head qualifier)))
 
 	 ((determiner-given no)
           (determiner none)
-	  (pattern (describer head qualifier)))))
+	  (pattern (adverb describer head qualifier)))))
 
+    ;; A clause, or another category that is given: Dr. Ruth Smith of London  (after SURGE 2.3)
     (alt (((qualifier given)
-	   (qualifier ((cat clause)
+	   (qualifier ((cat ((alt (given clause))))
 		       (synt-funct qualifier))))
 	  ((qualifier none)))))))
 
@@ -575,6 +621,10 @@
                 (control (and (numberp #@{^ cardinal numeral value})
                               (= #@{^ cardinal numeral value} 1)))
                 (syntax ((number singular))))
+
+               ;; two or three letters, ten to 15 letters
+               ((cardinal ((complex given)))
+                (syntax ((number plural))))
 
                ;; any other number is plural
                ((cardinal ((value given)))
@@ -641,6 +691,9 @@
 	 ;; JR+9/1/92
 	 ((cat score))
 
+	 ;; an $8 letter
+	 ((cat #(under cardinal)))
+
 	 ((cat #(under list)))  ;; no check on lists
 	 ((cat #(under verb))
 	  (ending present-participle)
@@ -660,7 +713,10 @@
      ((synt-funct qualifier)
       (alt qualifier-cat (:index cat)
 	(((cat pp)
-	  (restrictive yes)
+	  ;; the queen, namely Ruth,  (no after SURGE 2.3)
+	  (alt pp-qualifier-restrictive
+	    (((restrictive #(under no)))
+	     ((restrictive yes))))
 	  ;; send features of qualifier just to np of pp.
 	  ;; This is messy - should be a different constituent.
 	  ;; default prep is "of".
@@ -681,6 +737,11 @@
 	 ;; there is a reason why not.
 	 ((cat #(under ap)))
 
+	 ;; $1.43 a share, five days a week  (after SURGE 2.3)
+	 ((cat #(under np)))
+	 ;; the room upstairs, six years ago  (after SURGE 2.3)
+	 ((cat #(under adv)))
+
 	 ((cat #(under clause))
 	  (alt clausal-qualifier (:index mood)
 	    (((mood relative))
@@ -700,13 +761,25 @@
 	      (binder none))
 
 	     ((mood #(under for-to-infinitive))
-	      (binder none)))))))
+	      (binder none))
+
+	     ;; "Their luck when it comes to money"  (after SURGE 2.3)
+	     ((mood #(under bound-adverbial))
+	      (binder given))
+
+	     ;; "The fact that Ruth opened the letter", "the question who opened it"
+	     ((mood #(under bound-nominal))))))))
 
       (alt qualifier-restrictive (:index restrictive)
 	   (((restrictive yes)
 	     (punctuation ((before none))))
 	    ((restrictive no)
-	     (punctuation ((before ",") (after ",")))))))))))
+	     (punctuation ((before ",") (after ","))))
+	    ;; other marks that are given: ( ... ), -- ... --  (after SURGE 2.3)
+	    ((restrictive yes)
+	     (punctuation given))
+	    ((restrictive no)
+	     (punctuation given)))))))))
 
 
 (def-alt np-case (:index (syntax case))
@@ -717,7 +790,9 @@
    ((syntax ((case #(under possessive))))
     (alt (((semantics ((qualifier none)))
 	   (head ((feature possessive))))
-	  ((semantics ((qualifier given)))))))))
+	  ;; at the end of the phrase: the king of England's car  (after SURGE 2.3)
+	  ((semantics ((qualifier given)))
+	   (punctuation ((append-after "'s")))))))))
 
 
 

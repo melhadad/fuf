@@ -220,7 +220,7 @@
                ;; them all
                ((pattern (det dots))
 		(partitive no)
-		({^ pattern} (determiner head {^ determiner pre-det} dots)))
+		({^ pattern} (adverb determiner head {^ determiner pre-det} dots)))
                ;; all of them
 	       ((of ((cat prep) (lex "of")))
 		(partitive yes)
@@ -741,6 +741,10 @@
 			(lex "its")))))
 		 ((number #(under plural))
 		  (lex "their"))))))))))
+   ;; Monday's letter, three days' work, two of the nurses' car: these phrases have no case
+   ;; (date after SURGE 2.3)
+   ((possessor ((cat ((alt (#(under date) #(under measure) #(under partitive)))))
+		(punctuation ((append-after "'s"))))))
    ;; Regular NP will get an 's
    ((possessor ((cat ((alt (common proper))))
 		(syntax ((case possessive))))))))

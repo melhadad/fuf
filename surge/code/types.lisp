@@ -114,7 +114,7 @@
 
 ;; The NP hierarchy
 (define-feature-type simple-np
-  (pronoun common proper measure partitive date address))
+  (pronoun common proper measure partitive date address absolute-time))
 ;; JR-added 3/7/95: address to simple-np types
 
 (define-feature-type proper (trivial-proper basic-proper compound-proper))

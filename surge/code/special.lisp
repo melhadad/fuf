@@ -168,9 +168,24 @@
   ;; Friday the 13th of June 1999, at night
   ;; Friday 6 / 13 / 1999, at night
 
+  ;; After SURGE 2.3:
+  ;; early June, around 1999, last Friday night   modifier
+  ;; June of last year                            qualifier
+  ;; June 13, 1999                                day-num ((cat cardinal))
+  ;; June 13 to 15                                day-num ((complex conjunction))
+
   ;; Constraints on co-occurrences and positions:
   ;; month links year to day-num
   ;; day-num links month to day-name and day-part
+
+  (alt date-modifier
+      (((modifier none))
+       ((modifier given)
+	(modifier ((cat ((alt (given adv)))))))))
+  (alt date-qualifier
+      (((qualifier none))
+       ((qualifier given)
+	(qualifier ((cat ((alt (given pp)))))))))
 
   (alt day-num
       (((day-num none)
@@ -179,7 +194,7 @@
 	     ;; June | 1999 | June 1999
 	     ((day-name none)
 	      (day-part none)
-	      (pattern (month year))
+	      (pattern (modifier month year qualifier))
 	      (opt ((month ((lex given) (cat phrase)))))
 	      (opt ((year ((value given) (cat cardinal))))))
 
@@ -187,9 +202,10 @@
 	     ((year none)
 	      (month none)
 	      (day-name ((lex given) (cat phrase)))
-	      (pattern (day-name day-part))
+	      (pattern (modifier day-name day-part qualifier))
 	      (opt ((day-part ((lex given) (cat phrase)))))))))
-       ((day-num ((value given)))
+       ((day-num ((alt (((value given)) ((complex given))))))
+	(pattern (dots modifier dots qualifier dots))
 	(alt day-num-given
 	    (
 	     ((alt day-num-month-realz
@@ -225,6 +241,17 @@
 			   ;; (VE), 10-10-97, added this line
 			   (month-before-day-num yes))
 
+			  ;; June 13 | Friday, June 13, 1999
+			  ((day-num ((cat #(under cardinal)) (digit yes)))
+			   (pattern (dots day-name month day-num year dots))
+			   (alt day-num-day-name
+				(((day-name none))
+				 ((day-name ((punctuation ((after ","))))))))
+			   (alt day-num-year
+				(((year none))
+				 ((year ((punctuation ((before ",") (after ","))))))))
+			   (month-before-day-num yes))
+
 			  ;; the 13th of June  | the 13th of June 1999 |
 			  ;; the 13th of June at night etc ...
 			  ((pattern (day-name the day-num of month year dots))
@@ -246,7 +273,7 @@
 		   ((pattern (dots prep day-part))
 		    (day-part ((lex given) (cat phrase)))
 		    (alt prep-choice
-			(((day-part ((lex #(under night))))
+			(((day-part ((lex ((alt (#(under night) "night" "midnight" "noon"))))))
 			  (prep ((cat prep) (lex "at")
                                  (punctuation ((before ","))))))
 			 ((prep ((cat phrase)
@@ -255,6 +282,28 @@
 	(opt ((year ((value given) (cat cardinal)))))
 	(opt ((day-name ((lex given) (cat phrase)))))))))
 
+
+
+;; Times of the day: 5 p.m., 5:05 p.m., 17:05  (after SURGE 2.3)
+;; hour and minute are cardinals, period is am or pm.
+(def-conj absolute-time
+  (cat #(under absolute-time))
+  (pattern (clock period-name))
+  (cset ((= hour minute)))
+  (clock ((pattern (hour minute))
+	  (hour {^2 hour})
+	  (minute {^2 minute})
+	  (punctuation ((join ":")))))
+  (hour ((value given) (cat cardinal) (digit yes)))
+  (alt absolute-time-minute
+      (((minute none))
+       ((minute ((value given) (cat cardinal) (digit yes) (format two-digits))))))
+  (alt absolute-time-period (:index period)
+      (((period none))
+       ((period am)
+	(period-name ((cat phrase) (lex "a.m."))))
+       ((period pm)
+	(period-name ((cat phrase) (lex "p.m.")))))))
 
 
 (def-conj person-name

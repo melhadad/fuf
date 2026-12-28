@@ -313,6 +313,7 @@
                      ((:& trivial-proper)) ;; For proper nouns quick
                      ((:& measure))
                      ((:& date))
+                     ((:& absolute-time))
                      ((:& address))
                      ((:& simple-np)))))
               ((gap #(under yes))
@@ -324,6 +325,7 @@
                      ((cat #(under trivial-proper)))
                      ((cat #(under measure)))
                      ((cat #(under date)))
+                     ((cat #(under absolute-time)))
                      ((cat #(under address)))
                      ;; Do everything done in conj SIMPLE-NP except the alts
                      ;; affecting subconstituents of the NP which are useless.
