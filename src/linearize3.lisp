@@ -36,6 +36,15 @@
 ;;;                          comparative and superlative (Yael)
 ;;;                          For comparative and superlatives,
 ;;;                          see also changes in lexicon.l
+;;;               28 Dec 26: For SURGE 2.4:
+;;;                          a or an by the sound of the next word: an American,
+;;;                          an hour, a university, an 8, an NBA team (an-before-p);
+;;;                          (a-an an) and (a-an a) on every word; another.
+;;;                          Consonants are doubled by syllable (form-past, form-ing,
+;;;                          form-adj, pluralize): visited, preferred, quizzes.
+;;;                          Plural of compounds, verbs with a particle.
+;;;                          Pronouns: animate follows from gender; yourselves.
+;;;                          Fixed morph-fraction for halves.
 ;;; Package:      FUG5
 ;;; Status:       Experimental
 ;;; -----------------------------------------------------------------------
@@ -96,7 +105,7 @@
       (bracket-close-char letter)))
 
 (defun VOWEL (char)
-  (member char '(#\a #\e #\i #\o #\u)))
+  (find char "aeiou" :test #'char-equal))
 
 (defun last-char (str)
   (char str (- (length str) 1)))
@@ -109,6 +118,82 @@
        (= (length word) 1)
        (punctuation (char word 0))))
 
+;; A or an
+;; ------------------------------------------------------------
+;; The article depends on how the next word sounds, not on how it is written.
+
+(defun SPOKEN-P (string)
+  "Is STRING a word? As opposed to punctuation, brackets, quotes and html tags."
+  (and (some #'alphanumericp string)
+       (not (and (eql (char string 0) #\<) (eql (last-char string) #\>)))))
+
+(defun INDEFINITE-ARTICLE (words)
+  "a or an, for the WORDS that follow it. The feature a-an of the next word decides, if there is one."
+  (let ((next (find-if #'spoken-p words)))
+    (if (and next
+	     (case (article-mark next)
+	       (an t)
+	       (a nil)
+	       (t (an-before-p (subseq next (position-if #'alphanumericp next))))))
+	"an" "a")))
+
+(defun AN-BEFORE-P (word)
+  "Does the indefinite article become an before WORD?
+   1. The lexicon knows the exceptions: an hour, a one-way street, an MIT student.
+   2. Numbers are read out: an 8, an 11th, an 1800-seat hall; a 10, a 1,800.
+   3. Some letters are read one by one: an X-ray, an NBA team, an n-gram, a U-turn.
+   4. u and eu may sound like you: a university, a European; an unusual, an urgent.
+   5. All others go by their first letter."
+  (let* ((end (or (position-if-not #'alphanumericp word) (length word)))
+	 (start (subseq word 0 end))	; well-known -> well
+	 (next (if (< end (length word)) (char word end)))
+	 (exception (or (lexfetch start 'a-an) (lexfetch (string-downcase start) 'a-an))))
+    (cond (exception (string= exception "an"))
+	  ((digit-char-p (char start 0)) (number-starts-with-vowel-p word))
+	  ((read-letter-by-letter-p start next) (find (char start 0) "AEFHILMNORSX" :test #'char-equal))
+	  ((sounds-like-you-p (string-downcase start)) nil)
+	  (t (vowel (char start 0))))))
+
+(defun NUMBER-STARTS-WITH-VOWEL-P (word)
+  "Is the number at the start of WORD read as eight..., eighty..., eleven... or eighteen...?"
+  (let* ((digits (subseq word 0 (position-if-not #'digit-char-p word)))
+	 (n (length digits))
+	 ;; The digits that are read first: 11 in 11,000 and in 11000; 18 in 1845 (but 1 in 1,845)
+	 (first (if (and (= n 4) (member (subseq digits 0 2) '("11" "18") :test #'string=))
+		    (subseq digits 0 2)
+		  (subseq digits 0 (1+ (mod (1- n) 3))))))
+    (or (char= (char first 0) #\8)
+	(member first '("11" "18") :test #'string=))))
+
+(defun READ-LETTER-BY-LETTER-P (start next)
+  "Is START, a word or the first part of one, read as letters? NEXT is the character after it, or nil.
+   Yes for one letter (X-ray), for a word without vowels (html), and for capitals that cannot be read
+   as a word (NBA, PhDs, but not NATO)."
+  (let ((capitals (or (position-if-not #'(lambda (c) (or (upper-case-p c) (digit-char-p c))) start)
+		      (length start))))
+    (cond ((= (length start) 1) (not (eql next #\')))	; but L'Oreal
+	  ((notany #'(lambda (c) (find c "aeiouy" :test #'char-equal)) start)
+	   (and (not (eql next #\.))		; but mr., st.
+		(or (string= start (string-downcase start)) (> capitals 1))))
+	  ((and (> capitals 1) (<= capitals 4)) (not (vowel (char start 1)))))))
+
+(defun SOUNDS-LIKE-YOU-P (start)
+  "Does START, in lower case, begin with u or eu as in university and European?"
+  (flet ((starts-with (&rest prefixes)
+	   (some #'(lambda (prefix)
+		     (and (>= (length start) (length prefix))
+			  (string= prefix start :end2 (length prefix))))
+		 prefixes)))
+    (or (starts-with "eu" "ew")
+	(string= start "uk")
+	(starts-with "ubiq" "ufo" "uganda" "ukr" "uku" "unani" "unary" "utah" "uv"
+		     "ura" "ure" "uri" "uro" "uru" "usa" "use" "usi" "usu" "ute" "uti" "uto")
+	(and (starts-with "uni")	; not when it is un + i...: unimportant, uninvited
+	     (or (starts-with "unidi" "unimo")
+		 (not (starts-with "unid" "unign" "unill" "unim" "unin" "unir" "uniss")))))))
+
+
+;; ------------------------------------------------------------
 ;; Rules:
 ;; 0/ deal with "an empty" "an RST relation"
 ;; 1/ don't put spaces before closing brackets.
@@ -143,16 +228,18 @@
       (list "<fail>")
     (append
      (mapcan
-      #'(lambda (x y)
-	  (when (noun-marked-as-an x)
-	    (setq x (unmark-noun-as-an x)))
+      #'(lambda (x following &aux (y (car following)))
+	  (when (article-mark x)
+	    (setq x (unmark-article x)))
 	  (cond
 	   ;; Rule 0
-	   ((equal x *indefinite-article*)
-	    (if (or (vowel (elt y 0))
-		    (noun-marked-as-an y))
-		(list "an" " ")
-	      (list "a" " ")))
+	   ((string-equal x *indefinite-article*)
+	    (let ((article (indefinite-article following)))
+	      (when (upper-case-p (char x 0))
+		(setq article (string-capitalize article)))
+	      (if (equal y "other")
+		  (list "an")		; another
+		(list article " "))))
 	   ;; Rules 1 and 2
 	   ((or (bracket-open-char (char x 0))
 		(bracket-close-char (char y 0)))
@@ -176,7 +263,7 @@
 	   ;; Default: put a space between words.
 	   (t (list x " "))))
       (butlast sentence)
-      (cdr sentence))
+      (maplist #'identity (cdr sentence)))
      (last sentence))))
 
 
@@ -237,8 +324,10 @@
 	           (let ((cat (incr-gdp cat-attribute fd path))
 		         (lex (incr-gdp 'lex fd path)))
 	             (list-punctuation punctuation punct-path
-                                       (morph cat lex fd path
-				       :cat-attribute cat-attribute))))))
+                                       (mark-article
+					(morph cat lex fd path
+					       :cat-attribute cat-attribute)
+					(check-a-an (incr-gdp 'a-an fd path))))))))
 	    (html        (incr-gdp 'html fd path))
             (hpath       (path-extend path 'html)))
 	(if (and html
@@ -362,7 +451,6 @@
        (noun (morph-noun
 	      lex
 	      (incr-gdp 'number fd path)
-	      (check-a-an (incr-gdp 'a-an   fd path))
 	      (incr-gdp 'feature fd path)))
        (verb (morph-verb
 	      lex
@@ -379,7 +467,7 @@
 	   (check-gender (incr-gdp 'gender fd path))
 	   (check-number (incr-gdp 'number fd path))
 	   (check-distance (incr-gdp 'distance fd path))
-	   (check-animate (incr-gdp 'animate fd path))
+	   (check-animate (incr-gdp 'animate fd path) (incr-gdp 'gender fd path))
 	   (check-person (incr-gdp 'person fd path))
 	   (check-restrictive (incr-gdp 'restrictive fd path)))))
        ((article det)
@@ -416,11 +504,12 @@
     conj, modal, prep, relpro, punctuation, phrase:
               lex is sent unmodified.~@
     adv, adj:     inflected on comparative and superlative.~@
-    noun:         agreement done on number, a-an and feature.~@
+    noun:         agreement done on number and feature.~@
     verb:         agreement done on ending, number, person and tense.~@
     pronoun:      agreement done on pronoun-type, case, gender, number,
               distance, animate and person.~@
     det, article: agreement done on number. A/an is processed.~@
+              (a-an an) or (a-an a) on the next word decides between them.~@
     fraction: find string based on num, den (numbers) and digit (yes, roman or no).~@
     ordinal, cardinal: find string based on value (a number) and
               digit (yes, roman or no) to use letters or digits.~%")
@@ -466,15 +555,17 @@
   (cond ((member distance '(near far)) distance)
 	(t  'near)))
 
-(defun CHECK-ANIMATE (animate)
-  "Return animate, DEFAULT is NO."
+(defun CHECK-ANIMATE (animate &optional gender)
+  "Return animate, DEFAULT is YES for a masculine or feminine GENDER, and NO otherwise."
   (cond ((member animate '(yes no)) animate)
+	((member gender '(masculine feminine)) 'yes)
 	(t 'no)))
 
 (defun CHECK-A-AN (a-an)
-  "Return feature A-AN, DEFAULT is CONSONANT."
-  (cond ((null a-an) 'consonant)
-	(t a-an)))
+  "Return feature A-AN: a or an is the article wanted before the word.
+   DEFAULT is CONSONANT: choose the article by the sound of the word."
+  (cond ((member a-an '(a an)) a-an)
+	(t 'consonant)))
 
 (defun CHECK-HTML (html)
   "Return feature HTML, DEFAULT is NONE."
@@ -515,20 +606,18 @@
 ;; Specialized Morph. Routines by Jay Meyer (USC/ISI) and Michael Elhadad
 ;; ------------------------------------------------------------
 
-(defun MORPH-NOUN (word number a-an feature)
+(defun MORPH-NOUN (word number feature)
   "If feature is possessive, then return the apostrephised form of the noun
    appropriate to the number.
-   If a-an is 'an mark noun with mark-noun-as-an to agree with determiner.
    return word with number suffix."
   (setq word (morph-number word number))
-  (setq word (cond ((eq feature 'possessive)
-		    (cond ((lexfetch word 'possessive))
-			  ((and (subsume 'plural number)
-				(eql (elt word (1- (length word))) #\s))
-			   (concatenate 'string word "'"))
-			  (t (concatenate 'string word "'s"))))
-		   (t word)))
-  (if (eql a-an 'an) (mark-noun-as-an word) word))
+  (cond ((eq feature 'possessive)
+	 (cond ((lexfetch word 'possessive))
+	       ((and (subsume 'plural number)
+		     (eql (elt word (1- (length word))) #\s))
+		(concatenate 'string word "'"))
+	       (t (concatenate 'string word "'s"))))
+	(t word)))
 
 ;;=============
 ;; Morph-procedures for binding- reflexives. (YD)
@@ -550,7 +639,7 @@
           (check-gender (incr-gdp 'gender fd path))
           (check-number (incr-gdp 'number fd path))
           (check-distance (incr-gdp 'distance fd path))
-          (check-animate (incr-gdp 'animate fd path))
+          (check-animate (incr-gdp 'animate fd path) (incr-gdp 'gender fd path))
           (check-person (incr-gdp 'person fd path))
           (check-restrictive (incr-gdp 'restrictive fd path))))
         (t
@@ -559,7 +648,7 @@
           (check-case (incr-gdp 'case fd path))
           (check-gender (incr-gdp 'gender fd path))
           (check-number (incr-gdp 'number fd path))
-          (check-animate (incr-gdp 'animate fd path))
+          (check-animate (incr-gdp 'animate fd path) (incr-gdp 'gender fd path))
           (check-person (incr-gdp 'person fd path))
           (check-reflexive-type reflexive))))))
 
@@ -576,8 +665,7 @@
 	   (setq lex (cond ((lexfetch lex number)) (t lex))))
 	 (unless (eq gender 'masculine)
 	   (setq lex (cond ((lexfetch lex gender)) (t lex))))
-	 (setq lex (cond ((lexfetch lex 'reflexive)) (t lex)))
-	 (list lex))
+	 (list (reflexive-pronoun lex number)))
 
         ((eq reflexive-type 'reciprocal)
          ;;; constraints here should be: 1. (eq person 'plural)
@@ -589,15 +677,63 @@
 
 
 ;; Utils to deal with a-an feature. A-an marks are dealt with in punctuate.
-(defun mark-noun-as-an (word)
-  (concatenate 'string *a-an-marker* word))
+(defun mark-article (words a-an)
+  "Mark the first of WORDS if A-AN says which indefinite article it takes."
+  (let ((marker (case a-an (an *a-an-marker*) (a *a-marker*))))
+    (if (and marker (stringp (car words)))
+	(cons (concatenate 'string marker (car words)) (cdr words))
+      words)))
 
-(defun unmark-noun-as-an (word)
-  (subseq word (length *a-an-marker*)))
+(defun article-mark (word)
+  "The article that WORD is marked for: an, a or nil."
+  (flet ((marked-p (marker)
+	   (and (> (length word) (length marker))
+		(string= marker word :end2 (length marker)))))
+    (cond ((marked-p *a-an-marker*) 'an)
+	  ((marked-p *a-marker*) 'a))))
 
-(defun noun-marked-as-an (word)
-  (and (> (length word) (length *a-an-marker*))
-       (string= (subseq word 0 (length *a-an-marker*)) *a-an-marker*)))
+(defun unmark-article (word)
+  (subseq word (length (case (article-mark word) (an *a-an-marker*) (a *a-marker*)))))
+
+
+;; Compounds and syllables: what the spelling rules need to know about a word.
+(defun last-part (word)
+  "The part of WORD after the last space or hyphen: sweet potato -> potato."
+  (subseq word (1+ (or (position-if #'(lambda (c) (find c " -")) word :from-end t) -1))))
+
+(defun syllables (word)
+  "The number of groups of vowel letters in WORD, about the number of its syllables.
+   y counts after a consonant, and the u of qu does not count."
+  (let ((count 0) (in-vowel nil) (previous #\space))
+    (loop for c across word do
+	  (let ((v (cond ((char-equal c #\y) (not (or in-vowel (eql previous #\space))))
+			 ((char-equal c #\u) (not (char-equal previous #\q)))
+			 (t (vowel c)))))
+	    (when (and v (not in-vowel)) (incf count))
+	    (setf in-vowel v previous c)))
+    count))
+
+(defun DOUBLES-FINAL-P (word)
+  "Is the last consonant of WORD doubled before -ed, -ing, -er, -est and (z) -es?
+   It is after a single vowel letter in a stressed syllable: plan, planned; prefer, preferred, but
+   visit, visited. The spelling does not show the stress: words of one syllable have it, and
+   the others are in the list *doubling-words* of the lexicon."
+  (let* ((part (last-part word))
+	 (n (length part))
+	 (before (if (> n 2) (char part (- n 3)) #\space)))
+    (and (> n 1)
+	 (find (char part (1- n)) "bdfgklmnprstvz")
+	 (vowel (char part (- n 2)))
+	 (or (not (vowel before))
+	     (and (> n 3) (string-equal "qu" part :start2 (- n 4) :end2 (- n 2))))	; quit, equip
+	 (or (= (syllables part) 1)
+	     (lexfetch part 'doubles-final)))))
+
+(defun add-suffix (word suffix)
+  "WORD + SUFFIX, with the last consonant doubled if necessary."
+  (if (doubles-final-p word)
+      (concatenate 'string word (string (last-char word)) suffix)
+    (concatenate 'string word suffix)))
 
 
 (defun MORPH-NUMBER (word number)
@@ -607,8 +743,28 @@
 	((null word) word)
         ((subsume 'plural number)
          (cond ((lexfetch word 'plural))
+               ((plural-of-compound word))
                (t (pluralize word))))
         (t word)))
+
+
+(defun PLURAL-OF-COMPOUND (word)
+  "The plural of WORD if its last part has an irregular one, or nil:
+   dining room -> nil, square foot -> square feet, policeman -> policemen.
+   Names keep their form (the Newmans)."
+  (flet ((with-plural-of (part)
+	   (concatenate 'string (subseq word 0 (- (length word) (length part)))
+			(lexfetch part 'plural))))
+    (let* ((last (last-part word))
+	   (head (find-if #'(lambda (head)
+			      (and (< (length head) (length last))
+				   (string= head last :start2 (- (length last) (length head)))))
+			  *compound-heads*)))
+      (cond ((and (< (length last) (length word))
+		  (lexfetch last 'plural)
+		  (not (assoc last *pronouns-number* :test #'string=)))	; World War I
+	     (with-plural-of last))
+	    ((and head (lower-case-p (char last 0))) (with-plural-of head))))))
 
 
 (defun MORPH-VERB (word ending number person tense)
@@ -617,6 +773,12 @@
   (cond ((eq ending 'root) word)
         ((eq ending 'infinitive) (list "to" word))
         ((equal word "be") (morph-be number person (or ending tense)))
+	;; come from, line up: inflect the first word, unless the lexicon has the whole verb
+	((and (verb-with-particle-p word) (not (lexfetch word 'past)))
+	 (let ((space (position #\space word)))
+	   (concatenate 'string
+			(morph-verb (subseq word 0 space) ending number person tense)
+			(subseq word space))))
         ((eq ending 'present-participle)
          (cond ((lexfetch word 'present-participle))
                (t (form-ing word))))
@@ -631,6 +793,14 @@
         ((eq tense 'present) (form-present-verb word number person))
         ((eq tense 'past) (form-past word))
         (t nil)))
+
+
+(defun VERB-WITH-PARTICLE-P (word)
+  "Is WORD a verb followed by a particle or a preposition?"
+  (let ((space (position #\space word)))
+    (and space
+	 (member (subseq word (1+ space) (position #\space word :start (1+ space)))
+		 *verb-particles* :test #'string=))))
 
 
 (defun MORPH-BE (number person tense)
@@ -666,43 +836,34 @@
       (otherwise nil))))
 
 
+(defun ends-with (word ending)
+  (let ((start (- (length word) (length ending))))
+    (and (>= start 0) (string= ending word :start2 start))))
+
+(defun ends-in-consonant+y (word)
+  (let ((n (length word)))
+    (and (> n 1) (ends-with word "y")
+	 (or (not (vowel (char word (- n 2)))) (ends-with word "quy")))))	; soliloquy
+
 (defun FORM-PAST (word)
   "Form past tense by adding 'ed to word,
   handles duplication of final consonant and special cases. "
-  (let ((char (elt word (1- (length word)))))
-    (case char
-      (#\e (concatenate 'string word "d"))
-      (#\y (if (vowel (elt word (- (length word) 2)))
-	       (concatenate 'string word "ed")
-	     (concatenate 'string (subseq word 0 (1- (length word)))
-			  "ied")))
-      (#\r (if (char-equal (elt word (- (length word) 2)) #\a)
-	       (concatenate 'string word (list char) "ed")
-	     (concatenate 'string word "ed")))
-      ((#\b #\d #\g #\m #\n #\p #\t)
-       (if (and (vowel (elt word (- (length word) 2)))
-		(not (vowel (elt word (- (length word) 3)))))
-	   (concatenate 'string word (list char) "ed")
-	 (concatenate 'string word "ed")))
-      (t (concatenate 'string word "ed")))))
-
+  (cond ((ends-with word "e") (concatenate 'string word "d"))
+	((ends-in-consonant+y word) (concatenate 'string (butlast-char word) "ied"))
+	((ends-with word "ic") (concatenate 'string word "ked"))	; panicked
+	(t (add-suffix word "ed"))))
 
 
 (defun FORM-ING (word)
   "Add 'ing to word dropping final 'e if any,
   handles duplication of final consonant and special cases."
-  (let ((char (elt word (1- (length word)))))
-    (case char
-      (#\e (concatenate 'string (subseq word 0 (1- (length word))) "ing"))
-      (#\r (if (char-equal (elt word (- (length word) 2)) #\a)
-	       (concatenate 'string word (list char) "ing")
-	     (concatenate 'string word "ing")))
-      ((#\b #\d #\g #\m #\n #\p #\t)
-       (if (and (vowel (elt word (- (length word) 2)))
-		(not (vowel (elt word (- (length word) 3)))))
-	   (concatenate 'string word (list char) "ing")
-	 (concatenate 'string word "ing")))
-      (t (concatenate 'string word "ing")))))
+  (cond ((ends-with word "ie")		; die, dying
+	 (concatenate 'string (subseq word 0 (- (length word) 2)) "ying"))
+	((some #'(lambda (ending) (ends-with word ending)) '("ee" "oe" "ye"))	; agreeing, dyeing
+	 (concatenate 'string word "ing"))
+	((ends-with word "e") (concatenate 'string (butlast-char word) "ing"))
+	((ends-with word "ic") (concatenate 'string word "king"))	; panicking
+	(t (add-suffix word "ing"))))
 
 
 (defun MORPH-DETERMINER (word number)
@@ -715,6 +876,12 @@
 	       (t *indefinite-article*)))
         (t word)))
 
+
+(defun REFLEXIVE-PRONOUN (lex number)
+  "The reflexive form of the personal pronoun LEX: herself, yourself, yourselves."
+  (cond ((and (equal lex "you") (not (eq number 'singular))) "yourselves")
+	((lexfetch lex 'reflexive))
+	(t lex)))
 
 (defun MORPH-PRONOUN (lex pronoun-type case gender number
 			  distance animate person restrictive)
@@ -733,9 +900,10 @@
 	   (setq lex (cond ((lexfetch lex number)) (t lex))))
 	 (unless (eq gender 'masculine)
 	   (setq lex (cond ((lexfetch lex gender)) (t lex))))
-	 (unless (eq case 'subjective)
-	   (setq lex (cond ((lexfetch lex case)) (t lex))))
-	 lex)
+	 (cond ((eq case 'subjective) lex)
+	       ((eq case 'reflexive) (reflexive-pronoun lex number))
+	       ((lexfetch lex case))
+	       (t lex)))
 	((or (eq pronoun-type 'demonstrative) (eq pronoun-type 'demonstrative-pronoun))
 	 (cond ((subsume 'plural number)
 		(if (eq distance 'far) "those" "these"))
@@ -818,8 +986,8 @@
 		  (t "1/2")))
 	       ((= den 2)
 		(case digit
-		  (no "~r halves" num)
-		  (t "~s/2" num)))
+		  (no (format nil "~r halves" num))
+		  (t (format nil "~s/2" num))))
 	       (t
 		(case digit
 		  (no (format nil "~r-~:r~P" num den num))
@@ -854,18 +1022,9 @@
       pure-purer-purest
       free-freer-freest"
 
-   (let ((final (last-char word)))
-     (case final
-             (#\e (concatenate 'string (butlast-char word) ending))
-             ((#\b #\d #\g #\m #\n #\p #\t)
-              (if (and (vowel (elt word (- (length word) 2)))
-		       (not (vowel (elt word (- (length word) 3)))))
-	          (concatenate 'string word (list final) ending)
-	        (concatenate 'string word ending)))
-             (#\y (if (vowel (elt word (- (length word) 2)))
-                      (concatenate 'string word ending)
-                    (concatenate 'string (butlast-char word) "i" ending)))
-             (t (concatenate 'string word ending)))))
+  (cond ((ends-with word "e") (concatenate 'string (butlast-char word) ending))
+	((ends-in-consonant+y word) (concatenate 'string (butlast-char word) "i" ending))
+	(t (add-suffix word ending))))
 
 ;; ------------------------------------------------------------
 ;; List-punctuation
@@ -907,22 +1066,18 @@
 
 (defun PLURALIZE (word-string)
   "Handles word-string ending in ch, sh, o, s, x, y, and z
-  as well as regular forms."
-  (let* ((n (length word-string))
-         (next-to-final (elt word-string (- n 2)))
-         (final (elt word-string (1- n))))
-    (case final
-          ((#\s #\z #\x) (concatenate 'string word-string "es"))
-          (#\h (if (member next-to-final '(#\c #\s))
-                   (concatenate 'string word-string "es")
-                   (concatenate 'string word-string "s")))
-          (#\o (if (not (vowel next-to-final))
-                   (concatenate 'string word-string "es")
-                   (concatenate 'string word-string "s")))
-          (#\y (if (not (vowel next-to-final))
-                   (concatenate 'string (subseq word-string 0 (1- n)) "ies")
-                   (concatenate 'string word-string "s")))
-          (t (concatenate 'string word-string "s")))))
+  as well as regular forms. Also used for the third person of verbs."
+  (flet ((ends (&rest endings)
+	   (some #'(lambda (ending) (ends-with word-string ending)) endings)))
+    (cond ((and (ends "sis") (> (length word-string) 4))	; analysis, crisis
+	   (concatenate 'string (subseq word-string 0 (- (length word-string) 2)) "es"))
+	  ((ends "z") (add-suffix word-string "es"))		; quizzes, waltzes
+	  ((ends "s" "x" "ch" "sh") (concatenate 'string word-string "es"))
+	  ((lexfetch (last-part word-string) 'oes) (concatenate 'string word-string "es"))
+	  ;; Names keep their y: the Kennedys
+	  ((and (ends-in-consonant+y word-string) (lower-case-p (char (last-part word-string) 0)))
+	   (concatenate 'string (butlast-char word-string) "ies"))
+	  (t (concatenate 'string word-string "s")))))
 
 
 

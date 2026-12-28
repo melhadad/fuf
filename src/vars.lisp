@@ -230,6 +230,16 @@ to be refreshed.")
   past, present-participle and past-participle forms")
 (defvar *irreg-adjs* nil
   "List of adjectives paired with comparative and superlative forms")
+(defvar *irreg-articles* nil
+  "List of words paired with the indefinite article (a or an) they take against the rule")
+(defvar *doubling-words* nil
+  "List of words of several syllables that double their final consonant (preferred)")
+(defvar *words-in-oes* nil
+  "List of words in -o that take -es (heroes)")
+(defvar *compound-heads* nil
+  "List of last parts of compounds that keep their irregular plural (policemen)")
+(defvar *verb-particles* nil
+  "List of particles and prepositions that follow the inflected word of a verb (come from)")
 (defvar *pronouns-person* nil)
 (defvar *pronouns-number* nil)
 (defvar *pronouns-gender* nil)
@@ -241,8 +251,10 @@ to be refreshed.")
   "An indefinite article when value of next word is still unknown
 	(we don't know if it is a or an)")
 (defvar *a-an-marker* "***"
-  "Marker to add to a noun that must be preceded by a determiner an
+  "Marker to add to a word that must be preceded by a determiner an
    (like an acronym)")
+(defvar *a-marker* "+++"
+  "Marker to add to a word that must be preceded by a determiner a")
 
 (defvar *restart* :restart)
 

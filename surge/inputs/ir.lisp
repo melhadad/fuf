@@ -2742,7 +2742,7 @@
 	    (located {^ agent})
 	    (location ((cat adv) (lex "home")))))))
 
-(store-verbs '(("run" "runs" "ran" "running" "ran")))
+(store-verbs '(("run" "runs" "ran" "running" "run")))
 
 
 ;; non-agentive dispositive ascriptive attributive: Af/Ca + At

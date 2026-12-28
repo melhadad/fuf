@@ -31,7 +31,7 @@
 
 
 (def-test c102
-  "By what is TPR controled?"
+  "By what is TPR controlled?"
   ((cat clause)
    (mood wh)
    (scope {^ partic agent})
@@ -43,7 +43,7 @@
 
 
 (def-test c103
-  "How is TPR controled?"
+  "How is TPR controlled?"
   ((cat clause)
    (mood wh)
    (scope {^ pred-modif manner})

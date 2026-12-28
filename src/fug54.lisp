@@ -127,8 +127,11 @@
    reset-procedural-types
    reset-typed-features
    set-path-value
+   store-adjs
+   store-articles
    store-plurals
    store-verbs
+   store-words
    subtype
    subsume
    sunder

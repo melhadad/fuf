@@ -122,7 +122,7 @@
    (circum ((frequency ((cat adv) (lex "often")))
 	    (time ((cat adv) (lex "now")))))))
 
-(store-verbs '(("run" "runs" "ran" "running" "ran")))
+(store-verbs '(("run" "runs" "ran" "running" "run")))
 
 ;; Note: a more sophisticated treatment of adverbial ordering taking
 ;; into account a wide range of constraints including semantic and
@@ -901,7 +901,7 @@
        (process ((type mental) (transitive no) (lex "panic")))
        (partic ((processor ((index {^5 partic agent index})))))))))))
 
-(store-verbs '(("come from" "comes from" "came from" "coming from" "came from")))
+(store-verbs '(("come from" "comes from" "came from" "coming from" "come from")))
 (store-verbs '(("panic" "panics" "panicked" "panicking" "panicked")))
 
 
