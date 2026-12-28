@@ -214,7 +214,11 @@
   ;; properties in terms of subject-clause/object-clause.
   (((process ((mode attributive)))
     (participants ((fset (carrier attribute))
-		   (attribute ((question-pronoun ((lex "how")))))))
+		   ;; What did she become? A nurse.  How is she? Tired.
+		   (attribute ((alt attribute-question
+				 (((cat #(under np))
+				   (question-pronoun ((lex ((alt (given "what")))))))
+				  ((question-pronoun ((lex ((alt (given "how")))))))))))))
     (oblique ((fset (1 4))
 	      (4 {^2 participants attribute})))
     (alt verb-be-attributive
