@@ -10,9 +10,22 @@ SURGE 2.4 is dated December 28, 2026.  It starts from SURGE 2.2, and has
   names of the features are mostly those of 2.3,
 - a better morphology and linearizer in FUF.
 
-Inputs for SURGE 2.2 can be used as they are.  Examples of everything below
-are in inputs/surge24.lisp.  (test-words) in inputs/words.lisp checks the
-morphology.
+Inputs for SURGE 2.2 can be used as they are, but see CHANGED DEFAULTS.
+Examples of everything below are in inputs/surge24.lisp.  (test-words) in
+inputs/words.lisp checks the morphology.
+
+
+CHANGED DEFAULTS:
+
+- A clause that is a subject or an object, when neither the clause (mood) nor
+  the process (subject-clause, object-clause) says how: that, if it has a
+  tense or a subject of its own, and an infinitive otherwise.
+  Peter believes that Ruth won.  Peter tried to win.
+  In 2.2 it was always an infinitive, and lost its subject:
+  Peter believes to win.
+- No comma before a co-event with a binder at the end: Ruth opened the letter
+  without reading it, but: Ruth sat in the garden, reading a letter.
+  (punctuation ((before ","))) in the co-event asks for a comma.
 
 
 MORPHOLOGY AND LINEARIZER (FUF: src/lexicon.lisp, src/linearize3.lisp):
@@ -52,6 +65,9 @@ CLAUSES:
 - (reflexive yes) in the process: Ruth hurt herself.
 - Clauses as carrier, attribute, identified and identifier:
   The problem is that the letter is open.  Opening the letter was a mistake.
+- The mood in an object clause is enough: Peter likes opening letters, with
+  (mood present-participle).  2.2 needed (object-clause present-participle)
+  in the process too.
 - Direct speech: (quoted yes) in the verbalization or phenomenon.
   Ruth said, ``The letter is open.''   With (position front) in it, and
   (verb-fronted yes) in the clause: ``The letter is open,'' said Ruth.
@@ -122,6 +138,7 @@ CORRECTED SINCE 2.2:
 - What did Ruth become?  For whom did Ruth open the letter?
 - Peter hurt himself.  Her opening the letter surprised Peter.
 - Ruth, my sister, opened the letter.
+- Peter knows that Ruth opened the letter and that Bo read it.
 
 
 KNOWN PROBLEMS:

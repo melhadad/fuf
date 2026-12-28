@@ -16,7 +16,8 @@
 ;;;                              verbalization, unless it is a pp.  Questions
 ;;;                              and relative clauses on the addressee
 ;;;                            - What did she become? (what for a noun)
-;;;                            - The mood of clauses with "be" can be given
+;;;                            - The mood of clauses with "be" is that of the
+;;;                              clause (open-mood in clause.lisp)
 ;;;                            - He went home alone (after SURGE 2.3)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
@@ -247,8 +248,8 @@
 (def-alt ascriptive-mode (:index (process mode))
   ;; Simple-process of type ascriptive: attributive vs equative.
   ;; Corresponding default verb
-  ;; Note that "to be" in equative and attrib. has different
-  ;; properties in terms of subject-clause/object-clause.
+  ;; A clause as subject or complement of "to be" has the mood that is given in the clause,
+  ;; or the one that follows from its own subject (see open-mood in clause.lisp).
   (((process ((mode attributive)))
     (participants ((fset (carrier attribute))
 		   ;; What did she become? A nurse.  How is she? Tired.
@@ -260,17 +261,10 @@
 	      (4 {^2 participants attribute})))
     (alt verb-be-attributive
 	(:demo "What verb for ascriptive attributive?")
-      (((process ((lex "be")
-		  (object-clause none)))
-	;; To open the letter was a mistake.
-	(alt be-attributive-subject
-	  (;; Opening the letter was a mistake.
-	   ((participants ((carrier ((mood #(under present-participle))))))
-	    (process ((subject-clause present-participle))))
-	   ;; That the letter was open is obvious.
-	   ((participants ((carrier ((mood #(under bound-nominal))))))
-	    (process ((subject-clause that))))
-	   ((process ((subject-clause infinitive)))))))
+      (;; To open the letter was a mistake.  Opening the letter was a mistake.
+       ;; That the letter was open is obvious.
+       ((process ((lex "be")
+		  (object-clause none))))
        ((process ((lex given)))))))
    ((process ((mode equative)))
     ;; So that relatives and questions select "which" and no "what"
@@ -279,25 +273,10 @@
 	      (2 {^ ^ participants identifier})))
     (alt verb-be-equative
 	(:demo "What verb for ascriptive equative?")
-      (((process ((lex "be")
-		  (copula yes)))
-	(alt be-equative-subject
-	  (;; Opening letters is my job.
-	   ((participants ((identified ((mood #(under present-participle))))))
-	    (process ((subject-clause present-participle))))
-	   ;; To open the letter was a mistake.
-	   ((participants ((identified ((mood #(under infinitive))))))
-	    (process ((subject-clause infinitive))))
-	   ((process ((subject-clause that))))))
-	(alt be-equative-object
-	  (;; The problem is that the letter is open.
-	   ((participants ((identifier ((mood #(under bound-nominal))))))
-	    (process ((object-clause that))))
-	   ;; The plan is to open the letter.
-	   ((participants ((identifier ((mood #(under infinitive))))))
-	    (process ((object-clause infinitive))))
-	   ;; The plan is opening the letter.
-	   ((process ((object-clause present-participle)))))))
+      (;; Opening letters is my job.  The problem is that the letter is open.
+       ;; The plan is to open the letter.
+       ((process ((lex "be")
+		  (copula yes))))
        ((process ((lex given)))))))))
 
 

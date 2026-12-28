@@ -18,6 +18,8 @@
 ;;;                            - A comma after the second part of an apposition
 ;;;                              too; none in a restrictive apposition of 3
 ;;;                            - Ruth and Peter's car with (joint yes)
+;;;                            - Conjoined clauses as subject or object: who
+;;;                              has the mood and the binder (conjunction-mood)
 ;;;                            - After SURGE 2.3 (Charles Callaway): pre-conj (both,
 ;;;                              either, neither); relaters; complex adv
 ;;; -----------------------------------------------------------------------
@@ -123,11 +125,16 @@
   ;; Check this alt together with constituent-cat below
   (alt complex-populate-common (:index cat)
     (((cat clause)
+      (:! conjunction-mood)
       (common ((generic-mood {^2 generic-mood})
-	       ;; ME Added 17 Jul 95
-	       (mood {^ generic-mood})
 	       (scope {^2 scope})
-	       (restrictive {^2 restrictive}))))
+	       (restrictive {^2 restrictive})))
+      (alt common-mood
+        (;; Peter tried to open the letter and to read it.
+	 ((mood #(under non-finite))
+	  (common ((mood {^2 mood}))))
+	 ;; ME Added 17 Jul 95
+	 ((common ((mood {^ generic-mood})))))))
      ((cat np)
       ;; Ruth's and Peter's cars, but with (joint yes): Ruth and Peter's car
       (alt joint-possessor
@@ -166,6 +173,33 @@
      (:! mood)
      ;; 12 Aug 14 (ME) Share all clause pattern treatment with clause
      (:& clause-pattern))))
+
+
+;; The mood of a conjunction of clauses, and who has the binder:
+;; Peter knows that Ruth opened the letter and that Bo read it.   (mood bound-nominal) in the conjuncts
+;; Peter knows that Ruth opened the letter and Bo read it.        (mood bound-nominal) in the conjunction
+;; If a conjunction that is a subject, object or complement has no mood, it follows from the first conjunct.
+;; If this has none either, see open-mood in clause.lisp.
+(def-alt conjunction-mood
+  (((distinct ((car ((mood #(under bound-nominal))))))
+    (alt conjunction-binder
+      (((control (not #@{^ mood}))
+	(mood declarative))
+       ((mood #(under bound-nominal))
+	(binder ((gap yes))))
+       ((control (and #@{^ mood} (not (subsume 'bound-nominal #@{^ mood}))))))))
+   ((control (and (not (subsume 'bound-nominal #@{^ distinct car mood}))
+		  (or #@{^ mood} (not (member #@{^ synt-funct} '(subject object subj-comp)))))))
+   ((control (and (not (subsume 'bound-nominal #@{^ distinct car mood}))
+		  (not #@{^ mood}) (member #@{^ synt-funct} '(subject object subj-comp))))
+    (alt conjuncts-mood
+      (((distinct ((car ((mood given)))))
+	(mood {^ distinct car mood}))
+       ((control (not #@{^ distinct car mood}))
+	(distinct ((car ((controlled given)))))
+	(mood infinitive))
+       ((control (not (or #@{^ distinct car mood} #@{^ distinct car controlled})))
+	(mood bound-nominal)))))))
 
 
 ;; DERIVE THE FEATURES OF COMPLEX CONSTITUENT FROM CONJUNCTS *****
@@ -276,7 +310,7 @@
     (alt constituent-mood
          (:demo "Is constituent mood specified or inherited from complex?")
          (((mood #(under mood)))
-          ((mood {^ generic-mood}))))
+          ((mood {^2 common mood}))))
     (restrictive {^2 common restrictive}))
    ((cat np)
     (syntax ((case {^3 common syntax case}))))

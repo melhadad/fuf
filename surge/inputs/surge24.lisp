@@ -1307,6 +1307,331 @@
                    (partic ((agent ((cat proper) (lex "Ruth")))))))))))
 
 ;; ============================================================
+;; CLAUSES AS SUBJECTS, OBJECTS AND COMPLEMENTS
+;; ============================================================
+;; Without a mood, and with nothing in the process about it (subject-clause, object-clause), a
+;; clause with a subject of its own or a tense takes that, and the others are infinitives:
+;; open-mood in code/clause.lisp.  A conjunction takes its mood from the first conjunct:
+;; conjunction-mood in code/complex.lisp.
+
+(def-test object-that
+  "Peter believes that Ruth sleeps."
+  ((cat clause)
+   (proc ((type mental) (lex "believe")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper) (gender feminine) (lex "Ruth")))))))))))
+
+(def-test object-that-past
+  "Peter believes that Ruth won."
+  ((cat clause)
+   (proc ((type mental) (lex "believe")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "win")))
+                         (partic ((agent ((cat proper) (gender feminine) (lex "Ruth")))))))))))
+
+(def-test object-that-pronoun
+  "Peter believes that he won."
+  ((cat clause)
+   (proc ((type mental) (lex "believe")))
+   (partic ((processor ((cat proper)
+                        (gender masculine)
+                        (lex "Peter")
+                        (index ((gender masculine)))))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "win")))
+                         (partic ((agent ((cat personal-pronoun)
+                                          (index {^4 processor index})))))))))))
+
+(def-test object-that-rain
+  "Peter believes that it rains."
+  ((cat clause)
+   (proc ((type mental) (lex "believe")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause) (proc ((type natural-phenom) (lex "rain")))))))))
+
+(def-test object-that-addressee
+  "Peter told Ruth that the letter was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (gender masculine) (lex "Peter")))
+            (addressee ((cat proper) (gender feminine) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (tense past)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((cat ap) (lex "open")))))))))))
+
+(def-test object-that-lexical
+  "Ruth knew that Peter won."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "know")
+          (subcat ((1 {^3 lex-roles knower}) (2 {^3 lex-roles known})))))
+   (lex-roles ((knower ((cat proper) (lex "Ruth")))
+               (known ((cat clause)
+                       (tense past)
+                       (proc ((type material) (effective no) (lex "win")))
+                       (partic ((agent ((cat proper) (lex "Peter")))))))))))
+
+(def-test object-that-yes-no
+  "Does Peter believe that Ruth won?"
+  ((cat clause)
+   (mood yes-no)
+   (proc ((type mental) (lex "believe")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "win")))
+                         (partic ((agent ((cat proper) (gender feminine) (lex "Ruth")))))))))))
+
+(def-test object-that-question
+  "What does Peter believe Ruth opened?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic phenomenon partic affected})
+   (proc ((type mental) (lex "believe")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper) (gender feminine) (lex "Ruth")))
+                                  (affected ((animate no)))))))))))
+
+(def-test object-that-passive
+  "That Ruth won is believed by Peter."
+  ((cat clause)
+   (proc ((type mental) (voice passive) (lex "believe")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "win")))
+                         (partic ((agent ((cat proper) (gender feminine) (lex "Ruth")))))))))))
+
+(def-test object-to
+  "Peter tried to open the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "try")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test object-to-index
+  "Peter tried to open the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "try")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test object-ing
+  "Peter likes opening letters."
+  ((cat clause)
+   (proc ((type mental) (lex "like")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood present-participle)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common)
+                                             (definite no)
+                                             (number plural)
+                                             (lex "letter")))))))))))
+
+(def-test subject-that
+  "That Ruth won surprised Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "surprise")))
+   (partic ((agent ((cat clause)
+                    (tense past)
+                    (proc ((type material) (effective no) (lex "win")))
+                    (partic ((agent ((cat proper) (gender feminine) (lex "Ruth")))))))
+            (affected ((cat proper) (gender masculine) (lex "Peter")))))))
+
+(def-test subject-that-be
+  "That Ruth opened the letter was a mistake."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat clause)
+                      (tense past)
+                      (proc ((type material) (lex "open")))
+                      (partic ((agent ((cat proper) (lex "Ruth")))
+                               (affected ((cat common) (lex "letter")))))))
+            (attribute ((cat common) (definite no) (lex "mistake")))))))
+
+(def-test subject-to-be
+  "To open the letter was a mistake."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat clause)
+                      (proc ((type material) (lex "open")))
+                      (partic ((affected ((cat common) (lex "letter")))))))
+            (attribute ((cat common) (definite no) (lex "mistake")))))))
+
+(def-test complement-that
+  "The problem is that Ruth won."
+  ((cat clause)
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identifier ((cat clause)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "win")))
+                         (partic ((agent ((cat proper) (lex "Ruth")))))))
+            (identified ((cat common) (lex "problem")))))))
+
+(def-test complement-to
+  "The plan is to open the letter."
+  ((cat clause)
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identifier ((cat clause)
+                         (proc ((type material) (lex "open")))
+                         (partic ((affected ((cat common) (lex "letter")))))))
+            (identified ((cat common) (lex "plan")))))))
+
+(def-test conjoined-that-that
+  "Peter knew that Ruth opened the letter and that Bo read it."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "know") (object-clause that)))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (complex conjunction)
+                         (distinct ~(((cat clause)
+                                      (mood bound-nominal)
+                                      (tense past)
+                                      (proc ((type material) (lex "open")))
+                                      (partic ((agent ((cat proper)
+                                                       (gender feminine)
+                                                       (lex "Ruth")))
+                                               (affected ((cat common) (lex "letter"))))))
+                                     ((cat clause)
+                                      (mood bound-nominal)
+                                      (tense past)
+                                      (proc ((type material) (lex "read")))
+                                      (partic ((agent ((cat proper)
+                                                       (gender masculine)
+                                                       (lex "Bo")))
+                                               (affected ((cat personal-pronoun)
+                                                          (gender neuter))))))))))))))
+
+(def-test conjoined-that
+  "Peter knew that Ruth opened the letter and Bo read it."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (complex conjunction)
+                         (distinct ~(((cat clause)
+                                      (tense past)
+                                      (proc ((type material) (lex "open")))
+                                      (partic ((agent ((cat proper)
+                                                       (gender feminine)
+                                                       (lex "Ruth")))
+                                               (affected ((cat common) (lex "letter"))))))
+                                     ((cat clause)
+                                      (tense past)
+                                      (proc ((type material) (lex "read")))
+                                      (partic ((agent ((cat proper)
+                                                       (gender masculine)
+                                                       (lex "Bo")))
+                                               (affected ((cat personal-pronoun)
+                                                          (gender neuter))))))))))))))
+
+(def-test conjoined-that-three
+  "Peter knew that Ruth opened the letter, that Bo read it and that Ruth closed the door."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (complex conjunction)
+                         (distinct ~(((cat clause)
+                                      (mood bound-nominal)
+                                      (tense past)
+                                      (proc ((type material) (lex "open")))
+                                      (partic ((agent ((cat proper)
+                                                       (gender feminine)
+                                                       (lex "Ruth")))
+                                               (affected ((cat common) (lex "letter"))))))
+                                     ((cat clause)
+                                      (mood bound-nominal)
+                                      (tense past)
+                                      (proc ((type material) (lex "read")))
+                                      (partic ((agent ((cat proper)
+                                                       (gender masculine)
+                                                       (lex "Bo")))
+                                               (affected ((cat personal-pronoun)
+                                                          (gender neuter))))))
+                                     ((cat clause)
+                                      (mood bound-nominal)
+                                      (tense past)
+                                      (proc ((type material) (lex "close")))
+                                      (partic ((agent ((cat proper)
+                                                       (gender feminine)
+                                                       (lex "Ruth")))
+                                               (affected ((cat common) (lex "door"))))))))))))))
+
+(def-test conjoined-to
+  "Peter tried to open the letter and to read it."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "try")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (complex conjunction)
+                         (distinct ~(((cat clause)
+                                      (mood to-infinitive)
+                                      (controlled {^ partic agent})
+                                      (proc ((type material) (lex "open")))
+                                      (partic ((agent ((index {^7 processor index})))
+                                               (affected ((cat common) (lex "letter"))))))
+                                     ((cat clause)
+                                      (mood to-infinitive)
+                                      (controlled {^ partic agent})
+                                      (proc ((type material) (lex "read")))
+                                      (partic ((agent ((index {^8 processor index})))
+                                               (affected ((cat personal-pronoun)
+                                                          (gender neuter))))))))))))))
+
+(def-test conjoined-to-once
+  "Peter tried to open the letter and to read it."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "try")))
+   (partic ((processor ((cat proper) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (complex conjunction)
+                         (mood to-infinitive)
+                         (distinct ~(((cat clause)
+                                      (controlled {^ partic agent})
+                                      (proc ((type material) (lex "open")))
+                                      (partic ((agent ((index {^7 processor index})))
+                                               (affected ((cat common) (lex "letter"))))))
+                                     ((cat clause)
+                                      (controlled {^ partic agent})
+                                      (proc ((type material) (lex "read")))
+                                      (partic ((agent ((index {^8 processor index})))
+                                               (affected ((cat personal-pronoun)
+                                                          (gender neuter))))))))))))))
+
+;; ============================================================
 ;; ADJECTIVE, ADVERB AND PREPOSITIONAL PHRASES
 ;; ============================================================
 ;; Adjectives and adverbs share degree-phrase in code/gr-modular.lisp: modifier and

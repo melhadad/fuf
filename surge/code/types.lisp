@@ -297,6 +297,8 @@
 ;; accompaniment-prep:   "with",...
 ;; subject-clause   :    infinitive, present-participle, that, none
 ;; object-clause    :    infinitive, present-participle, that, none
+;;                  :    (without them the mood is that of the clause, or
+;;                  :    follows from its subject: open-mood in clause.lisp)
 ;; particle         :    "off" ... (for "to take off" when particle is
 ;;                  :    mobile, when it is not mobile, lex should be
 ;;                  :    "give up" (in one string).

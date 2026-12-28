@@ -27,6 +27,8 @@
 ;;;                           as in "Ask him what it is".
 ;;;               28 Dec 26 - SURGE 2.4 VERSION
 ;;;                         - An object keeps the case that is given (himself)
+;;;                         - A clause as subject or object without a mood:
+;;;                           that, if it has a subject of its own (open-mood)
 ;;;                         - After SURGE 2.3 (Charles Callaway): interjection,
 ;;;                           response, addressee; pre-adverb, internal-adverb,
 ;;;                           post-adverb; particle-position; verb-fronted;
@@ -151,6 +153,7 @@
   (:! transitivity)
   (:! voice)
   (:& voice-synt-roles)
+  (:! open-mood)
   (:! mood)
   (:! subject-mood)
   ;; END OF TREATMENT OF INHERENT PARTICIPANTS
@@ -488,6 +491,22 @@
      ((punctuation ((after ((alt (given "''"))))))))))
 
 
+;; The mood of a clause that is the subject, object or complement of another one, when nothing gives it,
+;; neither the process above it (subject-clause, object-clause) nor the input (mood):
+;; that, if the clause has a tense or a subject of its own    Peter believes that Ruth won.
+;; an infinitive, if it has none or a controlled one          Peter tried to win.
+(def-alt open-mood
+  (((control (or #@{^ mood} (not (member #@{^ synt-funct} '(subject object subj-comp))))))
+   ((control (and (not #@{^ mood}) (member #@{^ synt-funct} '(subject object subj-comp))))
+    (alt own-subject
+      (((controlled given)
+	(mood infinitive))
+       ((control (or #@{^ tense} #@{^ synt-roles subject cat} #@{^ synt-roles subject lex}))
+	(mood bound-nominal))
+       ((control (not (or #@{^ tense} #@{^ synt-roles subject cat} #@{^ synt-roles subject lex})))
+	(mood infinitive)))))))
+
+
 (def-alt subject-subcat
     (:index (synt-roles subject cat))
   (:wait (({^ synt-roles subject cat} given)))
@@ -503,12 +522,18 @@
    ((synt-roles ((subject ((cat #(under clause))))))
     (alt subject-clause (:index (process subject-clause))
          (:demo "For clausal subjects, what type of clause must be used?")
-         (((process ((subject-clause infinitive)))
+         (((process ((subject-clause #(under infinitive))))
            (synt-roles ((subject ((mood {^3 process subject-clause}))))))
           ((process ((subject-clause #(under present-participle))))
            (synt-roles ((subject ((mood {^3 process subject-clause}))))))
-          ((process ((subject-clause that)))
-           (synt-roles ((subject ((mood bound-nominal)))))))))
+          ((process ((subject-clause #(under that))))
+           (synt-roles ((subject ((mood bound-nominal))))))
+          ;; The process does not say it: the clause does (mood), or it follows from its subject (open-mood)
+          ((control (not #@{^ process subject-clause}))
+           (alt subject-clause-mood
+             (((control (not #@{^ synt-roles subject mood})))
+              ((control #@{^ synt-roles subject mood})
+               (synt-roles ((subject ((mood ((alt (infinitive present-participle bound-nominal)))))))))))))))
    ((synt-roles ((subject ((cat #(under list)))))))))
 
 
@@ -530,14 +555,20 @@
    ((synt-roles ((object ((cat #(under clause))))))
     (alt object-clause (:index (process object-clause))
          (:demo "For clausal objects, what type of clause must be used?")
-         (((process ((object-clause infinitive)))
+         (((process ((object-clause #(under infinitive))))
            (synt-roles ((object ((mood infinitive))))))
           ((process ((object-clause #(under present-participle))))
            (synt-roles ((object ((mood present-participle))))))
-          ((process ((object-clause that)))
+          ((process ((object-clause #(under that))))
            (synt-roles ((object ((mood bound-nominal))))))
-          ((process ((object-clause wh)))
-           (synt-roles ((object ((mood wh)))))))))
+          ((process ((object-clause #(under wh))))
+           (synt-roles ((object ((mood wh))))))
+          ;; The process does not say it: the clause does (mood), or it follows from its subject (open-mood)
+          ((control (not #@{^ process object-clause}))
+           (alt object-clause-mood
+             (((control (not #@{^ synt-roles object mood})))
+              ((control #@{^ synt-roles object mood})
+               (synt-roles ((object ((mood ((alt (infinitive present-participle bound-nominal wh)))))))))))))))
    ((synt-roles ((object ((cat #(under list)))))))))
 
 
@@ -553,8 +584,7 @@
    ((cat ap))
    ((cat #(under np)))
    ((cat #(under pp)))
-   ((cat #(under clause))
-    (mood ((alt (given bound-nominal)))))
+   ((cat #(under clause)))
    ((cat #(under list)))
    ;; JR-1-30-93: added
    ((cat #(under verb))
