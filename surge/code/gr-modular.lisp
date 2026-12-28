@@ -311,7 +311,7 @@
              (((sayer none)
                (utt2 none))
               ((sayer given)
-               (utt1 ((position front)))
+               (utt1 ((fronted yes)))
                (sayer ((cat clause)
                        (verb-fronted ((alt (given yes))))))
                (alt utterance-rest (:index utt2)

@@ -97,6 +97,15 @@
             (addressee ((cat proper) (lex "Ruth")))
             (verbalization ((cat common) (definite no) (lex "story")))))))
 
+(def-test addressee-passive
+  "Ruth was told a story by Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "tell") (voice passive)))
+   (partic ((sayer ((cat proper) (lex "Peter")))
+            (addressee ((cat proper) (lex "Ruth")))
+            (verbalization ((cat common) (definite no) (lex "story")))))))
+
 (def-test partitive-number
   "Two of the nurses are tired."
   ((cat clause)
@@ -133,6 +142,13 @@
 (def-test a-an-university
   "A university."
   ((cat common) (definite no) (lex "university")))
+
+(def-test a-an-quote
+  "An ``honest'' letter."
+  ((cat common)
+   (definite no)
+   (lex "letter")
+   (describer ((lex "honest") (punctuation ((before "``") (after "''")))))))
 
 (def-test another
   "Another letter."
@@ -2070,6 +2086,14 @@
    (partic ((agent ((cat proper) (lex "Ruth")))))
    (circum ((addition ((cat adv) (lex "too")))))))
 
+(def-test circum-addition-too
+  "Ruth slept yesterday too."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (lex "Ruth")))))
+   (circum ((time ((cat adv) (lex "yesterday"))) (addition ((cat adv) (lex "too")))))))
+
 (def-test circum-means-possessor
   "Ruth came by her car."
   ((cat clause)
@@ -2165,8 +2189,9 @@
 ;; ============================================================
 ;; DIRECT SPEECH
 ;; ============================================================
-;; (quoted yes) on an object; (position front) puts it before the subject and (verb-fronted yes)
-;; on the clause puts the verb before the subject; (emphatic yes): "!".
+;; (quoted yes) on an object; (emphatic yes): "!".
+;; In a statement (position front) puts it before the subject, and (verb-fronted yes) on the
+;; clause puts a verb in the simple present or past before the subject.
 ;; (cat utterance): utt1, sayer, utt2, for a sentence that the speaker interrupts.
 
 (def-test quoted
@@ -2293,6 +2318,64 @@
    (tense past)
    (proc ((type verbal) (lex "say")))
    (circum ((time ((cat adv) (lex "yesterday")))))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-particle
+  "``The letter is open,'' pointed out Ruth."
+  ((cat clause)
+   (tense past)
+   (verb-fronted yes)
+   (proc ((type mental) (lex "point") (particle "out")))
+   (partic ((processor ((cat proper) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (quoted yes)
+                         (position front)
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat common) (lex "letter")))
+                                  (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-future
+  "``The letter is open,'' Ruth will say."
+  ((cat clause)
+   (tense future)
+   (verb-fronted yes)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-not
+  "``The letter is open,'' Ruth did not say."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (verb-fronted yes)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-asked
+  "Did Ruth say, ``The letter is open''?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (verb-fronted yes)
+   (proc ((type verbal) (lex "say")))
    (partic ((sayer ((cat proper) (lex "Ruth")))
             (verbalization ((cat clause)
                             (quoted yes)

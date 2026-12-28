@@ -257,11 +257,17 @@
 
   ;; Default constituent ordering
   (alt verb-fronted (:index verb-fronted)
-    (((verb-fronted #(under yes))
+    (;; Only in statements, and only the simple present and past:
+     ;; said Ruth, but Ruth will say, Ruth did not say, did Ruth say?
+     ((verb-fronted #(under yes))
+      (mood declarative)
+      (epistemic-modality none)
+      (deontic-modality none)
+      (control (and (member #@{^ tense} '(nil present past))
+		    (member #@{^ polarity} '(nil positive))))
       (alt quotation-fronted
 	(;; ``I know,'' said Ruth.
-	 ((synt-roles ((object ((quoted #(under yes))
-				(position #(under front))))))
+	 ((synt-roles ((object ((fronted #(under yes))))))
 	  (pattern
 	   (dots start {^ synt-roles object} process dots
 		 {^ synt-roles subject} dots
@@ -276,8 +282,7 @@
 	     {^ synt-roles subj-comp} {^ synt-roles obj-comp} dots
 	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots))))))
      ;; ``I know,'' Ruth said.
-     ((synt-roles ((object ((quoted #(under yes))
-			    (position #(under front))))))
+     ((synt-roles ((object ((fronted #(under yes))))))
       (pattern
        (dots start {^ synt-roles object} {^ synt-roles subject} dots
 	     process dots
@@ -375,7 +380,10 @@
 ;; (stop-kernel keeps the object apart from the final-adverbial of clause-pattern.)
 (def-alt particle-position
   (:wait (({^ synt-roles object cat} given)))
-  (;; Ruth pointed out that the letter was open.
+  (;; ``The letter is open,'' pointed out Ruth.
+   ((synt-roles ((object ((fronted #(under yes))))))
+    (pattern (dots {^ synt-roles object} dots process particle dots stop-kernel dots)))
+   ;; Ruth pointed out that the letter was open.
    ((synt-roles ((object ((cat #(under clause))))))
     (pattern (dots process dots particle dots {^ synt-roles object} dots stop-kernel dots)))
    ;; Ruth picked it up.
@@ -422,8 +430,15 @@
 (def-conj subcat
   (:! subject-subcat)
   (alt object-quoted
-    (;; Ruth said, ``The letter is open.''
+    (;; ``The letter is open,'' Ruth said.
+     ((mood declarative)
+      (synt-roles ((object ((quoted #(under yes))
+			    (position #(under front))
+			    (fronted yes)
+			    (:& quotation))))))
+     ;; Ruth said, ``The letter is open.''  Did Ruth say, ``The letter is open''?
      ((synt-roles ((object ((quoted #(under yes))
+			    (fronted no)
 			    (:& quotation))))))
      ((:! object-subcat))))
   (synt-roles ((subj-comp ((:! subj-comp-cat)))
@@ -436,8 +451,8 @@
 ;; DIRECT SPEECH
 ;; (quoted yes) puts the object of the clause in quotation marks.  It is a clause of any mood
 ;; (declarative by default) or another constituent that is given.
-;; (position front) puts it before the subject, and (verb-fronted yes) in the main clause
-;; the verb before the subject:
+;; In a statement (position front) puts it before the subject, and (verb-fronted yes) in the
+;; main clause the verb before the subject:
 ;; Ruth said, ``The letter is open.''   ``The letter is open,'' said Ruth.   ``Is it open?'' Ruth asked.
 ;; If the words are interrupted (``The letter,'' said Ruth, ``is open.''), see cat utterance.
 
@@ -447,8 +462,8 @@
     (((cat #(under clause))
       (mood ((alt (given declarative)))))
      ((cat given))))
-  (alt quotation-start (:index position)
-    (((position #(under front))
+  (alt quotation-start (:index fronted)
+    (((fronted #(under yes))
       (punctuation ((before ((alt (given "``")))))))
      ((punctuation ((before ((alt (given ",``")))))))))
   (punctuation ((capitalize ((alt (given yes))))))
@@ -458,7 +473,7 @@
       (punctuation ((after ((alt (given "?''")))))))
      ((emphatic #(under yes))
       (punctuation ((after ((alt (given "!''")))))))
-     ((position #(under front))
+     ((fronted #(under yes))
       (punctuation ((after ((alt (given ",''")))))))
      ((punctuation ((after ((alt (given "''"))))))))))
 

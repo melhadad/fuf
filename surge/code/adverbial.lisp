@@ -783,7 +783,12 @@
 
 	 ;; Ruth slept too.  (after SURGE 2.3)
 	 ((circum ((addition ((cat adv)
-			      (synt-funct sent-adjunct)))))
+			      (synt-funct sent-adjunct)
+			      ;; Never "Too, Ruth slept", but "Besides, Ruth slept"
+			      (alt addition-position
+				(((lex "too")
+				  (position end))
+				 ((lex given))))))))
 	  (:! map-addition-sent-adjunct))
 
 	 ;; But if it is a PP then map it as a disjunct

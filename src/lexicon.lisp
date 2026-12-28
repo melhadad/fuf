@@ -443,6 +443,7 @@
       '(;; h is not heard
 	("hour" "an") ("hours" "an") ("hourly" "an")
 	("hourglass" "an") ("hourlong" "an") ("heir" "an")
+	("herb" "an") ("herbs" "an") ("herbal" "an")
 	("heirs" "an") ("heiress" "an") ("heirloom" "an")
 	("honest" "an") ("honestly" "an") ("honesty" "an")
 	("honor" "an") ("honorable" "an") ("honorary" "an")
@@ -523,6 +524,7 @@
   Properties can be:
   verb : present-third-person-singular past present-participle past-participle
   noun : plural
+  adjective, adverb : comparative superlative, degree (er or more, against the rule)
   pronoun : subjective objective possessive reflexive possessive-determiner
   any word : a-an (the article it takes against the rule)
              doubles-final (preferred) oes (heroes, he echoes)."

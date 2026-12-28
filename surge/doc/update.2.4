@@ -1,0 +1,140 @@
+                                -------
+			  NEW FEATURES IN SURGE 2.4
+                                -------
+
+SURGE 2.4 is dated December 28, 2026.  It starts from SURGE 2.2, and has
+
+- corrections of errors of 2.2,
+- the improvements of SURGE 2.3, the version of Charles Callaway (May 2005,
+  with changes by Yael Netzer).  They were programmed again for 2.4.  The
+  names of the features are those of 2.3 wherever there was one,
+- a better morphology and linearizer in FUF.
+
+Inputs for SURGE 2.2 can be used as they are.  Examples of everything below
+are in inputs/surge24.lisp.  (test-words) in inputs/words.lisp checks the
+morphology.
+
+
+MORPHOLOGY AND LINEARIZER (FUF: src/lexicon.lisp, src/linearize3.lisp):
+
+- a or an depends on how the next word sounds: an hour, a university, an 8,
+  an NBA team, an ``honest'' letter.  (a-an an) or (a-an a) on any word
+  overrides it.  a + other gives another.
+- Spelling: visited but preferred, quizzes, stomachs, panicking, dying,
+  policemen, sweet potatoes, came from.
+- About 180 more irregular verbs and 90 more irregular plurals.
+- Adjectives and adverbs take -er or more by their form: taller, happier,
+  more beautiful, more slowly.  (inflected yes) or (inflected no) overrides it.
+- To add words, or to change what the rules say about a word: store-verbs,
+  store-plurals and store-adjs as before, and
+  (store-articles '(("historic" "an")))       an historic event
+  (store-degrees '(("common" "er")))          commoner, not more common
+  (store-words 'doubles-final '("travel"))    travelled, as in British spelling
+  (store-words 'oes '("halo"))                haloes, not halos
+- (formality informal) contracts the verbs of a constituent:
+  Ruth didn't open it.  Who's opened it?  She's tired.
+- (end-punctuation "!") at the top of the FD.  none: no punctuation.
+- (capitalize title) at the top of the FD or in punctuation: The House of Cards.
+  Also every-word, all-words and no.
+- In punctuation: quotes and brackets in before and after are placed
+  correctly; append-before and append-after join a sign to a word (80F).
+- Cardinals: (percent yes), (prefix "$"), (number-units "million"),
+  (format comma): 23%, $8, five million, 12,000.
+
+
+CLAUSES:
+
+- interjection, response, addressee: Oh, yes, Ruth, the letter is open.
+  (position end) in the addressee: Open the letter, Ruth.
+- pre-adverb, internal-adverb, post-adverb next to adverb:
+  Ruth probably has already carefully opened the letter.
+- (particle-position front) in the process: Ruth picked up the letter.
+- (reflexive yes) in the process: Ruth hurt herself.
+- Clauses as carrier, attribute, identified and identifier:
+  The problem is that the letter is open.  Opening the letter was a mistake.
+- Direct speech: (quoted yes) in the verbalization or phenomenon.
+  Ruth said, ``The letter is open.''   With (position front) in it, and
+  (verb-fronted yes) in the clause: ``The letter is open,'' said Ruth.
+  (cat utterance) for ``The letter,'' said Ruth, ``is open.''
+
+
+QUESTIONS:
+
+- (mood wh-nominal), a question inside a clause: I know who opened the letter.
+  (mood wh-ever-nominal): Peter helps whoever sleeps.
+- (interrogative yes) in an adjective or adverb under scope:
+  How tired is Ruth?  How quickly did Ruth open the letter?
+- The binder of a clause can be of any category: the day Ruth arrived.
+
+
+PHRASES:
+
+- Adverbs have the same modifiers, comparative, superlative and qualifiers as
+  adjectives: Ruth ran much faster than Peter.
+- Modifiers can be of any category: three years old.
+  post-modifier: old enough to open the letter.
+- Qualifiers of adjectives: also np, adverb, for-to-infinitive and wh-nominal.
+- The object of a preposition: also a clause, an adverb or a pp:
+  without opening the letter, until recently, from under the table.
+
+
+NOUN PHRASES:
+
+- Names can have a describer, classifier, qualifier, possessor, distance,
+  status, ordinal and cardinal, (definite no) and (determiner none):
+  the famous Shannon Hotel in Ireland, a second Ruth.
+  A relative clause after a name is not restrictive by default:
+  Ruth, who opened the letter, is tired.
+- adverb, before everything else: only Ruth, almost all the letters.
+  With a pp the adverb goes in the prep, as in 2.2: only in Paris.
+- Qualifiers: also np, adverb, and clauses with that, when, who:
+  five dollars a share, the room upstairs, the fact that Ruth slept.
+- Possessors: also date, measure and partitive; the 's is at the end of the
+  phrase: the king of England's car, three days' work.
+- Classifiers: also date, cardinal and absolute-time: a 5 p.m. meeting.
+- Dates: modifier, qualifier and cardinal days: early June, June 13, 1999.
+- (cat absolute-time) with hour, minute, period: 5:05 p.m.
+
+
+COORDINATION:
+
+- pre-conj: both Ruth and Peter, either Ruth or Peter.
+- (joint yes) in a complex possessor: Ruth and Peter's car.
+- Adverbs, dates and measures can be conjoined.
+
+
+ADVERBIALS:
+
+- time2 and location2: Ruth slept on Monday at noon.
+- More categories: this way, smiling (manner); like a bird (comparison);
+  with her back to the door (co-event); too (addition); far (distance);
+  by the noon train (means); only to lose it (result).
+
+
+CORRECTED SINCE 2.2:
+
+- 20 points were scored.  Two of the nurses are tired.
+- Utah Jazz has won.
+- The last two letters.  Twice the price.
+- Peter told Ruth a story.  (addressee and verbalization)
+- Has Ruth already opened the letter?  Ruth is always tired.
+- What did Ruth become?  For whom did Ruth open the letter?
+- Peter hurt himself.  Her opening the letter surprised Peter.
+- Ruth, my sister, opened the letter.
+
+
+KNOWN PROBLEMS:
+
+- In a conjunction of clauses with the same verb the second one loses its
+  tense, polarity and modality.  Way round: (verbal-ellipsis no).
+- A passive clause can lose its agent when a pronoun shares the index of the
+  agent.  Way round: give the gender in the index too.
+- In questions, ask and tell with a clause put the person last: Who asked to
+  open the letter to Peter?
+- Modals with the past and the progressive tenses: Ruth must is sleeping.
+  Ways round: (epistemic-modality "must be") with (lex "sleeping"), and
+  (tense present-perfect) with (epistemic-modality "could") for could have slept.
+- Negation of infinitives, and of be in the imperative: Ruth tried to do not
+  sleep.  Way round: (binder ((lex "not"))) in the infinitive clause.
+- The verb is singular after a conjunction of two names.  Way round: give the
+  number of the conjunction, (number plural).

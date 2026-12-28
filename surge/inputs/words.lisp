@@ -112,9 +112,9 @@
 ;; Words that take an, and words that take a
 (defparameter *article-tests*
   '(("an"
-     "American"  "hour"  "hourly"  "honest"  "honorable"  "heir"  "8"  "8th"  "80"  "800"
-     "8,000"  "80000"  "11"  "11th"  "11,000"  "11000"  "18"  "18th"  "18,000"  "1800"  "1845"
-     "1100-seat"  "18-year-old"  "8-year-old"  "eight"  "eleven"  "eighteen"  "apple"
+     "American"  "hour"  "herb"  "hourly"  "honest"  "honorable"  "heir"  "8"  "8th"  "80"
+     "800"  "8,000"  "80000"  "11"  "11th"  "11,000"  "11000"  "18"  "18th"  "18,000"  "1800"
+     "1845"  "1100-seat"  "18-year-old"  "8-year-old"  "eight"  "eleven"  "eighteen"  "apple"
      "Israeli"  "unusual"  "umbrella"  "urgent"  "uncle"  "usher"  "unimportant"
      "uninteresting"  "unidentified"  "uninvited"  "unanswered"  "unannounced"  "ugly"  "upper"
      "utter"  "urban"  "NBA"  "MBA"  "FBI"  "HTML"  "html"  "XML"  "X-ray"  "x-ray"  "n-gram"
