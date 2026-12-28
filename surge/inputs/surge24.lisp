@@ -106,6 +106,109 @@
             (addressee ((cat proper) (lex "Ruth")))
             (verbalization ((cat common) (definite no) (lex "story")))))))
 
+(def-test addressee-question
+  "To whom did Peter tell a story?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic addressee})
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (lex "Peter")))
+            (addressee ((animate yes)))
+            (verbalization ((cat common) (definite no) (lex "story")))))))
+
+(def-test addressee-relative
+  "The nurse to whom Peter told a story."
+  ((cat common)
+   (lex "nurse")
+   (animate yes)
+   (qualifier ((cat clause)
+               (mood relative)
+               (scope {^ partic addressee})
+               (tense past)
+               (proc ((type verbal) (lex "tell")))
+               (partic ((sayer ((cat proper) (lex "Peter")))
+                        (addressee ((animate yes)))
+                        (verbalization ((cat common) (definite no) (lex "story")))))))))
+
+(def-test addressee-pp
+  "Peter said a word to Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Peter")))
+            (addressee ((cat pp) (prep ((lex "to"))) (np ((cat proper) (lex "Ruth")))))
+            (verbalization ((cat common) (definite no) (lex "word")))))))
+
+(def-test addressee-pp-that
+  "Peter said to Ruth that the letter is open."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say") (object-clause that)))
+   (partic ((sayer ((cat proper) (lex "Peter")))
+            (addressee ((cat pp) (prep ((lex "to"))) (np ((cat proper) (lex "Ruth")))))
+            (verbalization ((cat clause)
+                            (mood bound-nominal)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test addressee-pp-passive
+  "A word was said to Ruth by Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say") (voice passive)))
+   (partic ((sayer ((cat proper) (lex "Peter")))
+            (addressee ((cat pp) (prep ((lex "to"))) (np ((cat proper) (lex "Ruth")))))
+            (verbalization ((cat common) (definite no) (lex "word")))))))
+
+(def-test addressee-pp-what
+  "What did Peter say to Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic verbalization})
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Peter")))
+            (addressee ((cat pp) (prep ((lex "to"))) (np ((cat proper) (lex "Ruth")))))
+            (verbalization ((animate no)))))))
+
+(def-test addressee-pp-question
+  "To whom did Peter say a word?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic addressee})
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Peter")))
+            (addressee ((cat pp) (prep ((lex "to")))))
+            (verbalization ((cat common) (definite no) (lex "word")))))))
+
+(def-test addressee-pp-that-question
+  "Who said to Ruth that the letter is open?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic sayer})
+   (tense past)
+   (proc ((type verbal) (lex "say") (object-clause that)))
+   (partic ((sayer ((animate yes)))
+            (addressee ((cat pp) (prep ((lex "to"))) (np ((cat proper) (lex "Ruth")))))
+            (verbalization ((cat clause)
+                            (mood bound-nominal)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test addressee-pp-only
+  "To whom did Peter speak?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic addressee})
+   (tense past)
+   (proc ((type verbal) (lex "speak")))
+   (partic ((sayer ((cat proper) (lex "Peter")))
+            (addressee ((cat pp) (prep ((lex "to")))))))))
+
 (def-test partitive-number
   "Two of the nurses are tired."
   ((cat clause)
@@ -2292,6 +2395,21 @@
    (proc ((type verbal) (lex "tell")))
    (partic ((sayer ((cat proper) (lex "Ruth")))
             (addressee ((cat proper) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-addressee-pp
+  "``The letter is open,'' said Ruth to Peter."
+  ((cat clause)
+   (tense past)
+   (verb-fronted yes)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (lex "Ruth")))
+            (addressee ((cat pp) (prep ((lex "to"))) (np ((cat proper) (lex "Peter")))))
             (verbalization ((cat clause)
                             (quoted yes)
                             (position front)

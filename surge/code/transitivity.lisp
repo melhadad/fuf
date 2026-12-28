@@ -13,7 +13,8 @@
 ;;;               12 May 1996: Allow all combinations of partic for verbal
 ;;;               28 Dec 2026: SURGE 2.4 VERSION
 ;;;                            - Peter told Ruth a story: addressee before
-;;;                              verbalization
+;;;                              verbalization, unless it is a pp.  Questions
+;;;                              and relative clauses on the addressee
 ;;;                            - What did she become? (what for a noun)
 ;;;                            - The mood of clauses with "be" can be given
 ;;;                            - He went home alone (after SURGE 2.3)
@@ -118,21 +119,50 @@
    ;; JR-1/30/93: allowed any combination of the three roles **UNTESTED**
    ((process-type verbal)
     (participants ((fset (sayer addressee verbalization))))
-    (oblique ((fset (1 2 3))))
     (alt sayer-present
       (((participants ((sayer none))))
        ((participants ((sayer given)))
 	(oblique ((1 {^2 participants sayer}))))))
-    ;; Peter told a story.  Peter spoke to Ruth.  Peter told Ruth a story.
     (alt verbalization-addressee
       (((participants ((verbalization none) (addressee none)))
-	(oblique ((2 none) (3 none))))
+	(oblique ((fset (1 2 3)) (2 none) (3 none))))
+       ;; Peter told a story.
        ((participants ((verbalization given) (addressee none)))
-	(oblique ((2 {^2 participants verbalization}) (3 none))))
+	(oblique ((fset (1 2 3))
+		  (2 {^2 participants verbalization})
+		  (3 none))))
+       ;; The addressee is a pp.  To whom did Peter speak?
+       ;; (Next to a verbalization it is like the location in "push the box to the left".)
+       ((participants ((addressee ((cat #(under pp))
+				   (question-pronoun ((lex ((alt (given "whom"))))))
+				   (question-embedded yes)
+				   (relative-embedded yes)))))
+	(alt verbalization-addressee-pp
+	  (;; Peter spoke to Ruth.
+	   ((participants ((verbalization none)))
+	    (oblique ((fset (1 2 3))
+		      (2 none)
+		      (3 {^2 participants addressee}))))
+	   ;; Peter said a word to Ruth.  Peter said to Ruth that the letter was open.
+	   ((participants ((verbalization given)))
+	    (oblique ((fset (1 2 4))
+		      (2 {^2 participants verbalization})
+		      (4 {^2 participants addressee})))))))
+       ;; Peter thanked Ruth.
        ((participants ((verbalization none) (addressee given)))
-	(oblique ((2 none) (3 {^2 participants addressee}))))
-       ((participants ((verbalization given) (addressee given)))
-	(oblique ((2 {^2 participants addressee})
+	(oblique ((fset (1 2 3))
+		  (2 none)
+		  (3 {^2 participants addressee}))))
+       ;; Peter told Ruth a story.  To whom did Peter tell a story?
+       ((participants ((verbalization given)
+		       (addressee given)
+		       (addressee ((question-embedded yes)
+				   (relative-embedded yes)
+				   (prep ((alt (((lex {^4 process dative-prep})
+						 (lex given))
+						((lex "to"))))))))))
+	(oblique ((fset (1 2 3))
+		  (2 {^2 participants addressee})
 		  (3 {^2 participants verbalization})))))))
 
    ;; Relational processes:

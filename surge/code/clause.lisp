@@ -272,6 +272,7 @@
 	   (dots start {^ synt-roles object} process dots
 		 {^ synt-roles subject} dots
 		 {^ synt-roles iobject} dots
+		 {^ synt-roles obj-comp} dots
 		 {^ synt-roles dative} stop-kernel dots)))
 	 ;; Said Ruth.
 	 ((pattern
@@ -287,7 +288,16 @@
        (dots start {^ synt-roles object} {^ synt-roles subject} dots
 	     process dots
 	     {^ synt-roles iobject} dots
+	     {^ synt-roles obj-comp} dots
 	     {^ synt-roles dative} stop-kernel dots)))
+     ;; Peter said to Ruth that the letter was open.
+     ((synt-roles ((object ((cat #(under clause))))
+		   (obj-comp ((cat #(under pp))))))
+      (pattern
+       (dots start {^ synt-roles subject} dots
+	     process dots
+	     {^ synt-roles obj-comp} dots
+	     {^ synt-roles object} dots stop-kernel dots)))
      ((pattern
        (dots start {^ synt-roles subject} dots
 	     process dots

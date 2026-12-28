@@ -18,9 +18,10 @@
 ;;;                             processes of 3 roles.
 ;;;               28 Dec 2026 SURGE 2.4 VERSION
 ;;;                  - Her opening the letter (possessive-determiner)
-;;;                  - After SURGE 2.3 (Charles Callaway): wh-nominal and
-;;;                    wh-ever-nominal, how + adjective or adverb, binders of
-;;;                    any category
+;;;                  - Questions inside a clause: wh-nominal (in SURGE 2.3
+;;;                    wh with question-mode indirect), wh-ever-nominal
+;;;                  - After SURGE 2.3 (Charles Callaway): how + adjective or
+;;;                    adverb, binders of any category
 ;;; -----------------------------------------------------------------------
 
 (in-package "FUG5")
