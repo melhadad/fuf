@@ -720,7 +720,7 @@
 
 (make-map-circum opposition sent-adjunct)
 
-(make-qrel opposition :q-pron "who" :q-prep "against" :rel-mark "whom")
+(make-qrel opposition :q-pron "whom" :q-prep "against" :rel-mark "whom")
 
 
 ;;=========================-===================================================
@@ -856,7 +856,7 @@
 
 (make-map-circum behalf sent-adjunct)
 
-(make-qrel behalf :q-pron "who" :q-prep "for" :rel-mark "whom")
+(make-qrel behalf :q-pron "whom" :q-prep "for" :rel-mark "whom")
 
 
 ;;=============================================================================
@@ -875,7 +875,7 @@
 
 (make-map-circum accompaniment sent-adjunct)
 
-(make-qrel accompaniment :q-pron "who" :q-prep "with" :rel-mark "whom")
+(make-qrel accompaniment :q-pron "whom" :q-prep "with" :rel-mark "whom")
 
 
 ;;=============================================================================
