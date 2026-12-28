@@ -315,7 +315,8 @@
 (define-feature-type wh (wh-full wh-possessive wh-partial))
 (define-feature-type bound (bound-nominal bound-adverbial))
 (define-feature-type bound-nominal
-    (bound-nominal-declarative bound-nominal-subjunctive))
+    (bound-nominal-declarative bound-nominal-subjunctive wh-nominal))
+(define-feature-type wh-nominal (wh-ever-nominal))
 (define-feature-type relative
     (simple-relative embedded-relative possessive-relative))
 

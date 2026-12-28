@@ -63,12 +63,22 @@
 	      (cat    {^2 verb tensed-feature cat})
 	      (lex    {^2 verb tensed-feature lex})))))))
 
+       ;; wh-nominal: an embedded question.  Like wh, it has a scope and a question in front, but there is
+       ;; no inversion.  It can be used where any bound-nominal can.
+       ;; I know what love is.  What they did next was surprising.  Peter helps whoever sleeps.
+       ;; (SURGE 2.3: wh with question-mode indirect)
+       ((mood #(under wh-nominal))
+	(generic-mood declarative)
+	(scope ((gap yes)))
+	(dative-move no))
+
        ((mood #(under bound))
 	;; For conjunctions like:
 	;; I know who he is and whether he is coming.
 	(generic-mood declarative)
 	(pattern (stop-header dots binder dots start dots))
-	(binder ((cat conj)))
+	;; Any other category must be given: He left the day she arrived.  (SURGE 2.3)
+	(binder ((cat ((alt (given conj))))))
 	(alt bound-moods (:index mood)
 	  (((mood bound-nominal)
 	    (binder ((lex ((alt binder-lex (given "that" "whether" "if"))))))
@@ -88,9 +98,6 @@
 
 	   ;; Added by JR-1/18/93
 	   ((mood bound-adverbial)))))
-
-       ;; ***** Missing here: wh-nominal
-       ;; "I know WHAT LOVE IS."
 
        ;; relative -- mapping scope/role is done in voice system.
        ;; Just indicate here that scope has a gap.
@@ -121,7 +128,8 @@
 	;;   "The man crushed by love,
         ;;    now knowing what love is and happy about it."
 	(generic-mood embedded-mood)
-	(alt non-finite-binder (((binder none)) ((binder ((cat conj))))))
+	(alt non-finite-binder
+	  (((binder none)) ((binder ((cat ((alt (given conj)))))))))
 	(alt embedded-moods (:index mood)
 	  (((mood present-participle)
 	    (process ((ending present-participle))))
@@ -147,16 +155,16 @@
 (def-alt subject-mood
   (:demo "Is a subject required or does it need a special treatment?")
   (
-   ;; Moods w/ obligatory subjects
-   ((mood ((alt subject-mood-obligatory (declarative yes-no bound relative))))
-    (synt-roles ((subject given))))
-
    ;; Moods w/ possibly absent subject due to question scoping
-   ((mood wh)
+   ((mood ((alt subject-mood-scoped (wh #(under wh-nominal)))))
     (alt scoped-subject
          (:wait {^ synt-roles subject})
          (((synt-roles ((subject given))))
           ((scope {^ synt-roles subject})))))
+
+   ;; Moods w/ obligatory subjects
+   ((mood ((alt subject-mood-obligatory (declarative yes-no bound relative))))
+    (synt-roles ((subject given))))
 
    ;; Moods w/ possibly absent subject due to control by embedding clause
    ;; Default is no subject unless (controlled none)
@@ -266,23 +274,21 @@
     (pattern (stop-header dots fronted-aux fronted-not start dots)))
 
    ((mood wh)
-    ;; Find pointer to scope realization - this is scoper.
-    (alt wh-scope-realization
-         (((scope ((synt-funct given)))
-	   (scoper {^ scope}))
-	  ((scope ((realization head)))
-	   (scoper {^ scope}))
-	  ((scoper {^ scope realization}))))
-    (scoper ((gap yes)
-	     (clause-level ((scoped yes)))
-	     (question-pronoun {^2 scope question-pronoun})
-	     (question-embedded {^2 scope question-embedded})))
-    (:! question-embedded)
+    (:& scoped-question)
     ;; Add the question element in front.
     ;; Adverb is fronted in cases like "who never owned this book"
     (pattern
      (stop-header dots question
                   fronted-adverb fronted-aux fronted-not start dots)))
+
+   ((mood #(under wh-nominal))
+    (:& scoped-question)
+    (pattern (stop-header dots question dots start dots))
+    (alt wh-ever (:index mood)
+      (;; whoever, whatever, wherever...
+       ((mood #(under wh-ever-nominal))
+	(question ((punctuation ((append-after "ever"))))))
+       ((mood wh-nominal)))))
 
    ;; MOOD RELATIVE
    ((mood relative)
@@ -303,8 +309,24 @@
 
    ;; OTHER MOODS -- Nothing to do here
    ((mood declarative))
-   ((mood bound))
+   ((mood bound-nominal-declarative))
+   ((mood bound-nominal-subjunctive))
+   ((mood bound-adverbial))
    ((mood non-finite))))
+
+(def-conj scoped-question
+  ;; Find pointer to scope realization - this is scoper.
+  (alt wh-scope-realization
+       (((scope ((synt-funct given)))
+	 (scoper {^ scope}))
+	((scope ((realization head)))
+	 (scoper {^ scope}))
+	((scoper {^ scope realization}))))
+  (scoper ((gap yes)
+	   (clause-level ((scoped yes)))
+	   (question-pronoun {^2 scope question-pronoun})
+	   (question-embedded {^2 scope question-embedded})))
+  (:! question-embedded))
 
 
 
@@ -326,7 +348,17 @@
   ;; case, restrictive, animate, possessive.
   ;; We pass them explicitly so that we do not depend on the cat affected
   ;; to the scoped constituent.
-  (((scope ((question-embedded no)))
+  (;; (interrogative yes) on an adjective: How tired is Ruth?  (after SURGE 2.3)
+   ((scope ((cat #(under ap))
+	    (interrogative #(under yes))))
+    (cset ((+ question)))
+    (question ((cat ap)
+	       (lex {^2 scoper lex})
+	       (head {^2 scoper head})
+	       (modifier ((cat adv) (lex "how")))
+	       (classifier {^2 scoper classifier})
+	       (qualifier {^2 scoper qualifier}))))
+   ((scope ((question-embedded no)))
     (question {^ scoper question-pronoun})
     (question ((cat question-pronoun)
 	       (restrictive {^2 scope restrictive})
@@ -508,21 +540,14 @@
    ;;              (controlled {path to implicit participant filled by head}))))
    #+ignore((mood be-deleted-relative))
 
-   ;; ***** wh-nominal not implemented
-   ;; Example: They were amazed at which one they chose
+   ;; wh-nominal and wh-ever-nominal are bound moods: see alt mood.
+   ;; Example: What they did next was surprising
+   ;;          Whoever did it will be sorry
+   ;; ***** The question is a pronoun or how + adjective, not yet a whole np:
+   ;;          They were amazed at which one they chose
    ;;          I couldn't believe how many people understood
-   ;;          What they did next was surprising
    ;; To rework when nominalization is implemented [cf Vendler]
-   ;; NOTE: This is replaced by the following construct:
-   ;; ((cat clause)
-   ;;  (mood bound-nominal)
-   ;;  (binder ((lex "what")))
-   ;;  ...)
-   #+ignore((mood wh-nominal-relative))
-
-   ;; ***** wh-ever-nominal not implemented
-   ;; Example: Whoever did it will be sorry
-   #+ignore((mood wh-ever-nominal-relative))))
+   ))
 
 ;; ============================================================
 (provide "mood")

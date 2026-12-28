@@ -931,17 +931,19 @@
 			    ;; or else there is only an adverb:
 			    ;; "I never do it."
 			    ;; A finite "be" comes first: I am never tired.
-			    ;; Not at the end of a relative clause:
+			    ;; Not at the end of a relative clause
+			    ;; or an embedded question:
 			    ;; The house where your mother currently is.
 			    (alt be-notf
 			      (((ending given)
 				(pattern (dots adverb dots event notf dots)))
 			       ((event ((lex "be")))
 				(alt be-last
-				  ((({^ generic-mood} relative)
-				    ({^ scope} ((synt-funct #(under subject))))
+				  ((({^ scope} ((synt-funct #(under subject))))
 				    (pattern (dots event notf adverb dots)))
 				   (({^ generic-mood} relative)
+				    (pattern (dots adverb dots event notf dots)))
+				   (({^ mood} #(under wh-nominal))
 				    (pattern (dots adverb dots event notf dots)))
 				   ((pattern (dots event notf adverb dots))))))
 			       ((pattern (dots adverb dots event notf dots)))))))
