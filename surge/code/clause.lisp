@@ -157,8 +157,9 @@
   ;; Mary gave it to the library.
   (alt dative-move-default (:bk-class dative-move)
     (((dative-move yes)
+      ;; clause: Mary told Peter that the letter was open.
       (oblique ((3 given)
-		(3 ((cat ((alt (common proper)))))))))
+		(3 ((cat ((alt (common proper clause)))))))))
      ;; @TODO: Revise this point: dative-move with lex-roles
      ((process-type lexical)
       (dative-move yes))
@@ -249,15 +250,32 @@
 
   ;; Default constituent ordering
   (alt verb-fronted (:index verb-fronted)
-    (;; ``I know,'' said Ruth.
-     ((verb-fronted #(under yes))
-      (pattern
-       (dots start process dots
+    (((verb-fronted #(under yes))
+      (alt quotation-fronted
+	(;; ``I know,'' said Ruth.
+	 ((synt-roles ((object ((quoted #(under yes))
+				(position #(under front))))))
+	  (pattern
+	   (dots start {^ synt-roles object} process dots
+		 {^ synt-roles subject} dots
+		 {^ synt-roles iobject} dots
+		 {^ synt-roles dative} stop-kernel dots)))
+	 ;; Said Ruth.
+	 ((pattern
+	   (dots start process dots
 	     {^ synt-roles subject} dots
 	     {^ synt-roles iobject} dots
 	     {^ synt-roles object} dots
 	     {^ synt-roles subj-comp} {^ synt-roles obj-comp} dots
-	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots)))
+	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots))))))
+     ;; ``I know,'' Ruth said.
+     ((synt-roles ((object ((quoted #(under yes))
+			    (position #(under front))))))
+      (pattern
+       (dots start {^ synt-roles object} {^ synt-roles subject} dots
+	     process dots
+	     {^ synt-roles iobject} dots
+	     {^ synt-roles dative} stop-kernel dots)))
      ((pattern
        (dots start {^ synt-roles subject} dots
 	     process dots
@@ -396,12 +414,46 @@
 
 (def-conj subcat
   (:! subject-subcat)
-  (:! object-subcat)
+  (alt object-quoted
+    (;; Ruth said, ``The letter is open.''
+     ((synt-roles ((object ((quoted #(under yes))
+			    (:& quotation))))))
+     ((:! object-subcat))))
   (synt-roles ((subj-comp ((:! subj-comp-cat)))
                (obj-comp ((:! obj-comp-cat)))))
   (synt-roles ((:! dative-cat)
                (:! by-obj-cat)))
 )
+
+
+;; DIRECT SPEECH
+;; (quoted yes) puts the object of the clause in quotation marks.  It is a clause of any mood
+;; (declarative by default) or another constituent that is given.
+;; (position front) puts it before the subject, and (verb-fronted yes) in the main clause
+;; the verb before the subject:
+;; Ruth said, ``The letter is open.''   ``The letter is open,'' said Ruth.   ``Is it open?'' Ruth asked.
+;; If the words are interrupted (``The letter,'' said Ruth, ``is open.''), see cat utterance.
+
+(def-conj quotation
+  (cat ((alt (given clause))))
+  (alt quotation-mood
+    (((cat #(under clause))
+      (mood ((alt (given declarative)))))
+     ((cat given))))
+  (alt quotation-start (:index position)
+    (((position #(under front))
+      (punctuation ((before ((alt (given "``")))))))
+     ((punctuation ((before ((alt (given ",``")))))))))
+  (punctuation ((capitalize ((alt (given yes))))))
+  ;; Question and exclamation marks belong to the words, commas and periods to the whole sentence.
+  (alt quotation-end
+    (((mood #(under interrogative))
+      (punctuation ((after ((alt (given "?''")))))))
+     ((emphatic #(under yes))
+      (punctuation ((after ((alt (given "!''")))))))
+     ((position #(under front))
+      (punctuation ((after ((alt (given ",''")))))))
+     ((punctuation ((after ((alt (given "''"))))))))))
 
 
 (def-alt subject-subcat

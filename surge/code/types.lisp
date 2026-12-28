@@ -87,7 +87,7 @@
 (define-feature-type plural (dual not-one))
 
 (define-feature-type lexical-cat (clause verb-group np ap pp np-head adj prep
-					 conj phrase address))
+					 conj phrase address utterance))
 
 (define-feature-type clause (simple-clause complex-clause))
 (define-feature-type verb-group (simple-verb-group complex-verb-group))

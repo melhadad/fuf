@@ -292,6 +292,31 @@
               ((head ((lex "therefore"))) (order scd)))))
 
        ;;==============================================================
+       ;; 02B CAT UTTERANCE : words interrupted by their sayer ---------
+       ;;==============================================================
+       ;; ``The letter,'' said Ruth, ``is open.''   (after SURGE 2.3)
+       ;; utt1, utt2 : the words: clauses, or other constituents if their cat is given
+       ;; sayer      : a clause without its object: (verb-fronted yes) by default
+       ;; Utt2 goes on with the sentence of utt1.  To start a new one:
+       ;; (utt2 ((punctuation ((before ".``") (capitalize yes)))))
+       ((cat #(under utterance))
+        (cset ((= utt1 sayer utt2)))
+        (pattern (utt1 sayer utt2))
+        (alt utterance-sayer (:index sayer)
+             (((sayer none)
+               (utt2 none))
+              ((sayer given)
+               (utt1 ((position front)))
+               (sayer ((cat clause)
+                       (verb-fronted ((alt (given yes))))))
+               (alt utterance-rest (:index utt2)
+                    (((utt2 none))
+                     ((utt2 given)
+                      (utt2 ((punctuation ((capitalize ((alt (given no))))))
+                             (:& quotation)))))))))
+        (utt1 ((:& quotation))))
+
+       ;;==============================================================
        ;; 03 CAT CLAUSE -----------------------------------------------
        ;;==============================================================
        ((:& simple-clause))

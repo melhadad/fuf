@@ -117,16 +117,17 @@
       (((participants ((sayer none))))
        ((participants ((sayer given)))
 	(oblique ((1 {^2 participants sayer}))))))
-    (alt verbalization-present
-      (((participants ((verbalization none)))
-	(oblique ((2 none))))
-       ((participants ((verbalization given)))
-	(oblique ((2 {^2 participants verbalization}))))))
-    (alt addressee-present
-      (((participants ((addressee none)))
-	(oblique ((3 none))))
-       ((participants ((addressee given)))
-	(oblique ((3 {^3 participants addressee})))))))
+    ;; Peter told a story.  Peter spoke to Ruth.  Peter told Ruth a story.
+    (alt verbalization-addressee
+      (((participants ((verbalization none) (addressee none)))
+	(oblique ((2 none) (3 none))))
+       ((participants ((verbalization given) (addressee none)))
+	(oblique ((2 {^2 participants verbalization}) (3 none))))
+       ((participants ((verbalization none) (addressee given)))
+	(oblique ((2 none) (3 {^2 participants addressee}))))
+       ((participants ((verbalization given) (addressee given)))
+	(oblique ((2 {^2 participants addressee})
+		  (3 {^2 participants verbalization})))))))
 
    ;; Relational processes:
    ((process-type relation)
