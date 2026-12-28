@@ -180,7 +180,8 @@
 	(synt-roles
 	 ((subject ((cat np)
 		    (gap none)
-		    (syntax ((case ((alt (possessive objective)))))))))))
+		    (syntax
+		     ((case ((alt (possessive-determiner objective)))))))))))
        ((synt-roles ((subject given))))
        ((synt-roles ((subject none))))
 

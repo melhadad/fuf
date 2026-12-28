@@ -417,8 +417,11 @@
         (generic-cat pp)
         (pattern (prep np))
         (prep ((cat prep) (lex given)))
-        (np ((cat ((alt (np #(under date)))))
-             (syntax ((case objective))))))
+        ;; Ruth looked at the letter / at herself.
+        (alt prep-object-case
+             (((np ((case #(under object-case)))))
+              ((np ((syntax ((case objective))))))))
+        (np ((cat ((alt (np #(under date))))))))
 
        ;;==============================================================
        ;; 09 CAT DET : Determiners ------------------------------------

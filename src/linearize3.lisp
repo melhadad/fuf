@@ -542,7 +542,8 @@
 
 (defun CHECK-CASE (case)
   "Returns case, DEFAULT is SUBJECTIVE."
-  (cond ((member case '(subjective objective possessive reflexive)) case)
+  (cond ((member case '(subjective objective possessive possessive-determiner reflexive))
+	 case)
 	(t 'subjective)))
 
 (defun CHECK-GENDER (gender)
@@ -913,7 +914,7 @@
 	 (when (eq animate 'no) (setq gender 'neuter))
 	 (cond ((and (eq restrictive 'yes)
                      (eq animate 'no)) "that")
-	       ((eq case 'possessive) "whose")
+	       ((member case '(possessive possessive-determiner)) "whose")
 	       ((eq case 'objective)
 		(if (eq gender 'neuter) "which" "whom"))
 	       ((eq gender 'neuter) "which")
@@ -922,7 +923,7 @@
 	((or (eq pronoun-type 'question) (eq pronoun-type 'question-pronoun))
 	 (when (eq animate 'no) (setq gender 'neuter))
 	 (cond ((eq restrictive 'yes) "which")
-	       ((eq case 'possessive) "whose")
+	       ((member case '(possessive possessive-determiner)) "whose")
 	       ((eq case 'objective)
 		(if (eq gender 'neuter) "what" "whom"))
 	       ((eq gender 'neuter) "what")

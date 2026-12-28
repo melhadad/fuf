@@ -247,6 +247,7 @@
    phrase
    plural
    possessive
+   possessive-determiner
    pound
    prep
    present

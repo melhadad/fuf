@@ -220,6 +220,13 @@
 (define-feature-type obj (object iobject dative by-obj))
 (define-feature-type complement (subj-comp obj-comp))
 
+;; Case: subjective or one of the cases an object can have
+;; Peter hurt himself.  He lost his key and found hers.
+(define-feature-type object-case (objective possessive reflexive))
+;; The possessive of a pronoun before what it determines
+;; It is hers.  Her opening the letter surprised me.
+(define-feature-type possessive (possessive-determiner))
+
 ;; JR-added-1/19/93
 ;; Adverbial Syntactic Roles
 (define-feature-type synt-adverbial (adjunct disjunct))
@@ -336,6 +343,8 @@
 ;; person:            	 first/second/third
 ;; gender:            	 masculine/feminine/neuter
 ;; case:              	 subjective/objective/possessive/reflexive
+;;                       possessive-determiner: a possessive before what it
+;;                       determines (her, not hers)
 ;; distance:          	 far/near
 ;; countable:         	 yes/no
 ;; collective:        	 yes/no

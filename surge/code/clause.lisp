@@ -298,6 +298,11 @@
     (:index  (synt-roles object cat))
   (:wait (({^ synt-roles object cat} given)))
   (((synt-roles ((object none))))
+   ;; An object is in the objective case, unless the input gives a case:
+   ;; Peter hurt himself.  He lost his key and found hers.
+   ;; (No alt inside object: it would wake up the np before it has a case.)
+   ((synt-roles ((object ((cat np)
+                          (case #(under object-case)))))))
    ((synt-roles ((object ((cat np)
                           (syntax ((case objective))))))))
    ((synt-roles ((object ((cat pp))))))

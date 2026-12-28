@@ -414,7 +414,8 @@
     ;; Check in determiner.l how the new order is enforced.
     ;; (pattern (determiner head dots))
     (:! pronoun-type)
-    ;; Case: subjective, objective, possessive, reflexive
+    ;; Case: subjective, objective, possessive (hers), possessive-determiner
+    ;; (her opening the letter), reflexive
     (syntax
      ((alt pronoun-case
 	  (:demo "Is the pronoun subject, object, possessive ~

@@ -127,6 +127,11 @@
 (def-alt iobject-voice
     (:wait (({^ synt-roles iobject cat} given)))
   (((synt-roles ((iobject none))))
+   ;; Ruth bought herself a book.
+   ((synt-roles ((iobject ((synt-funct iobject)
+                           (case #(under object-case))
+                           (clause-level ((scoped {^4 scoped})
+                                          (embedded {^4 embedded}))))))))
    ((synt-roles ((iobject ((synt-funct iobject)
                            (syntax ((case objective)))
                            (clause-level ((scoped {^4 scoped})

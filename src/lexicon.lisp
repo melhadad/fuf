@@ -472,14 +472,14 @@
 	("it" "they")))
 
 (setq *pronouns-case*
-;;(key(subjective) objective possessive reflexive)
-      '(("I" "me" "mine" "myself")
-	("you" "you" "yours" "yourself")
-	("he" "him" "his" "himself")
-	("she" "her" "hers" "herself")
-	("it" "it" "its" "itself")
-	("we" "us" "ours" "ourselves")
-	("they" "them" "theirs" "themselves")))
+;;(key(subjective) objective possessive reflexive possessive-determiner)
+      '(("I" "me" "mine" "myself" "my")
+	("you" "you" "yours" "yourself" "your")
+	("he" "him" "his" "himself" "his")
+	("she" "her" "hers" "herself" "her")
+	("it" "it" "its" "itself" "its")
+	("we" "us" "ours" "ourselves" "our")
+	("they" "them" "theirs" "themselves" "their")))
 
 ;; Lexfetch is the function called during linearization
 ;; to retrieve information from the lexicon
@@ -489,7 +489,7 @@
   Properties can be:
   verb : present-third-person-singular past present-participle past-participle
   noun : plural
-  pronoun : subjective objective possessive reflexive
+  pronoun : subjective objective possessive reflexive possessive-determiner
   any word : a-an (the article it takes against the rule)
              doubles-final (preferred) oes (heroes, he echoes)."
   (cdr (safe-assoc property (gethash key *dictionary*))))
@@ -549,7 +549,8 @@
 	    (let ((key (car x)))
 	      (lexstore key 'objective (second x))
 	      (lexstore key 'possessive (third x))
-	      (lexstore key 'reflexive (fourth x))))
+	      (lexstore key 'reflexive (fourth x))
+	      (lexstore key 'possessive-determiner (fifth x))))
 	*pronouns-case*))
 
 
