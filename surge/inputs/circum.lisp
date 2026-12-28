@@ -1371,14 +1371,14 @@
 ;; Tests: comparison as to-infinitive clause
 ;;        past-participle clause with subject
 (def-test c39
-  "The analysis completed, they treated him homeopatically as if to avoid conventional treatments."
+  "The analysis completed, they treated him homeopathically as if to avoid conventional treatments."
   ((cat clause)
    (tense past)
    (process ((type material) (lex "treat")))
    (partic ((agent ((cat personal-pronoun) (number plural)))
 	    (affected ((cat personal-pronoun) (gender masculine)))))
    (pred-modif
-    ((means ((cat adv) (lex "homeopatically")))
+    ((means ((cat adv) (lex "homeopathically")))
      (comparison
       ((cat clause)
        (mood to-infinitive)
@@ -1399,14 +1399,14 @@
 
 ;; Alternative analysis, tests: verbless clause with subject
 (def-test c39bis
-  "The analysis completed, they treated him homeopatically as if to avoid conventional treatments."
+  "The analysis completed, they treated him homeopathically as if to avoid conventional treatments."
   ((cat clause)
    (tense past)
    (process ((type material) (lex "treat")))
    (partic ((agent ((cat personal-pronoun) (number plural)))
 	    (affected ((cat personal-pronoun) (gender masculine)))))
    (pred-modif
-    ((means ((cat adv) (lex "homeopatically")))
+    ((means ((cat adv) (lex "homeopathically")))
      (comparison
       ((cat clause)
        (mood to-infinitive)
