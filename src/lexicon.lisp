@@ -456,6 +456,31 @@
 	"in" "into" "like" "of" "off" "on" "onto" "out" "over" "past" "through" "to" "together"
 	"toward" "towards" "under" "up" "upon" "with" "without"))
 
+(setq *negative-contractions*
+      ;; (verb contraction [only before this word])
+      '(("am" "aren't" "I")		; Aren't I right?
+	("are" "aren't") ("can" "can't") ("could" "couldn't") ("did" "didn't")
+	("do" "don't") ("does" "doesn't") ("had" "hadn't") ("has" "hasn't")
+	("have" "haven't") ("is" "isn't") ("might" "mightn't") ("must" "mustn't")
+	("need" "needn't") ("shall" "shan't") ("should" "shouldn't") ("was" "wasn't")
+	("were" "weren't") ("will" "won't") ("would" "wouldn't")))
+
+(setq *contractions*
+      ;; (verb contraction words that take it...)
+      '(("am" "'m" "I")
+	("are" "'re" "you" "we" "they")
+	("had" "'d" "I" "you" "he" "she" "it" "we" "they" "who")
+	("has" "'s" "he" "she" "it" "that" "there" "who" "what" "where")
+	("have" "'ve" "I" "you" "we" "they")
+	("is" "'s" "he" "she" "it" "that" "there" "here" "who" "what" "where" "how")
+	("us" "'s" "let")		; Let's go
+	("will" "'ll" "I" "you" "he" "she" "it" "we" "they" "that" "there" "who")
+	("would" "'d" "I" "you" "he" "she" "it" "we" "they" "who")))
+
+(setq *small-words*
+      '("a" "an" "and" "as" "at" "but" "by" "for" "from" "in" "into" "nor" "of" "on" "or"
+	"the" "to" "with"))
+
 (setq *pronouns-person*
       ;;(key(third) first second)
       '(("he" "I" "you")))

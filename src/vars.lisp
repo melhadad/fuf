@@ -238,6 +238,12 @@ to be refreshed.")
   "List of words in -o that take -es (heroes)")
 (defvar *compound-heads* nil
   "List of last parts of compounds that keep their irregular plural (policemen)")
+(defvar *negative-contractions* nil
+  "List of verbs paired with their contraction with not (will won't)")
+(defvar *contractions* nil
+  "List of verbs paired with their contraction and the words that take it (are 're you we they)")
+(defvar *small-words* nil
+  "List of words that are not capitalized inside a title (of)")
 (defvar *verb-particles* nil
   "List of particles and prepositions that follow the inflected word of a verb (come from)")
 (defvar *pronouns-person* nil)
@@ -255,6 +261,12 @@ to be refreshed.")
    (like an acronym)")
 (defvar *a-marker* "+++"
   "Marker to add to a word that must be preceded by a determiner a")
+(defvar *opening-quote* (make-string 1 :initial-element #\")
+  "The quote \" where it opens. It is the same string as *closing-quote*, but another object")
+(defvar *closing-quote* (make-string 1 :initial-element #\")
+  "The quote \" where it closes")
+(defvar *informal* nil
+  "Is the constituent that is linearized part of one with (formality informal)?")
 
 (defvar *restart* :restart)
 

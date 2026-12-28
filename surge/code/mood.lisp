@@ -59,6 +59,7 @@
 	      (number {^2 verb tensed-feature number})
 	      (ending {^2 verb tensed-feature ending})
 	      (tense  {^2 verb tensed-feature tense })
+	      (auxiliary {^2 verb tensed-feature auxiliary})
 	      (cat    {^2 verb tensed-feature cat})
 	      (lex    {^2 verb tensed-feature lex})))))))
 

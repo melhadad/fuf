@@ -59,6 +59,10 @@
 (in-package "FUG5")
 (format t "Linearizer with HTML support...~%")
 
+(defmacro string-append (&rest strings)
+  "Append s1 to s2"
+  `(concatenate 'string ,@strings))
+
 ;; ------------------------------------------------------------
 ;; TOP LEVEL : (call-linearizer fd)
 ;; Original by Jay Meyer (USC/ISI)
@@ -72,8 +76,9 @@
       (values
        (capitalize
 	(punctuate (linearize list (make-path) :cat-attribute cat-attribute)
-		   (subsume 'interrogative (second (safe-assoc 'mood list))))
-	(safe-assoc 'capitalize list))
+		   (subsume 'interrogative (second (safe-assoc 'mood list)))
+		   (incr-gdp 'end-punctuation list (make-path)))
+	(incr-gdp 'capitalize list (make-path)))
        *unknown-cat*))))
 
 
@@ -82,27 +87,84 @@
 ;; CAPITALIZE and PUNCTUATE
 ;; Original written by Jay Meyer (USC/ISI)
 ;; ------------------------------------------------------------
-(defun CAPITALIZE (sentence &optional dontcapitalize)
-  "Capitalizes the first word in a sentence."
-  (if (and dontcapitalize (eq (second dontcapitalize) 'no))
-      sentence
-    (if (equal #\< (char (car sentence) 0))
-	(cons (car sentence)
-              (capitalize (cdr sentence)))
-        (cons (string-capitalize (car sentence) :end 1)(cdr sentence)))))
+(defun CAPITALIZE (words &optional method)
+  "Capitalizes WORDS, a list of strings. METHOD is the value of the feature capitalize:
+     no          leave the words as they are
+     title       The House of Cards (*small-words* only at the start and at the end)
+     every-word  The House Of Cards
+     all-words   THE HOUSE OF CARDS
+   With any other value, or none, only the first word is capitalized."
+  (case method
+    ((no none) words)
+    (title      (map-words #'(lambda (word edge)
+			       (if (or edge (not (member word *small-words* :test #'string-equal)))
+				   (capitalize-word word)
+				 word))
+			   words))
+    (every-word (map-words #'(lambda (word edge) (declare (ignore edge)) (capitalize-word word))
+			   words))
+    (all-words  (map-words #'(lambda (word edge) (declare (ignore edge)) (string-upcase word))
+			   words))
+    (t          (let ((first (position-if #'spoken-p words)))
+		  (if first
+		      (append (subseq words 0 first)
+			      (list (capitalize-word (nth first words)))
+			      (nthcdr (1+ first) words))
+		    words)))))
+
+(defun CAPITALIZE-WORD (word)
+  "Capitalizes the first letter of WORD, which may come after a bracket or a quote.
+   Words with a capital inside, like iPhone and mRNA, are left as they are."
+  (let* ((start (position-if #'alphanumericp word))
+	 (end (and start (or (position-if-not #'alphanumericp word :start start) (length word)))))
+    (if (and start (notany #'upper-case-p (subseq word start end)))
+	(string-append (subseq word 0 start)
+		       (string (char-upcase (char word start)))
+		       (subseq word (1+ start)))
+      word)))
+
+(defun MAP-WORDS (function strings)
+  "Applies FUNCTION to every word of STRINGS; one string may have several words (New York).
+   The second argument of FUNCTION tells whether the word is the first or the last one."
+  (let* ((words (mapcar #'split-words strings))
+	 (spoken (remove-if-not #'spoken-p (apply #'append words)))
+	 (edges (list (first spoken) (car (last spoken)))))
+    (mapcar #'(lambda (words)
+		(format nil "~{~a~^ ~}"
+			(mapcar #'(lambda (word)
+				    (if (spoken-p word)
+					(funcall function word (member word edges :test #'eq))
+				      word))
+				words)))
+	    words)))
+
+(defun SPLIT-WORDS (string)
+  "The list of the words of STRING."
+  (let ((space (position #\Space string)))
+    (if space
+	(cons (subseq string 0 space) (split-words (subseq string (1+ space))))
+      (list string))))
 
 (defun punctuation (letter)
   (member letter '(#\, #\. #\; #\: #\! #\?)))
 
-(defun bracket-open-char (letter)
-  (member letter '(#\( #\[ #\< #\" #\' #\`)))
+(defun TAG-P (word)
+  "Is WORD an html tag?"
+  (and (eql (char word 0) #\<) (eql (last-char word) #\>)))
 
-(defun bracket-close-char (letter)
-  (member letter '(#\' #\` #\" #\> #\] #\))))
+(defun OPENS-P (word)
+  "Does the next word follow WORD without a space? After an opening bracket or quote, $ and html tags."
+  (or (eq word *opening-quote*)
+      (find (last-char word) "([`")
+      (string= word "$")
+      (tag-p word)))
 
-(defun bracket-char (letter)
-  (or (bracket-open-char letter)
-      (bracket-close-char letter)))
+(defun CLOSES-P (word)
+  "Does WORD follow the last one without a space? A closing bracket or quote, %, and 's, 'll..."
+  (or (eq word *closing-quote*)
+      (find (char word 0) ")]>%")
+      (every #'(lambda (letter) (eql letter #\')) word)
+      (member word '("'s" "'m" "'re" "'ve" "'d" "'ll" "'t") :test #'string-equal)))
 
 (defun VOWEL (char)
   (find char "aeiou" :test #'char-equal))
@@ -114,18 +176,33 @@
   (subseq str 0 (- (length str) 1)))
 
 (defun punctuation-word (word)
+  "Is WORD punctuation only? It can have several marks: ..."
   (and (stringp word)
-       (= (length word) 1)
-       (punctuation (char word 0))))
+       (every #'punctuation word)))
 
 ;; A or an
 ;; ------------------------------------------------------------
 ;; The article depends on how the next word sounds, not on how it is written.
 
 (defun SPOKEN-P (string)
-  "Is STRING a word? As opposed to punctuation, brackets, quotes and html tags."
-  (and (some #'alphanumericp string)
-       (not (and (eql (char string 0) #\<) (eql (last-char string) #\>)))))
+  "Is STRING a word? As opposed to punctuation, brackets, quotes, html tags and the marks of CONTRACT."
+  (and (stringp string)
+       (some #'alphanumericp string)
+       (not (tag-p string))))
+
+(defun CHOOSE-ARTICLES (words)
+  "Replaces the indefinite article in WORDS by a, an, or another."
+  (let ((result nil))
+    (while words
+      (let ((word (pop words)))
+	(when (string-equal word *indefinite-article*)
+	  (let ((capital (upper-case-p (char word 0))))
+	    (setq word (cond ((equal (car words) "other") (pop words) "another")
+			     (t (indefinite-article words))))
+	    (when capital
+	      (setq word (capitalize-word word)))))
+	(push word result)))
+    (nreverse result)))
 
 (defun INDEFINITE-ARTICLE (words)
   "a or an, for the WORDS that follow it. The feature a-an of the next word decides, if there is one."
@@ -194,16 +271,88 @@
 
 
 ;; ------------------------------------------------------------
+;; Marks: punctuation, brackets and quotes.
+;; The quotes are `` and '', or " for both.
+;; ------------------------------------------------------------
+
+(defun SEPARATE-MARKS (words)
+  "Separates the marks that are given in one string: ,'' becomes , and ''.
+   The quotes \" open and close in turn."
+  (let ((inside nil))
+    (flet ((separate (word)
+	     (let ((marks nil) (start 0))
+	       (dotimes (i (length word))
+		 (let ((this (char word i))
+		       (next (if (< (1+ i) (length word)) (char word (1+ i)))))
+		   (unless (and next (or (char= this next)
+					 (not (or (find this "()[]`'\"") (find next "()[]`'\"")))))
+		     (push (subseq word start (1+ i)) marks)
+		     (setq start (1+ i)))))
+	       (nreverse marks))))
+      (mapcan #'(lambda (word)
+		  (if (or (spoken-p word) (tag-p word))
+		      (list word)
+		    (mapcar #'(lambda (mark)
+				(cond ((string= mark "\"")
+				       (setq inside (not inside))
+				       (if inside *opening-quote* *closing-quote*))
+				      (t mark)))
+			    (separate word))))
+	      words))))
+
+(defun CLOSING-QUOTE-P (word)
+  (or (eq word *closing-quote*) (equal word "''")))
+
+(defun END-SENTENCE (words end)
+  "Adds the punctuation END to WORDS, unless they end in punctuation already.
+   A period goes before the closing quote: Ruth said, ``The letter is open.''"
+  (let* ((ending (reverse words))
+	 (quote (when (closing-quote-p (car ending)) (list (pop ending)))))
+    (cond ((and ending (punctuation-word (car ending)) (not (equal (car ending) ",")))
+	   words)
+	  (t
+	   (when (equal (car ending) ",") (pop ending))
+	   (append (reverse ending)
+		   (if (equal end ".") (cons end quote) (append quote (list end))))))))
+
+(defun MOVE-QUOTES (words)
+  "Commas and periods go before the closing quote, as in American texts: ``I know,'' said Ruth."
+  (cond ((null words) nil)
+	((and (closing-quote-p (car words)) (member (cadr words) '("," ".") :test #'equal))
+	 (list* (cadr words) (car words) (move-quotes (cddr words))))
+	(t (cons (car words) (move-quotes (cdr words))))))
+
+(defun DROP-WEAK-MARKS (words)
+  "Commas and periods disappear after ? and !: ``Is it open?'' asked Ruth."
+  (mapcan #'(lambda (last word)
+	      (unless (and last (punctuation-word last) (find (last-char last) "?!")
+			   (member word '("," ".") :test #'equal))
+		(list word)))
+	  (cons nil words)
+	  words))
+
+(defun CAPITALIZE-AFTER-MARKS (words)
+  "A sentence starts after ! and ?: Oh! The letter is open."
+  (mapcar #'(lambda (last word)
+	      (if (and last (punctuation-word last) (find (last-char last) "?!") (spoken-p word))
+		  (capitalize-word word)
+		word))
+	  (cons nil words)
+	  words))
+
+;; ------------------------------------------------------------
 ;; Rules:
-;; 0/ deal with "an empty" "an RST relation"
-;; 1/ don't put spaces before closing brackets, and filter out ",)" into ")".
-;; 2/ don't put spaces after opening brackets.
+;; 1/ don't put spaces after opening brackets and quotes.
+;; 2/ don't put spaces before closing brackets and quotes, and filter out ",)" into ")".
 ;; 3/ don't put spaces before punctuation.
 ;; 4/ filter out ",p" into "p" for every punctuation p
 ;; 5/ filter out ".p." into ".p" except ".." into "."
 ;; 6/ for all other "pq", "q"
-(defun PUNCTUATE (sentence question-flag)
-  (setf sentence (remove "" sentence :test #'equalp))
+(defun PUNCTUATE (sentence question-flag &optional end)
+  "Joins the words of SENTENCE: chooses a or an, puts spaces and marks at the right places,
+   and ends the sentence with END, or with ? if QUESTION-FLAG, or with a period.
+   If END is none, nothing is added."
+  (setf sentence (separate-marks (remove "" sentence :test #'equalp)))
 
   ;; Remove punctuation at beginning of sentence
   (while (and sentence (punctuation (char (car sentence) 0)))
@@ -219,63 +368,108 @@
   ;; embedded or not - so leave it to here.
   ;; Only do that if there is not already a punctuation element at the end
   ;; of the sentence
-  (let ((lastword (car (last sentence))))
-    (unless (and (punctuation-word lastword)
-		 (not (equal (last-char lastword) #\,)))
-      (setf sentence (append sentence (list (if question-flag "?" "."))))))
+  (unless (eq end 'none)
+    (setf sentence (end-sentence sentence (cond ((stringp end) end) (question-flag "?") (t ".")))))
+
+  (setf sentence (capitalize-after-marks (drop-weak-marks (move-quotes (choose-articles sentence)))))
 
   (if (null sentence)
       (list "<fail>")
-    (append
-     (mapcan
-      #'(lambda (x following &aux (y (car following)))
-	  (when (article-mark x)
-	    (setq x (unmark-article x)))
-	  (cond
-	   ;; Rule 0
-	   ((string-equal x *indefinite-article*)
-	    (let ((article (indefinite-article following)))
-	      (when (upper-case-p (char x 0))
-		(setq article (string-capitalize article)))
-	      (if (equal y "other")
-		  (list "an")		; another
-		(list article " "))))
-	   ;; Rules 1 and 2
-	   ((bracket-open-char (char x 0))
-	    (list x))
-	   ((bracket-close-char (char y 0))
-	    (list (if (equal (last-char x) #\,) (butlast-char x) x)))
-	   ;; Rule 4
-	   ((and (equal (last-char x) #\,)
-		 (punctuation (char y 0)))
-	    (list (butlast-char x)))
-	   ;; Rule 5
-	   ((and (equal (last-char x) #\.)
-		 (punctuation (char y 0))
-		 (not (equal (char y 0) #\.)))
-	    (list x))
-	   ;; Rule 6
-	   ((and (punctuation (last-char x))
-		 (punctuation (char y 0)))
-	    (list (butlast-char x)))
-	   ;; Rule 3
-	   ((punctuation (char y 0))
-	    (list x))
-	   ;; Default: put a space between words.
-	   (t (list x " "))))
-      (butlast sentence)
-      (maplist #'identity (cdr sentence)))
-     (last sentence))))
+    (mapcon
+     #'(lambda (words &aux (x (unmark-article (car words))) (y (cadr words)))
+	 (cond
+	  ((null y) (list x))
+	  ;; Rule 1
+	  ((opens-p x) (list x))
+	  ;; Rule 2
+	  ((closes-p y)
+	   (list (if (and (equal (last-char x) #\,) (find (char y 0) ")]")) (butlast-char x) x)))
+	  ;; Rule 4
+	  ((and (equal (last-char x) #\,)
+		(punctuation (char y 0)))
+	   (list (butlast-char x)))
+	  ;; Rule 5
+	  ((and (equal (last-char x) #\.)
+		(punctuation (char y 0))
+		(not (equal (char y 0) #\.)))
+	   (list x))
+	  ;; Rule 6
+	  ((and (punctuation (last-char x))
+		(punctuation (char y 0)))
+	   (list (butlast-char x)))
+	  ;; Rule 3
+	  ((punctuation (char y 0))
+	   (list x))
+	  ;; Default: put a space between words.
+	  (t (list x " "))))
+     sentence)))
+
+
+;; ------------------------------------------------------------
+;; CONTRACTIONS
+;; A constituent with (formality informal) contracts its verbs:
+;; Ruth doesn't know. She's tired. Who's opened it? Let's go.
+;; ------------------------------------------------------------
+;; LINEARIZE puts marks between the words of an informal constituent. They are symbols, to tell
+;; them from words:
+;;   auxiliary  the next word is the auxiliary have: She's opened it, but She has a letter.
+;;   gap        a constituent is missing here: I know how tired she is today.
+;;   end        the end of a constituent of several words: The man who opened it is tired.
+
+(defun CONTRACT (words)
+  "Contracts WORDS, and removes the marks from them."
+  (let ((result nil))
+    (while words
+      (multiple-value-bind (word rest) (contraction words)
+	(when (stringp word)
+	  (push word result))
+	(setq words rest)))
+    (nreverse result)))
+
+(defun CONTRACTION (words &aux (word (car words)) (rest (cdr words)))
+  "The first word of WORDS, contracted if it can be, and the words that remain."
+  (let* ((negative (contracted-not words))
+	 (after-gap (member 'gap rest :test-not #'eq))
+	 (auxiliary (eq (car after-gap) 'auxiliary))
+	 (after-word (if auxiliary (cdr after-gap) after-gap))
+	 (verb (car after-word))
+	 (entry (and (stringp word) (stringp verb) (assoc verb *contractions* :test #'string=)))
+	 (short (and entry (member word (cddr entry) :test #'string-equal) (second entry))))
+    (cond (negative (values negative (cddr words)))
+	  ((and short
+		(or auxiliary (not (member verb '("have" "has" "had") :test #'string=)))
+		(not (contracted-not after-word))
+		(contraction-possible-p word (cdr after-word)))
+	   (values (string-append word short) (cdr after-word)))
+	  (t (values word rest)))))
+
+(defun CONTRACTED-NOT (words)
+  "doesn't, if WORDS starts with does not; nil if it does not start with a verb and not."
+  (when (and (stringp (first words)) (equal (second words) "not"))
+    (let ((entry (assoc (first words) *negative-contractions* :test #'string-equal)))
+      (when (and entry (or (null (third entry)) (equal (third words) (third entry))))
+	(if (upper-case-p (char (first words) 0))
+	    (capitalize-word (second entry))
+	  (second entry))))))
+
+(defun CONTRACTION-POSSIBLE-P (word rest)
+  "Can WORD be contracted with a verb before REST? Not when the verb is stressed:
+     at the end of a sentence or before punctuation:   I know who she is.
+     before a gap, if WORD is the subject:             I know how tired she is today.
+     between a question word and a last pronoun:       Who is she?"
+  (let* ((words (remove-if #'(lambda (word) (or (symbolp word) (opens-p word))) rest))
+	 (next (first words)))
+    (cond ((or (null next) (not (spoken-p next))) nil)
+	  ((member word '("who" "what" "where" "how" "that") :test #'string-equal)
+	   (not (and (member next '("I" "you" "he" "she" "it" "we" "they") :test #'string=)
+		     (or (null (second words)) (not (spoken-p (second words)))))))
+	  (t (not (eq (car rest) 'gap))))))
 
 
 
 ;; ------------------------------------------------------------
 ;; LINEARIZER
 ;; ------------------------------------------------------------
-
-(defmacro string-append (&rest strings)
-  "Append s1 to s2"
-  `(concatenate 'string ,@strings))
 
 (defun linearize (fd path &key (cat-attribute *cat-attribute*))
   "Linearizes fd (found at level path from the root of the total
@@ -284,9 +478,13 @@
        If a feature (gap xxx) where xxx is not none is found in a
        constituent, the constituent does not appear in the result.
        The features punctuation have a special effect described
-       in documentation of function list-punctuation."
+       in documentation of function list-punctuation.
+       (formality informal) asks for contractions."
   (cond
     ((leaf-p fd) nil)
+    ((and (not *informal*) (subsume 'informal (incr-gdp 'formality fd path)))
+     (let ((*informal* t))
+       (contract (linearize fd path :cat-attribute cat-attribute))))
     (t
      (let* ((pattern     (incr-gdp 'pattern fd path))
 	    (gap         (incr-gdp 'gap fd path))
@@ -319,7 +517,7 @@
 				         (absolute-path
 				           constituent
 				           (path-extend path 'pattern))))))
-		            (linearize new-fd new-path)))
+		            (mark-constituent (linearize new-fd new-path) new-fd new-path)))
 		      order))))
 	        (t  ;; simple constituent: call morphology
 	           (let ((cat (incr-gdp cat-attribute fd path))
@@ -337,6 +535,14 @@
                   (append  lin-const
                            (list (html-tag html hpath :end))))
           lin-const)))))
+
+(defun MARK-CONSTITUENT (words fd path)
+  "Adds to the WORDS of FD, a part of an informal constituent, the marks that CONTRACT needs."
+  (cond ((not *informal*) words)
+	((null words) (unless (member (incr-gdp 'gap fd path) '(nil none)) (list 'gap)))
+	((eq (incr-gdp 'auxiliary fd path) 'yes) (cons 'auxiliary words))
+	((> (count-if #'spoken-p words) 1) (append words (list 'end)))
+	(t words)))
 
 ;; hpath is the path to the html fd within the total fd (to dereference paths
 ;; when needed)
@@ -478,7 +684,11 @@
        ((ordinal cardinal)
 	(morph-numeric lex cat
 		       (incr-gdp 'value fd path)
-		       (check-digit (incr-gdp 'digit fd path))))
+		       (check-digit (incr-gdp 'digit fd path))
+		       :prefix (incr-gdp 'prefix fd path)
+		       :units (incr-gdp 'number-units fd path)
+		       :percent (check-yes (incr-gdp 'percent fd path))
+		       :comma (eq (incr-gdp 'format fd path) 'comma)))
        (fraction
 	(morph-fraction lex
 			(incr-gdp 'num fd path)
@@ -583,6 +793,10 @@
   "Return digit, DEFAULT is YES"
   (cond ((member digit '(yes no roman)) digit)
 	(t 'yes)))
+
+(defun CHECK-YES (value)
+  "Is a feature with the values yes and no given, and not no? DEFAULT is NO."
+  (not (member value '(nil none no))))
 
 ;;; YD -
 ;;; reflexive
@@ -695,7 +909,10 @@
 	  ((marked-p *a-marker*) 'a))))
 
 (defun unmark-article (word)
-  (subseq word (length (case (article-mark word) (an *a-an-marker*) (a *a-marker*)))))
+  (case (article-mark word)
+    (an (subseq word (length *a-an-marker*)))
+    (a (subseq word (length *a-marker*)))
+    (t word)))
 
 
 ;; Compounds and syllables: what the spelling rules need to know about a word.
@@ -951,8 +1168,17 @@
 
 
 ;; Worth checking the rules spelled out in http://www.dailywritingtips.com/10-rules-for-writing-numbers-and-numerals/
-(defun MORPH-NUMERIC (lex ord-or-card value digit)
-  "Return a string given a number - either ordinal or cardinal"
+(defun MORPH-NUMERIC (lex ord-or-card value digit &key prefix units percent comma)
+  "Return a string given a number - either ordinal or cardinal.
+   PREFIX comes before the number ($5) and UNITS after it (5 million).
+   PERCENT: 5%, five percent. COMMA: 12,000."
+  (let ((number (spell-number lex ord-or-card value digit comma)))
+    (string-append (if (stringp prefix) prefix "")
+		   number
+		   (if (stringp units) (string-append " " units) "")
+		   (cond ((not percent) "") ((eq digit 'no) " percent") (t "%")))))
+
+(defun SPELL-NUMBER (lex ord-or-card value digit comma)
   ;; Lucky common-lisp does all for us!!!
   (cond ((and (stringp lex)
 	      (not (numberp value))     ;; if value is given use it
@@ -967,7 +1193,7 @@
 	   (roman (format nil "~@R" value))
 	   (t  (case ord-or-card
 		 (ordinal (format-ordinal value))
-		 (t (format nil "~s" value))))))
+		 (t (format nil (if comma "~:d" "~s") value))))))
 	((numberp value)
 	 (format nil "~s" value))
 	((stringp value) value)
@@ -1033,10 +1259,13 @@
 ;; ------------------------------------------------------------
 
 (defun list-punctuation (punctuation path lstring)
-  "Punctuation is an fd with 3 relevant features: before, after and
-       capitalize.
+  "Punctuation is an fd with 5 relevant features: before, after,
+       append-before, append-after and capitalize.
        The value of both before and after must be a string of
-       punctuation. Capitalize can be yes or no.  Default is no.
+       punctuation. The strings in append-before and append-after are
+       joined to the first and to the last word: 90F.
+       Capitalize can be yes or no, or one of the methods of the function
+       capitalize: title, every-word, all-words.  Default is no.
        Path is the path from the root of the total fd to punctuation.
        Lstring is a list of string.
        Returns a list of strings with punctuation before and
@@ -1046,12 +1275,22 @@
 	(t
 	 (let ((before (incr-gdp 'before punctuation path))
 	       (after  (incr-gdp 'after  punctuation path))
+	       (append-before (incr-gdp 'append-before punctuation path))
+	       (append-after  (incr-gdp 'append-after  punctuation path))
 	       (capitalize (incr-gdp 'capitalize punctuation path)))
-	   (unless (or (null capitalize) (eq 'none capitalize)
-		       (eq 'no capitalize))
-	     (setq lstring
-		   (cons (string-capitalize (car lstring) :end 1)
-			 (cdr lstring))))
+	   (when capitalize
+	     (when (member capitalize '(title every-word all-words))
+	       (setq lstring (choose-articles lstring)))
+	     (setq lstring (capitalize lstring capitalize)))
+	   (let ((first (position-if #'stringp lstring))
+		 (last  (position-if #'stringp lstring :from-end t)))
+	     (when (and first (stringp append-before))
+	       (let ((word (nth first lstring)))
+		 (setf (nth first lstring)
+		       (car (mark-article (list (string-append append-before (unmark-article word)))
+					  (article-mark word))))))
+	     (when (and last (stringp append-after))
+	       (setf (nth last lstring) (string-append (nth last lstring) append-after))))
 	   (when (stringp before)
 	     (setq lstring (cons before lstring)))
 	   (when (stringp after)

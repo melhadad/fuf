@@ -520,13 +520,19 @@
 	       (number plural))
               ((number singular))))
         ;; Stylistic rule: numbers less than 10 in letters, others in digits.
+        ;; Numbers with a sign are in digits: $5, 5% (but five percent with (digit no)).
         (alt cardinal-value
-             (((value given)
+             (((prefix given)
+               (digit yes))
+              ((percent given)
+               (digit yes))
+              ((value given)
                (control (and (integerp #@{^ value})
                              (> #@{^ value} 0)
                              (< #@{^ value} 11)))
                (digit no))
               ((digit yes))
+              ((digit #(under no)))
               ((digit #(under roman))))))
 
        ((cat simple-ordinal)
@@ -545,6 +551,7 @@
               ((value last)
                (lex "last"))
               ((digit yes))
+              ((digit #(under no)))
               ((digit #(under roman))))))
 
        ;; Compounds added on 4/24/93 to make "straight", "consecutive" and
