@@ -111,7 +111,7 @@
                  distance location path origin destination duration time))))
 
   (circum
-   ((fset (location distance origin time duration frequency
+   ((fset (location location2 distance origin time time2 duration frequency
                     co-event reason result purpose behalf
                     condition concessive-condition concession contrast
                     exception inclusion substitution addition accompaniment
@@ -441,6 +441,8 @@
    ((synt-roles ((object ((cat np)
                           (syntax ((case objective))))))))
    ((synt-roles ((object ((cat pp))))))
+   ;; Ruth went home alone.
+   ((synt-roles ((object ((cat #(under adv)))))))
    ((synt-roles ((object ((cat #(under clause))))))
     (alt object-clause (:index (process object-clause))
          (:demo "For clausal objects, what type of clause must be used?")

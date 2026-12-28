@@ -68,7 +68,9 @@
 (def-alt circumstantials
   (((circum none))
    ((circum given)
-    (circum ((fset (location distance origin time duration frequency
+    ;; Location2 and time2 are for a second adverbial of the same role (after SURGE 2.3):
+    ;; Ruth slept on Monday at noon.
+    (circum ((fset (location location2 distance origin time time2 duration frequency
 		    co-event reason result purpose behalf
                     condition concessive-condition concession contrast
 		    exception inclusion substitution addition accompaniment
@@ -88,10 +90,12 @@
     (:! behalf-circum)
     (:! distance-circum)
     (:! location-circum)
+    (:! location2-circum)
     ;; (:! result-circum)
     (:! duration-circum)
     (:! frequency-circum)
     (:! time-circum)
+    (:! time2-circum)
     (:! means-circum)
     (:! reason-circum)
     (:! purpose-circum)
@@ -121,7 +125,8 @@
   (((relaters ((time none))))
    ((relaters ((time given)))
     (front-adverbial-1 {^ relaters time})
-    (relaters ((time ((cat adv)
+    ;; However, Ruth slept.  This time, Ruth slept.  (np after SURGE 2.3)
+    (relaters ((time ((cat ((alt (given adv))))
 		      (synt-funct conjunct)
 		      (punctuation ((after ","))))))))))
 
@@ -395,9 +400,20 @@
     (ALT (((prep ((lex given))))
 	  ((distinct ((car ((prep ((lex given)))))))))))
    ((cat adv))
+   ((cat #(under list)))    ;; after SURGE 2.3
    ((cat address))))
 
 (make-map-circum location sent-adjunct)
+
+;; A second location  (after SURGE 2.3)
+(make-sent-adjunct location2)
+
+(def-alt cat-location2-sent-adjunct
+  (((:! cat-location-sent-adjunct))))
+
+(make-map-circum location2 sent-adjunct)
+(make-qrel location2
+           :q-pron "where" :rel-mark "where" :q-embedded no :rel-embedded no)
 
 
 ;; Note old formalism roles can't be scoped or controlled.
@@ -510,7 +526,8 @@
 ;;
 (make-pred-modif distance)
 
-(def-alt cat-distance-pred-adjunct (((cat ((alt (measure common)))))))
+;; Ruth ran far.  (adv after SURGE 2.3)
+(def-alt cat-distance-pred-adjunct (((cat ((alt (measure common adv)))))))
 
 (make-map-pred-modif distance)
 
@@ -557,6 +574,16 @@
 (make-map-circum time sent-adjunct)
 
 (make-qrel time
+           :q-pron "when" :rel-mark "when" :q-embedded no :rel-embedded no)
+
+;; A second time  (after SURGE 2.3)
+(make-sent-adjunct time2)
+
+(def-alt cat-time2-sent-adjunct
+  (((:! cat-time-sent-adjunct))))
+
+(make-map-circum time2 sent-adjunct)
+(make-qrel time2
            :q-pron "when" :rel-mark "when" :q-embedded no :rel-embedded no)
 
 ;;=============================================================================
@@ -654,7 +681,10 @@
 	(binder ((alt co-event-binder (none ((lex given)))))))
        ((habitual #(under yes))
 	(mood ((alt co-event-habitual-mood (bound-adverbial verbless))))
-	(binder ((lex ((alt (given "whenever"))))))))))))
+	(binder ((lex ((alt (given "whenever"))))))))))
+   ;; With her back to the door, Ruth opened the letter.  (after SURGE 2.3)
+   ((cat pp)
+    (prep ((lex ((alt (given "with")))))))))
 
 (make-map-circum co-event disjunct)
 
@@ -706,7 +736,10 @@
 		       (binder ((lex ((alt (given "so")))))))
 		      ((mood present-participle))
 		      ((mood to-infinitive)
-		       (binder none)))))))
+		       ;; Ruth woke only to fall asleep again.  (binder after SURGE 2.3)
+		       (binder ((alt (none ((lex given))))))))))
+   ;; Ruth had slept, hence the noise.
+   ((cat adv))))
 
 
 ;;=========================-===================================================
@@ -737,6 +770,11 @@
 			      (mood present-participle)
 			      (binder ((lex ((alt (given "in addition to"))))))
 			      (:& addition-qrel)))))
+	  (:! map-addition-sent-adjunct))
+
+	 ;; Ruth slept too.  (after SURGE 2.3)
+	 ((circum ((addition ((cat adv)
+			      (synt-funct sent-adjunct)))))
 	  (:! map-addition-sent-adjunct))
 
 	 ;; But if it is a PP then map it as a disjunct
@@ -774,10 +812,16 @@
 ;;
 (make-pred-modif means)
 
+(def-alt means-determiner
+  ;; by car, but by the noon train, by my car  (after SURGE 2.3)
+  (((np ((definite #(under yes)))))
+   ((np ((possessor given))))
+   ((np ((determiner none))))))
+
 (def-alt cat-means-pred-adjunct (:index cat)
   (((cat adv))
    ((cat pp)
-    (np ((determiner none)))
+    (:! means-determiner)
     (prep ((lex ((alt (given "by")))))))))
 
 (make-map-pred-modif means)
@@ -796,7 +840,7 @@
     (mood ((alt means-mood (present-participle past-participle))))
     (binder ((lex ((alt (given "by")))))))
    ((cat pp)
-    (np ((determiner none)))
+    (:! means-determiner)
     (prep ((lex ((alt (given "by")))))))))
 
 (make-map-circum means sent-adjunct)
@@ -884,10 +928,21 @@
 ;;
 (make-pred-modif manner)
 
+(def-alt cat-manner-clause
+  ;; Ruth opened it this way, the way she liked.  Ruth left smiling.  Ruth slept as she had promised.
+  ;; (after SURGE 2.3)
+  (((cat #(under np)))
+   ((cat #(under clause))
+    (mood ((alt (present-participle past-participle)))))
+   ((cat #(under clause))
+    (mood bound-adverbial)
+    (binder ((lex ((alt (given "as")))))))))
+
 ;;;; MODIF 24 Dec 96: Added manner as adverbial as pred-modif as well.
 (def-alt cat-manner-pred-adjunct
   (((cat pp) (prep ((lex ((alt (given "with")))))))
-   ((cat adv))))
+   ((cat adv))
+   ((:! cat-manner-clause))))
 
 (make-map-pred-modif manner)
 
@@ -902,7 +957,8 @@
 
 (def-alt cat-manner-sent-adjunct
   (((cat adv))
-   ((cat pp) (prep ((lex ((alt (given "with")))))))))
+   ((cat pp) (prep ((lex ((alt (given "with")))))))
+   ((:! cat-manner-clause))))
 
 (make-map-circum manner sent-adjunct)
 
@@ -1019,7 +1075,10 @@
 (make-pred-modif comparison)
 
 (def-alt cat-comparison-pred-adjunct  (:index cat)
-  (((cat clause)
+  (;; Ruth sings like a bird.  (pp after SURGE 2.3)
+   ((cat #(under pp))
+    (prep ((lex ((alt (given "like")))))))
+   ((cat clause)
     (mood ((alt (bound-adverbial present-participle past-participle
                  to-infinitive verbless))))
     (binder ((lex ((alt (given "as if")))))))))

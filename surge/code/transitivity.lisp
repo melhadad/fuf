@@ -400,6 +400,7 @@
   ;; Ag/Id+Ir:     he became the boss
   ;; Ag/Ca+Pos:    the boss bought a Rolls
   ;; Ag/Ca+Loc:    he went home
+  ;; Ag/Ca+Loc+At: he went home alone
   ;; Af/Ca+At:     the kettle boiled dry
   ;; Af/Ca+Pos:    the boss received cash
   ;; Af/Ca+Loc:    the box fell on the floor
@@ -598,6 +599,28 @@
 	      (3 {^ ^ participants possessed})))
     ;; Default verb is "get"
     (process ((alt (((lex "get"))
+		    ((lex given)))))))
+
+   ;; Ag/Ca+Loc+At: he went home alone  (after SURGE 2.3)
+   ((process ((relation-type locative)
+	      (mode attributive)))
+    (participants
+     ((location given)
+      (attribute given)
+      (location ((question-embedded no)
+		 (relative-embedded no)
+		 (question-pronoun ((lex ((alt (given "where"))))))
+		 (relative-marker ((lex ((alt (given "where"))))))))
+      (attribute ((question-pronoun ((lex ((alt (given "how"))))))))
+      (carrier {^ located})
+      (carrier {^ agent})
+      (carrier ((function carrier)))
+      (fset (agent carrier attribute located location))))
+    (oblique ((fset (1 2 4))
+	      (2 {^ ^ participants location})
+	      (4 {^ ^ participants attribute})))
+    (process ((alt (((lex "go")
+		     (object-clause none))
 		    ((lex given)))))))
 
    ;; Ag/Ca+Loc:    he went home
