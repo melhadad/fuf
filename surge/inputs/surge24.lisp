@@ -11718,6 +11718,2055 @@
             (addressee ((cat proper) (animate yes) (lex "Sam")))
             (verbalization ((cat common) (lex "story")))))))
 
+(def-test cleft-header
+  "Saturday -- It was this letter that the nurse opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (circum ((time ((cat date) (day-name ((lex "Saturday"))) (position header)))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-header-wh
+  "Saturday -- What the nurse opened was this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (circum ((time ((cat date) (day-name ((lex "Saturday"))) (position header)))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-header-conjunction
+  "Saturday -- It was this letter that the nurse opened and Peter opened the letter."
+  ((cat clause)
+   (complex conjunction)
+   (circum ((time ((cat date) (day-name ((lex "Saturday"))) (position header)))))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat common)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "nurse")))
+                         (affected ((cat common) (distance near) (lex "letter")))))
+                (cleft ((on {^2 partic affected}))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter"))))))))))
+
+(def-test cleft-ellipsis-below
+  "It's this letter that Peter knows that Ruth did."
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (verb-phrase-ellipsis yes)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test cleft-ellipsis-below-recipient
+  "It's Sam that Peter knows that Ruth did."
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (verb-phrase-ellipsis yes)
+                         (proc ((type composite) (relation-type possessive) (lex "give")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat proper) (animate yes) (lex "Sam")))
+                                  (possessor {^ affected})
+                                  (possessed ((cat common) (lex "letter")))))))))))
+
+(def-test cleft-refused-existential-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic located})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type existential)))
+                         (partic ((located ((cat common) (definite no) (lex "letter")))))))))))
+
+(def-test cleft-refused-agentless-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic agent})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (focus {^ partic affected})
+                         (agentless yes)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test cleft-refused-subject-of-for-to
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic agent})))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood for-to-infinitive)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test cleft-refused-subject-of-infinitive
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic agent})))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test cleft-refused-in-subject-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic agent partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat clause)
+                                          (mood present-participle)
+                                          (proc ((type material) (lex "open")))
+                                          (partic ((affected ((cat common)
+                                                              (distance near)
+                                                              (lex "letter")))))))
+                                  (affected ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))))))))))
+
+(def-test cleft-refused-in-subject
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat clause)
+                    (mood present-participle)
+                    (proc ((type material) (lex "open")))
+                    (partic ((affected ((cat common) (lex "letter")))))))
+            (affected ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 partic agent partic affected})))))
+
+(def-test cleft-refused-subject-of-cleft-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic agent})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (cleft ((on {^2 partic affected})))))))))
+
+(def-test cleft-refused-pronoun-it
+  "<fail>"
+  ((cat clause)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (lex "John")))
+            (affected ((cat proper) (lex "Mary")))
+            (possessor {^ affected})
+            (possessed ((cat pronoun)))))
+   (cleft ((on {^2 partic possessed})))))
+
+;; ============================================================
+;; TOPICALIZATION
+;; ============================================================
+;; (topic ((on {^2 partic affected}))) moves a participant or a role of pred-modif, also of a clause inside this one,
+;; before the subject: This letter, Ruth opened.  See code/topic.lisp.  In "<fail>" the phrase cannot be moved, or the
+;; clause is not a statement or a clause with that.
+
+(def-test topic-affected
+  "This letter, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-time
+  "This letter, Ruth opened on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test topic-negative
+  "This letter, Ruth didn't open."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-negative-formal
+  "This letter, Ruth did not open."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (formality formal)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-tag
+  "This letter, Ruth opened, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-tag-negative
+  "This letter, Ruth didn't open, did she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-tag-words
+  "This letter, Ruth opened, right?"
+  ((cat clause)
+   (tense past)
+   (tag ((lex "right")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-even
+  "Even this letter, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "even") (on {^2 partic affected})))))
+
+(def-test topic-also
+  "This letter, Ruth also opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "also") (on {^2 partic affected})))))
+
+(def-test topic-too
+  "This letter, Ruth opened too."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "too") (on {^2 partic affected})))))
+
+(def-test topic-either
+  "This letter, Ruth didn't open either."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "too") (on {^2 partic affected})))))
+
+(def-test topic-only-agent
+  "This letter, only Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test topic-only-time
+  "This letter, Ruth only opened on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))))
+
+(def-test topic-alone
+  "This letter alone, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "alone") (on {^2 partic affected})))))
+
+(def-test topic-even-negative
+  "Even this letter, Ruth didn't open."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "even") (on {^2 partic affected})))))
+
+(def-test topic-especially-negative
+  "Especially this letter, Ruth didn't open."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "especially") (on {^2 partic affected})))))
+
+(def-test topic-refused-only
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test topic-refused-only-adjacent
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (place adjacent)))))
+
+(def-test topic-refused-just
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "just") (on {^2 partic affected})))))
+
+(def-test topic-refused-adverb-only
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (distance near)
+                       (adverb ((lex "only")))
+                       (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-possessed-to
+  "The letter, Ruth gave to Sam."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic possessed})))
+   (dative-move no)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test topic-possessed
+  "The letter, Ruth gave Sam."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic possessed})))
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test topic-recipient-default
+  "To Sam, Ruth gave the letter."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic affected})))
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test topic-recipient-bare
+  "Sam, Ruth gave the letter."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic affected})))
+   (dative-move yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test topic-recipient-to
+  "To Sam, Ruth gave the letter."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic affected})))
+   (dative-move no)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test topic-passive-possessed
+  "The letter, Sam was given by Ruth."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic possessed})))
+   (focus {^ partic affected})
+   (dative-move yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test topic-attribute-noun
+  "A nurse, Ruth isn't."
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (topic ((on {^2 partic attribute})))
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test topic-attribute
+  "Tired, Ruth isn't."
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (topic ((on {^2 partic attribute})))))
+
+(def-test topic-attribute-positive
+  "Tired, Ruth is."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (topic ((on {^2 partic attribute})))))
+
+(def-test topic-attribute-she
+  "Tired, she is."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+            (attribute ((cat ap) (lex "tired")))))
+   (topic ((on {^2 partic attribute})))))
+
+(def-test topic-attribute-not-me
+  "Tired, I'm not."
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first) (number singular)))
+            (attribute ((cat ap) (lex "tired")))))
+   (topic ((on {^2 partic attribute})))))
+
+(def-test topic-instrument
+  "With this key, Ruth opened this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 pred-modif instrument})))
+   (pred-modif ((instrument ((cat pp)
+                             (prep ((lex "with")))
+                             (np ((cat common) (distance near) (lex "key")))))))))
+
+(def-test topic-instrument-np
+  "With this key, Ruth opened this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 pred-modif instrument np})))
+   (pred-modif ((instrument ((cat pp)
+                             (prep ((lex "with")))
+                             (np ((cat common) (distance near) (lex "key")))))))))
+
+(def-test topic-instrument-stays
+  "This letter, Ruth opened with this key on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (pred-modif ((instrument ((cat pp)
+                             (prep ((lex "with")))
+                             (np ((cat common) (distance near) (lex "key")))))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test topic-that-clause
+  "That Ruth opened this letter, Peter knows."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-whether-clause
+  "Whether Ruth opened this letter, Peter knows."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "whether")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-infinitive-object
+  "The letter, Ruth wants to open."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test topic-long-distance
+  "This letter, Peter knows that Ruth opened."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-long-distance-no-that
+  "This letter, Peter knows Ruth opened."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-long-distance-whether
+  "This letter, Peter knows whether Ruth opened."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "whether")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-me
+  "Me, Peter saw."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat personal-pronoun) (person first) (number singular)))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-by
+  "By Ruth, this letter was opened."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic agent})))))
+
+(def-test topic-refused-subject-passive
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-location-time
+  "This letter, Ruth opened in the garden on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test topic-front-adverbial
+  "On Monday, this letter, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test topic-front-and-end
+  "On Monday, this letter, Ruth opened in the garden."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test topic-relater
+  "However, this letter, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (relaters ((time ((cat adv) (lex "however")))))))
+
+(def-test topic-response
+  "Yes, this letter, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (response ((lex "yes")))))
+
+(def-test topic-addressee
+  "Peter, this letter, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (addressee ((cat proper) (lex "Peter")))))
+
+(def-test topic-addressee-end
+  "This letter, Ruth opened, Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (addressee ((cat proper) (lex "Peter") (position end)))))
+
+(def-test topic-embedded
+  "Peter knows that this letter, Ruth opened."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (topic ((on {^2 partic affected})))))))))
+
+(def-test topic-refused-whether
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "whether")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (topic ((on {^2 partic affected})))))))))
+
+(def-test topic-refused-no-that
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (topic ((on {^2 partic affected})))))))))
+
+(def-test topic-conjoined
+  "This letter, Ruth opened and the letter, Peter opened."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (distance near) (lex "letter")))))
+                (topic ((on {^2 partic affected}))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter")))))
+                (topic ((on {^2 partic affected}))))))))
+
+(def-test topic-conjoined-second
+  "Ruth opened the letter but this letter, Peter didn't open."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "but")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (polarity negative)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (distance near) (lex "letter")))))
+                (topic ((on {^2 partic affected}))))))))
+
+(def-test topic-conjoined-first
+  "This letter, Ruth opened and Peter opened the letter."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (distance near) (lex "letter")))))
+                (topic ((on {^2 partic affected}))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter"))))))))))
+
+(def-test topic-ellipsis-negative
+  "This letter, Ruth didn't."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-ellipsis
+  "This letter, Ruth did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-ellipsis-even
+  "Even this letter, Ruth didn't."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "even") (on {^2 partic affected})))))
+
+(def-test topic-ellipsis-instrument
+  "With this key, Ruth did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 pred-modif instrument})))
+   (pred-modif ((instrument ((cat pp)
+                             (prep ((lex "with")))
+                             (np ((cat common) (distance near) (lex "key")))))))))
+
+(def-test topic-ellipsis-recipient
+  "To Sam, Ruth did."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic affected})))
+   (verb-phrase-ellipsis yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test topic-refused-subject
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic agent})))))
+
+(def-test topic-refused-it
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun) (gender neuter)))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-refused-part
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected distance})))))
+
+(def-test topic-refused-circum
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 circum time})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test topic-refused-missing
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic nosuch})))))
+
+(def-test topic-refused-no-on
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on none)))))
+
+(def-test topic-refused-path
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic {^ partic affected})))
+
+(def-test topic-refused-path-missing
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic {^ partic nosuch})))
+
+(def-test topic-refused-yes
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic yes)))
+
+(def-test topic-refused-unknown-feature
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected}) (type wh)))))
+
+(def-test topic-none
+  "Ruth opened this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic none)))
+
+(def-test topic-no
+  "Ruth opened this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic no)))
+
+(def-test topic-refused-cleft
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test topic-refused-question
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-refused-nothing
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat quantified-pronoun) (lex "nothing")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-refused-no-letter
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (total -) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-refused-existential
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic located})))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))))))
+
+(def-test topic-refused-imperative
+  "<fail>"
+  ((cat clause)
+   (mood imperative)
+   (topic ((on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (distance near) (lex "letter")))))))
+
+(def-test topic-refused-wh
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic agent})
+   (tense past)
+   (topic ((on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((animate yes)))
+            (affected ((cat common) (distance near) (lex "letter")))))))
+
+(def-test topic-refused-infinitive
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (topic ((on {^2 partic affected})))
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test topic-refused-conjunction
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (topic ((on {^2 distinct ~1 partic affected})))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (distance near) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter"))))))))))
+
+(def-test topic-refused-embedded-subject
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic agent})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-refused-two
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (topic ((on {^2 partic possessed})))
+                         (proc ((type composite) (relation-type possessive) (lex "give")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat proper) (animate yes) (lex "Sam")))
+                                  (possessor {^ affected})
+                                  (possessed ((cat common) (lex "letter")))))))))))
+
+(def-test topic-refused-twice
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (topic ((on {^2 partic affected})))))))))
+
+(def-test topic-refused-topic-and-cleft
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (cleft ((on {^2 partic affected})))))))))
+
+(def-test topic-cleft-below
+  "This letter, Peter knows that it was Ruth who opened."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (cleft ((on {^2 partic agent})))))))))
+
+(def-test topic-refused-only-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (focusing-1 ((lex "only") (on {^2 partic affected})))))))))
+
+(def-test topic-topic-in-topic
+  "That this letter, Ruth opened, Peter knows."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (topic ((on {^2 partic affected})))))))))
+
+(def-test topic-quoted
+  "``This letter, Ruth opened,'' Peter said."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (mood declarative)
+                            (quoted yes)
+                            (position front)
+                            (tense past)
+                            (proc ((type material) (lex "open")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))
+                                     (affected ((cat common)
+                                                (distance near)
+                                                (lex "letter")))))
+                            (topic ((on {^2 partic affected})))))))))
+
+(def-test topic-quoted-end
+  "Peter said, ``This letter, Ruth opened.''"
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (mood declarative)
+                            (quoted yes)
+                            (tense past)
+                            (proc ((type material) (lex "open")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))
+                                     (affected ((cat common)
+                                                (distance near)
+                                                (lex "letter")))))
+                            (topic ((on {^2 partic affected})))))))))
+
+(def-test topic-in-relative
+  "The nurse who knows that this letter, Ruth opened slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common)
+                    (animate yes)
+                    (lex "nurse")
+                    (qualifier ((cat clause)
+                                (mood relative)
+                                (restrictive yes)
+                                (tense present)
+                                (scope {^ partic processor})
+                                (proc ((type mental) (lex "know")))
+                                (partic ((processor ((cat common)))
+                                         (phenomenon ((cat clause)
+                                                      (tense past)
+                                                      (proc ((type material) (lex "open")))
+                                                      (partic ((agent ((cat proper)
+                                                                       (animate yes)
+                                                                       (gender feminine)
+                                                                       (lex "Ruth")))
+                                                               (affected ((cat common)
+                                                                          (distance near)
+                                                                          (lex "letter")))))
+                                                      (topic ((on {^2 partic affected})))))))))))))))
+
+(def-test topic-subject-conjunction
+  "This letter, Ruth and Peter opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper)
+                    (complex conjunction)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-conjunction
+  "Ruth and Peter, she saw."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat proper)
+                       (complex conjunction)
+                       (distinct ~(((cat proper)
+                                    (animate yes)
+                                    (gender feminine)
+                                    (lex "Ruth"))
+                                   ((cat proper)
+                                    (animate yes)
+                                    (gender masculine)
+                                    (lex "Peter"))))))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-present-perfect
+  "This letter, Ruth has opened."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-future
+  "This letter, she'll open."
+  ((cat clause)
+   (tense future)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-with-relative
+  "The letter that Peter sent, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (qualifier ((cat clause)
+                                   (mood relative)
+                                   (restrictive yes)
+                                   (tense past)
+                                   (scope {^ partic affected})
+                                   (proc ((type material) (lex "send")))
+                                   (partic ((agent ((cat proper)
+                                                    (animate yes)
+                                                    (gender masculine)
+                                                    (lex "Peter")))
+                                            (affected ((cat common)))))))))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-particle
+  "This letter, Ruth picked up."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "pick") (particle "up")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-apposition
+  "The nurse, my sister, Ruth saw."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat np)
+                       (complex apposition)
+                       (restrictive no)
+                       (distinct ~(((cat common)
+                                    (animate yes)
+                                    (gender feminine)
+                                    (lex "nurse"))
+                                   ((cat common)
+                                    (possessor ((cat personal-pronoun)
+                                                (person first)
+                                                (number singular)))
+                                    (lex "sister"))))))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-long-distance-recipient-to
+  "Sam, Peter knows that Ruth gave the letter to."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (dative-move no)
+                         (proc ((type composite) (relation-type possessive) (lex "give")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat proper) (animate yes) (lex "Sam")))
+                                  (possessor {^ affected})
+                                  (possessed ((cat common) (lex "letter")))))))))))
+
+(def-test topic-long-distance-recipient
+  "Sam, Peter knows that Ruth gave the letter."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type composite) (relation-type possessive) (lex "give")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat proper) (animate yes) (lex "Sam")))
+                                  (possessor {^ affected})
+                                  (possessed ((cat common) (lex "letter")))))))))))
+
+(def-test topic-reason
+  "This letter, Ruth opened because the letter was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (tense past)
+                     (binder ((lex "because")))
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat common) (lex "letter")))
+                              (attribute ((cat ap) (lex "open")))))))))))
+
+(def-test topic-reason-front
+  "Because the letter was open, this letter, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((reason ((cat clause)
+                     (position front)
+                     (mood bound-adverbial)
+                     (tense past)
+                     (binder ((lex "because")))
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat common) (lex "letter")))
+                              (attribute ((cat ap) (lex "open")))))))))))
+
+(def-test topic-header
+  "Saturday -- This letter, the nurse opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((time ((cat date) (day-name ((lex "Saturday"))) (position header)))))))
+
+(def-test topic-header-front
+  "Saturday -- In the garden, this letter, the nurse opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (time ((cat date) (day-name ((lex "Saturday"))) (position header)))))
+   (front-adverbial-1 {^ circum location})))
+
+(def-test topic-location
+  "In the garden, Ruth opened this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 pred-modif location})))
+   (pred-modif ((location ((cat pp)
+                           (prep ((lex "in")))
+                           (np ((cat common) (lex "garden")))))))))
+
+(def-test topic-spatial
+  "On the table, this letter was."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (distance near) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test topic-long-distance-two
+  "This letter, Peter thinks that Peter knows that Ruth opened."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic phenomenon partic affected})))
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense present)
+                         (proc ((type mental) (lex "know")))
+                         (partic ((processor ((cat proper)
+                                              (animate yes)
+                                              (gender masculine)
+                                              (lex "Peter")))
+                                  (phenomenon ((cat clause)
+                                               (tense past)
+                                               (proc ((type material) (lex "open")))
+                                               (partic ((agent ((cat proper)
+                                                                (animate yes)
+                                                                (gender feminine)
+                                                                (lex "Ruth")))
+                                                        (affected ((cat common)
+                                                                   (distance near)
+                                                                   (lex "letter")))))))))))))))
+
+(def-test topic-embedded-long-distance
+  "Peter thinks that this letter, Peter knows that Ruth opened."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense present)
+                         (topic ((on {^2 partic phenomenon partic affected})))
+                         (proc ((type mental) (lex "know")))
+                         (partic ((processor ((cat proper)
+                                              (animate yes)
+                                              (gender masculine)
+                                              (lex "Peter")))
+                                  (phenomenon ((cat clause)
+                                               (tense past)
+                                               (proc ((type material) (lex "open")))
+                                               (partic ((agent ((cat proper)
+                                                                (animate yes)
+                                                                (gender feminine)
+                                                                (lex "Ruth")))
+                                                        (affected ((cat common)
+                                                                   (distance near)
+                                                                   (lex "letter")))))))))))))))
+
+(def-test topic-reflexive
+  "Herself, Ruth hurt."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "hurt") (reflexive yes)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun)))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-identifier
+  "The nurse, Ruth is."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic identifier})))
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (identifier ((cat common) (animate yes) (gender feminine) (lex "nurse")))))))
+
+(def-test topic-possession
+  "This letter, Ruth has."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic possessed})))
+   (proc ((type possessive)))
+   (partic ((possessor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (possessed ((cat common) (distance near) (lex "letter")))))))
+
+(def-test topic-lexical
+  "Peter, Ruth influenced."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 lex-roles influence})))
+   (proc ((type lexical)
+          (lex "influence")
+          (subcat ((1 {^3 lex-roles influencer}) (2 {^3 lex-roles influence})))))
+   (lex-roles ((influencer ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (influence ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test topic-story
+  "The story, Peter told Ruth."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic verbalization})))
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (addressee ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (verbalization ((cat common) (lex "story")))))))
+
+(def-test topic-addressee-of-story
+  "To Ruth, Peter told the story."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic addressee})))
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (addressee ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (verbalization ((cat common) (lex "story")))))))
+
+(def-test topic-in-question
+  "Does Peter think that this letter, Ruth opened?"
+  ((cat clause)
+   (tense present)
+   (mood yes-no)
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (topic ((on {^2 partic affected})))))))))
+
+(def-test topic-ellipsis-below
+  "This letter, Peter knows that Ruth did."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (verb-phrase-ellipsis yes)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-ellipsis-clause
+  "That Ruth opened this letter, Peter does."
+  ((cat clause)
+   (tense present)
+   (verb-phrase-ellipsis yes)
+   (topic ((on {^2 partic phenomenon})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-already
+  "This letter, Ruth has already opened."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (adverb ((lex "already")))))
+
+(def-test topic-or
+  "The letter or this letter, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (complex conjunction)
+                       (conjunction ((lex "or")))
+                       (distinct ~(((cat common) (lex "letter"))
+                                   ((cat common) (distance near) (lex "letter"))))))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-places-at-the-end
+  "This letter, Ruth opened on Monday in the garden."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (end-adverbial-1 {^ circum time})
+   (end-adverbial-2 {^ circum location})
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test topic-refused-asked-below
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic phenomenon partic agent})
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (topic ((on {^2 partic affected})))))))))
+
+(def-test topic-refused-agentless
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (agentless yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic agent})))))
+
+(def-test topic-refused-agentless-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic agent})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (focus {^ partic affected})
+                         (agentless yes)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-refused-existential-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic located})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type existential)))
+                         (partic ((located ((cat common) (definite no) (lex "letter")))))))))))
+
+(def-test topic-refused-passive-subject-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (focus {^ partic affected})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-refused-subject-of-infinitive
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic agent})))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test topic-refused-subject-of-for-to
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic agent})))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood for-to-infinitive)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test topic-refused-in-subject
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "surprise")))
+   (partic ((agent ((cat clause)
+                    (mood present-participle)
+                    (proc ((type material) (lex "open")))
+                    (partic ((agent none) (affected ((cat common) (lex "letter")))))))
+            (affected ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (topic ((on {^2 partic agent partic affected})))))
+
+(def-test topic-refused-in-subject-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic agent partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat clause)
+                                          (mood present-participle)
+                                          (proc ((type material) (lex "open")))
+                                          (partic ((affected ((cat common)
+                                                              (distance near)
+                                                              (lex "letter")))))))
+                                  (affected ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))))))))))
+
+(def-test topic-refused-ellipsis-above
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (verb-phrase-ellipsis yes)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test topic-refused-few
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (number plural)
+                       (total none)
+                       (orientation -)
+                       (exact no)))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test topic-refused-quoted
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic verbalization})))
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (mood declarative)
+                            (quoted yes)
+                            (tense past)
+                            (proc ((type material) (lex "open")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))
+                                     (affected ((cat common)
+                                                (distance near)
+                                                (lex "letter")))))))))))
+
+(def-test topic-refused-in-quoted
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic verbalization partic affected})))
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (mood declarative)
+                            (quoted yes)
+                            (tense past)
+                            (proc ((type material) (lex "open")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))
+                                     (affected ((cat common)
+                                                (distance near)
+                                                (lex "letter")))))))))))
+
+(def-test topic-refused-in-adverbial
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (circum ((reason ((cat clause)
+                     (tense past)
+                     (mood bound-adverbial)
+                     (binder ((lex "because")))
+                     (proc ((type material) (lex "open")))
+                     (partic ((agent ((cat proper)
+                                      (animate yes)
+                                      (gender feminine)
+                                      (lex "Ruth")))
+                              (affected ((cat common) (distance near) (lex "letter")))))
+                     (topic ((on {^2 partic affected})))))))))
+
+(def-test topic-header-conjunction
+  "Saturday -- This letter, the nurse opened and Peter opened the letter."
+  ((cat clause)
+   (complex conjunction)
+   (circum ((time ((cat date) (day-name ((lex "Saturday"))) (position header)))))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat common)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "nurse")))
+                         (affected ((cat common) (distance near) (lex "letter")))))
+                (topic ((on {^2 partic affected}))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter"))))))))))
+
+(def-test topic-whose-side
+  "Whose side he's on, we know."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first) (number plural)))
+            (phenomenon ((cat personal-pronoun)
+                         (head ((gap yes)))
+                         (qualifier ((cat clause)
+                                     (mood possessive-relative)
+                                     (scope {^ partic location np})
+                                     (proc ((type locative)))
+                                     (partic ((located ((cat personal-pronoun)
+                                                        (gender masculine)))
+                                              (location ((cat pp)
+                                                         (prep ((lex "on")))
+                                                         (np ((cat common)
+                                                              (lex "side")
+                                                              (possessor ((cat personal-pronoun)
+                                                                          (gender masculine)))))))))))))))
+   (topic ((on {^2 partic phenomenon})))))
+
+(def-test topic-refused-it-no-cat
+  "<fail>"
+  ((cat clause)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (lex "John")))
+            (affected ((cat proper) (lex "Mary")))
+            (possessor {^ affected})
+            (possessed ((cat pronoun)))))
+   (topic ((on {^2 partic possessed})))))
+
 ;; ============================================================
 ;; ADVERBIALS
 ;; ============================================================

@@ -40,6 +40,7 @@
 ;;;                              also with (dative-move no)
 ;;;                            - An agent with a focusing adverb is not left out
 ;;;                            - It was to Sam that Ruth gave the letter (cleft)
+;;;                            - To Sam, Ruth gave the letter (topic)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -298,7 +299,7 @@
 		 (subject {^ ^ oblique 2}))))))
 
 
-;; The place of the recipient in a question, or with a cleft, if the input does not give dative-move.
+;; The place of the recipient in a question, or with a cleft or a topic, if the input does not give dative-move.
 ;; Everywhere else, see dative-move-default in clause.lisp.
 (def-alt dative-move-question
   (((control (and (not #@{^ dative-move})

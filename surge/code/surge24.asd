@@ -10,6 +10,7 @@
 	       (:file "types")
 	       (:file "focusing")
 	       (:file "cleft")
+	       (:file "topic")
 	       (:file "transitivity")
 	       (:file "voice")
 	       (:file "adverbial")

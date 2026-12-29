@@ -21,6 +21,7 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - [Questions and relative clauses](#questions-and-relative-clauses)
 - [Tag questions](#tag-questions)
 - [Clefts](#clefts)
+- [Topicalization](#topicalization)
 - [Phrases](#phrases)
 - [Noun phrases](#noun-phrases)
 - [Coordination and ellipsis](#coordination-and-ellipsis)
@@ -296,13 +297,53 @@ letter on Monday." without a cleft:
   clauses: "What Ruth wants is to open the letter."
 - The clause does not unify if the phrase cannot be moved:
   - with both types: an adjective, the pronoun "it", a part of a noun phrase or of a conjunction, the subject of a
-    that-clause, an adverbial that is in front, and the adverbials that comment on the whole clause (`result`,
+    clause below, an adverbial that is in front, and the adverbials that comment on the whole clause (`result`,
     `concession`, `condition`, `co-event` ... and `reason` with "since");
   - with `it`: a participant that is a clause, but not a present participle: "It was opening the letter that surprised
     Ruth.";
   - with `(type wh)`: a person, a participant with a preposition, and all other roles.
 - Nor does it in a command, a question with a question word, a relative clause, an infinitive, or with "there is". In
   a conjunction the cleft is in a conjunct: "It was Ruth who opened the letter and it was Peter who closed the door."
+
+
+## Topicalization
+
+`topic` in a clause puts a phrase before the subject ([code/topic.lisp](../code/topic.lisp)). "This letter, Ruth
+opened.":
+
+```lisp
+(partic ((agent ...) (affected ((cat common) (distance near) (lex "letter")))))
+(topic ((on {^2 partic affected})))
+```
+
+| `on` | Sentence |
+|---|---|
+| `{^2 partic affected}` | "This letter, Ruth opened on Monday." |
+| `{^2 partic attribute}` | "A nurse, Ruth isn't." "Tired, Ruth isn't." |
+| `{^2 pred-modif instrument}` | "With this key, Ruth opened the letter." |
+| `{^2 partic phenomenon}` | "That Ruth opened this letter, Peter knows." |
+| `{^2 partic phenomenon partic affected}` | "The letter, Ruth wants to open." |
+
+- `on` leads to a participant or to a role of `pred-modif`, also in a clause inside this one. For a role of `circum`
+  there is `front-adverbial-1`: see [Adverbials](#adverbials).
+- There is always a comma after the topic. It stands next to the subject, after all else that is in front: "However,
+  this letter, Ruth opened." The adverbials go to the end if the input does not put them in front: "This letter, Ruth
+  opened in the garden on Monday."
+- The clause is a statement, a conjunct, or a clause with "that": "Peter knows that this letter, Ruth opened."
+- The recipient has its preposition: "To Sam, Ruth gave the letter." With `(dative-move yes)`: "Sam, Ruth gave the
+  letter."
+- `focus`, `tag` and `verb-phrase-ellipsis` can be in the same clause: "The letter, Sam was given by Ruth." "This
+  letter, Ruth opened, didn't she?" "This letter, Ruth didn't."
+- A focusing adverb goes with the topic or stays in the clause: "Even this letter, Ruth opened." "This letter, Ruth
+  also opened." "This letter, only Ruth opened."
+- The clause does not unify
+  - if the phrase cannot be moved: the subject, of this clause or of the one it is in; a part of the subject; the
+    pronoun "it"; a part of a noun phrase or of a conjunction; a part of words in quotes; the noun phrase after "there
+    is";
+  - if the phrase needs the order "Only this letter did Ruth open.": with "only", "no", "nothing", "few" ...;
+  - in a question, a command, an infinitive, and all other subordinate clauses;
+  - together with `cleft`, or if a clause above moves something out of this one: "What does Peter think that to Sam,
+    Ruth gave?"
 
 
 ## Phrases
@@ -556,7 +597,7 @@ A clause does not unify if an adverb cannot be said as the input asks:
 - The order of the roles of `pred-modif`: always "this way home".
   Workaround: constituents in the places themselves, as in `place-c5` in
   [inputs/surge24.lisp](../inputs/surge24.lisp): "Bo often runs home this way now."
-- "This letter, Ruth opened."
+- "This letter, Ruth opened it."
 - "On the table was a letter."
 - "The letter was looked at."
 - "Ruth, however, slept."

@@ -82,8 +82,10 @@
 	       (person-inside np nil)))))
 
 (defun is-it (np)
-  "Is it the pronoun it?   *It is it that Ruth opened."
-  (and (subsume 'personal-pronoun (below np 'cat))
+  "Is it the pronoun it?   *It is it that Ruth opened.   Not if its head is not said: whose letter this is"
+  (and (or (subsume 'personal-pronoun (below np 'cat))
+	   (eq (below np 'cat) 'pronoun))
+       (not (eq (below np 'head 'gap) 'yes))
        (not (eq (below np 'animate) 'yes))
        (member (below np 'lex) '(nil "it") :test #'equal)
        (member (own-or-shared np 'gender) '(nil neuter))
@@ -135,6 +137,9 @@
 	 (is-said on)
 	 (not (left-out-agent on clause))
 	 (not (before-the-verb phrase clause))
+	 ;; *It was the letter that opening surprised Ruth.
+	 (or (not (in-subject on clause))
+	     (some #'(lambda (place) (path-equal place (place-below clause 'synt-roles 'subject))) (list on phrase)))
 	 (if (eq role 'participant)
 	     (cleft-np on)
 	   ;; *It was, so he stayed at home, that Peter was tired.   *It was since he was tired that Peter slept.
@@ -149,9 +154,47 @@
 			 (eq (below phrase 'head 'gap) 'yes)))))
 	 phrase)))
 
+(defun taken-from (clause &rest features)
+  "What clauses above this one move out of it: a list of absolute paths.  features say how: scope (a question or a
+   relative clause), cleft, topic.   What does Peter know that Ruth opened?   The letter, Peter knows that Ruth opened."
+  (let ((arcs (path-l clause)))
+    (loop for n from 0 below (length arcs)
+	  for above = (make-path :l (subseq arcs 0 n))
+	  append (loop for feature in features
+		       for arcs-to = (if (eq feature 'scope) '(scope) (list feature 'on))
+		       for moved = (apply #'place-below above arcs-to)
+		       when (and (apply #'below above arcs-to)
+				 (inside moved clause)
+				 (not (path-equal moved clause)))
+			 collect moved))))
+
+(defun wrongly-taken (clause)
+  "Does a cleft or a topic above this clause move something out of it that cannot be moved?  It is known only here.
+   the subject, or a part of it   *Ruth, Peter said that slept.   *Peter, Ruth wants for to open the letter.
+   the agent that is not said     *It was Ruth that Peter knows that the letter was opened.
+   in there was a letter          *A letter, Peter knows that there was."
+  (some #'(lambda (moved)
+	    (or (in-subject moved clause)
+		(left-out-agent moved clause)
+		(and (subsume 'existential (below clause 'process-type))
+		     (not (inside moved (place-below clause 'predicate-modifiers))))))
+	(taken-from clause 'cleft 'topic)))
+
+(defun still-said (role path)
+  "Is this constituent the topic, or moved by a cleft or a topic above the clause?  Then verb phrase ellipsis does not
+   leave it out: This letter, Ruth didn't.   It's this letter that Peter knows that Ruth didn't.
+   (control (still-said '{^ synt-roles object} path))"
+  (let ((clause (leads-to '{^} path)) (place (leads-to role path)))
+    (or (in-topic place clause)
+	(some #'(lambda (moved) (inside place moved)) (taken-from clause 'cleft 'topic)))))
+
 (defun cleft-possible (path)
-  "(control (cleft-possible path))"
-  (moved-phrase (leads-to '{^} path)))
+  "Also not if a cleft or a topic above has moved the phrase already.   (control (cleft-possible path))"
+  (let* ((clause (leads-to '{^} path)) (phrase (moved-phrase clause)))
+    (and phrase
+	 (not (wrongly-taken clause))
+	 (notany #'(lambda (moved) (or (inside phrase moved) (inside moved phrase))) (taken-from clause 'cleft 'topic))
+	 phrase)))
 
 (defun cleft-phrase-of (path)
   "For (cleft-phrase #(external cleft-phrase-of))"
@@ -163,25 +206,18 @@
        (path-equal (place-below clause 'cleft 'on) (place-below clause 'synt-roles 'subject))))
 
 (defun moves-recipient (path)
-  "It was to Sam that Ruth gave the letter.   But not: It was Sam who was given the letter.
-   (control (moves-recipient path))"
+  "It was to Sam that Ruth gave the letter.   To Sam, Ruth gave the letter.   But not: It was Sam who was given
+   the letter.   (control (moves-recipient path))"
   (let ((clause (leads-to '{^} path)))
-    (and (is-cleft clause)
+    (and (or (is-cleft clause) (is-topicalized clause))
 	 (not (eq (below clause 'process 'voice) 'passive))
 	 (not (path-equal (place-below clause 'focus) (place-below clause 'oblique 2)))
-	 (path-equal (place-below clause 'cleft 'on) (place-below clause 'oblique 2)))))
-
-(defun subject-moved-from-above (path)
-  "Does the cleft of a clause above move the subject of this one?   *It was Ruth that Peter said that slept.
-   (control (subject-moved-from-above path))"
-  (let ((clause (leads-to '{^} path)))
-    (and (not (is-cleft clause))
-	 (eq (below clause 'synt-roles 'subject 'moved) 'yes)
-	 (subsume 'finite (below clause 'mood)))))
+	 (path-equal (if (is-cleft clause) (place-below clause 'cleft 'on) (place-below clause 'topic 'on))
+		     (place-below clause 'oblique 2)))))
 
 (defun needs-cleft (path)
   "Has the clause a cleft, or does the cleft above it make it fail?   (control (needs-cleft path))"
-  (or (has-cleft path) (subject-moved-from-above path)))
+  (or (has-cleft path) (wrongly-taken (leads-to '{^} path))))
 
 (defun cleft-objective (path)
   "It's me who opened the letter, but with (formality formal): It is I   (control (cleft-objective path))"

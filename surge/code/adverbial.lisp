@@ -38,6 +38,8 @@
 ;;;                            - result like the other disjuncts (position front)
 ;;;                              instead of make-final-circum
 ;;;                            - A role in focus goes to the end (usual-place)
+;;;                            - After a header: Saturday -- It was the letter that
+;;;                              the nurse opened (the capital)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -402,10 +404,30 @@
 	(front-adverbial-1 ((punctuation ((capitalize yes))))))
        ((front-adverbial-2 given)
 	(front-adverbial-2 ((punctuation ((capitalize yes))))))
-       ((complex none)
+       ;; Saturday -- This letter, the nurse opened.
+       ((control (has-topic path))
+	(topic-focus ((punctuation ((capitalize yes))))))
+       ;; Saturday -- It was the letter that the nurse opened.   What the nurse opened was the letter.
+       ((control (and (has-cleft path) (wh-cleft (leads-to '{^} path))))
+	(cleft-question ((punctuation ((capitalize yes))))))
+       ((control (and (has-cleft path) (not (wh-cleft (leads-to '{^} path)))))
+	(cleft-clause ((punctuation ((capitalize yes))))))
+       ((control (not (or (has-topic path) (has-cleft path))))
+	(complex none)
 	(synt-roles ((subject given)
 		     (subject ((punctuation ((capitalize yes))))))))
-       ((complex given)
+       ;; The same in the first conjunct
+       ((control (is-topicalized (place-below (leads-to '{^} path) 'distinct 'car)))
+	(distinct ((car ((topic-focus ((punctuation ((capitalize yes))))))))))
+       ((control (let ((conjunct (place-below (leads-to '{^} path) 'distinct 'car)))
+		   (and (is-cleft conjunct) (wh-cleft conjunct))))
+	(distinct ((car ((cleft-question ((punctuation ((capitalize yes))))))))))
+       ((control (let ((conjunct (place-below (leads-to '{^} path) 'distinct 'car)))
+		   (and (is-cleft conjunct) (not (wh-cleft conjunct)))))
+	(distinct ((car ((cleft-clause ((punctuation ((capitalize yes))))))))))
+       ((control (let ((conjunct (place-below (leads-to '{^} path) 'distinct 'car)))
+		   (not (or (is-topicalized conjunct) (is-cleft conjunct)))))
+	(complex given)
 	(alt complex-next-to-header (:wait {^ distinct car synt-roles})
 	  (((distinct
 	     ((car

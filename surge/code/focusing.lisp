@@ -109,6 +109,7 @@
 				     (inside constituent displaced))))
 			  '(scope controlled))
 		    (and (eq (below place 'verb-phrase-ellipsis) 'yes)
+			 (not (in-topic constituent place))	; This letter, Ruth didn't.
 			 (some #'(lambda (part) (inside constituent (apply #'place-below place part)))
 			       '((process) (pred-modif) (particle) (internal-adverb) (post-adverb)
 				 (synt-roles object) (synt-roles iobject) (synt-roles subj-comp)
@@ -264,13 +265,19 @@
 	     (not (path-equal focus clause))
 	     (not (inside focus adverb))
 	     (is-said focus)
-	     (not (left-out-agent focus clause)))
+	     (not (left-out-agent focus clause))
+	     ;; *The letter, Peter knows that Ruth only opened, with only on the letter
+	     (notany #'(lambda (above) (in-topic focus above))
+		     (clauses-around clause '{})))
 	(let* ((subject (in-subject focus clause))
 	       (verb (in-verb focus clause))
 	       (cleft (and (is-cleft clause) (inside focus (place-below clause 'cleft 'on))))
-	       (front (before-the-verb focus clause))
+	       (topic (in-topic focus clause))
+	       (front (or topic (before-the-verb focus clause)))
 	       (negation (negation-of clause))
-	       (under (under-negation type (below adverb 'under-negation) negation subject given))
+	       ;; Especially this letter, Ruth didn't open: the topic is not under not
+	       (under (under-negation type (below adverb 'under-negation) negation
+				      (or subject (and topic (not (member type '(additive final))))) given))
 	       (phrase (and (not verb) (focusing-phrase focus clause)))
 	       (again (find word others :key #'(lambda (other) (getf other 'word)) :test #'same-focusing-word)))
 	  (labels ((used (place) (find place others :key #'(lambda (other) (getf other 'place))))

@@ -45,7 +45,7 @@
 ;;;                         - focusing-1, focusing-2, focusing-3 (focusing.lisp)
 ;;;                         - Verb phrase ellipsis: Peter did too
 ;;;                         - Tag questions (tag in mood.lisp)
-;;;                         - Clefts (cleft.lisp)
+;;;                         - Clefts (cleft.lisp), topicalization (topic.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -256,7 +256,7 @@
   ;; In this case, we want the trace to be the subject.
   ;; A PATH: to the syntactic constituent realizing the focus.
   ;; Note: this only works for participants who can become subjects.
-  ;; Clefts are in cleft.lisp.  Other fronting devices (dislocation etc) are not implemented.
+  ;; Clefts are in cleft.lisp, topics in topic.lisp.  Dislocation is not implemented: This letter, Ruth opened it.
   (alt focus
       (((focus none))
        ((focus given)
@@ -368,11 +368,12 @@
 
   (:! verb-phrase-ellipsis)
 
-  ;; One alt for both: another one for a clause without them would lengthen the search
-  (alt cleft-and-tag
-    (((control (not (or (needs-cleft path) (has-tag path)))))
-     ((control (or (needs-cleft path) (has-tag path)))
+  ;; One alt for all: another one for a clause without them would lengthen the search
+  (alt cleft-topic-and-tag
+    (((control (not (or (needs-cleft path) (has-topic path) (has-tag path)))))
+     ((control (or (needs-cleft path) (has-topic path) (has-tag path)))
       (:! cleft)
+      (:! topic)
       (:! tag))))
 
   ;; Last: it fails for good if a focusing adverb cannot be said as the input asks
@@ -496,6 +497,7 @@
 ;; Not said are the verb, its complements (also by Ruth), pred-modif, the particle, internal-adverb and post-adverb.
 ;; Said are the subject, the auxiliaries (do if there is none), to in an infinitive, the main verb be, the other
 ;; adverbs and circum:   Peter did on Monday.   Peter doesn't want to.   Ruth is tired and Peter is too.
+;; So is the topic:   This letter, Ruth didn't.
 ;; It is never done if the input does not ask for it.
 
 ;; An alt for each path, which leaves the constituent out if there is one.  It can also be any: a phenomenon that
@@ -504,7 +506,8 @@
 (defmacro def-left-out (name &rest paths)
   `(def-conj ,name
      ,@(mapcar #'(lambda (path)
-		   (let ((given `(not (member (gdp *input* (absolute-path ',path path)) '(nil none))))
+		   (let ((given `(and (not (member (gdp *input* (absolute-path ',path path)) '(nil none)))
+				       (not (still-said ',path path))))
 			 (gap '((gap yes))))
 		     (dolist (feature (reverse (path-l (path-cdr path))))
 		       (setq gap `((,feature ,gap))))
