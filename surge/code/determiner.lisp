@@ -18,6 +18,7 @@
 ;;;                          The last two letters, with last as lex of ordinal
 ;;;                          Twice the price
 ;;;                          Possessors: date (after SURGE 2.3), measure, partitive
+;;;                          A possessive pronoun waits for the index it shares
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -724,9 +725,9 @@
 				;; are conflated (bug with cset).
     (possessor
      ((cat #(under pronoun))
-      (alt (:index person)
+      (alt (:index person) (:wait person)
 	  (((person #(under first))
-	    (alt (:index number)
+	    (alt (:index number) (:wait number)
 		(((number singular)
 		  (lex "my"))
 		 ((number plural)
@@ -734,9 +735,9 @@
 	   ((person #(under second))
 	    (lex "your"))
 	   ((person third)
-	    (alt poss-pron-num (:index number)
+	    (alt poss-pron-num (:index number) (:wait number)
 		(((number singular)
-		  (alt (:index gender)
+		  (alt (:index gender) (:wait gender)
 		      (((gender #(under masculine))
 			(lex "his"))
 		       ((gender #(under feminine))

@@ -20,7 +20,9 @@
 ;;;                           added degree-phrase, for adjectives and adverbs;
 ;;;                           after SURGE 2.3 (Charles Callaway): adverb phrases,
 ;;;                           post-modifier, more categories of modifiers, qualifiers
-;;;                           and objects of prepositions, cat utterance
+;;;                           and objects of prepositions, cat utterance;
+;;;                           a pronoun must unify as an np (only a subject that
+;;;                           is not said need not)
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -602,7 +604,10 @@
 
        ((cat phrase))
        ((cat article))
-       ((cat pronoun))
+       ;; Only for a subject that is not said (to open the letter), if it does not
+       ;; unify as an np.  Any other pronoun is an np, or the clause is wrong.
+       ((cat pronoun)
+        (gap #(under yes)))
 
        ((cat simple-cardinal)
         (complex none)

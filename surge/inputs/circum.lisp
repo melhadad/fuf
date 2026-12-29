@@ -6,6 +6,7 @@
 ;;; Author      : Jacques Robin
 ;;; Created     : 11/1/91
 ;;; Modified    : 28 Dec 2026 Paths to index, spelling (homeopathically)
+;;;                           c20: their 11th straight victory (of the Utah Jazz)
 ;;; Language    : FUF
 ;;; ------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
@@ -641,7 +642,7 @@
 
 ;; Tests: purpose as PP
 (def-test c20
-  "The Utah Jazz defeated the Los Angeles Clippers 105 - 95 for its 11th straight victory."
+  "The Utah Jazz defeated the Los Angeles Clippers 105 - 95 for their 11th straight victory."
   ((cat clause)
    (tense past)
    (process ((type material) (lex "defeat")))
@@ -660,7 +661,7 @@
 		      (position end)
 		      (np ((cat common)
 			   (possessor ((cat personal-pronoun)
-				       (index {^4 partic agent index})))
+				       (index {^5 partic agent index})))
 			   (ordinal ((value 11)))
 			   (classifier ((cat adj) (lex "straight")))
 			   (head ((lex "victory")))))))))))

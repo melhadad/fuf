@@ -1529,6 +1529,24 @@
 ;; Adverbials under scope: person-asked and make-qrel in code/adverbial.lisp.  The other
 ;; adverbials then stay at the end, if they have no position.
 
+(def-test passive-agent-index-pronoun
+  "The letter was opened by him to please Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender masculine)))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((purpose ((cat clause)
+                      (mood to-infinitive)
+                      (binder none)
+                      (controlled {^ partic processor})
+                      (proc ((type mental) (lex "please")))
+                      (partic ((processor ((index {^5 partic agent index})))
+                               (phenomenon ((cat proper)
+                                            (animate yes)
+                                            (gender feminine)
+                                            (lex "Ruth")))))))))))
+
 (def-test wh-reflexive
   "Whom did Peter hurt?"
   ((cat clause)
@@ -2384,6 +2402,133 @@
 ;; An index path that leads to a role the clause does not have is not used.
 ;; gender neuter gives it, also with (animate yes).
 
+(def-test pronoun-own-number-subject
+  "The team opened the letter because they were tired."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "team"))) (affected ((cat common) (lex "letter")))))
+   (circum ((reason ((cat clause)
+                     (tense past)
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat personal-pronoun)
+                                        (index {^5 partic agent index})
+                                        (number plural)))
+                              (attribute ((cat ap) (lex "tired")))))))))))
+
+(def-test pronoun-own-number
+  "The team opened the letter for them."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "team"))) (affected ((cat common) (lex "letter")))))
+   (circum ((behalf ((cat pp)
+                     (np ((cat personal-pronoun)
+                          (index {^4 partic agent index})
+                          (number plural)))))))))
+
+(def-test pronoun-own-number-possessor
+  "The team opened their letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "team")))
+            (affected ((cat common)
+                       (possessor ((cat personal-pronoun)
+                                   (index {^4 partic agent index})
+                                   (number plural)))
+                       (lex "letter")))))))
+
+(def-test pronoun-own-reflexive
+  "The team hurt itself."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "hurt")))
+   (partic ((agent ((cat common) (lex "team")))
+            (affected ((cat personal-pronoun) (index {^2 agent index}) (case reflexive)))))))
+
+(def-test pronoun-own-gender-subject
+  "The ship sank because she was old."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sink")))
+   (partic ((agent ((cat common) (lex "ship")))))
+   (circum ((reason ((cat clause)
+                     (tense past)
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat personal-pronoun)
+                                        (index {^5 partic agent index})
+                                        (gender feminine)))
+                              (attribute ((cat ap) (lex "old")))))))))))
+
+(def-test pronoun-own-gender-possessor
+  "The ship lost her crew."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "lose")))
+   (partic ((agent ((cat common) (lex "ship")))
+            (affected ((cat common)
+                       (possessor ((cat personal-pronoun)
+                                   (index {^4 partic agent index})
+                                   (gender feminine)))
+                       (lex "crew")))))))
+
+(def-test pronoun-own-gender
+  "Ruth opened the letter because Peter saw him."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((reason ((cat clause)
+                     (tense past)
+                     (proc ((type mental) (lex "see")))
+                     (partic ((processor ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))
+                              (phenomenon ((cat personal-pronoun)
+                                           (index {^5 partic agent index})
+                                           (gender masculine)))))))))))
+
+(def-test pronoun-own-person
+  "Ruth opened the letter for you."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((behalf ((cat pp)
+                     (np ((cat personal-pronoun)
+                          (index {^4 partic agent index})
+                          (person second)))))))))
+
+(def-test pronoun-own-no-role
+  "Ruth opened the letter for her."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((behalf ((cat pp)
+                     (np ((cat personal-pronoun)
+                          (index {^4 partic carrier index})
+                          (animate yes)
+                          (gender feminine)))))))))
+
+(def-test pronoun-no-role
+  "Ruth opened the letter for its victory."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((purpose ((cat pp)
+                      (np ((cat common)
+                           (possessor ((cat personal-pronoun)
+                                       (index {^5 partic carrier index})))
+                           (lex "victory")))))))))
+
 (def-test pronoun-neuter
   "It slept."
   ((cat clause)
@@ -2672,6 +2817,19 @@
                 (lex "friend"))
                ((cat common) (lex "doctor"))
                ((cat proper) (lex "Peter"))))))
+
+;; ============================================================
+;; NUMBER OF CONJUNCTIONS AND APPOSITIONS
+;; ============================================================
+;; With and it is plural; with or, nor and but the last conjunct decides, in an apposition the
+;; first: complex-number in code/complex.lisp.  (number ...) in the input overrides it.
+
+(def-test reflexive-verb-cardinal
+  "20 nurses washed themselves."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (reflexive yes) (lex "wash")))
+   (partic ((agent ((cat common) (cardinal ((value 20))) (lex "nurse") (definite no)))))))
 
 ;; ============================================================
 ;; ADVERBIALS

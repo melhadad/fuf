@@ -27,6 +27,7 @@
 ;;;                            wh-nominal, wh-ever-nominal, absolute-time and
 ;;;                            utterance; complex adv
 ;;;                            Added functions for (control ...): same-place,
+;;;                            coreferent, anaphoric, shared-index, agrees,
 ;;;                            non-finite-verb
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
@@ -61,6 +62,64 @@
 	(gdc *input* (absolute-path path2 path))
       (declare (ignore val2))
       (and (path-equal place1 place2) (path-equal missing1 missing2)))))
+
+(defun value-in (fd att)
+  "The value of att as it is written in fd, a path if it is one"
+  (and (consp fd) (consp (car fd)) (second (assoc att fd))))
+
+(defun index-from (np)
+  "Where does np have the index of another constituent?
+   index:     (index {^5 partic agent index})
+   semantics: (semantics ((index {^6 partic agent semantics index})))   nil: it has its own"
+  (cond ((path-p (value-in np 'index)) 'index)
+	((or (path-p (value-in np 'semantics))
+	     (path-p (value-in (value-in np 'semantics) 'index)))
+	 'semantics)))
+
+(defun coreferent (np)
+  "Does np refer to another constituent?  It has its index, or it is reflexive.
+   (control (coreferent #@{^}))"
+  (or (index-from np) (eq (value-in np 'case) 'reflexive)))
+
+(defun anaphoric (np)
+  "Is np a pronoun with the index of another constituent?   (control (anaphoric #@{^}))
+   Not who and which: they are made by the grammar, and always agree."
+  (let ((cat (value-in np 'cat)))
+    (and (index-from np)
+	 (subsume 'pronoun cat)
+	 (notany #'(lambda (type) (subsume type cat)) '(relative-pronoun question-pronoun)))))
+
+(defun below (place &rest features)
+  "The value under place, an absolute path: (below clause 'process 'lex); nil if it is none"
+  (let ((value (gdp *input* (path-append place (make-path :l features)))))
+    (if (eq value 'none) nil value)))
+
+(defun index-path (pronoun)
+  "The path of the index that the pronoun at this path shares"
+  (path-append pronoun (if (eq (index-from (gdp *input* pronoun)) 'index) '{index} '{semantics index})))
+
+(defun shared-index (path)
+  "Like index-from, for the pronoun whose control has this path, but nil if the index leads to a
+   role that the clause does not have.   (control (eq (shared-index path) 'index))"
+  (let ((pronoun (path-butlast path)))
+    (and (not (eq (gdp *input* (index-path pronoun)) 'none))
+	 (index-from (gdp *input* pronoun)))))
+
+(defun agrees (feature path)
+  "Can a pronoun share the gender (or animate) of the constituent whose index it has?  Not if both
+   have one and they are different: The ship and her captain.   (control (agrees 'gender path))"
+  (let ((pronoun (path-butlast path)))
+    (multiple-value-bind (value place missing) (gdc *input* (index-path pronoun))
+      (declare (ignore value))
+      (let* ((index (path-append place missing))
+	     (referent (path-butlast index (if (equal (last (path-l index) 2) '(semantics index)) 2 1)))
+	     (own (or (below pronoun feature) (animate-from-gender feature (below pronoun 'gender))))
+	     (other (or (below index feature) (below referent feature))))
+	(or (null own) (null other) (subsume own other) (subsume other own))))))
+
+(defun animate-from-gender (feature gender)
+  "What the gender of a pronoun says about animate, if that is the feature"
+  (and gender (eq feature 'animate) (if (eq gender 'neuter) 'no 'yes)))
 
 (defun non-finite-verb (ending mood)
   "Does a verb group with this ending have no finite verb?  To open, opening, (that Ruth) open.

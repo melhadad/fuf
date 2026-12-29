@@ -26,6 +26,12 @@
 ;;;                              adverb before the determiner; more categories of
 ;;;                              qualifiers and classifiers; 's at the end of the
 ;;;                              phrase
+;;;                            - A pronoun waits for the gender and number of the
+;;;                              constituent whose index it shares
+;;;                            - Its own number, person and gender come before those
+;;;                              of the index: the team ... they.  An index of a role
+;;;                              that the clause does not have is not used
+;;;                              (pronoun-index, pronoun-gender)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -44,6 +50,52 @@
   (pattern (head))
   (head ((lex {^2 lex})
 	 (cat noun))))
+
+
+;; What a pronoun takes from the constituent whose index it has:
+;; Ruth and Peter opened their letter.  Two of the nurses opened their letter.
+;; In a simple-np it is a part of np-propagate.
+(def-conj index-agreement
+  (index ((number {^2 number})
+	  (person {^2 person})
+	  (gender {^2 gender})
+	  (animate {^2 animate})))
+  (semantics ((index ((number {^3 number})
+		      (person {^3 person})
+		      (gender {^3 gender})
+		      (animate {^3 animate}))))))
+
+
+;; What a pronoun has in common with the constituent whose index it has: number, person and gender.
+;; What the pronoun says itself counts, and does not change the other constituent:
+;; The team lost their game, with (number plural) in the pronoun.  The dog opened its mouth.
+;; If the path of the index leads to a role that the clause does not have, only the pronoun counts.
+(def-alt pronoun-index
+  (((control (eq (shared-index path) 'index))
+    (semantics ((index {^2 index})))
+    (:& pronoun-agreement))
+   ((control (eq (shared-index path) 'semantics))
+    (index {^ semantics index})
+    (:& pronoun-agreement))
+   ((control (null (shared-index path))))))
+
+(def-conj pronoun-agreement
+  (alt pronoun-number
+    (((control #@{^ number}))
+     ((control (not #@{^ number}))
+      (index ((number {^2 number}))))))
+  (alt pronoun-person
+    (((control #@{^ person}))
+     ((control (not #@{^ person}))
+      (index ((person {^2 person}))))))
+  (alt pronoun-animate
+    (((control (agrees 'animate path))
+      (index ((animate {^2 animate}))))
+     ((control (not (agrees 'animate path))))))
+  (alt pronoun-agrees-in-gender
+    (((control (agrees 'gender path))
+      (index ((gender {^2 gender}))))
+     ((control (not (agrees 'gender path)))))))
 
 
 ;; List of synt-funct that an NP can fill - except classifier!
@@ -193,28 +245,32 @@
   ;; instead of
   ;; ((circum ((partic ((processor ((semantics ((index {^5 partic processor
   ;; semantics index}))))
-  (index ((fset (concept animate gender person number reference-number
-		 denotation countable))
-	  (concept {^2 concept})
-	  (animate {^2 animate})
-	  (number {^2 number})
-	  (gender {^2 gender})
-	  (person {^2 person})
-	  (denotation {^2 denotation})
-	  (reference-number {^2 reference-number})
-	  (countable {^2 countable})))
+  (alt np-index
+    (((control (not (anaphoric #@{^})))
+      (index ((fset (concept animate gender person number reference-number
+		     denotation countable))
+	      (concept {^2 concept})
+	      (animate {^2 animate})
+	      (number {^2 number})
+	      (gender {^2 gender})
+	      (person {^2 person})
+	      (denotation {^2 denotation})
+	      (reference-number {^2 reference-number})
+	      (countable {^2 countable})))
+      (semantics ((index ((fset (concept animate gender person number
+					 reference-number denotation
+					 countable))
+			  (concept {^3 concept})
+			  (animate {^3 animate})
+			  (number {^3 number})
+			  (gender {^3 gender})
+			  (person {^3 person})
+			  (denotation {^3 denotation})
+			  (reference-number {^3 reference-number})
+			  (countable {^3 countable}))))))
+     ((control (anaphoric #@{^}))
+      (:! pronoun-index))))
   (semantics ((fset (index describer qualifier classifier))
-	      (index ((fset (concept animate gender person number
-				     reference-number denotation
-				     countable))
-		      (concept {^3 concept})
-		      (animate {^3 animate})
-		      (number {^3 number})
-		      (gender {^3 gender})
-		      (person {^3 person})
-		      (denotation {^3 denotation})
-		      (reference-number {^3 reference-number})
-		      (countable {^3 countable})))
 	      (describer {^2 describer})
 	      (qualifier {^2 qualifier})
 	      (classifier {^2 classifier})))
@@ -474,17 +530,21 @@
   ;; Pronoun-type: personal, demonstrative, question, quantified
   (((cat personal-pronoun)
     (np-type personal-pronoun)
-    ;; are gender and person specific, default is third masculine.
+    ;; are gender and person specific, default is third neuter.
+    ;; If the pronoun refers to another constituent, wait for it:
+    ;; The letter was opened by Ruth because she was tired.
     (head ((pronoun-type personal)))  ;; arg to morph.
     (syntax
      ((alt (:index person) (:wait person)
 	  (((person third))
 	   ((person #(under first)) (animate yes))
 	   ((person #(under second)) (animate yes))))
-      (alt gender (:index gender)
-	(((gender neuter) (animate no))
-	 ((gender masculine) (animate yes))
-	 ((gender #(under feminine)) (animate yes))))))
+      (alt pronoun-gender-when
+	(((control (not (coreferent #@{^2})))
+	  (:! pronoun-gender))
+	 ((control (coreferent #@{^2}))
+	  (alt pronoun-gender-shared (:wait gender)
+	    (((:! pronoun-gender)))))))))
     (semantics ((describer none))))
    ((cat demonstrative-pronoun)
     (np-type demonstrative-pronoun)
@@ -515,6 +575,16 @@
 	  ((semantics ((describer given)))
 	   (pattern (adverb head describer dots))))))
    ))
+
+
+(def-alt pronoun-gender
+  (;; The gender decides, whatever animate says: The dog (animate yes) opened its mouth (gender neuter).
+   ((control (and #@{^ gender} #@{^ animate})))
+   ((control (not (and #@{^ gender} #@{^ animate})))
+    (alt gender (:index gender)
+      (((gender neuter) (animate no))
+       ((gender masculine) (animate yes))
+       ((gender #(under feminine)) (animate yes)))))))
 
 
 (def-alt proper-type (:index cat)
@@ -642,6 +712,14 @@
                 (control (numberp #@{^ cardinal numeral value}))
                 (syntax ((number plural)))))))
 
+        ;; The letter was opened by the girls because they were tired.
+        ;; The letter was opened by the girls to please Ruth.
+        ;; Ruth and Peter hurt themselves.
+        ((control (and (coreferent #@{^}) (not #@{^ number})
+		       (or (subsume 'personal-pronoun #@{^ cat}) (subsume 'yes #@{^ gap}))))
+         (alt number-shared (:wait number)
+           (((number singular))
+            ((number #(under plural))))))
         ((syntax ((number singular))))
         ((syntax ((number #(under dual)))))
         ((syntax ((number #(under plural))))))))
