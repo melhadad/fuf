@@ -1,5 +1,5 @@
-(asdf:defsystem #:surge22
-  :name "Surge 2.2"
+(asdf:defsystem #:surge24
+  :name "Surge 2.4"
   :author "Michael Elhadad"
   :license "MIT"
   :description "The SURGE Generation Grammar for English - FUF Platform for Natural Language Generation / Syntactic Realization."

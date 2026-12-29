@@ -19,7 +19,7 @@ class SurgeKernel(Kernel):
     implementation = "surge"
     implementation_version = "1.0"
     language = "common-lisp"
-    language_version = "FUF 5.4, SURGE 2.2"
+    language_version = "FUF 5.4, SURGE 2.4"
     language_info = {
         "name": "common-lisp",
         "mimetype": "text/x-common-lisp",
@@ -27,7 +27,7 @@ class SurgeKernel(Kernel):
         "pygments_lexer": "common-lisp",
         "file_extension": ".lisp",
     }
-    banner = "FUF 5.4 and SURGE 2.2, copyright 1987-2027 Michael Elhadad"
+    banner = "FUF 5.4 and SURGE 2.4, copyright 1987-2027 Michael Elhadad"
     lisp = None
 
     def start_lisp(self):

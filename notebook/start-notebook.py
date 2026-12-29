@@ -49,7 +49,7 @@ def main():
         ready.touch()
     install_kernel(home, python, program)
     print("Starting the notebook. To stop it, press Ctrl+C here.", flush=True)
-    args = sys.argv[1:] or ["lab", "SURGE-2.2.ipynb"]
+    args = sys.argv[1:] or ["lab", "SURGE-2.4.ipynb"]
     try:
         sys.exit(subprocess.call([python, "-m", "jupyter", *args], cwd=HERE))
     except KeyboardInterrupt:

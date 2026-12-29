@@ -10,11 +10,11 @@ case "$SYSTEM" in
 esac
 P="$OUT/surge-$SYSTEM"; mkdir -p "$P"
 cp "$EXE" "$P/"
-cp "$ROOT"/notebook/{surge_kernel.py,start-notebook.py,SURGE-2.2.ipynb} "$P/"
+cp "$ROOT"/notebook/{surge_kernel.py,start-notebook.py,SURGE-2.4.ipynb} "$P/"
 cp -R "$ROOT/surge/inputs" "$P/inputs"
 cp "$ROOT/LICENSE" "$P/LICENSE.txt"; cp "$COPYING" "$P/LICENSE-SBCL.txt"
 cat > "$P/README.txt" <<R
-FUF 5.4 and SURGE 2.2, prebuilt for $NAME
+FUF 5.4 and SURGE 2.4, prebuilt for $NAME
 
 Copyright 1987-2027 Michael Elhadad. Released under the MIT License (LICENSE.txt).
 
@@ -32,6 +32,7 @@ To use the notebook instead, install Python 3.9 or later and run:
   $PY start-notebook.py
 
 Instructions and source code: https://bgunlp.github.io/fuf/
+What is new in SURGE 2.4: https://github.com/melhadad/fuf/blob/master/surge/doc/update.2.4
 
 This program includes SBCL (https://www.sbcl.org). See LICENSE-SBCL.txt.
 R

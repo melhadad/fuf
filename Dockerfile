@@ -1,4 +1,4 @@
-# FUF 5.4 and SURGE 2.2 in a Jupyter notebook
+# FUF 5.4 and SURGE 2.4 in a Jupyter notebook
 #   docker build -t fuf .
 #   docker run --rm -p 127.0.0.1:8888:8888 fuf
 FROM python:3.13-slim-trixie
@@ -16,8 +16,8 @@ RUN cd /tmp && sbcl --non-interactive --no-userinit --load /opt/fuf/tools/build.
 RUN useradd --create-home surge
 USER surge
 WORKDIR /home/surge
-RUN cp /opt/fuf/notebook/SURGE-2.2.ipynb . && cp -r /opt/fuf/surge/inputs inputs && mkdir work
+RUN cp /opt/fuf/notebook/SURGE-2.4.ipynb . && cp -r /opt/fuf/surge/inputs inputs && mkdir work
 
 EXPOSE 8888
 # No password: the documented "docker run" command only accepts connections from this computer
-CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--IdentityProvider.token=", "SURGE-2.2.ipynb"]
+CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--IdentityProvider.token=", "SURGE-2.4.ipynb"]
