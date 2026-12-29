@@ -52,11 +52,9 @@
 	;; (therefore cannot just conflate them).
 	;; Note: these are all the features known to the morphology.
 	(scope ((gap yes)))
-	;; For wh questions don't use dative-move
-	(alt wh-dative-move
-             (((mood wh)
-	       (dative-move no))
-	      ((mood yes-no))))
+	(alt wh-or-yes-no
+	  (((mood wh))
+	   ((mood yes-no))))
 	(process ((interrogative {^2 mood})))
 	(cset ((- fronted-aux)))
 	(alt aux (:wait {^ verb tensed-feature})
@@ -75,8 +73,7 @@
        ;; (SURGE 2.3: wh with question-mode indirect)
        ((mood #(under wh-nominal))
 	(generic-mood declarative)
-	(scope ((gap yes)))
-	(dative-move no))
+	(scope ((gap yes))))
 
        ((mood #(under bound))
 	;; For conjunctions like:

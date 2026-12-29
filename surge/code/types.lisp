@@ -27,9 +27,9 @@
 ;;;                            wh-nominal, wh-ever-nominal, absolute-time and
 ;;;                            utterance; complex adv
 ;;;                            Added functions for (control ...): same-place,
-;;;                            coreferent, anaphoric, shared-index, agrees,
-;;;                            non-finite-verb, deciding-conjunct, joint-person, and
-;;;                            for ellipsis
+;;;                            by-obj-scoped, agent-in-front, coreferent, anaphoric,
+;;;                            shared-index, agrees, non-finite-verb,
+;;;                            deciding-conjunct, joint-person, and for ellipsis
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -63,6 +63,19 @@
 	(gdc *input* (absolute-path path2 path))
       (declare (ignore val2))
       (and (path-equal place1 place2) (path-equal missing1 missing2)))))
+
+(defun by-obj-scoped (path)
+  "Is the scope of a passive clause what its by-phrase says?  By whom was the letter opened?
+   Not if it is the subject or the attribute: What was opened?   (control (by-obj-scoped path))"
+  (and (same-place '{^ scope} '{^ oblique 1} path)
+       (not (same-place '{^ scope} '{^ synt-roles subject} path))
+       (not (same-place '{^ scope} '{^ synt-roles subj-comp} path))))
+
+(defun agent-in-front (path)
+  "Is the first participant of a passive clause its subject or the subject's complement?
+   A medal that was struck (agentive no).  The president is John.   (control (agent-in-front path))"
+  (or (same-place '{^ oblique 1} '{^ synt-roles subject} path)
+      (same-place '{^ oblique 1} '{^ synt-roles subj-comp} path)))
 
 (defun value-in (fd att)
   "The value of att as it is written in fd, a path if it is one"

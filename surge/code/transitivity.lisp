@@ -19,6 +19,8 @@
 ;;;                            - The mood of clauses with "be" is that of the
 ;;;                              clause (open-mood in clause.lisp)
 ;;;                            - He went home alone (after SURGE 2.3)
+;;;                            - The preposition of the recipient in questions
+;;;                              is now chosen in voice.lisp (recipient-embedded)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -157,9 +159,8 @@
        ;; Peter told Ruth a story.  To whom did Peter tell a story?
        ((participants ((verbalization given)
 		       (addressee given)
-		       (addressee ((question-embedded yes)
-				   (relative-embedded yes)
-				   (prep ((alt (((lex {^4 process dative-prep})
+		       ;; question-embedded: see recipient-embedded in voice.lisp
+		       (addressee ((prep ((alt (((lex {^4 process dative-prep})
 						 (lex given))
 						((lex "to"))))))))))
 	(oblique ((fset (1 2 3))
@@ -528,9 +529,8 @@
       (carrier ((function carrier)))
       (affected {^ carrier})
       (possessor {^ carrier})
-      (possessor ((question-embedded yes)
-		  (relative-embedded yes)
-		  (prep ((alt (((lex {^4 process dative-prep})
+      ;; question-embedded: see recipient-embedded in voice.lisp
+      (possessor ((prep ((alt (((lex {^4 process dative-prep})
 				(lex given))
 			       ((lex "to"))))))))
       (possessed {^ attribute})))

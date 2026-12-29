@@ -1529,6 +1529,236 @@
 ;; Adverbials under scope: person-asked and make-qrel in code/adverbial.lisp.  The other
 ;; adverbials then stay at the end, if they have no position.
 
+(def-test wh-dative
+  "Who asked Peter to open the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ lex-roles asker})
+   (proc ((type lexical)
+          (lex "ask")
+          (subcat ((1 {^3 lex-roles asker})
+                   (2 {^3 lex-roles asked})
+                   (3 {^3 lex-roles event})))))
+   (lex-roles ((asker ((animate yes)))
+               (asked ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+               (event ((cat clause)
+                       (mood to-infinitive)
+                       (controlled {^ partic agent})
+                       (proc ((type material) (lex "open")))
+                       (partic ((agent ((index {^4 asked index})))
+                                (affected ((cat common) (lex "letter")))))))))))
+
+(def-test wh-dative-time
+  "When did Ruth ask Peter to open the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum time})
+   (proc ((type lexical)
+          (lex "ask")
+          (subcat ((1 {^3 lex-roles asker})
+                   (2 {^3 lex-roles asked})
+                   (3 {^3 lex-roles event})))))
+   (lex-roles ((asker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (asked ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+               (event ((cat clause)
+                       (mood to-infinitive)
+                       (controlled {^ partic agent})
+                       (proc ((type material) (lex "open")))
+                       (partic ((agent ((index {^4 asked index})))
+                                (affected ((cat common) (lex "letter")))))))))))
+
+(def-test wh-dative-tell
+  "What did Peter tell Ruth?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic verbalization})
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (addressee ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (verbalization ((animate no)))))))
+
+(def-test wh-recipient-what
+  "What did Peter tell Ruth?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic verbalization})
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (addressee ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (verbalization ((animate no)))))))
+
+(def-test wh-recipient-whom
+  "To whom did Peter tell the story?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic addressee})
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (addressee ((animate yes)))
+            (verbalization ((cat common) (lex "story")))))))
+
+(def-test wh-recipient-whom-clause
+  "Whom did Peter tell that Dan slept?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic addressee})
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (addressee ((animate yes)))
+            (verbalization ((cat clause)
+                            (mood bound-nominal)
+                            (tense past)
+                            (proc ((type material) (effective no) (lex "sleep")))
+                            (partic ((agent ((cat proper) (lex "Dan")))))))))))
+
+(def-test wh-recipient-ask-whom
+  "Whom did Ruth ask to open the letter?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ lex-roles asked})
+   (proc ((type lexical)
+          (lex "ask")
+          (subcat ((1 {^3 lex-roles asker})
+                   (2 {^3 lex-roles asked})
+                   (3 {^3 lex-roles event})))))
+   (lex-roles ((asker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (asked ((animate yes)))
+               (event ((cat clause)
+                       (mood to-infinitive)
+                       (controlled {^ partic agent})
+                       (proc ((type material) (lex "open")))
+                       (partic ((agent ((index {^4 asked index})))
+                                (affected ((cat common) (lex "letter")))))))))))
+
+(def-test wh-recipient-give
+  "Who gave the book to Peter?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic agent})
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((animate yes)))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "book")))))))
+
+(def-test wh-recipient-give-yes
+  "Who gave Peter the book?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic agent})
+   (dative-move yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((animate yes)))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "book")))))))
+
+(def-test wh-recipient-passive
+  "Who was given the book by Ruth?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (dative-move yes)
+   (agentless no)
+   (proc ((type composite) (relation-type possessive) (lex "give") (voice passive)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((animate yes)))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "book")))))))
+
+(def-test wh-recipient-embedded
+  "Ann knows what Peter told Ruth."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (lex "Ann")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (mood wh-nominal)
+                         (scope {^ partic verbalization})
+                         (proc ((type verbal) (lex "tell")))
+                         (partic ((sayer ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))
+                                  (addressee ((cat proper)
+                                              (animate yes)
+                                              (gender feminine)
+                                              (lex "Ruth")))
+                                  (verbalization ((animate no)))))))))))
+
+(def-test wh-recipient-relative
+  "The woman to whom Peter told the story."
+  ((cat common)
+   (lex "woman")
+   (animate yes)
+   (qualifier ((cat clause)
+               (tense past)
+               (scope {^ partic addressee})
+               (proc ((type verbal) (lex "tell")))
+               (partic ((sayer ((cat proper)
+                                (animate yes)
+                                (gender masculine)
+                                (lex "Peter")))
+                        (addressee ((animate yes)))
+                        (verbalization ((cat common) (lex "story")))))))))
+
+(def-test wh-recipient-relative-passive
+  "The man who was given the book by Ruth."
+  ((cat common)
+   (lex "man")
+   (animate yes)
+   (qualifier ((cat clause)
+               (tense past)
+               (scope {^ partic affected})
+               (agentless no)
+               (proc ((type composite)
+                      (relation-type possessive)
+                      (lex "give")
+                      (voice passive)))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((animate yes)))
+                        (possessor {^ affected})
+                        (possessed ((cat common) (lex "book")))))))))
+
+(def-test passive-clause-object
+  "Ruth was told by Peter that Dan slept."
+  ((cat clause)
+   (tense past)
+   (agentless no)
+   (proc ((type verbal) (lex "tell") (voice passive)))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (addressee ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (mood bound-nominal)
+                            (tense past)
+                            (proc ((type material) (effective no) (lex "sleep")))
+                            (partic ((agent ((cat proper) (lex "Dan")))))))))))
+
+(def-test passive-agent-index
+  "The letter was opened by Ruth because she was tired."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (tense past)
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat personal-pronoun)
+                                        (index {^5 partic agent index})))
+                              (attribute ((cat ap) (lex "tired")))))))))))
+
 (def-test passive-agent-index-pronoun
   "The letter was opened by him to please Ruth."
   ((cat clause)
@@ -1547,6 +1777,35 @@
                                             (gender feminine)
                                             (lex "Ruth")))))))))))
 
+(def-test passive-agent-index-plural
+  "The letter was opened by the girls because they lost their key."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat common) (number plural) (animate yes) (lex "girl")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((reason ((cat clause)
+                     (position end)
+                     (mood bound-adverbial)
+                     (tense past)
+                     (proc ((type material) (lex "lose")))
+                     (partic ((agent ((cat personal-pronoun)
+                                      (index {^5 partic agent index})))
+                              (affected ((cat common)
+                                         (lex "key")
+                                         (possessor ((cat personal-pronoun)
+                                                     (index {^6 partic agent index})))))))))))))
+
+(def-test passive-agent-index-possessor
+  "Her letter was opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat proper) (gender feminine) (animate yes) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (possessor ((cat personal-pronoun) (index {^3 agent index})))))))))
+
 (def-test passive-agentless-question
   "What was opened?"
   ((cat clause)
@@ -1557,6 +1816,113 @@
    (partic ((agent ((cat proper) (gender feminine) (animate yes) (lex "Ruth")))
             (affected ((cat common) (lex "letter") (animate no)))))
    (agentless yes)))
+
+(def-test passive-agentless-relative
+  "The letter that was opened."
+  ((cat common)
+   (lex "letter")
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ partic affected})
+               (proc ((type material) (voice passive) (lex "open")))
+               (partic ((agent ((cat proper) (gender feminine) (animate yes) (lex "Ruth")))
+                        (affected ((animate no)))))
+               (agentless yes)))))
+
+(def-test wh-passive-agent-index
+  "By whom was the letter opened because she was tired?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (tense past)
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat personal-pronoun)
+                                        (index {^5 partic agent index})))
+                              (attribute ((cat ap) (lex "tired")))))))))))
+
+(def-test wh-passive-agent-possessor
+  "By whom was her letter opened?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (possessor ((cat personal-pronoun) (index {^3 agent index})))))))))
+
+(def-test passive-agent-clause
+  "Peter was surprised by Ruth's opening the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (voice passive) (lex "surprise")))
+   (partic ((processor ((cat clause)
+                        (mood present-participle)
+                        (proc ((type material) (lex "open")))
+                        (partic ((agent ((cat proper)
+                                         (animate yes)
+                                         (gender feminine)
+                                         (lex "Ruth")))
+                                 (affected ((cat common) (lex "letter")))))))
+            (phenomenon ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test passive-agent-that
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (voice passive) (lex "surprise")))
+   (partic ((processor ((cat clause)
+                        (mood bound-nominal-declarative)
+                        (tense past)
+                        (proc ((type material) (lex "open")))
+                        (partic ((agent ((cat proper)
+                                         (animate yes)
+                                         (gender feminine)
+                                         (lex "Ruth")))
+                                 (affected ((cat common) (lex "letter")))))))
+            (phenomenon ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test passive-agent-that-agentless
+  "Peter was surprised."
+  ((cat clause)
+   (tense past)
+   (agentless yes)
+   (proc ((type mental) (voice passive) (lex "surprise")))
+   (partic ((processor ((cat clause)
+                        (mood bound-nominal-declarative)
+                        (tense past)
+                        (proc ((type material) (lex "open")))
+                        (partic ((agent ((cat proper)
+                                         (animate yes)
+                                         (gender feminine)
+                                         (lex "Ruth")))
+                                 (affected ((cat common) (lex "letter")))))))
+            (phenomenon ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test passive-agent-question
+  "Peter was surprised by what Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (voice passive) (lex "surprise")))
+   (partic ((processor ((cat clause)
+                        (mood wh-nominal)
+                        (tense past)
+                        (scope {^ partic affected})
+                        (proc ((type material) (lex "open")))
+                        (partic ((agent ((cat proper)
+                                         (animate yes)
+                                         (gender feminine)
+                                         (lex "Ruth")))
+                                 (affected ((cat np)))))))
+            (phenomenon ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
 
 (def-test wh-reflexive
   "Whom did Peter hurt?"
@@ -4323,6 +4689,20 @@
                             (proc ((type ascriptive)))
                             (partic ((carrier ((cat common) (lex "letter")))
                                      (attribute ((lex "open")))))))))))
+
+(def-test quoted-front-passive
+  "``The letter is open,'' Peter was told by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (voice passive) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (addressee ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((cat ap) (lex "open")))))))))))
 
 (def-test quoted-front-addressee-pp
   "``The letter is open,'' said Ruth to Peter."

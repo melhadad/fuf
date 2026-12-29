@@ -25,6 +25,15 @@
 ;;;                            - Copy agentless under process
 ;;;               28 Dec 2026: SURGE 2.4 VERSION
 ;;;                            - An iobject keeps the case that is given (herself)
+;;;                            - The place of the recipient in questions:
+;;;                              Who asked Peter to open the letter?
+;;;                              (dative-move-question, recipient-embedded)
+;;;                            - A passive clause keeps its agent when a pronoun
+;;;                              shares the index of the agent: by whom was her
+;;;                              letter opened?  (agentless, by-obj-scoped)
+;;;                            - An agent is left out only with (agentless yes).  If
+;;;                              it cannot follow by (a that-clause) there is no
+;;;                              passive
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -240,7 +249,9 @@
    ((oblique ((2 any)
 	      (3 any)
 	      (fset (1 2 3))))
-    (:! voice-123))
+    (:! dative-move-question)
+    (:! voice-123)
+    (:! recipient-embedded))
 
    ((oblique ((2 any)
 	      (4 any)
@@ -279,6 +290,51 @@
     (:! clause-level-at-1)
     (synt-roles ((fset (subject by-obj))
 		 (subject {^ ^ oblique 2}))))))
+
+
+;; The place of the recipient in a question, if the input does not give dative-move.
+;; Everywhere else, see dative-move-default in clause.lisp.
+(def-alt dative-move-question
+  (((control (and (not #@{^ dative-move})
+		  (or (member #@{^ mood} '(interrogative wh)) (subsume 'wh-nominal #@{^ mood}))))
+    (alt recipient-in-question
+      (;; Who asked Peter to open the letter?  As in: Ruth asked Peter to open the letter.
+       ((process-type #(under lexical)))
+       ((process-type #(under verbal))
+	(alt addressee-in-question
+	  (;; To whom did Peter tell the story?
+	   ((control (and (same-place '{^ scope} '{^ oblique 2} path)
+			  (not (subsume 'clause #@{^ oblique 3 cat}))
+			  (not (eq #@{^ process voice} 'passive))))
+	    (dative-move no))
+	   ;; What did Peter tell Ruth?  Whom did Peter tell that the letter was open?  Who was told the story?
+	   ((control (not (and (same-place '{^ scope} '{^ oblique 2} path)
+			       (not (subsume 'clause #@{^ oblique 3 cat}))
+			       (not (eq #@{^ process voice} 'passive)))))))))
+       ;; To whom did Ruth give the book?  What did Ruth give to Peter?
+       ((control (not (member #@{^ process-type} '(lexical verbal))))
+	(dative-move no)))))
+   ((control (not (and (not #@{^ dative-move})
+		       (or (member #@{^ mood} '(interrogative wh)) (subsume 'wh-nominal #@{^ mood}))))))))
+
+
+;; Does the recipient have its preposition in front of a question or a relative clause?
+;; To whom did Ruth give the book?  The man to whom Ruth gave the book.
+;; Not if it is the subject, or if a clause follows:
+;; Who was given the book?  The man whom Ruth told that the letter was open.
+(def-alt recipient-embedded
+  (;; The input says it, or it is a lexical process.
+   ((control (or (subsume 'lexical #@{^ process-type}) #@{^ oblique 2 question-embedded})))
+   ((control (not (or (subsume 'lexical #@{^ process-type}) #@{^ oblique 2 question-embedded})))
+    (alt recipient-preposition
+      (((control (and (eq #@{^ dative-move} 'yes)
+		      (or (eq #@{^ process voice} 'passive) (subsume 'clause #@{^ oblique 3 cat}))))
+	(oblique ((2 ((question-embedded no)
+		      (relative-embedded no))))))
+       ((control (not (and (eq #@{^ dative-move} 'yes)
+			   (or (eq #@{^ process voice} 'passive) (subsume 'clause #@{^ oblique 3 cat})))))
+	(oblique ((2 ((question-embedded yes)
+		      (relative-embedded yes)))))))))))
 
 
 (def-alt voice-123 (:index dative-move) (:bk-class dative-move)
@@ -382,30 +438,51 @@
   (((process ((voice active))))
    ((process ((voice passive)
 	      (agentless {^2 agentless})))
-    (alt agentless2 (:index agentless)
-      ;; If by-obj would be scope of question or relative, it must be used.
-         (:wait {^ synt-roles by-obj cat})
-      (((agentless no)
-	(oblique ((1 given)
-		  (1 ((realization {^3 synt-roles by-obj})
-		      (cset ((- realization)))))))
-	(synt-roles
-	 ((by-obj ((cat pp)
-                   (np {^3 oblique 1})
-		   ;; (clause-level ((scoped {^4 scoped})))
-		   (relative-embedded yes)
-		   (question-embedded yes)
-		   (synt-funct by-obj)))))
-	(alt passive-prep
-	    (((process ((passive-prep given)))
-	      (synt-roles ((by-obj ((prep {^3 process passive-prep}))))))
-	     ((synt-roles ((by-obj ((prep ((lex "by")))))))))))
-       ((partic ((agent none)))
-        (agentless yes))
-       ((agentless yes)
-	(scoped no)
-	(cset ((- {^ synt-roles by-obj})))
-	(synt-roles ((by-obj none)))))))))
+    ;; The letter was opened by Ruth because she was tired: by-obj must be there
+    ;; before the constituents are unified, as others may share its index.
+    (alt agentless-scoped
+      (;; If by-obj is the scope of a question or relative, it must be used.
+       ;; It needs no other feature:  By what is it controlled?
+       ((control (by-obj-scoped path))
+	(agentless no)
+	(oblique ((1 ((clause-level ((scoped yes)))))))
+	(:! agentless2))
+       ((control (not (by-obj-scoped path)))
+	(:! agentless2)))))))
+
+
+;; Is the agent said, given that the clause is passive?
+(def-alt agentless2 (:index agentless)
+  (((agentless no)
+    (oblique ((1 given)
+	      (1 ((realization {^3 synt-roles by-obj})
+		  (cset ((- realization)))))))
+    (synt-roles
+     ((by-obj ((cat pp)
+	       (np {^3 oblique 1})
+	       ;; (clause-level ((scoped {^4 scoped})))
+	       (relative-embedded yes)
+	       (question-embedded yes)
+	       (synt-funct by-obj)))))
+    (alt passive-prep
+	(((process ((passive-prep given)))
+	  (synt-roles ((by-obj ((prep {^3 process passive-prep}))))))
+	 ((synt-roles ((by-obj ((prep ((lex "by")))))))))))
+   ;; There is no agent (processor, sayer...), or it is not what by would say:
+   ;; The president is John.  Any other agent is said, unless agentless is given too: a passive
+   ;; with an agent that cannot follow by, such as a that-clause, does not unify.
+   ((agentless yes)
+    (alt no-by-obj
+      (((oblique ((1 none))))
+       ((control (agent-in-front path))))))
+   ((agentless #(under yes))
+    ;; An agent that is not said cannot be the scope of another clause.
+    ;; Another constituent can: What do you think was opened?
+    (oblique ((alt agent-not-said
+		  (((1 none))
+		   ((1 ((displaced none))))))))
+    (cset ((- {^ synt-roles by-obj})))
+    (synt-roles ((by-obj none))))))
 
 
 ;; ============================================================

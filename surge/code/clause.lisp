@@ -34,6 +34,8 @@
 ;;;                           post-adverb; particle-position; verb-fronted;
 ;;;                           reflexive verbs; clauses as complements; direct
 ;;;                           speech (def-conj quotation)
+;;;                         - Ruth was told by Peter that the letter was open
+;;;                         - By her opening it, by what she said (by-obj-cat)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -175,7 +177,11 @@
   ;; * Mary gave the library it.
   ;; Mary gave it to the library.
   (alt dative-move-default (:bk-class dative-move)
-    (((dative-move yes)
+    (;; What did Mary tell Peter?  The constituent asked about has no cat of its own.
+     ((control (same-place '{^ scope} '{^ oblique 3} path))
+      (dative-move yes))
+     ((dative-move yes)
+      (control (not (same-place '{^ scope} '{^ oblique 3} path)))
       ;; clause: Mary told Peter that the letter was open.
       (oblique ((3 given)
 		(3 ((cat ((alt (common proper clause)))))))))
@@ -273,6 +279,7 @@
      ;; said Ruth, but Ruth will say, Ruth did not say, did Ruth say?
      ((verb-fronted #(under yes))
       (mood declarative)
+      (process ((voice active)))
       (epistemic-modality none)
       (deontic-modality none)
       (control (and (member #@{^ tense} '(nil present past))
@@ -301,7 +308,7 @@
 	     process dots
 	     {^ synt-roles iobject} dots
 	     {^ synt-roles obj-comp} dots
-	     {^ synt-roles dative} stop-kernel dots)))
+	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots)))
      ;; Peter said to Ruth that the letter was open.
      ((synt-roles ((object ((cat #(under clause))))
 		   (obj-comp ((cat #(under pp))))))
@@ -309,6 +316,14 @@
        (dots start {^ synt-roles subject} dots
 	     process dots
 	     {^ synt-roles obj-comp} dots
+	     {^ synt-roles object} dots stop-kernel dots)))
+     ;; Ruth was told by Peter that the letter was open.
+     ((synt-roles ((object ((cat #(under clause))))
+		   (by-obj ((cat #(under pp))))))
+      (pattern
+       (dots start {^ synt-roles subject} dots
+	     process dots
+	     {^ synt-roles by-obj} dots
 	     {^ synt-roles object} dots stop-kernel dots)))
      ((pattern
        (dots start {^ synt-roles subject} dots
@@ -640,7 +655,11 @@
     (by-obj ((cat pp)
              (synt-funct by-obj)
              ;; Prep set in alt agentless
-             (np ((cat np))))))))
+             (alt by-obj-object
+	       (((np ((cat np))))
+		;; Peter was surprised by her opening the letter / by what she said.
+		((np ((cat #(under clause))
+		      (mood ((alt (#(under wh-nominal) present-participle))))))))))))))
 
 
 (def-alt dative-cat
