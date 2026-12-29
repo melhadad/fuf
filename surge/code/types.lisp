@@ -43,7 +43,8 @@
 ;;;                            Added wh-infinitive
 ;;;                            reference-type: distributive, collective
 ;;;                            Those for focusing adverbs are in focusing.lisp
-;;;                            Added ellipsis-verb, for verb phrase ellipsis
+;;;                            Added ellipsis-verb, for verb phrase ellipsis,
+;;;                            and functions for tag questions
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -533,6 +534,146 @@
     (cond ((eq (below clause 'verb-fronted) 'yes) nil)
 	  ((or (subsume 'finite mood) (eq mood 'imperative)) 'finite)
 	  ((and (subsume 'infinitive mood) (not (subsume 'bare-infinitive mood))) 'infinitive))))
+
+;; TAG QUESTIONS (see tag in mood.lisp)
+
+(defun negative-np (np subject)
+  "Does the noun phrase at this absolute path make its clause negative?   no letter, none of them, nobody, not one,
+   neither Ruth nor Peter; only in the subject: few letters   Not: a few letters, a letter with no name"
+  (flet ((word-in (words &rest features)
+	   (member (apply #'below np features) words :test #'equalp))
+	 (sign (sign feature)
+	   (or (subsume sign (below np feature)) (subsume sign (below np 'determiner feature)))))
+    (cond ((below np 'prep) (negative-np (place-below np 'np) subject))
+	  ((consp (below np 'part)) (negative-np (place-below np 'part) subject))
+	  (t (or (sign '- 'total)
+		 (word-in '("nobody" "nothing" "none" "neither" "no one" "nowhere") 'lex)
+		 (word-in '("no" "none" "neither") 'determiner 'lex)
+		 (word-in '("no" "none" "neither") 'determiner 'det 'lex)
+		 (word-in '("neither") 'pre-conj 'lex)
+		 (member "not" (words-in (place-below np 'adverb)) :test #'equalp)
+		 (and subject
+		      (sign '- 'orientation)
+		      (not (sign 'open 'system))	; a small number of letters
+		      (notany #'(lambda (feature) (sign 'yes feature))
+			      '(comparative superlative evaluative))))))))
+
+(defun negative-statement (clause)
+  "Is this clause negative for the tag after it?   Ruth didn't sleep, did she?   She hardly ever slept, did she?
+   Nobody slept, did they?   Ruth opened nothing, did she?"
+  (or (negation-of clause)
+      (some #'(lambda (place)
+		(intersection '("never" "hardly" "hardly ever" "scarcely" "barely" "rarely" "seldom" "no longer")
+			      (words-in place) :test #'equalp))
+	    (append (mapcar #'(lambda (place) (place-below clause (car (path-last place)))) (places 'middle))
+		    (list (place-below clause 'circumstances 'frequency)
+			  (place-below clause 'focusing-1)
+			  (place-below clause 'focusing-2)
+			  (place-below clause 'focusing-3))))
+      (some #'(lambda (role) (negative-np (place-below clause 'synt-roles role) (eq role 'subject)))
+	    '(subject object iobject subj-comp obj-comp dative by-obj))))
+
+(defun has-tag (path)
+  "(control (has-tag path))"
+  (not (member (below (leads-to '{^} path) 'tag) '(nil no))))
+
+(defun tag-words (clause)
+  "Is the tag given in words?   (tag ((lex \"right\")))"
+  (or (below clause 'tag 'lex) (below clause 'tag 'cat)))
+
+(defun last-conjunct (place)
+  "Is this constituent the last one of its conjunction, or in none?"
+  (let ((list (path-butlast place)))
+    (not (and (eq (car (path-last place)) 'car)
+	      (consp (below list 'cdr 'car))))))
+
+(defun tag-possible (path)
+  "Can the clause have the tag that is given?  After a statement or a command, and at its end.  No tag with the same
+   polarity if that is negative: *Ruth didn't sleep, didn't she?   (control (tag-possible path))"
+  (let ((clause (leads-to '{^} path)))
+    (and (or (eq (below clause 'mood) 'declarative) (eq (below clause 'mood) 'imperative))
+	 (last-conjunct clause)
+	 (or (tag-words clause)
+	     (eq (below clause 'tag) 'yes)
+	     (and (eq (below clause 'tag) 'same) (not (negative-statement clause)))))))
+
+(defun negative-tag (path)
+  "Ruth slept, didn't she?   (control (negative-tag path))"
+  (let ((clause (leads-to '{^} path)))
+    (and (eq (below clause 'tag) 'yes) (not (negative-statement clause)))))
+
+(defun tag-subject (path)
+  "What is the subject of the tag?   (control (eq (tag-subject path) 'same))
+   you        Open the letter, will you?
+   there      There was a letter, wasn't there?
+   they       Everyone slept, didn't they?   Neither Ruth nor Peter slept, did they?
+   it         That Ruth slept is good, isn't it?   Nothing was opened, was it?
+   this       This is a letter, isn't it?   These are letters, aren't they?
+   same       a pronoun for the subject: Ruth slept, didn't she?"
+  (let* ((clause (leads-to '{^} path))
+	 (subject (place-below clause 'synt-roles 'subject))
+	 (cat (below subject 'cat)))
+    (flet ((word (&rest words) (member (below subject 'lex) words :test #'equalp)))
+      (cond ((eq (below clause 'mood) 'imperative) 'you)
+	    ((subsume 'existential (below clause 'process-type)) 'there)
+	    ((word "everyone" "everybody" "someone" "somebody" "anyone" "anybody" "no one" "nobody") 'they)
+	    ((and (member (below subject 'conjunction 'lex) '("or" "nor") :test #'equalp)
+		  (not (joint-person subject nil)))
+	     'they)
+	    ((or (word "everything" "something" "anything" "nothing")
+		 (subsume 'natural-phenom (below clause 'process-type))
+		 (some #'(lambda (type) (subsume type cat)) '(clause pp ap adv)))
+	     'it)
+	    ((subsume 'demonstrative-pronoun cat) 'this)
+	    (t 'same)))))
+
+(defun tag-takes-do (path)
+  "Ruth slept, didn't she?   Ruth has a letter, doesn't she?   For the control in a verb group"
+  (let ((verb (leads-to '{^} path)))
+    (and (not (stringp (below verb 'aux 'lex)))
+	 (eq (below verb 'simple) 'yes)
+	 (not (equal (below verb 'event 'lex) "be"))
+	 (or (not (eq (below verb 'voice) 'passive)) (eq (below verb 'copula) 'yes)))))
+
+(defun several-words (word)
+  (and (stringp word) (find #\space word)))
+
+(defun tag-auxiliary (path)
+  "For (tag-aux ((lex #(external tag-auxiliary)))): the auxiliary for a modal of several words, as it is given.
+   is going to: isn't she   has to: doesn't she   ought to: shouldn't she   had better: hadn't she"
+  (let* ((words (below (path-butlast path 2) 'aux 'lex))
+	 (space (position #\space words))
+	 (first (string-downcase (subseq words 0 space)))
+	 (second (subseq words (1+ space))))
+    (flet ((ends (end) (let ((start (- (length first) (length end))))
+			 (and (plusp start) (string= first end :start1 start)))))
+      (cond ((string= first "ought") "should")
+	    ((or (member first '("am" "is" "are" "was" "were" "can" "could" "may" "might" "must" "shall" "should"
+				 "will" "would")
+			 :test #'string=)
+		 (member second '("better" "best" "got to") :test #'string-equal))
+	     first)
+	    ((or (string= first "had") (ends "ed")) "did")
+	    ((ends "s") "does")
+	    (t "do")))))
+
+(defun informal (place)
+  "Is the constituent at this absolute path informal?  It, or the nearest one around it that has a formality, says so."
+  (let* ((arcs (path-l place))
+	 (formality (loop for n from (length arcs) downto 0
+			  for value = (below (make-path :l (subseq arcs 0 n)) 'formality)
+			  when value return value)))
+    (subsume 'informal (or formality *formality*))))
+
+(defun not-contracted (path)
+  "didn't she, but: must she not, and with (formality formal): did she not   For the control in a tag question"
+  (let* ((tag (leads-to '{^} path))
+	 (word (below tag 'aux 'lex)))
+    (and (informal tag)
+	 (or (member word '("be" "do" "have") :test #'equal)
+	     (assoc word *negative-contractions* :test #'equal))
+	 t)))
+
 
 (defun new-complements (clause1 clause2)
   "Does clause2 have the same complements as clause1, and something new in all of them?

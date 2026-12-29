@@ -31,7 +31,8 @@
 ;;;                         - focusing adverbs around pp, ap and adverbs, and
 ;;;                           several in the verb group (cat focusing-adverbs);
 ;;;                           the bk-class focusing-refused
-;;;                         - the bk-class ellipsis-refused
+;;;                         - the bk-classes ellipsis-refused and tag-refused;
+;;;                           cat tag-question
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -246,6 +247,7 @@
   ;; No alt has these classes, so these failures end the unification (see focusing.lisp)
   (define-bk-class 'focusing-refused 'focusing-refused)
   (define-bk-class 'ellipsis-refused 'ellipsis-refused)	; see clause.lisp
+  (define-bk-class 'tag-refused 'tag-refused)		; see mood.lisp
 
   (setf *any-at-unification* nil)
 
@@ -571,6 +573,11 @@
        ;; 10B CAT FOCUSING-ADVERBS : several of them in the verb group --
        ;; ==============================================================
        ((:& focusing-adverbs))
+
+       ;; ==============================================================
+       ;; 10C CAT TAG-QUESTION : didn't she? ---------------------------
+       ;; ==============================================================
+       ((:& tag-question))
 
        ;; ==============================================================
        ;; 11 CAT COMPLEX : apposition and conjunction ------------------

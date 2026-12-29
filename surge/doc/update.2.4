@@ -226,6 +226,33 @@ QUESTIONS AND RELATIVE CLAUSES:
 - The noun phrase under scope can have a cat without a noun or a name:
   "What did Ruth open?", with (affected ((cat common) (animate no))).
 - (agentless yes) and a question about the agent contradict each other.
+- Tag questions: tag in a statement or a command.
+  (tag yes)              the opposite polarity: "Ruth slept, didn't she?"
+                         "Ruth didn't sleep, did she?"  "Open the letter, won't you?"
+  (tag same)             the same: "Ruth slept, did she?"  "Open the letter, will
+                         you?"
+  (tag ((lex "right")))  any words: "Ruth slept, right?"  "Open the letter, okay?"
+  The auxiliary follows from the clause ("do" if it has none): "Ruth has slept,
+  hasn't she?"  "Ruth has a letter, doesn't she?"  "Ruth has to sleep, doesn't
+  she?"  "Ruth ought to sleep, shouldn't she?"  "I'm tired, aren't I?"
+  "not" is last if it is not contracted: "Ruth must sleep, must she not?", and
+  with (formality formal) "Ruth slept, did she not?"
+  The pronoun has the number, person and gender of the subject, which the input
+  should give: without them it is "it".  "They" stands for "everyone", "nobody"
+  and the like, and for a conjunction with "or" or "nor": "Everyone is tired,
+  aren't they?"  "Ruth or Peter slept, didn't they?"  "There was a letter, wasn't
+  there?"  "This is a letter, isn't it?"
+  Negative is also a clause with "never", "hardly", "rarely" ..., with "no",
+  "none", "nobody", "nothing" in a participant, or "few" in the subject: "Nobody
+  slept, did they?"  "Ruth has never slept, has she?"
+  The tag is after all the adverbials and before an addressee: "Ruth slept, didn't
+  she, Peter?"  In a conjunction it is in the last conjunct: "Ruth slept and Peter
+  did too, didn't he?"  Words in quotes can have one: "``Ruth slept, didn't
+  she?'' Peter asked."
+  The clause fails with a tag in a question, in a subordinate or relative clause,
+  in a conjunct that is not the last one or in the conjunction itself, and with
+  (tag same) if the clause is negative.
+
 
 
 PHRASES:
@@ -460,12 +487,12 @@ CORRECTED SINCE 2.2:
 
 NOT YET IN SURGE 2.4:
 
-- The order of the roles of pred-modif: always "this way home".  Way round:
+- The order of the roles of pred-modif: always "this way home".  Workaround:
   constituents in the places themselves, as in place-c5 in inputs/surge24.lisp:
   "Bo often runs home this way now."
 - "It was Ruth who opened the letter."  "This letter, Ruth opened."  "On the table
   was a letter."  "The letter was looked at."   "Ruth, however, slept."
-  "Ruth slept, didn't she?"  "The more Ruth sleeps, the happier she is."
+  "The more Ruth sleeps, the happier she is."
   "There seems to be a problem."
 - A qualifier, describer or possessor of a whole conjunction: "Ruth and Peter,
   who are tired, slept."  Way round: conjoined nouns in the head: "the king and

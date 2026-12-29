@@ -45,6 +45,7 @@
 ;;;                  - Ruth knows which letter to open, how to open it
 ;;;                    (wh-infinitive)
 ;;;                  - The places of focusing adverbs in the pattern of a pp
+;;;                  - Tag questions: Ruth slept, didn't she?
 ;;; -----------------------------------------------------------------------
 
 (in-package "FUG5")
@@ -737,6 +738,105 @@
    ;; With an infinitive it is a wh-infinitive: Ruth knows which letter to open
    ;; To rework when nominalization is implemented [cf Vendler]
    ))
+
+
+;; ============================================================
+;; TAG QUESTIONS
+;; ============================================================
+;; (tag yes)               Ruth slept, didn't she?       Ruth never slept, did she?    Open the letter, won't you?
+;; (tag same)              Ruth slept, did she?          the polarity of the clause    Open the letter, will you?
+;; (tag ((lex "right")))   Ruth slept, right?            any words
+;; In statements and commands, at the end: after all the adverbials, before an addressee.  In a conjunction it is in
+;; the last conjunct.  tag-question has an auxiliary, not, and a pronoun for the subject.  For the auxiliary see
+;; tag-of-verb in verb-group.lisp, for the rest the functions under tag questions in types.lisp.
+
+;; The branches exclude each other: a second one for a clause without a tag would double the search.
+(def-alt tag
+  (((control (not (has-tag path))))
+   ((control (has-tag path))
+    (alt tag-possible
+      (((control (tag-possible path))
+	(alt tag-kind
+	  (((control (tag-words (leads-to '{^} path)))
+	    (tag ((cat ((alt (given phrase))))))
+	    (tag-question {^ tag}))
+	   ((control (not (tag-words (leads-to '{^} path))))
+	    (cset ((- tag)))
+	    (tag-question ((cat tag-question)))
+	    (:! tag-polarity)
+	    (:! tag-subject))))
+	(tag-question ((punctuation ((before ((alt (given ","))))))))
+	;; The question mark comes last: Ruth slept, didn't she, Peter?
+	(alt question-mark
+	  (((control (eq #@{^ addressee position} 'end))
+	    (addressee ((punctuation ((after ((alt (given "?")))))))))
+	   ((control (not (eq #@{^ addressee position} 'end)))
+	    (tag-question ((punctuation ((after ((alt (given "?"))))))))))))
+       ;; Fail without trying another voice: see define-bk-class in gr-modular.lisp
+       ((control (not (tag-possible path)))
+	(tag-refused yes)
+	(tag-refused none)))))))
+
+(def-alt tag-polarity
+  (((control (negative-tag path))
+    (tag-question ((polarity negative))))
+   ((control (not (negative-tag path)))
+    (tag-question ((polarity positive))))))
+
+(def-alt tag-subject
+  (((control (eq (tag-subject path) 'you))
+    (tag-question ((aux ((lex "will") (cat modal)))
+		   (subject ((cat personal-pronoun) (person second))))))
+   ((control (not (eq (tag-subject path) 'you)))
+    (process ((tagged yes)))
+    (tag-question ((aux ((lex {^3 process tag-aux lex})
+			 (cat {^3 process tag-aux cat})
+			 (ending {^3 process tag-aux ending})
+			 (tense {^3 process tag-aux tense})
+			 (auxiliary {^3 process tag-aux auxiliary})))))
+    (alt tag-pronoun
+      (;; Everyone is tired, aren't they?
+       ((control (eq (tag-subject path) 'they))
+	(tag-question ((aux ((person third) (number plural)))
+		       (subject ((cat personal-pronoun) (person third) (number plural))))))
+       ((control (not (eq (tag-subject path) 'they)))
+	(tag-question ((aux ((person {^3 process tag-aux person})
+			     (number {^3 process tag-aux number})))))
+	(alt tag-pronoun-of-subject
+	  (((control (eq (tag-subject path) 'same))
+	    (tag-question ((subject ((cat personal-pronoun)
+				     (index {^3 synt-roles subject index}))))))
+	   ((control (eq (tag-subject path) 'there))
+	    (tag-question ((subject ((cat demonstrative-pronoun)
+				     (lex "there")
+				     (number {^3 synt-roles subject number}))))))
+	   ((control (eq (tag-subject path) 'this))
+	    (tag-question ((subject ((cat personal-pronoun)
+				     (person third)
+				     (gender neuter)
+				     (number {^3 synt-roles subject number}))))))
+	   ((control (eq (tag-subject path) 'it))
+	    (tag-question ((subject ((cat personal-pronoun)
+				     (person third)
+				     (gender neuter)
+				     (number singular))))))))))))))
+
+;; Cat tag-question: its parts are given by the clause
+(def-conj tag-question
+  (cat tag-question)
+  ;; Its cat is that of a verb or a modal, which only the morphology knows (as fronted-aux)
+  (cset ((- aux)))
+  (subject ((syntax ((case subjective)))))
+  (alt tag-not (:index polarity)
+    (((polarity positive)
+      (pattern (aux subject)))
+     ((polarity negative)
+      (not ((cat adv) (lex "not")))
+      (alt tag-contraction (:wait {^ aux lex})
+	(((control (not-contracted path))
+	  (pattern (aux not subject)))
+	 ((control (not (not-contracted path)))
+	  (pattern (aux subject not)))))))))
 
 ;; ============================================================
 (provide "mood")

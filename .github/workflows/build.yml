@@ -102,12 +102,12 @@ jobs:
           cd dl && 7z x -y ./*.zip > /dev/null && cd surge-${{ matrix.system }} && ls -l
           ./${{ matrix.exe }} < ../../tools/smoke.lisp > ../out.txt 2>&1 || { tail -40 ../out.txt; exit 1; }
           grep -E "tests? run|car was" ../out.txt
-          grep -q '"This car was expensive."' ../out.txt && grep -q "1511 tests run - 1511 correct" ../out.txt
+          grep -q '"This car was expensive."' ../out.txt && grep -q "1632 tests run - 1632 correct" ../out.txt
           ! grep -aoE "runneradmin|/Users/runner|/home/runner" ${{ matrix.exe }}
       - name: Notebook
         run: |
           cd dl/surge-${{ matrix.system }}
           ${{ matrix.python }} start-notebook.py nbconvert --to notebook --execute --output done.ipynb SURGE-2.4.ipynb
-          grep -o "1511 tests run - 1511 correct" done.ipynb
+          grep -o "1632 tests run - 1632 correct" done.ipynb
           P=jupyter/bin/python; [ -x $P ] || P=jupyter/Scripts/python.exe
           PYTHONUTF8=1 $P ../../tools/check_notebook.py

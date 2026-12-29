@@ -44,6 +44,7 @@
 ;;;                           its own, after end-adverbial-5
 ;;;                         - focusing-1, focusing-2, focusing-3 (focusing.lisp)
 ;;;                         - Verb phrase ellipsis: Peter did too
+;;;                         - Tag questions (tag in mood.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -59,7 +60,7 @@
                  front-adverbial-1 front-adverbial-2
                  dots start dots stop-kernel focusing-before-adverbials
                  end-adverbial-1 end-adverbial-2 end-adverbial-3
-                 end-adverbial-4 end-adverbial-5 focusing-final final-adverbial end-addressee))
+                 end-adverbial-4 end-adverbial-5 focusing-final final-adverbial tag-question end-addressee))
   (cset ((- stop-header start stop-kernel)))
   ;;  (pattern (dots stop-header (* {^ next-to-header}) dots))
   ;;  (cset ((- next-to-header)))
@@ -355,6 +356,7 @@
 	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots)))))
 
   (:! verb-phrase-ellipsis)
+  (:! tag)
 
   ;; Last: it fails for good if a focusing adverb cannot be said as the input asks
   (:! focusing))
@@ -479,12 +481,13 @@
 ;; adverbs and circum:   Peter did on Monday.   Peter doesn't want to.   Ruth is tired and Peter is too.
 ;; It is never done if the input does not ask for it.
 
-;; An alt for each path, which leaves the constituent out if there is one:
-;; (alt (((control (consp #@{^ synt-roles object})) (synt-roles ((object ((gap yes)))))) ...))
+;; An alt for each path, which leaves the constituent out if there is one.  It can also be any: a phenomenon that
+;; the input does not give (You don't think it).
+;; (alt (((control (not (member #@{^ synt-roles object} '(nil none)))) (synt-roles ((object ((gap yes)))))) ...))
 (defmacro def-left-out (name &rest paths)
   `(def-conj ,name
      ,@(mapcar #'(lambda (path)
-		   (let ((given `(consp (gdp *input* (absolute-path ',path path))))
+		   (let ((given `(not (member (gdp *input* (absolute-path ',path path)) '(nil none))))
 			 (gap '((gap yes))))
 		     (dolist (feature (reverse (path-l (path-cdr path))))
 		       (setq gap `((,feature ,gap))))
@@ -598,6 +601,9 @@
   ;; Question and exclamation marks belong to the words, commas and periods to the whole sentence.
   (alt quotation-end
     (((mood #(under interrogative))
+      (punctuation ((after ((alt (given "?''")))))))
+     ;; ``The letter is open, isn't it?'' Ruth asked.
+     ((control (not (member #@{^ tag} '(nil none no))))
       (punctuation ((after ((alt (given "?''")))))))
      ((emphatic #(under yes))
       (punctuation ((after ((alt (given "!''")))))))

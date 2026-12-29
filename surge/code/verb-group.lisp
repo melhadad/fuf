@@ -24,6 +24,7 @@
 ;;;                             didn't just open, has just never opened
 ;;;                           - Verb phrase ellipsis: Peter did.  Peter wants to.
 ;;;                             (verb-left-out)
+;;;                           - The auxiliary of tag questions (tag-of-verb)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -140,6 +141,7 @@
          (cset ((- aux))))))
 
   (:! verb-left-out)
+  (:! tag-of-verb)
 
   ;; The letter has been carefully opened.
   (alt internal-adverb (:index internal-adverb)
@@ -960,6 +962,38 @@
       (((control (eq #@{^ be-2 ending} 'present-participle))
 	(be-2 ((gap yes))))
        ((control (not (eq #@{^ be-2 ending} 'present-participle)))))))))
+
+
+;; The auxiliary of a tag question: Ruth slept, didn't she?   Ruth has slept, hasn't she?
+;; For (tag yes) and (tag same) in the clause: see mood.lisp.  tag-aux is not said in the verb group.
+(def-alt tag-of-verb
+  (((control (not (eq #@{^ tagged} 'yes))))
+   ((control (eq #@{^ tagged} 'yes))
+    (cset ((- tag-aux)))
+    (alt tag-aux (:wait {^ event lex})
+      (((control (tag-takes-do path))
+	(tag-aux ((lex "do")
+		  (cat verb)
+		  (:& tag-tense))))
+       ;; Ruth is going to sleep, isn't she?   Ruth has to sleep, doesn't she?
+       ((control (several-words #@{^ aux lex}))
+	(tag-aux ((cat modal)
+		  (lex #(external tag-auxiliary)))))
+       ((control (and (stringp #@{^ aux lex}) (not (several-words #@{^ aux lex}))))
+	(tag-aux ((lex {^2 aux lex})
+		  (cat {^2 aux cat})
+		  (:& tag-tense))))
+       ((control (and (not (stringp #@{^ aux lex})) (not (tag-takes-do path))))
+	(tag-aux ((lex {^2 tensed-feature lex})
+		  (cat {^2 tensed-feature cat})
+		  (auxiliary {^2 tensed-feature auxiliary})
+		  (:& tag-tense)))))))))
+
+(def-conj tag-tense
+  (person {^2 tensed-feature person})
+  (number {^2 tensed-feature number})
+  (ending {^2 tensed-feature ending})
+  (tense {^2 tensed-feature tense}))
 
 
 (def-alt notf-adverb-placement (:index polarity)

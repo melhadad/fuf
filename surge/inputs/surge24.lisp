@@ -8447,6 +8447,1318 @@
    (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
             (affected ((cat common) (lex "letter")))))))
 
+(def-test vp-ellipsis-no-phenomenon
+  "You don't."
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat personal-pronoun) (person second)))))))
+
+;; ============================================================
+;; TAG QUESTIONS
+;; ============================================================
+;; (tag yes) in a statement or a command has the opposite polarity, (tag same) the same; (tag ((lex "right"))) is
+;; any words.  See code/mood.lisp.  In "<fail>" the tag has no place (in a question, in a clause that is not the main
+;; one, before the last conjunct), or it would be negative after a negative clause.
+
+(def-test tag-yes
+  "Ruth slept, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-same
+  "Ruth slept, did she?"
+  ((cat clause)
+   (tense past)
+   (tag same)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-words
+  "Ruth slept, right?"
+  ((cat clause)
+   (tense past)
+   (tag ((lex "right")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-negative
+  "Ruth didn't sleep, did she?"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-negative-words
+  "Ruth didn't sleep, right?"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (tag ((lex "right")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-refused-same-negative
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (tag same)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-present
+  "Ruth sleeps, doesn't she?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-no
+  "Ruth slept."
+  ((cat clause)
+   (tense past)
+   (tag no)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-refused-value
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (tag maybe)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-object
+  "Ruth opened the letter, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-perfect
+  "Ruth has opened the letter, hasn't she?"
+  ((cat clause)
+   (tense present-perfect)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-past-perfect
+  "Ruth had opened the letter, hadn't she?"
+  ((cat clause)
+   (tense past-perfect)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-perfect-negative
+  "Ruth hasn't opened the letter, has she?"
+  ((cat clause)
+   (tense present-perfect)
+   (polarity negative)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-contracted
+  "She's opened the letter, hasn't she?"
+  ((cat clause)
+   (tense present-perfect)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-future
+  "Ruth will open the letter, won't she?"
+  ((cat clause)
+   (tense future)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-future-perfect
+  "She'll have opened the letter, won't she?"
+  ((cat clause)
+   (tense future-perfect)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-progressive
+  "Ruth is opening the letter, isn't she?"
+  ((cat clause)
+   (tense present-progressive)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-past-progressive
+  "Ruth was opening the letter, wasn't she?"
+  ((cat clause)
+   (tense past-progressive)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-perfect-progressive
+  "Ruth has been opening the letter, hasn't she?"
+  ((cat clause)
+   (tense present-perfect-progressive)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-can
+  "Ruth can open the letter, can't she?"
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "can")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-cannot
+  "Ruth can't open the letter, can she?"
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "can")
+   (polarity negative)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-could
+  "Ruth could have opened the letter, couldn't she?"
+  ((cat clause)
+   (tense past)
+   (epistemic-modality "could")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-must
+  "Ruth must open the letter, must she not?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "must")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-may
+  "Ruth may open the letter, may she not?"
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "may")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-going-to
+  "Ruth is going to open the letter, isn't she?"
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "is going to")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-has-to
+  "Ruth has to open the letter, doesn't she?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-had-to
+  "Ruth had to open the letter, didn't she?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "had to")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-used-to
+  "Ruth used to open the letter, didn't she?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "used to")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-ought-to
+  "Ruth ought to open the letter, shouldn't she?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "ought to")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-had-better
+  "Ruth had better open the letter, hadn't she?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "had better")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-have-to
+  "I have to open the letter, don't I?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "have to")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-be
+  "Ruth is tired, isn't she?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test tag-be-negative
+  "Ruth isn't tired, is she?"
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test tag-be-past
+  "Ruth was tired, wasn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test tag-be-perfect
+  "Ruth has been tired, hasn't she?"
+  ((cat clause)
+   (tense present-perfect)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test tag-i
+  "I'm tired, aren't I?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first) (number singular)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test tag-i-negative
+  "I'm not tired, am I?"
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first) (number singular)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test tag-i-formal
+  "I am tired, am I not?"
+  ((cat clause)
+   (tense present)
+   (formality formal)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first) (number singular)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test tag-formal
+  "Ruth slept, did she not?"
+  ((cat clause)
+   (tense past)
+   (formality formal)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-you
+  "You're tired, aren't you?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person second)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test tag-we
+  "We slept, didn't we?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number plural)))))))
+
+(def-test tag-they
+  "They slept, didn't they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun) (number plural)))))))
+
+(def-test tag-it
+  "It's open, isn't it?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender neuter)))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test tag-passive
+  "The letter was opened by Ruth, wasn't it?"
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-passive-nobody
+  "The letter was opened by nobody, was it?"
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat quantified-pronoun) (lex "nobody")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test tag-passive-plural
+  "The letters have been opened by Ruth, haven't they?"
+  ((cat clause)
+   (tense present-perfect)
+   (focus {^ partic affected})
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (number plural) (lex "letter")))))))
+
+(def-test tag-thing
+  "The letter is open, isn't it?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "letter"))) (attribute ((cat ap) (lex "open")))))))
+
+(def-test tag-things
+  "The letters are open, aren't they?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (number plural) (lex "letter")))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test tag-noun
+  "The nurse slept, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))))))
+
+(def-test tag-nouns
+  "The nurses slept, didn't they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common)
+                    (animate yes)
+                    (gender feminine)
+                    (lex "nurse")
+                    (number plural)))))))
+
+(def-test tag-conjunction
+  "Ruth and Peter slept, didn't they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper)
+                    (complex conjunction)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test tag-conjunction-we
+  "Ruth and I slept, didn't we?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat np)
+                    (complex conjunction)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat personal-pronoun) (person first) (number singular))))))))))
+
+(def-test tag-disjunction
+  "Ruth or Peter slept, didn't they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper)
+                    (complex conjunction)
+                    (conjunction ((lex "or")))
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test tag-everyone
+  "Everyone slept, didn't they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat quantified-pronoun) (lex "everyone")))))))
+
+(def-test tag-everyone-be
+  "Everyone is tired, aren't they?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat quantified-pronoun) (lex "everyone")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test tag-nobody
+  "Nobody slept, did they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat quantified-pronoun) (lex "nobody")))))))
+
+(def-test tag-nobody-perfect
+  "Nobody has slept, have they?"
+  ((cat clause)
+   (tense present-perfect)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat quantified-pronoun) (lex "nobody")))))))
+
+(def-test tag-nothing
+  "Nothing was opened, was it?"
+  ((cat clause)
+   (tense past)
+   (voice passive)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat quantified-pronoun) (lex "nothing")))))))
+
+(def-test tag-object-nothing
+  "Ruth opened nothing, did she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat quantified-pronoun) (lex "nothing")))))))
+
+(def-test tag-object-no
+  "Ruth opened no letter, did she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (total -) (number singular)))))))
+
+(def-test tag-no-noun
+  "No nurse slept, did she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse") (total -)))))))
+
+(def-test tag-each
+  "Each nurse slept, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse") (total +)))))))
+
+(def-test tag-none-of
+  "None of the nurses slept, did they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common)
+                    (animate yes)
+                    (gender feminine)
+                    (lex "nurse")
+                    (partitive yes)
+                    (total -)
+                    (number plural)))))))
+
+(def-test tag-few
+  "Few nurses slept, did they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common)
+                    (animate yes)
+                    (gender feminine)
+                    (lex "nurse")
+                    (number plural)
+                    (definite no)
+                    (exact no)
+                    (orientation -)))))))
+
+(def-test tag-a-few
+  "A few nurses slept, didn't they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common)
+                    (animate yes)
+                    (gender feminine)
+                    (lex "nurse")
+                    (number plural)
+                    (definite no)
+                    (exact no)
+                    (orientation +)
+                    (degree -)))))))
+
+(def-test tag-two-of
+  "Two of the nurses slept, didn't they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat partitive)
+                    (part ((cat common) (definite no) (cardinal ((value 2)))))
+                    (part-of ((cat common)
+                              (animate yes)
+                              (gender feminine)
+                              (lex "nurse")
+                              (number plural)))))))))
+
+(def-test tag-one-of
+  "One of the nurses slept, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat partitive)
+                    (part ((cat common) (definite no) (cardinal ((value 1)))))
+                    (part-of ((cat common)
+                              (animate yes)
+                              (gender feminine)
+                              (lex "nurse")
+                              (number plural)))
+                    (gender feminine)
+                    (animate yes)))))))
+
+(def-test tag-there
+  "There was a letter, wasn't there?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))))))
+
+(def-test tag-there-plural
+  "There were two letters, weren't there?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type existential)))
+   (partic ((located ((cat common)
+                      (definite no)
+                      (lex "letter")
+                      (number plural)
+                      (cardinal ((value 2)))))))))
+
+(def-test tag-there-no
+  "There's no letter, is there?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (lex "letter") (total -) (number singular)))))))
+
+(def-test tag-this
+  "This is a letter, isn't it?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat demonstrative-pronoun) (distance near)))
+            (attribute ((cat common) (definite no) (lex "letter")))))))
+
+(def-test tag-these
+  "These are letters, aren't they?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat demonstrative-pronoun) (distance near) (number plural)))
+            (attribute ((cat common) (definite no) (number plural) (lex "letter")))))))
+
+(def-test tag-this-letter
+  "This letter is open, isn't it?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "letter") (distance near)))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test tag-that-clause
+  "That Ruth slept is good, isn't it?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat clause)
+                      (mood bound-nominal)
+                      (tense past)
+                      (proc ((type material) (effective no) (lex "sleep")))
+                      (partic ((agent ((cat proper)
+                                       (animate yes)
+                                       (gender feminine)
+                                       (lex "Ruth")))))))
+            (attribute ((cat ap) (lex "good")))))))
+
+(def-test tag-rain
+  "It rained, didn't it?"
+  ((cat clause) (tense past) (tag yes) (proc ((type natural-phenom) (lex "rain")))))
+
+(def-test tag-possessive
+  "Ruth has a letter, doesn't she?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type possessive)))
+   (partic ((possessor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (possessed ((cat common) (definite no) (lex "letter")))))))
+
+(def-test tag-never
+  "Ruth has never slept, has she?"
+  ((cat clause)
+   (tense present-perfect)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (adverb ((lex "never")))))
+
+(def-test tag-hardly
+  "Ruth hardly slept, did she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (adverb ((lex "hardly")))))
+
+(def-test tag-rarely
+  "Ruth rarely sleeps, does she?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (adverb ((lex "rarely")))))
+
+(def-test tag-always
+  "Ruth always sleeps, doesn't she?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (adverb ((lex "always")))))
+
+(def-test tag-time
+  "Ruth slept on Monday, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test tag-too
+  "Ruth slept too, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test tag-either
+  "Ruth didn't sleep either, did she?"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test tag-only
+  "Only Ruth slept, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test tag-final-adverbial
+  "Ruth slept yesterday, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (final-adverbial ((cat adv) (lex "yesterday")))))
+
+(def-test tag-addressee
+  "Ruth slept, didn't she, Peter?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (addressee ((cat proper) (lex "Peter") (position end)))))
+
+(def-test tag-words-addressee
+  "Ruth slept, right, Peter?"
+  ((cat clause)
+   (tense past)
+   (tag ((lex "right")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (addressee ((cat proper) (lex "Peter") (position end)))))
+
+(def-test tag-addressee-front
+  "Peter, Ruth slept, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (addressee ((cat proper) (lex "Peter") (position front)))))
+
+(def-test tag-imperative
+  "Open the letter, won't you?"
+  ((cat clause)
+   (mood imperative)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))))
+
+(def-test tag-imperative-same
+  "Open the letter, will you?"
+  ((cat clause)
+   (mood imperative)
+   (tag same)
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))))
+
+(def-test tag-imperative-words
+  "Open the letter, okay?"
+  ((cat clause)
+   (mood imperative)
+   (tag ((lex "okay")))
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))))
+
+(def-test tag-imperative-negative
+  "Don't open the letter, will you?"
+  ((cat clause)
+   (mood imperative)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))
+   (polarity negative)))
+
+(def-test tag-refused-imperative
+  "<fail>"
+  ((cat clause)
+   (mood imperative)
+   (tag same)
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))
+   (polarity negative)))
+
+(def-test tag-imperative-addressee
+  "Open the letter, won't you, Peter?"
+  ((cat clause)
+   (mood imperative)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))
+   (addressee ((cat proper) (lex "Peter") (position end)))))
+
+(def-test tag-imperative-formal
+  "Open the letter, will you not?"
+  ((cat clause)
+   (mood imperative)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))
+   (formality formal)))
+
+(def-test tag-ellipsis
+  "Peter did, didn't he?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test tag-ellipsis-too
+  "Peter did too, didn't he?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test tag-ellipsis-negative
+  "Peter doesn't, does he?"
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (tag yes)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test tag-insistence
+  "Ruth did sleep, didn't she?"
+  ((cat clause)
+   (tense past)
+   (insistence yes)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-last-conjunct
+  "Ruth slept and Peter did too, didn't he?"
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (tag yes)
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))))
+                (focusing-1 ((lex "too") (on {^2 partic agent}))))))))
+
+(def-test tag-same-subject
+  "Ruth opened the letter and closed the door, didn't she?"
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (tag yes)
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test tag-three-clauses
+  "Ruth slept, opened the letter and closed the door, didn't she?"
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth))))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (tag yes)
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test tag-refused-first-conjunct
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (tag yes)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test tag-refused-conjunction
+  "<fail>"
+  ((cat clause)
+   (tag yes)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test tag-refused-question
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test tag-refused-embedded
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "say")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (tense past)
+                         (tag yes)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))))
+
+(def-test tag-refused-relative
+  "<fail>"
+  ((cat common)
+   (lex "nurse")
+   (animate yes)
+   (qualifier ((cat clause)
+               (mood relative)
+               (scope {^ partic agent})
+               (tense past)
+               (tag yes)
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat common) (animate yes)))))))))
+
+(def-test tag-quoted
+  "Peter said, ``Ruth slept, didn't she?''"
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "say")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (quoted yes)
+                         (tense past)
+                         (tag yes)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))))
+
+(def-test tag-quoted-front
+  "``Ruth slept, didn't she?'' Peter asked."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "ask")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (quoted yes)
+                         (position front)
+                         (tense past)
+                         (tag yes)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))))
+
+(def-test tag-quoted-verb-fronted
+  "``Ruth slept, didn't she?'' asked Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "ask")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (quoted yes)
+                         (position front)
+                         (tense past)
+                         (tag yes)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))
+   (verb-fronted yes)))
+
+(def-test tag-response
+  "Yes, Ruth slept, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (response ((lex "yes")))))
+
+(def-test tag-because
+  "Ruth slept because Peter slept, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((reason ((cat clause)
+                     (tense past)
+                     (proc ((type material) (effective no) (lex "sleep")))
+                     (partic ((agent ((cat proper)
+                                      (animate yes)
+                                      (gender masculine)
+                                      (lex "Peter")))))))))))
+
+(def-test tag-neither-nor
+  "Neither Ruth nor Peter slept, did they?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper)
+                    (complex conjunction)
+                    (pre-conj ((lex "neither")))
+                    (conjunction ((lex "nor")))
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test tag-locative
+  "The letter is on the table, isn't it?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type locative)))
+   (partic ((located ((cat common) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test tag-infinitive
+  "To open the letter is good, isn't it?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat clause)
+                      (mood infinitive)
+                      (proc ((type material) (lex "open")))
+                      (partic ((affected ((cat common) (lex "letter")))))))
+            (attribute ((cat ap) (lex "good")))))))
+
+(def-test tag-recipient
+  "Ruth gave Sam a letter, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (dative-move yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (definite no) (lex "letter")))))))
+
+(def-test tag-apposition
+  "Ruth, my sister, slept, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat np)
+                    (complex apposition)
+                    (restrictive no)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat common)
+                                 (lex "sister")
+                                 (possessor ((cat personal-pronoun) (person first))))))))))))
+
+(def-test tag-no-longer
+  "Ruth no longer sleeps, does she?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (adverb ((lex "no longer")))))
+
+(def-test tag-after-quotation
+  "``The letter is open,'' said Peter, didn't he?"
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "say")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (quoted yes)
+                         (position front)
+                         (tense present)
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat common) (lex "letter")))
+                                  (attribute ((cat ap) (lex "open")))))))))
+   (verb-fronted yes)
+   (tag yes)))
+
+(def-test tag-wants
+  "Ruth wants to sleep, doesn't she?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
 ;; ============================================================
 ;; ADVERBIALS
 ;; ============================================================
