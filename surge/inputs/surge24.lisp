@@ -5901,7 +5901,8 @@
    (orientation -)))
 
 (def-test quantifier-small-amount
-  "A small amount of butter."
+  ("A small amount of butter."
+   "A small quantity of butter.")
   ((cat common)
    (lex "butter")
    (definite no)
@@ -8533,6 +8534,1177 @@
                                                 (np ((cat common) (lex "kitchen")))))))))))
    (circum ((time ((cat adv) (lex "yesterday")))))
    (front-adverbial-1 {^ partic verbalization circum location})))
+
+;; ============================================================
+;; FOCUSING ADVERBS
+;; ============================================================
+;; Only, just, even, also, too, alone.  focusing-1, focusing-2 and focusing-3, with the widest scope
+;; first, say what they focus on; the grammar chooses their places.  Inputs that cannot be said as
+;; they are given do not unify.  code/focusing.lisp.
+
+(def-test focusing-medial
+  "Ruth only opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test focusing-just
+  "I just wanted a quick look at the draft."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat personal-pronoun) (person first) (number singular)))
+            (phenomenon ((cat common)
+                         (lex "look")
+                         (definite no)
+                         (describer ((cat adj) (lex "quick")))
+                         (qualifier ((cat pp)
+                                     (prep ((lex "at")))
+                                     (np ((cat common) (lex "draft")))))))))
+   (focusing-1 ((lex "just") (on {^2 partic phenomenon})))))
+
+(def-test focusing-not-just
+  "Ruth didn't just open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "just") (on {^2 partic affected})))))
+
+(def-test focusing-just-not
+  "Ruth just didn't open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "just") (on {^2 partic affected}) (under-negation no)))))
+
+(def-test focusing-subject-negative
+  "Only Ruth didn't open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test focusing-passive
+  "Only the letter was opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test focusing-passive-agent
+  "The letter was opened only by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic agent}) (place adjacent)))))
+
+(def-test focusing-passive-medial
+  "The letter was only opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test focusing-part-of-subject
+  "Only the old letter was opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (describer ((cat adj) (lex "old")))))))
+   (focusing-1 ((lex "only") (on {^2 partic affected describer})))))
+
+(def-test focusing-time
+  "Ruth only opened the letter on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))))
+
+(def-test focusing-time-adjacent
+  "Ruth opened the letter only on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time}) (place adjacent)))))
+
+(def-test focusing-time-of-two
+  "Ruth only opened the letter in the garden on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))))
+
+(def-test focusing-time-negative
+  "Ruth didn't open the letter even on Monday."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "even") (on {^2 circum time}) (place adjacent)))))
+
+(def-test focusing-time-in-front
+  "Even on Monday, Ruth opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp)
+                   (position front)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "even") (on {^2 circum time})))))
+
+(def-test focusing-in-loc
+  "Ruth slept only in the garden."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((in-loc ((cat common) (lex "garden")))))
+   (focusing-1 ((lex "only") (on {^2 circum in-loc}) (place adjacent)))))
+
+(def-test focusing-reason
+  "Ruth slept only because the letter was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((reason ((cat clause)
+                     (tense past)
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat common) (lex "letter")))
+                              (attribute ((cat ap) (lex "open")))))))))
+   (focusing-1 ((lex "only") (on {^2 circum reason}) (place adjacent)))))
+
+(def-test focusing-adverb-phrase
+  "She slept only recently."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun)
+                    (animate yes)
+                    (gender feminine)
+                    (index ((concept she)))))))
+   (circum ((time ((cat adv) (lex "recently")))))
+   (focusing-1 ((lex "only") (on {^2 circum time}) (place adjacent)))))
+
+(def-test focusing-yes-no
+  "Did Ruth even open the letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "even") (on {^2 proc})))))
+
+(def-test focusing-yes-no-negative
+  "Didn't Ruth even open the letter?"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "even") (on {^2 proc})))))
+
+(def-test focusing-yes-no-also
+  "Didn't Ruth also open the letter?"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "also") (on {^2 proc})))))
+
+(def-test focusing-yes-no-subject
+  "Did only Ruth open the letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test focusing-wh
+  "What did Ruth only open on Monday?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (animate no)))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))))
+
+(def-test focusing-wh-subject
+  "What did only Ruth open?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (animate no)))))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test focusing-relative
+  "The letter that only Ruth opened was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ partic affected})
+                                  (tense past)
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((agent ((cat proper)
+                                                   (animate yes)
+                                                   (gender feminine)
+                                                   (lex "Ruth")))
+                                           (affected ((animate no)))))
+                                  (focusing-1 ((lex "only") (on {^2 partic agent})))))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test focusing-relative-negative
+  "The letter that Ruth just didn't open was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ partic affected})
+                                  (tense past)
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((agent ((cat proper)
+                                                   (animate yes)
+                                                   (gender feminine)
+                                                   (lex "Ruth")))
+                                           (affected ((animate no)))))
+                                  (focusing-1 ((lex "just")
+                                               (on {^2 proc})
+                                               (under-negation no)))
+                                  (polarity negative)))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test focusing-imperative
+  "Don't just open the letter."
+  ((cat clause)
+   (mood imperative)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "just") (on {^2 proc})))))
+
+(def-test focusing-perfect
+  "Ruth will only have opened the letter."
+  ((cat clause)
+   (tense future-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test focusing-be
+  "Ruth is only a nurse."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat common) (lex "nurse") (definite no)))))
+   (focusing-1 ((lex "only") (on {^2 partic attribute})))))
+
+(def-test focusing-be-negative
+  "Ruth just isn't a nurse."
+  ((cat clause)
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat common) (lex "nurse") (definite no)))))
+   (focusing-1 ((lex "just") (on {^2 partic attribute}) (under-negation no)))))
+
+(def-test focusing-existential
+  "There was only a letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (lex "letter") (definite no)))))
+   (focusing-1 ((lex "only") (on {^2 partic located})))))
+
+(def-test focusing-also
+  "Ruth also opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "also") (on {^2 partic agent})))))
+
+(def-test focusing-also-not
+  "Ruth also didn't open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "also") (on {^2 partic affected})))))
+
+(def-test focusing-not-also
+  "Ruth didn't also open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "also") (on {^2 partic affected}) (under-negation yes)))))
+
+(def-test focusing-too
+  "Ruth opened the letter too."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test focusing-as-well
+  "Ruth opened the letter as well."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "as well") (on {^2 partic agent})))))
+
+(def-test focusing-too-adjacent
+  "Ruth too opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent}) (place adjacent)))))
+
+(def-test focusing-too-before-clause
+  "Ruth slept too because the letter was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((reason ((cat clause)
+                     (tense past)
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat common) (lex "letter")))
+                              (attribute ((cat ap) (lex "open")))))))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test focusing-either
+  "Ruth didn't open the letter either."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test focusing-either-never
+  "Ruth never opened the letter either."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic affected})))
+   (adverb ((lex "never")))))
+
+(def-test focusing-alone
+  "The manager alone knows the combination."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat common) (lex "manager")))
+            (phenomenon ((cat common) (lex "combination")))))
+   (focusing-1 ((lex "alone") (on {^2 partic processor})))))
+
+(def-test focusing-especially
+  "She slept, especially on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun)
+                    (animate yes)
+                    (gender feminine)
+                    (index ((concept she)))))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "especially") (on {^2 circum time}) (punctuation ((before ",")))))))
+
+(def-test focusing-even-negative
+  "He didn't even call."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "call")))
+   (partic ((agent ((cat personal-pronoun) (gender masculine)))))
+   (focusing-1 ((lex "even") (on {^2 proc})))))
+
+(def-test focusing-even-never
+  "Ruth has never even opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "even") (on {^2 proc})))
+   (adverb ((lex "never")))))
+
+(def-test focusing-just-never
+  "Ruth has just never opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "just") (on {^2 proc}) (under-negation no)))
+   (adverb ((lex "never")))))
+
+(def-test focusing-with-pre-adverb
+  "Ruth probably only opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))
+   (pre-adverb ((lex "probably")))))
+
+(def-test focusing-with-adverb
+  "Ruth has already only opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))
+   (adverb ((lex "already")))))
+
+(def-test focusing-with-pre-adverb-not
+  "Ruth probably just didn't open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "just") (on {^2 partic affected}) (under-negation no)))
+   (pre-adverb ((lex "probably")))))
+
+(def-test focusing-with-np-adverb
+  "Ruth opened only almost all the letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (total +)
+                       (number plural)
+                       (adverb ((lex "almost")))))))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (place adjacent)))))
+
+(def-test focusing-conjunction
+  "Ruth opened only the letter and the book."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (complex conjunction)
+                       (distinct ~(((cat common) (lex "letter"))
+                                   ((cat common) (lex "book"))))))))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (place adjacent)))))
+
+(def-test focusing-conjunct
+  "Ruth opened the letter and only the book."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (complex conjunction)
+                       (distinct ~(((cat common) (lex "letter"))
+                                   ((cat common) (lex "book"))))))))
+   (focusing-1 ((lex "only") (on {^2 partic affected distinct ~2}) (place adjacent)))))
+
+(def-test focusing-partitive
+  "Ruth opened only two of the letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat partitive)
+                       (part ((cat cardinal) (value 2)))
+                       (part-of ((cat common) (lex "letter") (number plural)))))))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (place adjacent)))))
+
+(def-test focusing-cardinal
+  "Ruth opened only two letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (cardinal ((value 2)))
+                       (definite no)
+                       (number plural)))))
+   (focusing-1 ((lex "only") (on {^2 partic affected cardinal}) (place adjacent)))))
+
+(def-test focusing-measure
+  "Only 3 kilometers were open."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat measure)
+                      (quantity ((value 3) (digit yes)))
+                      (unit ((lex "kilometer")))))
+            (attribute ((cat ap) (lex "open")))))
+   (focusing-1 ((lex "only") (on {^2 partic carrier})))))
+
+(def-test focusing-possessor
+  "Only Ruth's letter was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (possessor ((cat proper)
+                                  (animate yes)
+                                  (gender feminine)
+                                  (lex "Ruth")))))
+            (attribute ((cat ap) (lex "open")))))
+   (focusing-1 ((lex "only") (on {^2 partic carrier possessor})))))
+
+(def-test focusing-recipient
+  "Ruth gave the letter only to Sam."
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (dative-move no)
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (place adjacent)))))
+
+(def-test focusing-recipient-dative
+  "Ruth gave only Sam the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (dative-move yes)
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (place adjacent)))))
+
+(def-test focusing-two
+  "Ruth also only opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "also") (on {^2 proc})))
+   (focusing-2 ((lex "only") (on {^2 partic affected})))))
+
+(def-test focusing-two-perfect
+  "Ruth has also only opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "also") (on {^2 proc})))
+   (focusing-2 ((lex "only") (on {^2 partic affected})))))
+
+(def-test focusing-two-around-not
+  "Ruth just didn't even open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "just") (on {^2 proc}) (under-negation no)))
+   (focusing-2 ((lex "even") (on {^2 proc})))))
+
+(def-test focusing-two-before-not
+  "Ruth also just didn't open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "also") (on {^2 partic affected})))
+   (focusing-2 ((lex "just") (on {^2 proc}) (under-negation no)))))
+
+(def-test focusing-two-subject
+  "Only Ruth didn't even open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))
+   (focusing-2 ((lex "even") (on {^2 proc})))))
+
+(def-test focusing-same-word
+  "Only Ruth opened only the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))
+   (focusing-2 ((lex "only") (on {^2 partic affected})))))
+
+(def-test focusing-into-infinitive
+  "She only wants to invite Sam."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat personal-pronoun)
+                        (animate yes)
+                        (gender feminine)
+                        (index ((concept she)))))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "invite")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat proper)
+                                             (animate yes)
+                                             (gender masculine)
+                                             (lex "Sam")))))))))
+   (focusing-1 ((lex "only") (on {^2 partic phenomenon partic affected})))))
+
+(def-test focusing-into-infinitive-adjacent
+  "She wants to invite only Sam."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat personal-pronoun)
+                        (animate yes)
+                        (gender feminine)
+                        (index ((concept she)))))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "invite")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat proper)
+                                             (animate yes)
+                                             (gender masculine)
+                                             (lex "Sam")))))
+                         (focusing-1 ((lex "only")
+                                      (on {^2 partic affected})
+                                      (place adjacent)))))))))
+
+(def-test focusing-infinitive-adjacent
+  "She wants only to invite Sam."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat personal-pronoun)
+                        (animate yes)
+                        (gender feminine)
+                        (index ((concept she)))))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "invite")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat proper)
+                                             (animate yes)
+                                             (gender masculine)
+                                             (lex "Sam")))))))))
+   (focusing-1 ((lex "only") (on {^2 partic phenomenon}) (place adjacent)))))
+
+(def-test focusing-infinitive-negative
+  "She wants not only to invite Sam."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat personal-pronoun)
+                        (animate yes)
+                        (gender feminine)
+                        (index ((concept she)))))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "invite")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat proper)
+                                             (animate yes)
+                                             (gender masculine)
+                                             (lex "Sam")))))
+                         (focusing-1 ((lex "only") (on {^2 partic affected})))
+                         (polarity negative)))))))
+
+(def-test focusing-into-clause
+  "She only said that Ruth invited Sam."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat personal-pronoun)
+                    (animate yes)
+                    (gender feminine)
+                    (index ((concept she)))))
+            (verbalization ((cat clause)
+                            (mood bound-nominal-declarative)
+                            (tense past)
+                            (proc ((type material) (lex "invite")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))
+                                     (affected ((cat proper)
+                                                (animate yes)
+                                                (gender masculine)
+                                                (lex "Sam")))))))))
+   (focusing-1 ((lex "only") (on {^2 partic verbalization partic affected})))))
+
+(def-test focusing-into-clause-subject
+  "She said that only Ruth invited Sam."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat personal-pronoun)
+                    (animate yes)
+                    (gender feminine)
+                    (index ((concept she)))))
+            (verbalization ((cat clause)
+                            (mood bound-nominal-declarative)
+                            (tense past)
+                            (proc ((type material) (lex "invite")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))
+                                     (affected ((cat proper)
+                                                (animate yes)
+                                                (gender masculine)
+                                                (lex "Sam")))))))))
+   (focusing-1 ((lex "only") (on {^2 partic verbalization partic agent}) (place adjacent)))))
+
+(def-test focusing-clause-adjacent
+  "She said only that Ruth invited Sam."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat personal-pronoun)
+                    (animate yes)
+                    (gender feminine)
+                    (index ((concept she)))))
+            (verbalization ((cat clause)
+                            (mood bound-nominal-declarative)
+                            (tense past)
+                            (proc ((type material) (lex "invite")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))
+                                     (affected ((cat proper)
+                                                (animate yes)
+                                                (gender masculine)
+                                                (lex "Sam")))))))))
+   (focusing-1 ((lex "only") (on {^2 partic verbalization}) (place adjacent)))))
+
+(def-test focusing-in-two-clauses
+  "She only said that Ruth invited only Sam."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat personal-pronoun)
+                    (animate yes)
+                    (gender feminine)
+                    (index ((concept she)))))
+            (verbalization ((cat clause)
+                            (mood bound-nominal-declarative)
+                            (tense past)
+                            (proc ((type material) (lex "invite")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))
+                                     (affected ((cat proper)
+                                                (animate yes)
+                                                (gender masculine)
+                                                (lex "Sam")))))
+                            (focusing-1 ((lex "only")
+                                         (on {^2 partic affected})
+                                         (place adjacent)))))))
+   (focusing-1 ((lex "only") (on {^2 partic verbalization})))))
+
+(def-test focusing-ellipsis-subject
+  "Ruth opened the letter and only closed the door."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth)))))
+                         (affected ((cat common) (lex "door")))))
+                (focusing-1 ((lex "only") (on {^2 proc}))))))))
+
+(def-test focusing-ellipsis-verb
+  "Ruth opened the letter and only Sam the door."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Sam")))
+                         (affected ((cat common) (lex "door")))))
+                (focusing-1 ((lex "only") (on {^2 partic agent}))))))))
+
+(def-test focusing-no-ellipsis
+  "Ruth opened the letter and only Ruth closed the door."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth)))))
+                         (affected ((cat common) (lex "door")))))
+                (focusing-1 ((lex "only") (on {^2 partic agent}))))))))
+
+(def-test focusing-refused-question
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test focusing-refused-relative
+  "<fail>"
+  ((cat common)
+   (lex "letter")
+   (qualifier ((cat clause)
+               (tense past)
+               (mood relative)
+               (scope {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (focusing-1 ((lex "only") (on {^2 partic affected})))))))
+
+(def-test focusing-refused-controlled
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat personal-pronoun)
+                        (animate yes)
+                        (gender feminine)
+                        (index ((concept she)))))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "invite")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat proper)
+                                             (animate yes)
+                                             (gender masculine)
+                                             (lex "Sam")))))))))
+   (focusing-1 ((lex "only") (on {^2 partic phenomenon partic agent})))))
+
+(def-test focusing-refused-agentless
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (agentless yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test focusing-refused-same-adverb
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))
+   (adverb ((lex "only")))))
+
+(def-test focusing-refused-same-np-adverb
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (adverb ((lex "only")))))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test focusing-refused-same-addition
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((addition ((cat adv) (lex "too")))))
+   (focusing-1 ((lex "too") (on {^2 partic affected})))))
+
+(def-test focusing-refused-path
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affectd})))))
+
+(def-test focusing-refused-no-path
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only")))))
+
+(def-test focusing-refused-feature
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (plase adjacent)))))
+
+(def-test focusing-refused-medial-subject
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic agent}) (place medial)))))
+
+(def-test focusing-refused-place
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic affected}) (place medial)))))
+
+(def-test focusing-refused-two-adjacent
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (place adjacent)))
+   (focusing-2 ((lex "just") (on {^2 partic affected}) (place adjacent)))))
+
+(def-test focusing-refused-scope
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "just") (on {^2 partic affected})))
+   (focusing-2 ((lex "also") (on {^2 partic affected})))))
+
+(def-test focusing-refused-even-under
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "even") (on {^2 partic affected}) (under-negation yes)))))
+
+(def-test focusing-refused-no-negation
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (under-negation yes)))))
+
+(def-test focusing-refused-in-front
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp)
+                   (position front)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))))
+
+(def-test focusing-refused-question-not
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "just") (on {^2 proc}) (under-negation no)))))
+
+(def-test focusing-refused-adjacent-not
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "just")
+                (on {^2 partic affected})
+                (under-negation no)
+                (place adjacent)))))
+
+(def-test focusing-refused-four
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-4 ((lex "only") (on {^2 partic affected})))))
+
+(def-test focusing-refused-conjunction
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Sam")))
+                         (affected ((cat common) (lex "door"))))))))
+   (focusing-1 ((lex "too") (on {^2 distinct})))))
 
 ;; ============================================================
 ;; DIRECT SPEECH

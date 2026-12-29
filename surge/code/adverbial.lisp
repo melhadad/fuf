@@ -37,6 +37,7 @@
 ;;;                            - A comma also after a disjunct that is not last
 ;;;                            - result like the other disjuncts (position front)
 ;;;                              instead of make-final-circum
+;;;                            - A role in focus goes to the end (usual-place)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -252,7 +253,8 @@
 
 
 ;; usual returns the place of the role if the input gives no place and no position (see types.lisp).
-(defmacro make-map-circum (sem-role synt-funct &optional (usual '(usual-place path)))
+(defmacro make-map-circum (sem-role synt-funct
+			   &optional (usual `(usual-place path ',(make-path :l (list '^ 'circum sem-role)))))
   (let* ((path (make-path :l (list '^ 'circum sem-role)))
 	 (place `(place-in-clause ',path path)))
     (flet ((role (&rest features) `(circum ((,sem-role ,features)))))

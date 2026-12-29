@@ -8,6 +8,7 @@
   :components (
 	       (:file "tpat")
 	       (:file "types")
+	       (:file "focusing")
 	       (:file "transitivity")
 	       (:file "voice")
 	       (:file "adverbial")

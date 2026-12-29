@@ -8,6 +8,7 @@
 ;;; Created:      17 Jul 1992
 ;;; Modified:     18 Jan 93: added adverbial, mood, special & nba (JR)
 ;;;                5 Jul 95: SURGE 2.2 VERSION
+;;;               29 Dec 26: SURGE 2.4 VERSION: added focusing
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -31,6 +32,7 @@
     ;; Utilities for temporal patterns  (tpattern unifier)
     (load "tpat.l")
     (load "types.l")
+    (load "focusing.l")
     (load "transitivity.l")
     (load "voice.l")
     (load "adverbial.l")
@@ -52,6 +54,7 @@
     ;; Utilities for temporal patterns  (tpattern unifier)
     (require "tpat" "tpat.lisp")
     (require "types" "types.lisp")
+    (require "focusing" "focusing.lisp")
     (require "clause" "clause.lisp")
     (require "verb-group" "verb-group.lisp")
     (require "np" "np.lisp")

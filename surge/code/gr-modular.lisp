@@ -28,6 +28,9 @@
 ;;;                           parts, and so has a relative phrase (the author of
 ;;;                           which); a displaced partitive is unified, for its
 ;;;                           number and animate
+;;;                         - focusing adverbs around pp, ap and adverbs, and
+;;;                           several in the verb group (cat focusing-adverbs);
+;;;                           the bk-class focusing-refused
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -223,10 +226,10 @@
                ((superlative yes)
                 (comparison ((cat pp)
                              (prep ((lex ((alt (given "of")))))))))))
-         (pattern (modifier as the classifier intensifier
+         (pattern (focusing-adverb modifier as the classifier intensifier
                             head post-modifier qualifier comparison)))
         ((comparison none)
-         (pattern (modifier as the classifier intensifier
+         (pattern (focusing-adverb modifier as the classifier intensifier
                             head post-modifier qualifier))))))
 
 
@@ -239,6 +242,8 @@
 
   (clear-bk-class)
   ;; (define-bk-class 'dative-move 'dative-move)
+  ;; No alt has this class, so this failure ends the unification (see focusing.lisp)
+  (define-bk-class 'focusing-refused 'focusing-refused)
 
   (setf *any-at-unification* nil)
 
@@ -498,7 +503,8 @@
        ((cat simple-pp)
         (complex none)
         (generic-cat pp)
-        (pattern (prep np))
+        ;; only on Monday
+        (pattern (focusing-adverb prep np focusing-after))
         (prep ((cat prep) (lex given)))
         ;; The object of a displaced phrase is not said either, so it needs no noun:
         ;; For how long did Ruth sleep in the garden?
@@ -560,6 +566,11 @@
                (pattern (first rest))))))
 
        ;; ==============================================================
+       ;; 10B CAT FOCUSING-ADVERBS : several of them in the verb group --
+       ;; ==============================================================
+       ((:& focusing-adverbs))
+
+       ;; ==============================================================
        ;; 11 CAT COMPLEX : apposition and conjunction ------------------
        ;; ==============================================================
        ((:& complex))
@@ -609,11 +620,16 @@
                             ((modifier none) (post-modifier none) (qualifier none)
                              (comparison none) (comparative #(under yes)))
                             ((modifier none) (post-modifier none) (qualifier none)
-                             (comparison none) (superlative #(under yes)))))
+                             (comparison none) (superlative #(under yes)))
+                            ;; only recently
+                            ((modifier none) (post-modifier none) (qualifier none)
+                             (comparison none) (comparative no) (superlative no)
+                             (focusing-adverb given))))
                       (head ((cat adv) (synt-funct head)))
                       (:& degree-phrase))
                      ((modifier none) (post-modifier none) (qualifier none)
-                      (comparison none) (comparative no) (superlative no))))))))
+                      (comparison none) (comparative no) (superlative no)
+                      (focusing-adverb none))))))))
 
        ;; ==============================================================
        ;; 13 MISCELLANEOUS CATEGORIES IGNORED BY THE GRAMMAR AND RECOGNIZED

@@ -58,6 +58,8 @@
 ;;;                              (determiner-selective)
 ;;;                            - Most of the letter: a part of one thing is not
 ;;;                              counted (determiner-countable)
+;;;                            - A focusing adverb before or after all the rest
+;;;                              (see focusing.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -74,7 +76,7 @@
   ;; ***** Do defaults for number and other features...
   (cat #(under trivial-proper))
   (complex none)
-  (pattern (head))
+  (pattern (focusing-adverb head focusing-after))
   (head ((lex {^2 lex})
 	 (cat noun))))
 
@@ -145,7 +147,7 @@
   ;; Constituents are: part, part-of, prep, total
   (cat #(under partitive))
   (complex none)
-  (pattern (adverb all part prep part-of))
+  (pattern (focusing-adverb adverb all part prep part-of focusing-after))
   ;; only two of them, almost all of the letters
   (:! np-adverb)
 ;;  (fset (all total part prep part-of
@@ -215,9 +217,10 @@
   ;; dots added 4/24/93 to allow split quantity constituent,
   ;; e.g., 2 games in a row at home
   (alt (((qualifier none)
-	 (pattern (quantity unit dots)))
+	 (pattern (focusing-adverb quantity unit dots focusing-after)))
 	((qualifier ((cat pp) (synt-funct qualifier)))
-	 (pattern (quantity unit dots qualifier)))))
+	 (pattern (focusing-adverb quantity unit dots qualifier focusing-after)))))
+
 
   ;; The verb agrees with the number of the measure, which is that of the
   ;; quantity: "20 points were scored".
@@ -470,7 +473,7 @@
   (complex none)
   ;; GENERAL NP =================================================
   ;; General structure: head, syntax, semantics, determiner.
-  (pattern (adverb dots head dots))
+  (pattern (focusing-adverb adverb dots head dots focusing-after))
   (generic-cat np)
   ;; practically every ship, with the adverb in the determiner
   (alt np-adverb-of-determiner
@@ -538,7 +541,7 @@
 	   (determiner none))
           ((determiner ((head-cat common)))
            (:! np-determiner)
-	   (pattern (adverb determiner dots)))
+	   (pattern (focusing-adverb adverb determiner dots)))
 	  ((control (eq #@{^ determiner} 'none))
 	   (determiner none))))
     (alt np-head
@@ -613,11 +616,11 @@
          ((determiner-given yes)
           (:! np-determiner)
           (determiner ((head-cat pronoun)))
-	  (pattern (adverb determiner head dots)))
+	  (pattern (focusing-adverb adverb determiner head dots)))
 	 ;; No number, quantifier or word like other is left out: two of them is (cat partitive)
 	 ((control (not (needs-words (leads-to '{^} path))))
 	  (determiner none)
-	  (pattern (adverb head dots)))))
+	  (pattern (focusing-adverb adverb head dots)))))
     (cset ((- head)))        ;; do not recurse on head
     (head ((cat pronoun)     ;; known to morphology plus its args.
 	   ;; (fset (cat pronoun-type case gender animate feature semr kind
@@ -732,7 +735,7 @@
     (syntax ((person third) (definite no)))
     (alt (((semantics ((describer none))))
 	  ((semantics ((describer given)))
-	   (pattern (adverb head describer dots))))))
+	   (pattern (focusing-adverb adverb head describer dots))))))
    ))
 
 
@@ -786,7 +789,7 @@
 			     (head-describer no))
 			    ((head-describer yes))))))
          (:! np-determiner)
-         (pattern (adverb determiner dots head dots)))
+         (pattern (focusing-adverb adverb determiner dots head dots)))
 	;; ancient Rome: with a describer the determiner must be refused
 	((determiner none)
 	 (describer given))))
@@ -823,11 +826,11 @@
 			   ((({^ describer} none)
 			     (head-describer no))
 			    ((head-describer yes))))))
-	  (pattern (adverb determiner describer head qualifier)))
+	  (pattern (focusing-adverb adverb determiner describer head qualifier focusing-after)))
 
 	 ((determiner-given no)
           (determiner none)
-	  (pattern (adverb describer head qualifier)))))
+	  (pattern (focusing-adverb adverb describer head qualifier focusing-after)))))
 
     ;; A clause, or another category that is given: Dr. Ruth Smith of London  (after SURGE 2.3)
     (alt (((qualifier given)
@@ -963,7 +966,7 @@
 
     ;; dots added 4/24/93 to allow split quantity constituent,
     ;; e.g., 2 games in a row at home
-    ({^ pattern} (dots head dots qualifier))
+    ({^ pattern} (dots head dots qualifier focusing-after))
 
     (qualifier
      ((synt-funct qualifier)

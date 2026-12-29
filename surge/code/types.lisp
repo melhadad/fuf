@@ -42,6 +42,7 @@
 ;;;                            relative clauses: relative-part, in-front.
 ;;;                            Added wh-infinitive
 ;;;                            reference-type: distributive, collective
+;;;                            Those for focusing adverbs are in focusing.lisp
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -460,17 +461,19 @@
   (let ((place (find-if #'(lambda (place) (free place path)) (places kind))))
     (and place (car (path-last place)))))
 
-(defun usual-place (path)
+(defun usual-place (path role)
   "Where does an adverbial of circum go if the input does not say it?  The first one goes to the end, the
    second to the front, the others to the end.  But if the clause starts with a question or a relative
    pronoun, all go to the end:
    In the garden, Ruth slept on Monday.   When did Ruth sleep with Peter in the garden?
-   (control (eq (usual-place path) 'end-adverbial-1))"
+   One that a focusing adverb is on goes to the end: Ruth only slept in the garden on Monday.
+   (control (eq (usual-place path '{^ circum time}) 'end-adverbial-1))"
   (let ((end (free-place 'end path))
 	(front (free-place 'front path)))
     (cond ((null end)			; five at the end: Yesterday, in France, Bo biked south 300 miles ...
 	   (if (free '{^ front-adverbial-2} path) 'front-adverbial-2 front))
 	  ((eq end 'end-adverbial-1) end)
+	  ((in-focus role path) end)
 	  ((starts-with-displaced (gdp *input* (absolute-path '{^ mood} path))) end)
 	  ((eq front 'front-adverbial-1) front)
 	  (t end))))
@@ -511,11 +514,14 @@
       (subsume 'bound (below clause 'mood))))
 
 (defun bare-verb (clause)
-  "Is nothing said with the verb?  Not: did not open, did open, never opened"
+  "Is nothing said with the verb?  Not: did not open, did open, never opened, only opened"
   (not (or (eq (below clause 'process 'polarity) 'negative)
 	   (eq (below clause 'process 'insistence) 'yes)
 	   (below clause 'process 'adverb)
-	   (below clause 'process 'internal-adverb))))
+	   (below clause 'process 'internal-adverb)
+	   (below clause 'process 'focusing-adverb)
+	   (below clause 'process 'focusing-over-not)
+	   (below clause 'process 'focusing-over-adverb))))
 
 (defun new-complements (clause1 clause2)
   "Does clause2 have the same complements as clause1, and something new in all of them?
@@ -566,6 +572,9 @@
 	 (below np2 'cat)
 	 (not (fronted-constituent clause1))
 	 (not (fronted-constituent clause2))
+	 ;; Ruth opened the letter and only Ruth closed the door.
+	 (not (below np2 'focusing-adverb))
+	 (not (below np2 'focusing-after))
 	 (or (and (same-referent np1 np2)
 		  ;; One constituent is said in both places or in none.
 		  (not (same-place np1 np2 nil))

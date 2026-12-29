@@ -20,6 +20,8 @@
 ;;;               29 Dec 2026 - Who opened it: the verb is not fronted
 ;;;                             (inversion), and any adverb keeps its place:
 ;;;                             Who probably opened it?
+;;;                           - The places of focusing adverbs: just didn't open,
+;;;                             didn't just open, has just never opened
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -90,6 +92,7 @@
   ;; with voice, interrogative and polarity.
   (:! voice-verb-group)
 
+  (:& focusing-in-verb-group)
   (:! notf-adverb-placement)
 
   ;; Now fill the slots for auxiliaries if necessary
@@ -144,7 +147,7 @@
   ;; don't put it here
   (alt pattern-interrogative (:index interrogative)
     (((interrogative none)
-      (pattern (front-not aux dots have-1 dots beg dots going-to dots
+      (pattern (focusing-over-not front-not aux dots have-1 dots beg dots going-to dots
 		    have-2 dots be-1 dots be-2 dots event dots)))
      ((interrogative interrogative)
       ;; If tensed-feature not bound yet, it means aux should be
@@ -165,7 +168,7 @@
 	   ;; Has Ruth already opened the letter?  Who was never seen?  Is Ruth always tired?
 	   ((control (not (eq #@{^ inversion} 'no)))
 	    (tensed-feature ((gap yes))))))
-      (pattern (front-not aux dots have-1 dots beg dots going-to dots
+      (pattern (focusing-over-not front-not aux dots have-1 dots beg dots going-to dots
 		    have-2 dots be-1 dots be-2 dots event dots))))))
 
 
@@ -923,32 +926,34 @@
   ;; For the negation of non-finite verbs see verb-polarity.
   ;; @@TODO: HERE - AUX NONE must wait - for what?????
   (((polarity positive)
-    (adverb none))
+    (adverb none)
+    (focusing-over-adverb none)
+    (focusing-adverb none))
    (
     (alt aux-notf (:index aux)
          (:wait aux-specified)
       (((aux given)
-	(pattern (dots aux notf adverb dots)))
+	(pattern (dots aux notf focusing-over-adverb adverb focusing-adverb dots)))
        ((aux none)
 	(alt have-1-notf (:index have-1)
 	  (((have-1 given)
-	    (pattern (dots have-1 notf adverb dots)))
+	    (pattern (dots have-1 notf focusing-over-adverb adverb focusing-adverb dots)))
 	   ((have-1 none)
 	    (alt beg-notf (:index beg)
 	      (((beg given)
-		(pattern (dots beg notf adverb dots)))
+		(pattern (dots beg notf focusing-over-adverb adverb focusing-adverb dots)))
 	       ((beg none)
 		(alt have-2-notf (:index have-2)
 		  (((have-2 given)
-		    (pattern (dots have-2 notf adverb dots)))
+		    (pattern (dots have-2 notf focusing-over-adverb adverb focusing-adverb dots)))
 		   ((have-2 none)
 		    (alt be-1-notf (:index be-1)
 		      (((be-1 given)
-			(pattern (dots be-1 notf adverb dots)))
+			(pattern (dots be-1 notf focusing-over-adverb adverb focusing-adverb dots)))
 		       ((be-1 none)
 			(alt be-2-notf (:index be-2)
 			  (((be-2 given)
-			    (pattern (dots be-2 notf adverb dots)))
+			    (pattern (dots be-2 notf focusing-over-adverb adverb focusing-adverb dots)))
 			   ((be-2 none)
 			    ;; there are no aux'es but the polarity
 			    ;; is negative.  It must be the "be"
@@ -961,17 +966,17 @@
 			    ;; The house where your mother currently is.
 			    (alt be-notf
 			      (((ending given)
-				(pattern (dots adverb dots event notf dots)))
+				(pattern (dots focusing-over-adverb adverb focusing-adverb dots event notf dots)))
 			       ((event ((lex "be")))
 				(alt be-last
 				  ((({^ scope} ((synt-funct #(under subject))))
-				    (pattern (dots event notf adverb dots)))
+				    (pattern (dots event notf focusing-over-adverb adverb focusing-adverb dots)))
 				   (({^ generic-mood} relative)
-				    (pattern (dots adverb dots event notf dots)))
+				    (pattern (dots focusing-over-adverb adverb focusing-adverb dots event notf dots)))
 				   (({^ mood} #(under wh-nominal))
-				    (pattern (dots adverb dots event notf dots)))
-				   ((pattern (dots event notf adverb dots))))))
-			       ((pattern (dots adverb dots event notf dots)))))))
+				    (pattern (dots focusing-over-adverb adverb focusing-adverb dots event notf dots)))
+				   ((pattern (dots event notf focusing-over-adverb adverb focusing-adverb dots))))))
+			       ((pattern (dots focusing-over-adverb adverb focusing-adverb dots event notf dots)))))))
 			  )))
 		      )))
 		  )))

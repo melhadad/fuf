@@ -44,6 +44,7 @@
 ;;;                    in front as a whole (see relative-itself)
 ;;;                  - Ruth knows which letter to open, how to open it
 ;;;                    (wh-infinitive)
+;;;                  - The places of focusing adverbs in the pattern of a pp
 ;;; -----------------------------------------------------------------------
 
 (in-package "FUG5")
@@ -420,7 +421,7 @@
        (;; By which nurse was the letter opened?  The noun phrase, which is the scope, is gapped too.
 	((control (prepositional (leads-to '{^ scoper} path)))
 	 (cset ((+ scoper) (- ,front)))
-	 (,front ((pattern (prep np))
+	 (,front ((pattern (focusing-adverb prep np focusing-after))
 		    (punctuation {^2 scoper punctuation})
 		    (prep {^2 scoper prep})
 		    (np ,(parts-of '{^3 scoper np})))))
@@ -428,7 +429,7 @@
 	((control (preposition-to-add #@{^ scoper synt-funct}
 				      ,(value-of (path-extend '{^ scope} embedded)) #@{^ scope question-prep lex}))
 	 (cset ((+ scoper) (- ,front)))
-	 (,front ((pattern (prep np))
+	 (,front ((pattern (focusing-adverb prep np focusing-after))
 		    (punctuation {^2 scoper punctuation})
 		    (prep {^2 scope question-prep})
 		    (prep ((cat prep)))
@@ -696,7 +697,7 @@
     ;; Bind scope to embedding np head
     (scoper ((np ((semantics ((index {^5 semantics index})))))))
     (relative-marker ((cat pp)
-		      (pattern (prep np))
+		      (pattern (focusing-adverb prep np focusing-after))
 		      (alt relative-embedded-prep
 			(((prep {^2 scoper question-prep})
 			  (prep ((lex given))))

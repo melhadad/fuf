@@ -38,6 +38,7 @@
 ;;;                              category of the dative is given at once
 ;;;                            - To whom does Dan think Peter sent the letter?,
 ;;;                              also with (dative-move no)
+;;;                            - An agent with a focusing adverb is not left out
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -491,7 +492,9 @@
     ;; Another constituent can: What do you think was opened?
     (oblique ((alt agent-not-said
 		  (((1 none))
-		   ((1 ((displaced none))))))))
+		   ((1 ((displaced none)
+			(focusing-adverb none)
+			(focusing-after none))))))))
     (cset ((- {^ synt-roles by-obj})))
     (synt-roles ((by-obj none))))))
 

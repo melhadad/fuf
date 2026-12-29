@@ -42,6 +42,7 @@
 ;;;                           each in one place (legal-places)
 ;;;                         - Added mid-adverbial; final-adverbial has a place of
 ;;;                           its own, after end-adverbial-5
+;;;                         - focusing-1, focusing-2, focusing-3 (focusing.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -55,9 +56,9 @@
 (def-conj clause-pattern
   (pattern (dots stop-header dots
                  front-adverbial-1 front-adverbial-2
-                 dots start dots stop-kernel
+                 dots start dots stop-kernel focusing-before-adverbials
                  end-adverbial-1 end-adverbial-2 end-adverbial-3
-                 end-adverbial-4 end-adverbial-5 final-adverbial end-addressee))
+                 end-adverbial-4 end-adverbial-5 focusing-final final-adverbial end-addressee))
   (cset ((- stop-header start stop-kernel)))
   ;;  (pattern (dots stop-header (* {^ next-to-header}) dots))
   ;;  (cset ((- next-to-header)))
@@ -214,6 +215,7 @@
   (:& clause-pattern)
   (:! clause-frame)
   (:& adverbs)
+  (:! focusing-before-clause)
 
   ;; DISPLACED CONSTITUENT PROCESSING
   ;; for interrogative and relative mood, the constituent under scope
@@ -349,7 +351,10 @@
 	     {^ synt-roles iobject} dots
 	     {^ synt-roles object} dots
 	     {^ synt-roles subj-comp} {^ synt-roles obj-comp} dots
-	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots))))))
+	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots)))))
+
+  ;; Last: it fails for good if a focusing adverb cannot be said as the input asks
+  (:! focusing))
 
 
 ;; ============================================================

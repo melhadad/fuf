@@ -31,6 +31,7 @@
 ;;;                            - The mood of conjoined questions
 ;;;               29 Dec 2026: - The adverbials of a conjunction of clauses are not
 ;;;                              lost: Tomorrow, take the hammer and hit the nail.
+;;;                            - Only the letter and the book (focusing-adverb)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -135,6 +136,7 @@
   (alt complex-populate-common (:index cat)
     (((cat clause)
       (control (legal-places path))
+      (:& no-focusing)
       (:! conjunction-mood)
       (common ((generic-mood {^2 generic-mood})
 	       (scope {^2 scope})
@@ -240,8 +242,8 @@
     (constituent ((generic-cat {^ ^ common cat})))
     (constituent ((:! constituent-cat)))
     (constituent {^ distinct car})
-    (pattern (constituent))
-    (cset ((= constituent) (- common))))
+    (pattern (focusing-adverb constituent focusing-after))
+    (cset ((= constituent focusing-adverb focusing-after) (- common))))
 
    ((distinct ((cdr ((cdr ((car none))))))) ;; list has only 2 elts
     (opt ((conjunction ((cat conj) (lex "and"))))) ;; default
@@ -258,8 +260,8 @@
     (alt complex-type (:index complex)
       (((complex conjunction)
 	(constituent1 ((punctuation ((after ((alt (given none))))))))
-	(pattern (dots start pre-conj constituent1 conjunction constituent2
-                       stop-kernel dots)))
+	(pattern (dots start focusing-adverb pre-conj constituent1 conjunction constituent2
+                       focusing-after stop-kernel dots)))
        ((complex apposition)
 	(alt apposition-restrictive
 	    (((restrictive no)
@@ -269,7 +271,7 @@
 	     ((restrictive yes)
 	      (constituent1 ((punctuation ((after none))))))
 	     ((constituent1 ((punctuation ((after given))))))))
-	(pattern (dots start constituent1 constituent2 stop-kernel dots)))))
+	(pattern (dots start focusing-adverb constituent1 constituent2 focusing-after stop-kernel dots)))))
     (cset ((+ constituent1 constituent2) (- common start stop-kernel)))
 
     ;; Add a special treatment for clauses
@@ -296,7 +298,7 @@
     (rest ((verbal-ellipsis {^ ^ verbal-ellipsis})
 	   (subject-ellipsis {^ ^ subject-ellipsis})))
     (:! clause-ellipsis)
-    (pattern (dots start pre-conj constituent rest stop-kernel dots))
+    (pattern (dots start focusing-adverb pre-conj constituent rest focusing-after stop-kernel dots))
     (cset ((+ constituent rest) (- common start stop-kernel))))))
 
 

@@ -33,6 +33,7 @@
 ;;;                          No more letters, but not: no few letters
 ;;;                          Without a noun: none, all, mine, hers
 ;;;                          (possessive-without-noun)
+;;;                          focusing-adverb before them all
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -289,7 +290,7 @@
                ;; them all
                ((pattern (det dots))
 		(partitive no)
-		({^ pattern} (adverb determiner head {^ determiner pre-det} dots)))
+		({^ pattern} (focusing-adverb adverb determiner head {^ determiner pre-det} dots)))
                ;; all of them
 	       ((of ((cat prep) (lex "of")))
 		(partitive yes)
