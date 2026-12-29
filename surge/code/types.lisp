@@ -43,6 +43,7 @@
 ;;;                            Added wh-infinitive
 ;;;                            reference-type: distributive, collective
 ;;;                            Those for focusing adverbs are in focusing.lisp
+;;;                            Added ellipsis-verb, for verb phrase ellipsis
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -515,13 +516,23 @@
 
 (defun bare-verb (clause)
   "Is nothing said with the verb?  Not: did not open, did open, never opened, only opened"
-  (not (or (eq (below clause 'process 'polarity) 'negative)
+  (not (or (eq (below clause 'process 'verb-phrase-ellipsis) 'yes)
+	   (eq (below clause 'process 'polarity) 'negative)
 	   (eq (below clause 'process 'insistence) 'yes)
 	   (below clause 'process 'adverb)
 	   (below clause 'process 'internal-adverb)
 	   (below clause 'process 'focusing-adverb)
 	   (below clause 'process 'focusing-over-not)
 	   (below clause 'process 'focusing-over-adverb))))
+
+(defun ellipsis-verb (path)
+  "What stands for the verb phrase that is left out in this clause?   finite: an auxiliary, also in the imperative
+   (Don't!)   infinitive: to   nil if nothing can   (control (eq (ellipsis-verb path) 'finite))"
+  (let* ((clause (leads-to '{^} path))
+	 (mood (below clause 'mood)))
+    (cond ((eq (below clause 'verb-fronted) 'yes) nil)
+	  ((or (subsume 'finite mood) (eq mood 'imperative)) 'finite)
+	  ((and (subsume 'infinitive mood) (not (subsume 'bare-infinitive mood))) 'infinitive))))
 
 (defun new-complements (clause1 clause2)
   "Does clause2 have the same complements as clause1, and something new in all of them?

@@ -22,6 +22,8 @@
 ;;;                             Who probably opened it?
 ;;;                           - The places of focusing adverbs: just didn't open,
 ;;;                             didn't just open, has just never opened
+;;;                           - Verb phrase ellipsis: Peter did.  Peter wants to.
+;;;                             (verb-left-out)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -39,6 +41,7 @@
   (complex none)
   (interrogative ((alt (none #(under yes-no) #(under wh))))) ;; default is not
   (insistence ((alt (no #(under yes)))))           ;; default is not insistent
+  (verb-phrase-ellipsis ((alt (no #(under yes)))))
   (alt verb-lexicalization (:demo "Lexicalization of verb")
     (((concept given)
       (lexical-verb ((concept {^ ^ concept})
@@ -136,6 +139,8 @@
         ((aux none)
          (cset ((- aux))))))
 
+  (:! verb-left-out)
+
   ;; The letter has been carefully opened.
   (alt internal-adverb (:index internal-adverb)
     (((internal-adverb none))
@@ -147,7 +152,7 @@
   ;; don't put it here
   (alt pattern-interrogative (:index interrogative)
     (((interrogative none)
-      (pattern (focusing-over-not front-not aux dots have-1 dots beg dots going-to dots
+      (pattern (focusing-over-not front-not dots ellipsis-to aux dots have-1 dots beg dots going-to dots
 		    have-2 dots be-1 dots be-2 dots event dots)))
      ((interrogative interrogative)
       ;; If tensed-feature not bound yet, it means aux should be
@@ -168,7 +173,7 @@
 	   ;; Has Ruth already opened the letter?  Who was never seen?  Is Ruth always tired?
 	   ((control (not (eq #@{^ inversion} 'no)))
 	    (tensed-feature ((gap yes))))))
-      (pattern (focusing-over-not front-not aux dots have-1 dots beg dots going-to dots
+      (pattern (focusing-over-not front-not dots ellipsis-to aux dots have-1 dots beg dots going-to dots
 		    have-2 dots be-1 dots be-2 dots event dots))))))
 
 
@@ -877,7 +882,17 @@
 	   ((polarity positive) 	;; e.g. I saw it
 	    (alt simple-interrogative (:index interrogative)
                  (:wait {^ scope synt-funct})
-	      ((;; When wh question where scope is subject NOT EMBEDDED
+	      (;; Who did?
+	       ((interrogative wh)
+		({^ scope} ((synt-funct #(under subject))
+			    (clause-level ((embedded no)))))
+		(verb-phrase-ellipsis #(under yes))
+		(aux ((lex "do") (cat verb)))
+		(aux {^ tensed-feature})
+		(inversion no)
+		(aux-specified yes)
+		(event ((ending root))))
+	       (;; When wh question where scope is subject NOT EMBEDDED
 		;; don't use aux.
 		;; Example: Who do you think really won the prize?
 		(interrogative wh)
@@ -922,6 +937,31 @@
 	(be-2 ((ending { ^ ^ verb-aspect})))))  )) ))
 
 
+;; For (verb-phrase-ellipsis yes) in the clause: see there.
+(def-alt verb-left-out (:index verb-phrase-ellipsis)
+  (((verb-phrase-ellipsis no)
+    (ellipsis-to none))
+   ((verb-phrase-ellipsis #(under yes))
+    (alt ellipsis-infinitive
+      (;; Peter wants to.   But: Peter wants to be.  Peter wants to have.
+       ((control (and (subsume 'infinitive #@{^ ending}) (eq #@{^ simple} 'yes) (eq #@{^ voice} 'active)
+		      (not (equal #@{^ lex} "be"))))
+	(ellipsis-to ((cat phrase) (lex "to"))))
+       ((control (not (and (subsume 'infinitive #@{^ ending}) (eq #@{^ simple} 'yes) (eq #@{^ voice} 'active)
+			   (not (equal #@{^ lex} "be")))))
+	(ellipsis-to none))))
+    (alt event-left-out (:wait {^ event lex})
+      (;; Peter is.  Peter has been.
+       ((control (and (equal #@{^ event lex} "be") (not (eq #@{^ event ending} 'present-participle)))))
+       ((control (not (and (equal #@{^ event lex} "be") (not (eq #@{^ event ending} 'present-participle)))))
+	(event ((gap yes))))))
+    ;; The letter was being opened and the parcel was too.
+    (alt being-left-out (:wait {^ event lex})
+      (((control (eq #@{^ be-2 ending} 'present-participle))
+	(be-2 ((gap yes))))
+       ((control (not (eq #@{^ be-2 ending} 'present-participle)))))))))
+
+
 (def-alt notf-adverb-placement (:index polarity)
   ;; For the negation of non-finite verbs see verb-polarity.
   ;; @@TODO: HERE - AUX NONE must wait - for what?????
@@ -929,6 +969,10 @@
     (adverb none)
     (focusing-over-adverb none)
     (focusing-adverb none))
+   ;; No adverb after the last word that is said: Peter never did.  Peter always is.
+   ((polarity positive)
+    (verb-phrase-ellipsis #(under yes))
+    (pattern (dots front-not focusing-over-adverb adverb focusing-adverb ellipsis-to aux dots)))
    (
     (alt aux-notf (:index aux)
          (:wait aux-specified)

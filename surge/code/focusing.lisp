@@ -97,7 +97,7 @@
 
 (defun is-said (constituent)
   "Is the constituent at this absolute path said where it stands?  Not if it is displaced by a question or a relative
-   clause, or if it is the subject of an infinitive:
+   clause, if it is the subject of an infinitive, or if it is left out with (verb-phrase-ellipsis yes):
    What did Ruth open?   The letter that Ruth opened   Ruth wants to open the letter."
   (let ((arcs (path-l constituent)))
     (loop for n from 0 to (length arcs)
@@ -107,7 +107,12 @@
 			      (let ((displaced (place-below place feature)))
 				(and (not (path-equal displaced (path-extend place feature)))
 				     (inside constituent displaced))))
-			  '(scope controlled))))))
+			  '(scope controlled))
+		    (and (eq (below place 'verb-phrase-ellipsis) 'yes)
+			 (some #'(lambda (part) (inside constituent (apply #'place-below place part)))
+			       '((process) (pred-modif) (particle) (internal-adverb) (post-adverb)
+				 (synt-roles object) (synt-roles iobject) (synt-roles subj-comp)
+				 (synt-roles obj-comp) (synt-roles dative) (synt-roles by-obj))))))))
 
 (defun left-out-agent (constituent clause)
   "Is it in the agent of a passive clause that does not say its agent?"

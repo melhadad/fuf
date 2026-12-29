@@ -43,6 +43,7 @@
 ;;;                         - Added mid-adverbial; final-adverbial has a place of
 ;;;                           its own, after end-adverbial-5
 ;;;                         - focusing-1, focusing-2, focusing-3 (focusing.lisp)
+;;;                         - Verb phrase ellipsis: Peter did too
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -353,6 +354,8 @@
 	     {^ synt-roles subj-comp} {^ synt-roles obj-comp} dots
 	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots)))))
 
+  (:! verb-phrase-ellipsis)
+
   ;; Last: it fails for good if a focusing adverb cannot be said as the input asks
   (:! focusing))
 
@@ -465,6 +468,60 @@
    ;; Ruth picked the letter up.
    ((process ((particle-position end)))
     (pattern (dots {^ synt-roles object} dots particle dots {^ synt-roles subj-comp} dots stop-kernel dots)))))
+
+
+;; ============================================================
+;; VERB PHRASE ELLIPSIS
+;; ============================================================
+;; (verb-phrase-ellipsis yes): Ruth slept and Peter did too.   Ruth can sleep, but Peter can't.
+;; Not said are the verb, its complements (also by Ruth), pred-modif, the particle, internal-adverb and post-adverb.
+;; Said are the subject, the auxiliaries (do if there is none), to in an infinitive, the main verb be, the other
+;; adverbs and circum:   Peter did on Monday.   Peter doesn't want to.   Ruth is tired and Peter is too.
+;; It is never done if the input does not ask for it.
+
+;; An alt for each path, which leaves the constituent out if there is one:
+;; (alt (((control (consp #@{^ synt-roles object})) (synt-roles ((object ((gap yes)))))) ...))
+(defmacro def-left-out (name &rest paths)
+  `(def-conj ,name
+     ,@(mapcar #'(lambda (path)
+		   (let ((given `(consp (gdp *input* (absolute-path ',path path))))
+			 (gap '((gap yes))))
+		     (dolist (feature (reverse (path-l (path-cdr path))))
+		       (setq gap `((,feature ,gap))))
+		     `(alt (((control ,given) ,@gap)
+			    ((control (not ,given)))))))
+	       paths)))
+
+(def-left-out verb-phrase-left-out
+  {^ synt-roles object} {^ synt-roles iobject} {^ synt-roles subj-comp} {^ synt-roles obj-comp}
+  {^ synt-roles dative} {^ synt-roles by-obj}
+  {^ particle} {^ internal-adverb} {^ post-adverb}
+  {^ pred-modif score} {^ pred-modif manner} {^ pred-modif means} {^ pred-modif instrument}
+  {^ pred-modif comparison} {^ pred-modif matter} {^ pred-modif direction} {^ pred-modif distance}
+  {^ pred-modif location} {^ pred-modif path} {^ pred-modif origin} {^ pred-modif destination}
+  {^ pred-modif duration} {^ pred-modif time})
+
+(def-alt verb-phrase-ellipsis (:index verb-phrase-ellipsis)
+  (((verb-phrase-ellipsis no)
+    (process ((verb-phrase-ellipsis no))))
+   ((verb-phrase-ellipsis #(under yes))
+    (process ((verb-phrase-ellipsis yes)))
+    (alt ellipsis-mood
+      (;; Peter did.  Who did?
+       ((control (eq (ellipsis-verb path) 'finite))
+	(process ((insistence yes)))
+	(alt ellipsis-in-question
+	  (((mood #(under interrogative))
+	    ;; Who has on Monday? but not: Who's on Monday?
+	    (fronted-aux ((formality formal))))
+	   ((control (not (subsume 'interrogative #@{^ mood})))))))
+       ;; to
+       ((control (eq (ellipsis-verb path) 'infinitive)))
+       ;; Nothing stands for the verb in: opening the letter, open the letter (bare-infinitive).  See gr-modular.lisp
+       ((control (null (ellipsis-verb path)))
+	(ellipsis-refused yes)
+	(ellipsis-refused none))))
+    (:& verb-phrase-left-out))))
 
 
 ;; ============================================================

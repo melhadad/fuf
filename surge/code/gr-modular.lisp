@@ -31,6 +31,7 @@
 ;;;                         - focusing adverbs around pp, ap and adverbs, and
 ;;;                           several in the verb group (cat focusing-adverbs);
 ;;;                           the bk-class focusing-refused
+;;;                         - the bk-class ellipsis-refused
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -242,8 +243,9 @@
 
   (clear-bk-class)
   ;; (define-bk-class 'dative-move 'dative-move)
-  ;; No alt has this class, so this failure ends the unification (see focusing.lisp)
+  ;; No alt has these classes, so these failures end the unification (see focusing.lisp)
   (define-bk-class 'focusing-refused 'focusing-refused)
+  (define-bk-class 'ellipsis-refused 'ellipsis-refused)	; see clause.lisp
 
   (setf *any-at-unification* nil)
 

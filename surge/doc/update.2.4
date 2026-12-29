@@ -310,6 +310,25 @@ COORDINATION:
   With three or more clauses it is all or none: a verb (or a subject) is left
   out in all clauses after the first, or in none.
   (verbal-ellipsis no) and (subject-ellipsis no) in the conjunction: say all.
+- Verb phrase ellipsis: (verb-phrase-ellipsis yes) in a clause, conjoined or not.
+  The input keeps its process and its participants, and only what stands for
+  them is said.  It is never done if the input does not ask for it.
+  "Ruth opened the letter and Peter did too."   "Ruth can, but Peter can't."
+  "Ruth is tired and Peter is too."             "Peter doesn't want to."
+  "The letter was opened by Ruth and the parcel was too."
+  "Who did?"  "Didn't Peter?"  "Don't."  "Peter knows that Ruth did."
+  Said are the subject, the auxiliaries ("do" if there is none), "to" in an
+  infinitive, the main verb "be", the adverbs, and circum: "Peter did on Monday."
+  Not said are the verb, its complements (also "by Ruth"), the particle,
+  internal-adverb, post-adverb, and pred-modif: what is new must be in circum.
+  An adverb is before the auxiliary in a positive clause, and after "not" in a
+  negative one: "Peter never did."  "Peter didn't always."
+  "too" is a focusing adverb on the subject:
+     (focusing-1 ((lex "too") (on {^2 partic agent})))
+  It becomes "either" in a negative clause: "Peter didn't either."
+  The clause fails if nothing can stand for the verb (in a participle, a
+  bare-infinitive, a clause without a verb, or with verb-fronted), or if a
+  focusing adverb is on something that is not said.
 - Questions: "Did Ruth open the letter and close the door?"  "What did Ruth open
   and what did Peter close?"
 
@@ -445,8 +464,8 @@ NOT YET IN SURGE 2.4:
   constituents in the places themselves, as in place-c5 in inputs/surge24.lisp:
   "Bo often runs home this way now."
 - "It was Ruth who opened the letter."  "This letter, Ruth opened."  "On the table
-  was a letter."  "The letter was looked at."  "Peter did too."  "Ruth, however,
-  slept."  "Ruth slept, didn't she?"  "The more Ruth sleeps, the happier she is."
+  was a letter."  "The letter was looked at."   "Ruth, however, slept."
+  "Ruth slept, didn't she?"  "The more Ruth sleeps, the happier she is."
   "There seems to be a problem."
 - A qualifier, describer or possessor of a whole conjunction: "Ruth and Peter,
   who are tired, slept."  Way round: conjoined nouns in the head: "the king and

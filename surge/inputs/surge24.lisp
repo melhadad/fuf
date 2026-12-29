@@ -7554,6 +7554,900 @@
                          (affected ((cat common) (lex "door") (index ((concept door))))))))))))
 
 ;; ============================================================
+;; VERB PHRASE ELLIPSIS
+;; ============================================================
+;; (verb-phrase-ellipsis yes) in a clause leaves out the verb and what goes with it.  Said are the subject, the
+;; auxiliaries (do if there is none), to in an infinitive, the main verb be, the other adverbs and circum.
+;; Never done if the input does not ask for it.  See code/clause.lisp.  In "<fail>" nothing could stand for the
+;; verb, or a focusing adverb is on something that is not said.
+
+(def-test vp-ellipsis-too
+  "Ruth slept and Peter did too."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))))
+                (focusing-1 ((lex "too") (on {^2 partic agent}))))))))
+
+(def-test vp-ellipsis-too-object
+  "Ruth opened the letter and Peter did too."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter")))))
+                (focusing-1 ((lex "too") (on {^2 partic agent}))))))))
+
+(def-test vp-ellipsis-but
+  "Ruth can, but Peter can't."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "but") (punctuation ((before ",")))))
+   (distinct ~(((cat clause)
+                (tense present)
+                (epistemic-modality "can")
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense present)
+                (epistemic-modality "can")
+                (polarity negative)
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test vp-ellipsis-same-subject
+  "Ruth can sleep and will."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense present)
+                (epistemic-modality "can")
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth))))))))
+               ((cat clause)
+                (tense future)
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth))))))))))))
+
+(def-test vp-ellipsis-pronoun
+  "Ruth hasn't opened the letter but she will."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "but")))
+   (distinct ~(((cat clause)
+                (tense present-perfect)
+                (polarity negative)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept ruth)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense future)
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat personal-pronoun)
+                                 (gender feminine)
+                                 (index {^3 ~1 partic agent index})))
+                         (affected ((cat common) (lex "letter"))))))))))
+
+(def-test vp-ellipsis-three
+  "Ruth slept, Peter did and Dan didn't."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))
+               ((cat clause)
+                (tense past)
+                (polarity negative)
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Dan"))))))))))
+
+(def-test vp-ellipsis-first-clause
+  "Peter did and Ruth opened the letter."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))))))
+
+(def-test vp-ellipsis-negative
+  "Peter didn't."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-either
+  "Peter didn't either."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-present
+  "Peter does too."
+  ((cat clause)
+   (tense present)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-perfect
+  "Peter has too."
+  ((cat clause)
+   (tense present-perfect)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-perfect-pronoun
+  "She has too."
+  ((cat clause)
+   (tense present-perfect)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-perfect-negative
+  "She hasn't."
+  ((cat clause)
+   (tense present-perfect)
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-future
+  "She will too."
+  ((cat clause)
+   (tense future)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-future-perfect
+  "She'll have too."
+  ((cat clause)
+   (tense future-perfect)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-progressive
+  "She is too."
+  ((cat clause)
+   (tense present-progressive)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-progressive-negative
+  "I'm not."
+  ((cat clause)
+   (tense present-progressive)
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-perfect-progressive
+  "Peter has been too."
+  ((cat clause)
+   (tense present-perfect-progressive)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-modal
+  "Peter must have too."
+  ((cat clause)
+   (tense past)
+   (epistemic-modality "must")
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-modal-could
+  "Even Peter could have."
+  ((cat clause)
+   (tense past)
+   (epistemic-modality "could")
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "even") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-going-to
+  "Peter is going to."
+  ((cat clause)
+   (tense future)
+   (epistemic-modality "is going to")
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-passive
+  "The letter was opened by Ruth and the parcel was too."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (focus {^ partic affected})
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (focus {^ partic affected})
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "parcel")))))
+                (focusing-1 ((lex "too") (on {^2 partic affected}))))))))
+
+(def-test vp-ellipsis-passive-perfect
+  "The letter has been too."
+  ((cat clause)
+   (tense present-perfect)
+   (focus {^ partic affected})
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic affected})))))
+
+(def-test vp-ellipsis-passive-progressive
+  "The letter was too."
+  ((cat clause)
+   (tense past-progressive)
+   (focus {^ partic affected})
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "too") (on {^2 partic affected})))))
+
+(def-test vp-ellipsis-be
+  "Peter is too."
+  ((cat clause)
+   (tense present)
+   (verb-phrase-ellipsis yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (attribute ((cat ap) (lex "tired")))))
+   (focusing-1 ((lex "too") (on {^2 partic carrier})))))
+
+(def-test vp-ellipsis-be-negative
+  "Peter isn't."
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test vp-ellipsis-be-perfect
+  "Peter has been too."
+  ((cat clause)
+   (tense present-perfect)
+   (verb-phrase-ellipsis yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (attribute ((cat ap) (lex "tired")))))
+   (focusing-1 ((lex "too") (on {^2 partic carrier})))))
+
+(def-test vp-ellipsis-be-progressive
+  "Peter was too."
+  ((cat clause)
+   (tense past-progressive)
+   (verb-phrase-ellipsis yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (attribute ((cat ap) (lex "tired")))))
+   (focusing-1 ((lex "too") (on {^2 partic carrier})))))
+
+(def-test vp-ellipsis-locative
+  "Peter is too."
+  ((cat clause)
+   (tense present)
+   (verb-phrase-ellipsis yes)
+   (proc ((type locative)))
+   (partic ((located ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (focusing-1 ((lex "too") (on {^2 partic located})))))
+
+(def-test vp-ellipsis-recipient
+  "Ruth did."
+  ((cat clause)
+   (verb-phrase-ellipsis yes)
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (dative-move no)
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-reflexive
+  "Peter hurt himself and Ruth did too."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (reflexive yes) (lex "hurt")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))
+               ((cat clause)
+                (tense past)
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (reflexive yes) (lex "hurt")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))))
+                (focusing-1 ((lex "too") (on {^2 partic agent}))))))))
+
+(def-test vp-ellipsis-manner
+  "Peter did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (pred-modif ((manner ((cat adv) (lex "carefully")))))))
+
+(def-test vp-ellipsis-particle
+  "Peter did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "pick") (particle "up")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-adverb
+  "Peter never did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (adverb ((lex "never")))))
+
+(def-test vp-ellipsis-adverb-be
+  "Peter always is."
+  ((cat clause)
+   (tense present)
+   (verb-phrase-ellipsis yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (attribute ((cat ap) (lex "tired")))))
+   (adverb ((lex "always")))))
+
+(def-test vp-ellipsis-adverb-perfect
+  "Peter never has."
+  ((cat clause)
+   (tense present-perfect)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (adverb ((lex "never")))))
+
+(def-test vp-ellipsis-adverb-modal
+  "Peter probably will."
+  ((cat clause)
+   (tense future)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (adverb ((lex "probably")))))
+
+(def-test vp-ellipsis-pre-adverb
+  "Peter still hasn't."
+  ((cat clause)
+   (tense present-perfect)
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (pre-adverb ((lex "still")))))
+
+(def-test vp-ellipsis-mid-adverbial
+  "She did yesterday."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter")))))
+   (mid-adverbial ((lex "yesterday")))))
+
+(def-test vp-ellipsis-also
+  "Peter also did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "also") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-only
+  "Only Peter did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test vp-ellipsis-time
+  "Peter did on Monday."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test vp-ellipsis-time-only
+  "Peter did only on Monday."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time}) (place adjacent)))))
+
+(def-test vp-ellipsis-time-in-front
+  "On Monday, Peter did in the garden."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test vp-ellipsis-relater
+  "However, Peter did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (relaters ((time ((cat adv) (lex "however")))))))
+
+(def-test vp-ellipsis-yes-no
+  "Has Peter?"
+  ((cat clause)
+   (tense present-perfect)
+   (mood yes-no)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-yes-no-negative
+  "Didn't Peter?"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (mood yes-no)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-yes-no-be
+  "Isn't Peter?"
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (mood yes-no)
+   (verb-phrase-ellipsis yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test vp-ellipsis-who
+  "Who did?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic agent})
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes))) (affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-who-negative
+  "Who didn't?"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (mood wh)
+   (scope {^ partic agent})
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes))) (affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-who-perfect
+  "Who has on Monday?"
+  ((cat clause)
+   (tense present-perfect)
+   (mood wh)
+   (scope {^ partic agent})
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes))) (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test vp-ellipsis-who-be
+  "Who is?"
+  ((cat clause)
+   (tense present)
+   (mood wh)
+   (scope {^ partic carrier})
+   (verb-phrase-ellipsis yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (animate yes))) (attribute ((cat ap) (lex "tired")))))))
+
+(def-test vp-ellipsis-who-adverb
+  "Who never did?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic agent})
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes))) (affected ((cat common) (lex "letter")))))
+   (adverb ((lex "never")))))
+
+(def-test vp-ellipsis-what
+  "What did Ruth open and what did Peter?"
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (mood wh)
+                (scope {^ partic affected})
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (animate no))))))
+               ((cat clause)
+                (tense past)
+                (mood wh)
+                (scope {^ partic affected})
+                (verb-phrase-ellipsis yes)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (animate no))))))))))
+
+(def-test vp-ellipsis-when
+  "When did Peter?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ circum time})
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat common) (animate no)))))))
+
+(def-test vp-ellipsis-infinitive
+  "Peter doesn't want to."
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (verb-phrase-ellipsis yes)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test vp-ellipsis-infinitive-negative
+  "Peter tried not to."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "try")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (verb-phrase-ellipsis yes)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))
+                         (polarity negative)))))))
+
+(def-test vp-ellipsis-infinitive-be
+  "Peter doesn't want to be."
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic carrier})
+                         (verb-phrase-ellipsis yes)
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((index {^4 processor index})))
+                                  (attribute ((cat ap) (lex "tired")))))))))))
+
+(def-test vp-ellipsis-infinitive-how
+  "Peter knows how to."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (controlled {^ partic agent})
+                         (scope {^ circum manner})
+                         (verb-phrase-ellipsis yes)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))
+                         (circum ((manner ((cat common) (animate no)))))))))))
+
+(def-test vp-ellipsis-that-clause
+  "Peter knows that Ruth did."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (tense past)
+                         (verb-phrase-ellipsis yes)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test vp-ellipsis-who-embedded
+  "Peter knows who did."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (scope {^ partic agent})
+                         (tense past)
+                         (verb-phrase-ellipsis yes)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat common) (animate yes)))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test vp-ellipsis-because
+  "Ruth slept because Peter did."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((reason ((cat clause)
+                     (tense past)
+                     (verb-phrase-ellipsis yes)
+                     (proc ((type material) (effective no) (lex "sleep")))
+                     (partic ((agent ((cat proper)
+                                      (animate yes)
+                                      (gender masculine)
+                                      (lex "Peter")))))))))))
+
+(def-test vp-ellipsis-relative
+  "The letter that Peter didn't."
+  ((cat common)
+   (lex "letter")
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive yes)
+               (scope {^ partic affected})
+               (tense past)
+               (polarity negative)
+               (verb-phrase-ellipsis yes)
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper)
+                                (animate yes)
+                                (gender masculine)
+                                (lex "Peter")))
+                        (affected ((animate no)))))))))
+
+(def-test vp-ellipsis-imperative
+  "Don't."
+  ((cat clause)
+   (mood imperative)
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-no
+  "Peter opened the letter."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test vp-ellipsis-refused-object
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test vp-ellipsis-refused-verb
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (focusing-1 ((lex "even") (on {^2 proc})))))
+
+(def-test vp-ellipsis-refused-participle
+  "<fail>"
+  ((cat clause)
+   (mood present-participle)
+   (controlled {^ partic agent})
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))))
+
+;; ============================================================
 ;; ADVERBIALS
 ;; ============================================================
 ;; time2 and location2: a second time or place.
