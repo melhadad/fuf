@@ -56,6 +56,8 @@
 ;;;                          Question mark also if the mood is a path (conjunctions).
 ;;;               29 Dec 26: A dual pronoun is plural: them, themselves.
 ;;;                          Ever after an e: wherever, whosever.
+;;;                          moved and moved-here: a constituent is said in another
+;;;                          place than its own (moved-p).
 ;;; Package:      FUG5
 ;;; Status:       Experimental
 ;;; -----------------------------------------------------------------------
@@ -500,6 +502,7 @@
        Handles gaps and punctuation.
        If a feature (gap xxx) where xxx is not none is found in a
        constituent, the constituent does not appear in the result.
+       With (moved yes) it appears in another place: see moved-p.
        The features punctuation have a special effect described
        in documentation of function list-punctuation.
        The feature formality says whether verbs are contracted.
@@ -509,7 +512,7 @@
     (t
      (let* ((*formality* (formality fd path))
 	    (pattern     (incr-gdp 'pattern fd path))
-	    (gap         (incr-gdp 'gap fd path))
+	    (gap         (or (moved-p fd path) (incr-gdp 'gap fd path)))
 	    (punctuation (incr-gdp 'punctuation fd path))
 	    (punct-path  (path-extend path 'punctuation))
             (binding     (incr-gdp 'binding fd path))
@@ -566,6 +569,12 @@
 	  ((subsume 'formal formality) 'formal)
 	  (t *formality*))))
 
+(defun MOVED-P (fd path)
+  "Is FD said in another place?  A constituent with (moved yes) is said only where the feature moved-here leads to it:
+   ((pattern (focus verb subject object)) (focus ((pattern (moved-here)) (moved-here {^2 object}))) ...)"
+  (and (eq (incr-gdp 'moved fd path) 'yes)
+       (not (eq (car (path-last path)) 'moved-here))))
+
 (defun MARK-FORMAL (words)
   "Adds to the WORDS of a constituent without a pattern the marks that CONTRACT needs."
   (if (eq *formality* 'formal)
@@ -575,7 +584,9 @@
 (defun MARK-CONSTITUENT (words fd path)
   "Adds to the WORDS of FD, a part of a constituent, the marks that CONTRACT needs."
   (cond ((eq *formality* 'formal) words)
-	((null words) (unless (member (incr-gdp 'gap fd path) '(nil none)) (list 'gap)))
+	((null words)
+	 (when (or (moved-p fd path) (not (member (incr-gdp 'gap fd path) '(nil none))))
+	   (list 'gap)))
 	((eq (incr-gdp 'auxiliary fd path) 'yes) (cons 'auxiliary words))
 	((> (count-if #'spoken-p words) 1) (append words (list 'end)))
 	(t words)))

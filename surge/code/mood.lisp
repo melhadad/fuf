@@ -46,6 +46,8 @@
 ;;;                    (wh-infinitive)
 ;;;                  - The places of focusing adverbs in the pattern of a pp
 ;;;                  - Tag questions: Ruth slept, didn't she?
+;;;                  - Was it Ruth who opened the letter?  No verb is fronted
+;;;                    in the clause itself (see cleft.lisp)
 ;;; -----------------------------------------------------------------------
 
 (in-package "FUG5")
@@ -68,7 +70,13 @@
 	(generic-mood declarative)
 	(pattern ({^ headers 1} {^ headers 2} stop-header dots start dots)))
 
+       ;; Was it Ruth who opened the letter?  The question is in cleft-clause.
+       ((mood yes-no)
+	(control (has-cleft path))
+	(generic-mood interrogative))
+
        ((mood #(under interrogative))
+	(control (not (and (has-cleft path) (eq #@{^ mood} 'yes-no))))
 	(generic-mood interrogative)
 	;; for both yes-no and wh questions, front the tensed part
 	;; of the verb group and the not particle.
@@ -788,20 +796,28 @@
     (tag-question ((aux ((lex "will") (cat modal)))
 		   (subject ((cat personal-pronoun) (person second))))))
    ((control (not (eq (tag-subject path) 'you)))
-    (process ((tagged yes)))
-    (tag-question ((aux ((lex {^3 process tag-aux lex})
-			 (cat {^3 process tag-aux cat})
-			 (ending {^3 process tag-aux ending})
-			 (tense {^3 process tag-aux tense})
-			 (auxiliary {^3 process tag-aux auxiliary})))))
+    (cset ((- tag-aux)))
+    (alt tag-verb
+      (((control (not (has-cleft path)))
+	(process ((tagged yes)))
+	(tag-aux {^ process tag-aux}))
+       ;; It was Ruth who opened the letter, wasn't it?
+       ((control (has-cleft path))
+	(cleft-clause ((process ((tagged yes)))))
+	(tag-aux {^ cleft-clause process tag-aux}))))
+    (tag-question ((aux ((lex {^3 tag-aux lex})
+			 (cat {^3 tag-aux cat})
+			 (ending {^3 tag-aux ending})
+			 (tense {^3 tag-aux tense})
+			 (auxiliary {^3 tag-aux auxiliary})))))
     (alt tag-pronoun
       (;; Everyone is tired, aren't they?
        ((control (eq (tag-subject path) 'they))
 	(tag-question ((aux ((person third) (number plural)))
 		       (subject ((cat personal-pronoun) (person third) (number plural))))))
        ((control (not (eq (tag-subject path) 'they)))
-	(tag-question ((aux ((person {^3 process tag-aux person})
-			     (number {^3 process tag-aux number})))))
+	(tag-question ((aux ((person {^3 tag-aux person})
+			     (number {^3 tag-aux number})))))
 	(alt tag-pronoun-of-subject
 	  (((control (eq (tag-subject path) 'same))
 	    (tag-question ((subject ((cat personal-pronoun)

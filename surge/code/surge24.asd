@@ -9,6 +9,7 @@
 	       (:file "tpat")
 	       (:file "types")
 	       (:file "focusing")
+	       (:file "cleft")
 	       (:file "transitivity")
 	       (:file "voice")
 	       (:file "adverbial")

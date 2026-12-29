@@ -32,7 +32,7 @@
 ;;;               29 Dec 2026: - The adverbials of a conjunction of clauses are not
 ;;;                              lost: Tomorrow, take the hammer and hit the nail.
 ;;;                            - Only the letter and the book (focusing-adverb)
-;;;                            - A conjunction of clauses has no tag of its own
+;;;                            - A conjunction of clauses has no tag or cleft of its own
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -138,7 +138,8 @@
     (((cat clause)
       (control (legal-places path))
       (:& no-focusing)
-      ;; A tag is in the last conjunct
+      ;; A tag is in the last conjunct, a cleft in any of them
+      (cleft none)
       (tag ((alt (none no))))
       (:! conjunction-mood)
       (common ((generic-mood {^2 generic-mood})

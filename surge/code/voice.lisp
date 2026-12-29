@@ -39,6 +39,7 @@
 ;;;                            - To whom does Dan think Peter sent the letter?,
 ;;;                              also with (dative-move no)
 ;;;                            - An agent with a focusing adverb is not left out
+;;;                            - It was to Sam that Ruth gave the letter (cleft)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -297,30 +298,32 @@
 		 (subject {^ ^ oblique 2}))))))
 
 
-;; The place of the recipient in a question, if the input does not give dative-move.
+;; The place of the recipient in a question, or with a cleft, if the input does not give dative-move.
 ;; Everywhere else, see dative-move-default in clause.lisp.
 (def-alt dative-move-question
   (((control (and (not #@{^ dative-move})
-		  (or (member #@{^ mood} '(interrogative wh)) (subsume 'wh-nominal #@{^ mood}))))
+		  (or (member #@{^ mood} '(interrogative wh)) (subsume 'wh-nominal #@{^ mood})
+		      (moves-recipient path))))
     (alt recipient-in-question
       (;; Who asked Peter to open the letter?  As in: Ruth asked Peter to open the letter.
        ((process-type #(under lexical)))
        ((process-type #(under verbal))
 	(alt addressee-in-question
 	  (;; To whom did Peter tell the story?
-	   ((control (and (same-place '{^ scope} '{^ oblique 2} path)
+	   ((control (and (or (same-place '{^ scope} '{^ oblique 2} path) (moves-recipient path))
 			  (not (subsume 'clause #@{^ oblique 3 cat}))
 			  (not (eq #@{^ process voice} 'passive))))
 	    (dative-move no))
 	   ;; What did Peter tell Ruth?  Whom did Peter tell that the letter was open?  Who was told the story?
-	   ((control (not (and (same-place '{^ scope} '{^ oblique 2} path)
+	   ((control (not (and (or (same-place '{^ scope} '{^ oblique 2} path) (moves-recipient path))
 			       (not (subsume 'clause #@{^ oblique 3 cat}))
 			       (not (eq #@{^ process voice} 'passive)))))))))
        ;; To whom did Ruth give the book?  What did Ruth give to Peter?
        ((control (not (member #@{^ process-type} '(lexical verbal))))
 	(dative-move no)))))
    ((control (not (and (not #@{^ dative-move})
-		       (or (member #@{^ mood} '(interrogative wh)) (subsume 'wh-nominal #@{^ mood}))))))))
+		       (or (member #@{^ mood} '(interrogative wh)) (subsume 'wh-nominal #@{^ mood})
+			   (moves-recipient path))))))))
 
 
 ;; Does the recipient have its preposition in front of a question or a relative clause?

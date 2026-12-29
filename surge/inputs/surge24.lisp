@@ -9760,6 +9760,1965 @@
                          (partic ((agent ((index {^4 processor index})))))))))))
 
 ;; ============================================================
+;; CLEFTS
+;; ============================================================
+;; (cleft ((on {^2 partic agent}))) moves a phrase of the clause to the front: It was Ruth who opened the letter.  With
+;; (type wh): What Ruth opened was the letter.  The tense, polarity and modality in cleft are those of It was.
+;; See code/cleft.lisp.  In "<fail>" the phrase or the clause cannot have a cleft.
+
+(def-test cleft-instrument
+  "It was with a key that Ruth opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 pred-modif instrument})))
+   (pred-modif ((instrument ((cat pp)
+                             (prep ((lex "with")))
+                             (np ((cat common) (definite no) (lex "key")))))))))
+
+(def-test cleft-i-index
+  "It's me who opens the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (index ((person first) (number singular)))))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-we-index
+  "It's us who open the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (index ((person first) (number plural)))))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-agent
+  "It was Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-affected
+  "It was the letter that Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-time
+  "It was on Monday that Ruth opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 circum time})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test cleft-present-past
+  "It's me who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (tense present)))))
+
+(def-test cleft-me
+  "It was me who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-i-formal
+  "It was I who opened the letter."
+  ((cat clause)
+   (tense past)
+   (formality formal)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-me-present
+  "It's me who opens the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-i-formal-present
+  "It is I who open the letter."
+  ((cat clause)
+   (tense present)
+   (formality formal)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-me-be
+  "It's me who's tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first) (number singular)))
+            (attribute ((cat ap) (lex "tired")))))
+   (cleft ((on {^2 partic carrier})))))
+
+(def-test cleft-i-am
+  "It is I who am tired."
+  ((cat clause)
+   (tense present)
+   (formality formal)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first) (number singular)))
+            (attribute ((cat ap) (lex "tired")))))
+   (cleft ((on {^2 partic carrier})))))
+
+(def-test cleft-you
+  "It's you who are tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person second)))
+            (attribute ((cat ap) (lex "tired")))))
+   (cleft ((on {^2 partic carrier})))))
+
+(def-test cleft-us
+  "It's us who are tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first) (number plural)))
+            (attribute ((cat ap) (lex "tired")))))
+   (cleft ((on {^2 partic carrier})))))
+
+(def-test cleft-be
+  "It's Ruth who's tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (cleft ((on {^2 partic carrier})))))
+
+(def-test cleft-present
+  "It's Ruth who opens the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-present-perfect
+  "It's Ruth who's opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-future
+  "It's Ruth who'll open the letter."
+  ((cat clause)
+   (tense future)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-past-perfect
+  "It was Ruth who'd opened the letter."
+  ((cat clause)
+   (tense past-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-past-progressive
+  "It was Ruth who was opening the letter."
+  ((cat clause)
+   (tense past-progressive)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-modal
+  "It's Ruth who must have opened the letter."
+  ((cat clause)
+   (tense past)
+   (epistemic-modality "must")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-its-modal
+  "It must have been Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (tense past) (epistemic-modality "must")))))
+
+(def-test cleft-its-future
+  "It'll be Ruth who opens the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (tense future)))))
+
+(def-test cleft-clause-negative
+  "It was Ruth who didn't open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-negative
+  "It wasn't Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (polarity negative)))))
+
+(def-test cleft-negative-formal
+  "It was not Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (formality formal)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (polarity negative)))))
+
+(def-test cleft-question
+  "Was it Ruth who opened the letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-question-negative
+  "Wasn't it Ruth who opened the letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (polarity negative)))))
+
+(def-test cleft-question-present
+  "Is it the letter that Ruth opens?"
+  ((cat clause)
+   (tense present)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-question-clause-negative
+  "Was it Ruth who didn't open the letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-passive
+  "It was the letter that was opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-passive-by
+  "It was by Ruth that the letter was opened."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-passive-plural
+  "It was the letters that were opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (number plural) (lex "letter")))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-location
+  "It was in the garden that Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum location})))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test cleft-time-location
+  "It was on Monday that Ruth slept in the garden."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum time})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test cleft-location-time
+  "It was in the garden that Ruth slept on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum location})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test cleft-subject-circum
+  "It was Ruth who slept in the garden on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 partic agent})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test cleft-time-np
+  "It was on Monday that Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum time np})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test cleft-reason
+  "It was because the letter was open that Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum reason})))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (tense past)
+                     (binder ((lex "because")))
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat common) (lex "letter")))
+                              (attribute ((cat ap) (lex "open")))))))))))
+
+(def-test cleft-time-adverb
+  "It was yesterday that Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum time})))
+   (circum ((time ((cat adv) (lex "yesterday")))))))
+
+(def-test cleft-recipient-to
+  "It was to Sam that Ruth gave the letter."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic affected})))
+   (dative-move no)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-possessed
+  "It was the letter that Ruth gave Sam."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic possessed})))
+   (dative-move yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-giver
+  "It was Ruth who gave Sam the letter."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic agent})))
+   (dative-move yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-recipient-default
+  "It was to Sam that Ruth gave the letter."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic affected})))
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-recipient
+  "It was Sam that Ruth gave the letter."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic affected})))
+   (dative-move yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-conjunction
+  "It was Ruth and Peter who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper)
+                    (complex conjunction)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-noun
+  "It was the nurse who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-person-object
+  "It was Ruth that Peter saw."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-me-object
+  "It was me that Peter saw."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat personal-pronoun) (person first) (number singular)))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-thing-subject
+  "It was the letter that surprised Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "surprise")))
+   (partic ((agent ((cat common) (lex "letter")))
+            (affected ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-cardinal
+  "It was three nurses who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common)
+                    (animate yes)
+                    (gender feminine)
+                    (lex "nurse")
+                    (definite no)
+                    (number plural)
+                    (cardinal ((value 3)))))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-with-relative
+  "It was the letter that Peter sent that Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (qualifier ((cat clause)
+                                   (mood relative)
+                                   (restrictive yes)
+                                   (tense past)
+                                   (scope {^ partic affected})
+                                   (proc ((type material) (lex "send")))
+                                   (partic ((agent ((cat proper)
+                                                    (animate yes)
+                                                    (gender masculine)
+                                                    (lex "Peter")))
+                                            (affected ((cat common)))))))))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-attribute-noun
+  "It was a nurse that Ruth became."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic attribute})))
+   (proc ((type ascriptive) (lex "become")))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat common) (animate yes) (definite no) (lex "nurse")))))))
+
+(def-test cleft-infinitive-object
+  "It's the letter that Ruth wants to open."
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test cleft-infinitive-main
+  "It's Ruth who wants to open the letter."
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic processor})))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test cleft-only-agent
+  "It was only Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test cleft-only-affected
+  "It was only the letter that Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test cleft-negative-only
+  "It wasn't only Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (polarity negative)))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test cleft-only-time
+  "It was only on Monday that Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum time})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))))
+
+(def-test cleft-only-below
+  "It was Ruth who only opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test cleft-too
+  "It was Ruth who opened the letter too."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))
+   (focusing-1 ((lex "too") (on {^2 partic affected})))))
+
+(def-test cleft-even
+  "It was even Ruth who slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 partic agent})))
+   (focusing-1 ((lex "even") (on {^2 partic agent})))))
+
+(def-test cleft-also
+  "It was also Ruth who slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 partic agent})))
+   (focusing-1 ((lex "also") (on {^2 partic agent})))))
+
+(def-test cleft-tag
+  "It was Ruth who opened the letter, wasn't it?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-tag-negative
+  "It wasn't Ruth who opened the letter, was it?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (polarity negative)))))
+
+(def-test cleft-tag-clause-negative
+  "It was Ruth who didn't open the letter, wasn't it?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-tag-me
+  "It's me who opens the letter, isn't it?"
+  ((cat clause)
+   (tense present)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-tag-words
+  "It was Ruth who opened the letter, right?"
+  ((cat clause)
+   (tense past)
+   (tag ((lex "right")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-embedded
+  "Peter knows that it was Ruth who opened the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))
+                         (cleft ((on {^2 partic agent})))))))))
+
+(def-test cleft-embedded-no-binder
+  "Peter knows it was Ruth who opened the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))
+                         (cleft ((on {^2 partic agent})))))))))
+
+(def-test cleft-embedded-whether
+  "Peter knows whether it was Ruth who opened the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "whether")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))
+                         (cleft ((on {^2 partic agent})))))))))
+
+(def-test cleft-embedded-no-mood
+  "Peter knows that it was Ruth who opened the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))
+                         (cleft ((on {^2 partic agent})))))))))
+
+(def-test cleft-conjoined
+  "It was Ruth who opened the letter and it was Peter who closed the door."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter")))))
+                (cleft ((on {^2 partic agent}))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "door")))))
+                (cleft ((on {^2 partic agent}))))))))
+
+(def-test cleft-ellipsis
+  "It was Ruth who did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-ellipsis-negative
+  "It wasn't Ruth who did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (polarity negative)))))
+
+(def-test cleft-ellipsis-question
+  "Was it Ruth who did?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-relater
+  "However, it was Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))
+   (relaters ((time ((cat adv) (lex "however")))))))
+
+(def-test cleft-response
+  "Yes, it was Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))
+   (response ((lex "yes")))))
+
+(def-test cleft-front-adverbial
+  "On Monday, it was Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))
+   (front-adverbial-1 {^ circum time})
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test cleft-never
+  "It was Ruth who never opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))
+   (adverb ((lex "never")))))
+
+(def-test cleft-addressee
+  "It was Ruth who opened the letter, Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))
+   (addressee ((cat proper) (lex "Peter") (position end)))))
+
+(def-test cleft-quoted
+  "Peter said, ``It was Ruth who opened the letter.''"
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "say")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (quoted yes)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))
+                         (cleft ((on {^2 partic agent})))))))))
+
+(def-test cleft-quoted-question
+  "``Was it Ruth who opened the letter?'' asked Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "ask")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (quoted yes)
+                         (position front)
+                         (tense past)
+                         (mood yes-no)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))
+                         (cleft ((on {^2 partic agent})))))))
+   (verb-fronted yes)))
+
+(def-test cleft-agentless
+  "It was Ruth who was given the letter."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic affected})))
+   (focus {^ partic affected})
+   (agentless yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Ruth")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-accompaniment
+  "It was with Sam that Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum accompaniment})))
+   (circum ((accompaniment ((cat pp)
+                            (prep ((lex "with")))
+                            (np ((cat proper) (animate yes) (lex "Sam")))))))))
+
+(def-test cleft-reason-present
+  "It's because Peter slept that Ruth is tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (cleft ((on {^2 circum reason})))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (tense past)
+                     (binder ((lex "because")))
+                     (proc ((type material) (effective no) (lex "sleep")))
+                     (partic ((agent ((cat proper)
+                                      (animate yes)
+                                      (gender masculine)
+                                      (lex "Peter")))))))))))
+
+(def-test cleft-question-be
+  "Is it Ruth who's tired?"
+  ((cat clause)
+   (tense present)
+   (mood yes-no)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (cleft ((on {^2 partic carrier})))))
+
+(def-test cleft-negative-be
+  "It isn't Ruth who's tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (cleft ((on {^2 partic carrier}) (polarity negative)))))
+
+(def-test cleft-question-negative-be
+  "Isn't it Ruth who's tired?"
+  ((cat clause)
+   (tense present)
+   (mood yes-no)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (cleft ((on {^2 partic carrier}) (polarity negative)))))
+
+(def-test cleft-she-formal
+  "It was she who opened the letter."
+  ((cat clause)
+   (tense past)
+   (formality formal)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-her
+  "It was her who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-him
+  "It was him that Ruth saw."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun) (gender masculine)))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-him-formal
+  "It was him that Ruth saw."
+  ((cat clause)
+   (tense past)
+   (formality formal)
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun) (gender masculine)))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-them
+  "It was them who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (animate yes) (number plural)))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-this
+  "It was this that Ruth opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat demonstrative-pronoun) (distance near)))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-shared-index
+  "It was her that Ruth saw."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun) (index {^2 agent index})))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-participle
+  "It was opening the letter that surprised Ruth."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic agent})))
+   (proc ((type material) (lex "surprise")))
+   (partic ((agent ((cat clause)
+                    (mood present-participle)
+                    (controlled {^ partic agent})
+                    (proc ((type material) (lex "open")))
+                    (partic ((agent ((index {^4 affected index})))
+                             (affected ((cat common) (lex "letter")))))))
+            (affected ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test cleft-possessive
+  "It was his letter that Peter opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (possessor ((cat personal-pronoun) (index {^3 agent index})))))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-wh-that-clause
+  "What surprised Ruth was that Peter slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "surprise")))
+   (partic ((agent ((cat clause)
+                    (mood bound-nominal-declarative)
+                    (tense past)
+                    (proc ((type material) (effective no) (lex "sleep")))
+                    (partic ((agent ((cat proper)
+                                     (animate yes)
+                                     (gender masculine)
+                                     (lex "Peter")))))))
+            (affected ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 partic agent}) (type wh)))))
+
+(def-test cleft-wh
+  "What Ruth opened was the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-passive-recipient
+  "It was Sam who was given the letter by Ruth."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic affected})))
+   (focus {^ partic affected})
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-long-distance
+  "It was the letter that Peter knows that Ruth opened."
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic affected}) (tense past)))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test cleft-wh-progressive
+  "What Ruth is opening is the letter."
+  ((cat clause)
+   (tense present-progressive)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-wh-clause-negative
+  "What Ruth didn't open was the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-wh-negative
+  "What Ruth opened wasn't the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh) (polarity negative)))))
+
+(def-test cleft-wh-subject
+  "What surprised Ruth was the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "surprise")))
+   (partic ((agent ((cat common) (lex "letter")))
+            (affected ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 partic agent}) (type wh)))))
+
+(def-test cleft-wh-plural
+  "What's open is the letters."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (number plural) (lex "letter")))
+            (attribute ((cat ap) (lex "open")))))
+   (cleft ((on {^2 partic carrier}) (type wh)))))
+
+(def-test cleft-wh-time
+  "When Ruth slept was on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum time}) (type wh)))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test cleft-wh-location
+  "Where Ruth slept was in the garden."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum location}) (type wh)))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test cleft-wh-infinitive
+  "What Ruth wants is to open the letter."
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon}) (type wh)))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test cleft-wh-know
+  "What Peter knows is that Ruth slept."
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon}) (type wh)))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))))
+
+(def-test cleft-wh-circum
+  "What Ruth opened on Monday was the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test cleft-wh-embedded
+  "Peter knows that what Ruth opened was the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))
+                         (cleft ((on {^2 partic affected}) (type wh)))))))))
+
+(def-test cleft-wh-tag
+  "What Ruth opened was the letter, wasn't it?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-wh-possessed
+  "What Ruth gave Sam was the letter."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic possessed}) (type wh)))
+   (dative-move yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-wh-passive
+  "What was opened by Ruth was the letter."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-wh-future
+  "What Ruth will open is the letter."
+  ((cat clause)
+   (tense future)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-subject-progressive
+  "It was Ruth who was sleeping."
+  ((cat clause)
+   (tense past-progressive)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-refused-wh-person
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (type wh)))))
+
+(def-test cleft-refused-wh-question
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-refused-no-on
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((type it)))))
+
+(def-test cleft-refused-yes
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft yes)))
+
+(def-test cleft-refused-unknown-feature
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (tens past)))))
+
+(def-test cleft-refused-describer
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (describer ((lex "old")))))))
+   (cleft ((on {^2 partic affected describer})))))
+
+(def-test cleft-refused-it
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun) (gender neuter)))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-refused-it-default
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun)))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-refused-wh-it
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun) (gender neuter)))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-refused-no-cat
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((lex "tired")))))
+   (cleft ((on {^2 partic attribute})))))
+
+(def-test cleft-refused-since
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum reason})))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (tense past)
+                     (binder ((lex "since")))
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat common) (lex "letter")))
+                              (attribute ((cat ap) (lex "open")))))))))))
+
+(def-test cleft-refused-front
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (cleft ((on {^2 circum time})))
+   (circum ((time ((position front)
+                   (cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))))))))
+
+(def-test cleft-refused-missing
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic addressee})))))
+
+(def-test cleft-refused-possessor
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (possessor ((cat proper)
+                                   (animate yes)
+                                   (gender masculine)
+                                   (lex "Peter")))))))
+   (cleft ((on {^2 partic affected possessor})))))
+
+(def-test cleft-refused-verb
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 proc})))))
+
+(def-test cleft-refused-adjective
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (cleft ((on {^2 partic attribute})))))
+
+(def-test cleft-refused-infinitive
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon})))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test cleft-refused-controlled
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic agent})))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test cleft-refused-subject-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic agent})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))))
+
+(def-test cleft-refused-imperative
+  "<fail>"
+  ((cat clause)
+   (mood imperative)
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-refused-question
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (animate no)))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-refused-agentless
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (agentless yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-refused-conjunction
+  "<fail>"
+  ((cat clause)
+   (cleft ((on {^2 distinct ~1 partic agent})))
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter"))))))))))
+
+(def-test cleft-refused-existential
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic located})))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))))))
+
+(def-test cleft-refused-relative
+  "<fail>"
+  ((cat common)
+   (lex "nurse")
+   (animate yes)
+   (qualifier ((cat clause)
+               (mood relative)
+               (scope {^ partic agent})
+               (tense past)
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat common) (animate yes)))))
+               (cleft ((on {^2 partic agent})))))))
+
+(def-test cleft-refused-conjunct
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper)
+                    (complex conjunction)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent distinct ~1})))))
+
+(def-test cleft-refused-polarity
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (polarity maybe)))))
+
+(def-test cleft-none
+  "Ruth opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft none)))
+
+(def-test cleft-no
+  "Ruth opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft no)))
+
+(def-test cleft-condition
+  "If it was Ruth who opened the letter, Peter is tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (attribute ((cat ap) (lex "tired")))))
+   (circum ((condition ((cat clause)
+                        (mood bound-adverbial)
+                        (position front)
+                        (tense past)
+                        (proc ((type material) (lex "open")))
+                        (partic ((agent ((cat proper)
+                                         (animate yes)
+                                         (gender feminine)
+                                         (lex "Ruth")))
+                                 (affected ((cat common) (lex "letter")))))
+                        (cleft ((on {^2 partic agent})))))))))
+
+(def-test cleft-in-reason
+  "Peter is tired because it was Ruth who opened the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (attribute ((cat ap) (lex "tired")))))
+   (circum ((reason ((cat clause)
+                     (tense past)
+                     (proc ((type material) (lex "open")))
+                     (partic ((agent ((cat proper)
+                                      (animate yes)
+                                      (gender feminine)
+                                      (lex "Ruth")))
+                              (affected ((cat common) (lex "letter")))))
+                     (cleft ((on {^2 partic agent})))))))))
+
+(def-test cleft-wh-negative-formal
+  "What Ruth opened was not the letter."
+  ((cat clause)
+   (tense past)
+   (formality formal)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh) (polarity negative)))))
+
+(def-test cleft-wh-front-adverbial
+  "On Monday, what Ruth opened was the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))
+   (circum ((time ((position front)
+                   (cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat basic-proper) (lex "Monday")))))))))
+
+(def-test cleft-wh-modal
+  "What Ruth opened must have been the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh) (tense past) (epistemic-modality "must")))))
+
+(def-test cleft-wh-only
+  "What Ruth opened was only the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test cleft-wh-only-agent
+  "What only Ruth opened was the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test cleft-wh-infinitive-object
+  "What Ruth wants to open is the letter."
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon partic affected}) (type wh)))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test cleft-wh-demonstrative
+  "What I opened was this."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))
+            (affected ((cat demonstrative-pronoun) (distance near)))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-refused-wh-ellipsis
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (type wh)))))
+
+(def-test cleft-refused-left-out
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-ellipsis-time
+  "It was on Monday that Ruth did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 circum time})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test cleft-ellipsis-only
+  "It was only Ruth who did."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))))
+
+(def-test cleft-ellipsis-tag
+  "It wasn't Ruth who did, was it?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (polarity negative)))))
+
+(def-test cleft-everyone
+  "It was the letter that everyone opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (lex "everyone")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected})))))
+
+(def-test cleft-embedded-negative
+  "Peter knows that it wasn't Ruth who opened the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))
+                         (cleft ((on {^2 partic agent}) (polarity negative)))))))))
+
+(def-test cleft-embedded-location
+  "Peter knows that it was in the garden that Ruth slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))
+                         (cleft ((on {^2 circum location})))
+                         (circum ((location ((cat pp)
+                                             (prep ((lex "in")))
+                                             (np ((cat common) (lex "garden")))))))))))))
+
+(def-test cleft-tense
+  "It was the letter that Ruth has opened."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic affected}) (tense past)))))
+
+(def-test cleft-its-might
+  "It might be Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (tense present) (epistemic-modality "might")))))
+
+(def-test cleft-its-cannot
+  "It can't be Ruth who opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})
+           (tense present)
+           (epistemic-modality "can")
+           (polarity negative)))))
+
+(def-test cleft-its-question-must
+  "Must it be Ruth who opens the letter?"
+  ((cat clause)
+   (tense present)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent}) (epistemic-modality "must")))))
+
+(def-test cleft-refused-subjunctive
+  "<fail>"
+  ((cat clause)
+   (mood bound-nominal-subjunctive)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-refused-to-infinitive
+  "<fail>"
+  ((cat clause)
+   (mood to-infinitive)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test cleft-question-recipient
+  "Is it to Sam that Ruth will give the letter?"
+  ((cat clause)
+   (tense future)
+   (mood yes-no)
+   (cleft ((on {^2 partic affected})))
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-recipient-me
+  "It was to me that Ruth gave the letter."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic affected})))
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun) (person first) (number singular)))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-passive-recipient-to
+  "It was to Sam that the letter was given by Ruth."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic affected})))
+   (focus {^ partic possessed})
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test cleft-addressee-of-clause
+  "It was Sam that Ruth told that Peter slept."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic addressee})))
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (addressee ((cat proper) (animate yes) (lex "Sam")))
+            (verbalization ((cat clause)
+                            (tense past)
+                            (proc ((type material) (effective no) (lex "sleep")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender masculine)
+                                             (lex "Peter")))))))))))
+
+(def-test cleft-addressee-of-story
+  "It was to Sam that Ruth told the story."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 partic addressee})))
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (addressee ((cat proper) (animate yes) (lex "Sam")))
+            (verbalization ((cat common) (lex "story")))))))
+
+;; ============================================================
 ;; ADVERBIALS
 ;; ============================================================
 ;; time2 and location2: a second time or place.

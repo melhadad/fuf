@@ -45,6 +45,7 @@
 ;;;                         - focusing-1, focusing-2, focusing-3 (focusing.lisp)
 ;;;                         - Verb phrase ellipsis: Peter did too
 ;;;                         - Tag questions (tag in mood.lisp)
+;;;                         - Clefts (cleft.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -60,7 +61,8 @@
                  front-adverbial-1 front-adverbial-2
                  dots start dots stop-kernel focusing-before-adverbials
                  end-adverbial-1 end-adverbial-2 end-adverbial-3
-                 end-adverbial-4 end-adverbial-5 focusing-final final-adverbial tag-question end-addressee))
+                 end-adverbial-4 end-adverbial-5 focusing-final final-adverbial cleft-end tag-question
+                 end-addressee))
   (cset ((- stop-header start stop-kernel)))
   ;;  (pattern (dots stop-header (* {^ next-to-header}) dots))
   ;;  (cset ((- next-to-header)))
@@ -201,6 +203,12 @@
       (dative-move yes))
      ((dative-move no))))
 
+  ;; It's me who opened the letter.
+  (alt cleft-case
+    (((control (not (cleft-objective path))))
+     ((control (cleft-objective path))
+      (synt-roles ((subject ((syntax ((case objective))))))))))
+
   ;; check cat of each syntactic role subcategorization system
   (:& subcat)
 
@@ -248,7 +256,7 @@
   ;; In this case, we want the trace to be the subject.
   ;; A PATH: to the syntactic constituent realizing the focus.
   ;; Note: this only works for participants who can become subjects.
-  ;; other fronting devices (it-clefts dislocation etc) are not implemented.
+  ;; Clefts are in cleft.lisp.  Other fronting devices (dislocation etc) are not implemented.
   (alt focus
       (((focus none))
        ((focus given)
@@ -271,7 +279,10 @@
 	 (polarity {^ ^ polarity})
 	 (insistence {^ ^ insistence})))
   (alt subject-verb-agreement (:index (synt-roles subject displaced))
-    (((synt-roles ((subject ((displaced #(under question))))))
+    (;; It's me who is tired.  What is open is the letters.
+     ((control (cleft-third-person path))
+      (verb ((person third) (number singular))))
+     ((synt-roles ((subject ((displaced #(under question))))))
       (alt question-agreement (:wait {^ synt-roles subject person})
 	(;; I am tired.  Who is tired?
 	 ((synt-roles ((subject ((person ((alt (#(under first) #(under second)))))
@@ -356,7 +367,13 @@
 	     {^ synt-roles by-obj} {^ synt-roles dative} stop-kernel dots)))))
 
   (:! verb-phrase-ellipsis)
-  (:! tag)
+
+  ;; One alt for both: another one for a clause without them would lengthen the search
+  (alt cleft-and-tag
+    (((control (not (or (needs-cleft path) (has-tag path)))))
+     ((control (or (needs-cleft path) (has-tag path)))
+      (:! cleft)
+      (:! tag))))
 
   ;; Last: it fails for good if a focusing adverb cannot be said as the input asks
   (:! focusing))
@@ -515,9 +532,10 @@
 	(process ((insistence yes)))
 	(alt ellipsis-in-question
 	  (((mood #(under interrogative))
+	    (control (not (has-cleft path)))
 	    ;; Who has on Monday? but not: Who's on Monday?
 	    (fronted-aux ((formality formal))))
-	   ((control (not (subsume 'interrogative #@{^ mood})))))))
+	   ((control (or (has-cleft path) (not (subsume 'interrogative #@{^ mood}))))))))
        ;; to
        ((control (eq (ellipsis-verb path) 'infinitive)))
        ;; Nothing stands for the verb in: opening the letter, open the letter (bare-infinitive).  See gr-modular.lisp

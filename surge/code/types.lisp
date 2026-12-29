@@ -466,7 +466,7 @@
 (defun usual-place (path role)
   "Where does an adverbial of circum go if the input does not say it?  The first one goes to the end, the
    second to the front, the others to the end.  But if the clause starts with a question or a relative
-   pronoun, all go to the end:
+   pronoun, or has a cleft, all go to the end:
    In the garden, Ruth slept on Monday.   When did Ruth sleep with Peter in the garden?
    One that a focusing adverb is on goes to the end: Ruth only slept in the garden on Monday.
    (control (eq (usual-place path '{^ circum time}) 'end-adverbial-1))"
@@ -477,6 +477,7 @@
 	  ((eq end 'end-adverbial-1) end)
 	  ((in-focus role path) end)
 	  ((starts-with-displaced (gdp *input* (absolute-path '{^ mood} path))) end)
+	  ((has-cleft path) end)
 	  ((eq front 'front-adverbial-1) front)
 	  (t end))))
 
@@ -513,6 +514,7 @@
   "Does clause start with a constituent of its own?
    Who opened the letter, what Ruth opened, that Ruth opened the letter"
   (or (and (below clause 'scope) (not (eq (below clause 'mood) 'yes-no)))
+      (is-cleft clause)
       (subsume 'bound (below clause 'mood))))
 
 (defun bare-verb (clause)
@@ -560,7 +562,13 @@
 
 (defun negative-statement (clause)
   "Is this clause negative for the tag after it?   Ruth didn't sleep, did she?   She hardly ever slept, did she?
-   Nobody slept, did they?   Ruth opened nothing, did she?"
+   Nobody slept, did they?   Ruth opened nothing, did she?   It wasn't Ruth who slept, was it?"
+  (if (is-cleft clause)
+      (or (eq (below clause 'cleft 'polarity) 'negative)
+	  (negative-np (place-below clause 'cleft 'on) t))
+    (negative-clause clause)))
+
+(defun negative-clause (clause)
   (or (negation-of clause)
       (some #'(lambda (place)
 		(intersection '("never" "hardly" "hardly ever" "scarcely" "barely" "rarely" "seldom" "no longer")
@@ -615,6 +623,7 @@
 	 (cat (below subject 'cat)))
     (flet ((word (&rest words) (member (below subject 'lex) words :test #'equalp)))
       (cond ((eq (below clause 'mood) 'imperative) 'you)
+	    ((is-cleft clause) 'it)
 	    ((subsume 'existential (below clause 'process-type)) 'there)
 	    ((word "everyone" "everybody" "someone" "somebody" "anyone" "anybody" "no one" "nobody") 'they)
 	    ((and (member (below subject 'conjunction 'lex) '("or" "nor") :test #'equalp)

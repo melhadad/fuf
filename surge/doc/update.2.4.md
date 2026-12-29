@@ -20,6 +20,7 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - [Clauses](#clauses)
 - [Questions and relative clauses](#questions-and-relative-clauses)
 - [Tag questions](#tag-questions)
+- [Clefts](#clefts)
 - [Phrases](#phrases)
 - [Noun phrases](#noun-phrases)
 - [Coordination and ellipsis](#coordination-and-ellipsis)
@@ -104,6 +105,8 @@ In FUF: [src/lexicon.lisp](../../src/lexicon.lisp), [src/linearize3.lisp](../../
   and `no`.
 - In `punctuation`: quotes and brackets in `before` and `after` are placed correctly; `append-before` and
   `append-after` join a sign to a word ("80F").
+- `moved` and `moved-here`: a constituent with `(moved yes)` is not said in its own place, but where a feature
+  `moved-here` leads to it. Clefts use it.
 - Cardinals: `(percent yes)`, `(prefix "$")`, `(number-units "million")`, `(format comma)`: "23%", "$8", "five
   million", "12,000".
 
@@ -260,6 +263,46 @@ With `tag` in a statement or a command ([code/mood.lisp](../code/mood.lisp)):
   she?'' Peter asked."
 - The clause does not unify with a tag in a question, in a subordinate or relative clause, in a conjunct that is not
   the last one or in the conjunction itself, and with `(tag same)` if the clause is negative.
+
+
+## Clefts
+
+With `cleft` in a clause ([code/cleft.lisp](../code/cleft.lisp)). The rest of the input is that of "Ruth opened the
+letter on Monday." without a cleft:
+
+| Input | Sentence |
+|---|---|
+| `(cleft ((on {^2 partic agent})))` | "It was Ruth who opened the letter on Monday." |
+| `(cleft ((on {^2 partic affected})))` | "It was the letter that Ruth opened on Monday." |
+| `(cleft ((on {^2 circum time})))` | "It was on Monday that Ruth opened the letter." |
+| `(cleft ((on {^2 partic affected}) (type wh)))` | "What Ruth opened on Monday was the letter." |
+
+- `on` leads to a participant, or to a role of `circum` or `pred-modif`, also in a clause inside this one: "It's the
+  letter that Ruth wants to open."
+- `(mood yes-no)` and `tag` in the clause: "Was it Ruth who opened the letter?" "It was Ruth who opened the letter,
+  wasn't it?"
+- `polarity` in `cleft`: "It wasn't Ruth who opened the letter." In the clause: "It was Ruth who didn't open the
+  letter."
+- "It was" if the clause is in the past, otherwise "it is". `tense`, `epistemic-modality` and `deontic-modality` in
+  `cleft` change it: "It'll be Ruth who opens the letter." "It must have been Ruth who opened the letter."
+- "who" follows a person that is the subject, so a name needs `animate` or a gender. Everywhere else it is "that": "It
+  was Ruth that Peter saw."
+- "It's me who's tired." With `(formality formal)`: "It is I who am tired."
+- The recipient has its preposition: "It was to Sam that Ruth gave the letter." With `(dative-move yes)`: "It was Sam
+  that Ruth gave the letter."
+- A focusing adverb goes with its phrase: "It was only Ruth who opened the letter." "It was the letter that only Ruth
+  opened."
+- With `(type wh)` the clause starts with "what", with "when" for `time`, or with "where" for `location`. It is also for
+  clauses: "What Ruth wants is to open the letter."
+- The clause does not unify if the phrase cannot be moved:
+  - with both types: an adjective, the pronoun "it", a part of a noun phrase or of a conjunction, the subject of a
+    that-clause, an adverbial that is in front, and the adverbials that comment on the whole clause (`result`,
+    `concession`, `condition`, `co-event` ... and `reason` with "since");
+  - with `it`: a participant that is a clause, but not a present participle: "It was opening the letter that surprised
+    Ruth.";
+  - with `(type wh)`: a person, a participant with a preposition, and all other roles.
+- Nor does it in a command, a question with a question word, a relative clause, an infinitive, or with "there is". In
+  a conjunction the cleft is in a conjunct: "It was Ruth who opened the letter and it was Peter who closed the door."
 
 
 ## Phrases
@@ -513,7 +556,6 @@ A clause does not unify if an adverb cannot be said as the input asks:
 - The order of the roles of `pred-modif`: always "this way home".
   Workaround: constituents in the places themselves, as in `place-c5` in
   [inputs/surge24.lisp](../inputs/surge24.lisp): "Bo often runs home this way now."
-- "It was Ruth who opened the letter."
 - "This letter, Ruth opened."
 - "On the table was a letter."
 - "The letter was looked at."
