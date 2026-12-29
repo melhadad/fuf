@@ -20,158 +20,162 @@ surge22-test.
 
 CHANGED DEFAULTS:
 
-- Verbs are contracted: Ruth doesn't know.  She's tired.  Who's opened it?
-  (formality formal) in the input gives the full forms: Ruth does not know.
-  Ruth cannot sleep.  2.2 had only these, and can not in two words.
+- Verbs are contracted: "Ruth doesn't know."  "She's tired."  "Who's opened it?"
+  (formality formal) in the input gives the full forms: "Ruth does not know."
+  "Ruth cannot sleep."  (2.2 had only formal, and "can not" in two words).
   More under MORPHOLOGY AND LINEARIZER.
 - A clause that is a subject or an object, when neither the clause (mood) nor
-  the process (subject-clause, object-clause) says how: that, if it has a
+  the process (subject-clause, object-clause) says how: "that", if it has a
   tense or a subject of its own, and an infinitive otherwise.
-  Peter believes that Ruth won.  Peter tried to win.
-  In 2.2 it was always an infinitive, and lost its subject:
-  Peter believes to win.
-- No comma before a co-event with a binder at the end: Ruth opened the letter
-  without reading it, but: Ruth sat in the garden, reading a letter.
+  "Peter believes that Ruth won."  "Peter tried to win."
+  (In 2.2 it was always an infinitive, and lost its subject: "Peter believes to win.")
+- No comma before a co-event with a binder at the end: "Ruth opened the letter
+  without reading it", but: "Ruth sat in the garden, reading a letter".
   (punctuation ((before ","))) in the co-event asks for a comma.
-- Noun phrases joined by and are plural: Ruth and Peter are tired.  With or,
-  nor and but the last one decides: Ruth or the sisters are tired.  In an
-  apposition, and with as well as, rather than and but not, it is the first:
-  Ruth as well as the sisters is tired.
+- Noun phrases joined by "and" are plural: "Ruth and Peter are tired."
+  With "or", "nor" and "but" the last one decides: "Ruth or the sisters are tired".
+  In an apposition, and with "as well as", "rather than" and "but not", it is the first:
+  "Ruth as well as the sisters is tired."
   In 2.2 two noun phrases were singular, and three or more were plural.
   (number singular) or (number plural) in the conjunction overrides it.
 - In a wh-question and in a relative clause, adverbials without a position stay
-  at the end: Where did Ruth sleep on Monday?
-  In 2.2 the second one went to the front: On Monday, where did Ruth sleep?
+  at the end: "Where did Ruth sleep on Monday?"
+  In 2.2 the second one went to the front: "On Monday, where did Ruth sleep?"
   In statements and yes-no questions it still does.
 - A question about a prepositional phrase has its preposition in front:
-  On whom did Ruth depend?  In spite of what did Ruth sleep?
-  2.2 lost it in most roles: What did Ruth depend?
-- With whom, for whom and against whom in a relative clause only if the noun is
-  a person, with (animate yes) or a gender: the nurse with whom Ruth slept, the
-  cat with which Ruth slept.  In 2.2 it was always whom.
+  "On whom did Ruth depend?"  "In spite of what did Ruth sleep?"
+  In 2.2, the prep was lost in most roles: "What did Ruth depend?"
+- "With whom", "for whom" and "against whom" in a relative clause only if the noun is
+  a person, with (animate yes) or a gender: "the nurse with whom Ruth slept",
+  "the cat with which Ruth slept".  In 2.2 it was always "whom".
 - Pronouns agree with what they refer to (see NOUN PHRASES).
 - A passive leaves out an agent that is given only with (agentless yes).  When
-  the agent cannot follow by, as a clause with that, it does not unify.
-  In 2.2 the agent was lost without a word: Peter was surprised.
-- A question with ask or tell has the same order as the statement:
-  Who asked Peter to open the letter?  What did Peter tell Ruth?
-  In 2.2: Who asked to open the letter to Peter?
-  Questions with give are as in 2.2, Who gave the book to Peter?, and
-  (dative-move yes) is now possible in them: Who gave Peter the book?
-- A modal with (tense past) is followed by have and the participle:
-  Ruth must have slept.  In 2.2: Ruth must've sleeps.
+  the agent cannot follow "by", as a clause with "that", it does not unify.
+  In 2.2 the agent was lost without a word: "Peter was surprised."
+- A question with "ask" or "tell" has the same order as the statement:
+  "Who asked Peter to open the letter?"  "What did Peter tell Ruth?"
+  In 2.2: "Who asked to open the letter to Peter?"
+  Questions with "give" are as in 2.2, "Who gave the book to Peter?", and
+  (dative-move yes) is now possible in them: "Who gave Peter the book?"
+- A modal with (tense past) is followed by "have" and the participle:
+  "Ruth must have slept".  In 2.2: "Ruth must've sleeps".
 - A noun phrase whose determiner cannot say all that the input asks for does
-  not unify, for example (total -) with a possessor, no letter of mine.  In 2.2
-  a part was left out without a word: My letter.  With (partitive yes) as well
-  it is none of my letters, and for no letter of mine see NOUN PHRASES.
-  Words that contradict each other, no few letters, do not unify either.
+  not unify, for example (total -) with a possessor, "no letter of mine".
+  In 2.2 a part was left out silently: "My letter".
+  With (partitive yes) as well it is "none of my letters", and for "no letter of mine"
+  see NOUN PHRASES.
+  Words that contradict each other, "no few letters", do not unify either.
   (determiner none) still leaves out the whole determiner.
 - A noun phrase with a quantifier, and no number in the input, is plural:
-  Few letters.  In 2.2: Letter.
+  "Few letters."  In 2.2: "Letter."
 - Conjoined clauses: ellipsis is done in more cases, and no longer where a
   tense, a polarity or a modal would be lost.  See COORDINATION.
 
 
 MORPHOLOGY AND LINEARIZER (FUF: src/lexicon.lisp, src/linearize3.lisp):
 
-- a or an depends on how the next word sounds: an hour, a university, an 8,
-  an NBA team, an ``honest'' letter.  (a-an an) or (a-an a) on any word
-  overrides it.  a + other gives another.
-- Spelling: visited but preferred, quizzes, stomachs, panicking, dying,
-  policemen, sweet potatoes, came from.
+- "a" vs "an" depends on how the next word sounds: "an hour", "a university", "an 8",
+  "an NBA team", "an ``honest'' letter".  (a-an an) or (a-an a) on any word overrides it.
+  "a" + "other" gives "another".
+- Spelling: "visited" but "preferred", "quizzes", "stomachs", "panicking", "dying",
+  "policemen", "sweet potatoes", "came from".
 - About 180 more irregular verbs and 90 more irregular plurals.
-- Adjectives and adverbs take -er or more by their form: taller, happier,
-  more beautiful, more slowly.  (inflected yes) or (inflected no) overrides it.
+- Adjectives and adverbs take "-er" or "more" by their form: "taller", "happier",
+  "more beautiful", "more slowly".  (inflected yes) or (inflected no) overrides it.
 - To add words, or to change what the rules say about a word: store-verbs,
   store-plurals and store-adjs as before, and
-  (store-articles '(("historic" "an")))       an historic event
-  (store-degrees '(("common" "er")))          commoner, not more common
-  (store-words 'doubles-final '("travel"))    travelled, as in British spelling
-  (store-words 'oes '("halo"))                haloes, not halos
-- Contractions: Ruth didn't open it.  I can't stay.  They'll know.
+  (store-articles '(("historic" "an")))       "an historic event"
+  (store-degrees '(("common" "er")))          "commoner", not "more common"
+  (store-words 'doubles-final '("travel"))    "travelled", as in British spelling
+  (store-words 'oes '("halo"))                "haloes", not "halos"
+- Contractions: "Ruth didn't open it".  "I can't stay".  "They'll know".
   (formality formal) in a constituent gives the full forms in all of it, and
   (formality informal) in a part of it contracts that part again.
   (setq *formality* 'formal) does it for all inputs of a session.
-  Must not, might not and shall not stay, and so does a verb after a noun:
-  Ruth is tired.
-- Negative questions: Didn't Ruth open the letter?  With (formality formal):
-  Did not Ruth open the letter?
+  "Must not", "might not" and "shall not" stay, and so does a verb after a noun:
+  "Ruth is tired".
+- Negative questions: "Didn't Ruth open the letter?"  With (formality formal):
+  "Did not Ruth open the letter?"
 - (end-punctuation "!") at the top of the FD.  none: no punctuation.
-- (capitalize title) at the top of the FD or in punctuation: The House of Cards.
+- (capitalize title) at the top of the FD or in punctuation: "The House of Cards".
   Also every-word, all-words and no.
 - In punctuation: quotes and brackets in before and after are placed
-  correctly; append-before and append-after join a sign to a word (80F).
+  correctly; append-before and append-after join a sign to a word ("80F").
 - Cardinals: (percent yes), (prefix "$"), (number-units "million"),
-  (format comma): 23%, $8, five million, 12,000.
+  (format comma): "23%", "$8", "five million", "12,000".
 
 
 CLAUSES:
 
-- interjection, response, addressee: Oh, yes, Ruth, the letter is open.
-  (position end) in the addressee: Open the letter, Ruth.
+- interjection, response, addressee: "Oh, yes, Ruth, the letter is open".
+  (position end) in the addressee: "Open the letter, Ruth".
 - pre-adverb, internal-adverb, post-adverb next to adverb:
-  Ruth probably has already carefully opened the letter.
-- (particle-position front) in the process: Ruth picked up the letter.
-- (reflexive yes) in the process: Ruth hurt herself.
+  "Ruth probably has already carefully opened the letter".
+- (particle-position front) in the process: "Ruth picked up the letter".
+- (reflexive yes) in the process: "Ruth hurt herself."
 - Clauses as carrier, attribute, identified and identifier:
-  The problem is that the letter is open.  Opening the letter was a mistake.
-- The mood in an object clause is enough: Peter likes opening letters, with
-  (mood present-participle).  2.2 needed (object-clause present-participle)
-  in the process too.
+  "The problem is that the letter is open".  "Opening the letter was a mistake".
+- The mood in an object clause is enough: "Peter likes opening letters", with
+  (mood present-participle).  (2.2 needed (object-clause present-participle)
+  in the process too).
 - Direct speech: (quoted yes) in the verbalization or phenomenon.
-  Ruth said, ``The letter is open.''   With (position front) in it, and
-  (verb-fronted yes) in the clause: ``The letter is open,'' said Ruth.
-  (cat utterance) for ``The letter,'' said Ruth, ``is open.''
-- Modals with all 36 tenses: Ruth must be sleeping.  Ruth must have been
-  sleeping.  Could Ruth have slept?
-- Negation without a finite verb: Ruth tried not to open the letter.  Not
-  opening the letter, Ruth slept.  Peter demanded that Ruth not open the letter.
-- A clause after by: Peter was surprised by Ruth's opening the letter.  Peter
-  was surprised by what Ruth opened.
+  "Ruth said, ``The letter is open.''"   With (position front) in it, and
+  (verb-fronted yes) in the clause: "``The letter is open,'' said Ruth."
+  (cat utterance) for "``The letter,'' said Ruth, ``is open.''"
+- Modals with all 36 tenses: "Ruth must be sleeping".  "Ruth must have been
+  sleeping".  "Could Ruth have slept?"
+- Negation without a finite verb: "Ruth tried not to open the letter".
+  "Not opening the letter, Ruth slept".  "Peter demanded that Ruth not open the letter".
+- A clause after "by": "Peter was surprised by Ruth's opening the letter".
+  "Peter was surprised by what Ruth opened."
 
 
 QUESTIONS AND RELATIVE CLAUSES:
 
-- Which, what, whose, how many and how much with a noun: (interrogative yes) in
+- "Which", "what", "whose", "how many" and "how much" with a noun: (interrogative yes) in
   the noun phrase under scope.
      ((cat clause) (mood wh) (tense past) (scope {^ partic affected})
       (proc ((type material) (lex "open")))
       (partic ((agent ((cat proper) (lex "Ruth")))
                (affected ((cat common) (lex "letter") (interrogative yes))))))
-  Which letter did Ruth open?  With one of these in the noun phrase as well:
-     (selective no)                          what letter
-     (possessive yes)                        whose letter
-     (quantitative yes)                      how many letters
-     (quantitative yes) (countable no)       how much butter
-     (orientation -)                         how few letters, how little butter
-     (quantitative yes) (comparative yes)    how many more letters
-     (partitive yes) (number plural)         which of the letters
-     (partitive yes) (quantitative yes)      how many of the letters
-  Without (interrogative yes) the question is as in 2.2: What did Ruth open?
-- The noun phrase keeps its other parts: Which old letter that Peter sent did
-  Ruth open?  Which two letters did Ruth open?  How many other letters did Ruth
-  open?  Which of my letters did Ruth open?  How much of it did Ruth eat?
-  It needs no noun: Which two did Ruth open?  How much did Ruth eat?
-- Which of is for several things that can be counted.  With (countable no) or
-  (number singular) it does not unify; for butter there are which butter and
-  how much of the butter.
-- A part of the noun phrase can ask: Which nurse's letter did Ruth open?  The
-  letter of which nurse did Ruth open?  Which two of my letters did Ruth open?
-  Which letter or parcel did Ruth open?
-- The scope is the noun phrase, or the pp that it is in: Which garden did Ruth
-  sleep in?  In which garden did Ruth sleep?  By which train did she come?  How
-  many hours did she sleep?  With the possessor alone as the scope the clause
-  does not unify.
-- They can also be in or from an embedded clause: Peter knows which letter Ruth
-  opened.  Which letter do you think Ruth opened?  To which nurse do you think
-  Peter sent it?  With (mood wh-ever-nominal): Ruth opened whichever letter
-  Peter sent.  Ruth kept whichever two of my letters he opened.
-- More than one question in a clause, with the scope on the first: Which nurse
-  opened which letter?  Who did what to whom when?
+  "Which letter did Ruth open?"
+  With one of these in the noun phrase as well:
+     (selective no)                          "what letter"
+     (possessive yes)                        "whose letter"
+     (quantitative yes)                      "how many letters"
+     (quantitative yes) (countable no)       "how much butter"
+     (orientation -)                         "how few letters", "how little butter"
+     (quantitative yes) (comparative yes)    "how many more letters"
+     (partitive yes) (number plural)         "which of the letters"
+     (partitive yes) (quantitative yes)      "how many of the letters"
+  Without (interrogative yes) the question is as in 2.2: "What did Ruth open?"
+- The noun phrase keeps its other parts: "Which old letter that Peter sent did
+  Ruth open?"  "Which two letters did Ruth open?"  "How many other letters did Ruth
+  open?"  "Which of my letters did Ruth open?"  "How much of it did Ruth eat?"
+  It needs no noun: "Which two did Ruth open?"  "How much did Ruth eat?"
+- "Which of" is for several things that can be counted.  With (countable no) or
+  (number singular) it does not unify; for "butter" there are "which butter" and
+  "how much of the butter".
+- A part of the noun phrase can ask: "Which nurse's letter did Ruth open?"
+  "The letter of which nurse did Ruth open?"  "Which two of my letters did Ruth open?"
+  "Which letter or parcel did Ruth open?"
+- The scope is the noun phrase, or the pp that it is in: "Which garden did Ruth
+  sleep in?"  "In which garden did Ruth sleep?"  "By which train did she come?"
+  "How many hours did she sleep?"
+  With the possessor alone as the scope the clause does not unify.
+- They can also be in or from an embedded clause:
+  "Peter knows which letter Ruth opened."
+  "Which letter do you think Ruth opened?"
+  "To which nurse do you think Peter sent it?"
+  With (mood wh-ever-nominal): "Ruth opened whichever letter Peter sent."
+  "Ruth kept whichever two of my letters he opened."
+- More than one question in a clause, with the scope on the first:
+  "Which nurse opened which letter?"
+  "Who did what to whom when?"
 - The scope of a question or a relative clause can be a partitive, or have a
-  quantifier: Who opened the letter?, for some of the nurses opened it.  The
-  nurses by whom the letter was opened.  The man some of whose letters Ruth
-  opened.
+  quantifier: "Who opened the letter?", for "some of the nurses opened it".
+  "The nurses by whom the letter was opened."
+  "The man some of whose letters Ruth opened."
 - Relative clauses that start with a whole phrase.  The relative pronoun is in
   the input, inside the phrase under scope:
      ((cat common) (lex "nurse") (number plural) (animate yes)
@@ -183,12 +187,14 @@ QUESTIONS AND RELATIVE CLAUSES:
                                           (cardinal ((value 1)))))
                                    (part-of ((cat relative-pronoun)))))
                            (affected ((cat common) (lex "letter"))))))))
-  The nurses, one of whom opened the letter.  It can be the part-of of a
-  partitive, the possessor, or the noun phrase of a qualifier, and all this can
-  be in a pp: The letter, the author of which slept.  The nurses, to two of whom
-  Peter gave the letter.  The house, in the garden of which Ruth slept.
-- (mood wh-nominal), a question inside a clause: I know who opened the letter.
-  (mood wh-ever-nominal): Peter helps whoever sleeps, wherever she slept.
+  "The nurses, one of whom opened the letter."
+  It can be the part-of of a partitive, the possessor, or the noun phrase of a qualifier,
+  and all this can be in a pp:
+  "The letter, the author of which slept."
+  "The nurses, to two of whom Peter gave the letter."
+  "The house, in the garden of which Ruth slept."
+- (mood wh-nominal), a question inside a clause: "I know who opened the letter."
+  (mood wh-ever-nominal): "Peter helps whoever sleeps", "wherever she slept".
 - (mood wh-infinitive), the same with an infinitive.  It has a scope, and
   controlled says who does it, as in other infinitives:
      (phenomenon ((cat clause) (mood wh-infinitive)
@@ -197,111 +203,115 @@ QUESTIONS AND RELATIVE CLAUSES:
                   (partic ((agent ((index {^4 processor index})))
                            (affected ((cat common) (lex "letter")
                                       (interrogative yes)))))))
-  Ruth knows which letter to open.  Also how to open it, where to sleep, to
-  which nurse to give the letter, and after a noun, an adjective or a
-  preposition: the question of which letter to open.
+  "Ruth knows which letter to open."
+  Also "how to open it", "where to sleep",
+  "to which nurse to give the letter", and after a noun, an adjective or a
+  preposition: "the question of which letter to open".
 - (interrogative yes) in an adjective or adverb under scope:
-  How tired is Ruth?  How quickly did Ruth open the letter?
-- The binder of a clause can be of any category: the day Ruth arrived.
-- With what did Ruth sleep?, with (animate no) in the adverbial or in its np.
-  To whom did Ruth run?, with (animate yes).  In 2.2: With who did Ruth sleep?
-  To where did Ruth run?
-- Who also for a conjunction, apposition or partitive with a person in it:
-  Who opened the letter?, for Ruth and Peter opened the letter.
-- The preposition of the input is kept: Without whom did Ruth sleep?
+  "How tired is Ruth?"  "How quickly did Ruth open the letter?"
+- The binder of a clause can be of any category: "the day Ruth arrived".
+- "With what did Ruth sleep?", with (animate no) in the adverbial or in its np.
+  "To whom did Ruth run?", with (animate yes).
+  In 2.2: "With who did Ruth sleep?"  "To where did Ruth run?"
+- "Who" also for a conjunction, apposition or partitive with a person in it:
+  "Who opened the letter?", for "Ruth and Peter opened the letter."
+- The preposition of the input is kept: "Without whom did Ruth sleep?"
 - Duration and distance: other adverbials can follow.
-  For how long did Ruth sleep in the kitchen?
-- Relative clauses on circumstantials: the garden where Ruth slept, the day
-  during which Ruth slept, the way in which Ruth slept, the purpose for which
-  Ruth slept.  Where and when are for in, at and on.  Other prepositions stay:
-  the house near which Ruth slept, the meeting after which Ruth slept.
-- The noun phrase under scope can have a cat without a noun or a name: What did
-  Ruth open?, with (affected ((cat common) (animate no))).
+  "For how long did Ruth sleep in the kitchen?"
+- Relative clauses on circumstantials: "the garden where Ruth slept", "the day
+  during which Ruth slept", "the way in which Ruth slept", "the purpose for which
+  Ruth slept".  "Where" and "when" are for "in", "at" and "on".  Other
+  prepositions stay: "the house near which Ruth slept", "the meeting after which
+  Ruth slept".
+- The noun phrase under scope can have a cat without a noun or a name:
+  "What did Ruth open?", with (affected ((cat common) (animate no))).
 - (agentless yes) and a question about the agent contradict each other.
 
 
 PHRASES:
 
 - Adverbs have the same modifiers, comparative, superlative and qualifiers as
-  adjectives: Ruth ran much faster than Peter.
-- Modifiers can be of any category: three years old.
-  post-modifier: old enough to open the letter.
+  adjectives: "Ruth ran much faster than Peter."
+- Modifiers can be of any category: "three years old".
+  post-modifier: "old enough to open the letter".
 - Qualifiers of adjectives: also np, adverb, for-to-infinitive and wh-nominal.
 - The object of a preposition: also a clause, an adverb or a pp:
-  without opening the letter, until recently, from under the table.
+  "without opening the letter", "until recently", "from under the table".
 
 
 NOUN PHRASES:
 
 - Names can have a describer, classifier, qualifier, possessor, distance,
   status, ordinal and cardinal, (definite no) and (determiner none):
-  the famous Shannon Hotel in Ireland, a second Ruth.
+  "the famous Shannon Hotel in Ireland", "a second Ruth".
   A relative clause after a name is not restrictive by default:
-  Ruth, who opened the letter, is tired.
-- adverb, before everything else: only Ruth, almost all the letters.
-  With a pp the adverb goes in the prep, as in 2.2: only in Paris.
-- Qualifiers: also np, adverb, and clauses with that, when, who:
-  five dollars a share, the room upstairs, the fact that Ruth slept.
-- Possessors: also date, measure and partitive; the 's is at the end of the
-  phrase: the king of England's car, three days' work.
-- Classifiers: also date, cardinal and absolute-time: a 5 p.m. meeting.
-- (partitive yes) and a quantifier keep the possessor or distance after of: Most
-  of my letters.  A few of these letters.  Some of Ruth's butter.  All of it.
-  With (definite no): A small number of letters.  A small amount of butter.
-- (partitive yes) with (total -): None of my letters.  None of it.  With
-  (reference-number dual) as well: Neither of them.  With (selective yes): Some
-  of the letters, any of them with (reference-polarity -), and either of my
-  letters with (reference-number dual).
-- (partitive yes) with (number singular) is about a part of one thing: Most of
-  the letter.  All of my letter.
-- In a (cat partitive), part-of can be a pronoun or a name: One of them is open.
-  The rest of us.  Two of these.  Half of Paris.  An adverb goes before it: Only
-  two of the letters are open.
-- (total -) (comparative yes): No more letters.  No less butter.
-- Noun phrases without a noun, with (head ((gap yes))): Ruth opened mine, with a
-  pronoun as possessor.  Hers is open.  Ruth opened none, with (total -).
-- No letter of mine, with such a noun phrase in the qualifier:
+  "Ruth, who opened the letter, is tired."
+- adverb, before everything else: "only Ruth", "almost all the letters".  See also
+  FOCUSING ADVERBS.
+  With a pp the adverb goes in the prep, as in 2.2: "only in Paris".
+- Qualifiers: also np, adverb, and clauses with "that", "when", "who":
+  "five dollars a share", "the room upstairs", "the fact that Ruth slept".
+- Possessors: also date, measure and partitive; the "'s" is at the end of the
+  phrase: "the king of England's car", "three days' work".
+- Classifiers: also date, cardinal and absolute-time: "a 5 p.m. meeting".
+- (partitive yes) and a quantifier keep the possessor or distance after "of":
+  "Most of my letters."  "A few of these letters."  "Some of Ruth's butter."
+  "All of it."  With (definite no): "A small number of letters."  "A small amount
+  of butter."
+- (partitive yes) with (total -): "None of my letters."  "None of it."  With
+  (reference-number dual) as well: "Neither of them."  With (selective yes):
+  "Some of the letters", "any of them" with (reference-polarity -), and "either of
+  my letters" with (reference-number dual).
+- (partitive yes) with (number singular) is about a part of one thing:
+  "Most of the letter."  "All of my letter."
+- In a (cat partitive), part-of can be a pronoun or a name: "One of them is open."
+  "The rest of us."  "Two of these."  "Half of Paris."  An adverb goes before it:
+  "Only two of the letters are open."
+- (total -) (comparative yes): "No more letters."  "No less butter."
+- Noun phrases without a noun, with (head ((gap yes))): "Ruth opened mine", with a
+  pronoun as possessor.  "Hers is open."  "Ruth opened none", with (total -).
+- "No letter of mine", with such a noun phrase in the qualifier:
      ((cat common) (lex "letter") (total -)
       (qualifier ((cat pp) (prep ((lex "of")))
                   (np ((cat common) (head ((gap yes)))
                        (possessor ((cat personal-pronoun) (person first))))))))
-- (status "other") and a number: the other two letters, but two other letters
-  with (definite no).  An ordinal and a number: the second two letters.
-- (total +) (number singular) is each letter; every letter with (reference-type
-  collective) or an adverb: almost every letter, not every letter.
+- (status "other") and a number: "the other two letters", but "two other letters"
+  with (definite no).  An ordinal and a number: "the second two letters".
+- (total +) (number singular) is "each letter"; "every letter" with (reference-type
+  collective) or an adverb: "almost every letter", "not every letter".
 - Pronouns that share their index with a conjunction, an apposition, a
-  partitive or a measure: Ruth and Peter opened their letter.  Ruth, my sister,
-  opened her letter.  Ruth or Peter opened his letter.  Two of the nurses opened
-  their letter.  Ruth and I opened our letter.  Ruth and Peter washed
-  themselves.  In 2.2 they were it, its and itself.
-  Their own number, person and gender come first: The team opened the letter
-  because they were tired.  The ship lost her crew.
+  partitive or a measure: "Ruth and Peter opened their letter."  "Ruth, my sister,
+  opened her letter."  "Ruth or Peter opened his letter."  "Two of the nurses
+  opened their letter."  "Ruth and I opened our letter."  "Ruth and Peter washed
+  themselves."  In 2.2 they were "it", "its" and "itself".
+  Their own number, person and gender come first: "The team opened the letter
+  because they were tired."  "The ship lost her crew."
   An index path that leads to a role the clause does not have is not used.
-- (gender neuter) in a pronoun gives it, also with (animate yes):
-  The dog hurt its leg.
-- Dates: modifier, qualifier and cardinal days: early June, June 13, 1999.
-- (cat absolute-time) with hour, minute, period: 5:05 p.m.
+- (gender neuter) in a pronoun gives "it", also with (animate yes):
+  "The dog hurt its leg."
+- Dates: modifier, qualifier and cardinal days: "early June", "June 13, 1999".
+- (cat absolute-time) with hour, minute, period: "5:05 p.m."
 
 
 COORDINATION:
 
-- pre-conj: both Ruth and Peter, either Ruth or Peter.
-- (joint yes) in a complex possessor: Ruth and Peter's car.
+- pre-conj: "both Ruth and Peter", "either Ruth or Peter".
+- (joint yes) in a complex possessor: "Ruth and Peter's car".
 - Adverbs, dates, measures, partitives and addresses can be conjoined.
 - Ellipsis in conjoined clauses, at every level and for any number of clauses:
-  Ruth opened the letter and Peter the door.            (the same verb)
-  Ruth opened the letter, closed the door and slept.    (the same subject)
-  Ruth opened the letter and the door.                  (both)
+  "Ruth opened the letter and Peter the door."          (the same verb)
+  "Ruth opened the letter, closed the door and slept."  (the same subject)
+  "Ruth opened the letter and the door."                (both)
   The verb is said if its tense, polarity, modality, voice or adverb is not the
-  same: Ruth opened the letter and Peter didn't open the door.
+  same: "Ruth opened the letter and Peter didn't open the door."
   Subjects are the same if they share their index, or have the same concept in
-  it.  But a pronoun after a noun is said: Ruth opened the letter and she closed
-  the door.
+  it.  But a pronoun after a noun is said: "Ruth opened the letter and she closed
+  the door."
   With three or more clauses it is all or none: a verb (or a subject) is left
   out in all clauses after the first, or in none.
   (verbal-ellipsis no) and (subject-ellipsis no) in the conjunction: say all.
-- Questions: Did Ruth open the letter and close the door?  What did Ruth open
-  and what did Peter close?
+- Questions: "Did Ruth open the letter and close the door?"  "What did Ruth open
+  and what did Peter close?"
 
 
 ADVERBIALS:
@@ -311,69 +321,119 @@ ADVERBIALS:
      (circum ((time ...) (location ...)))
      (end-adverbial-1 {^ circum time})
      (end-adverbial-2 {^ circum location})
-  Ruth slept yesterday in the kitchen.
+  "Ruth slept yesterday in the kitchen."
   The places are
      in front       front-adverbial-1, front-adverbial-2
      in the middle  pre-adverb, adverb, internal-adverb, post-adverb, and
                     mid-adverbial, which is new, before the object:
-                    Peter told Ruth yesterday that Bo left.
+                    "Peter told Ruth yesterday that Bo left."
      at the end     end-adverbial-1 ... end-adverbial-5, final-adverbial
   The roles without a place take the places that are free, in the same way as
   before: with only (end-adverbial-1 {^ circum time}) the location goes to the
-  front, In the kitchen, Ruth slept yesterday.  (position front) and
+  front, "In the kitchen, Ruth slept yesterday."  (position front) and
   (position end) in a role still ask for one side of the clause.
 - A role has one place.  A clause that has it in two does not unify, for
   example with (front-adverbial-1 {^ circum time}) and (end-adverbial-1
-  {^ circum time}).  In 2.2 every role with a place was said again: On Monday
-  Ruth slept on Monday.
+  {^ circum time}).  In 2.2 every role with a place was said again: "On Monday
+  Ruth slept on Monday."
 - Only the roles of circum can be put in a place.  With a path to anything else
   the clause does not unify: a participant, a role of pred-modif, a relater, a
   part of a role, or a role of another clause.  As in 2.2, a place can also have
   a constituent of its own: (end-adverbial-1 ((cat adv) (lex "home"))).
 - A conjunction of clauses has the places in front and at the end.
-- time2 and location2: Ruth slept on Monday at noon.
-- More categories: this way, smiling (manner); like a bird (comparison);
-  with her back to the door (co-event); too (addition); far (distance);
-  by the noon train (means); only to lose it (result).
-- origin is also a role of circum: Ruth called Peter from Paris.  2.2 left it
+- time2 and location2: "Ruth slept on Monday at noon."
+- More categories: "this way", "smiling" (manner); "like a bird" (comparison);
+  "with her back to the door" (co-event); "too" (addition); "far" (distance);
+  "by the noon train" (means); "only to lose it" (result).
+- origin is also a role of circum: "Ruth called Peter from Paris."  2.2 left it
   out without a word.
+
+
+FOCUSING ADVERBS (code/focusing.lisp):
+
+- focusing-1, focusing-2 and focusing-3 in a clause: "only", "just", "even",
+  "also", "too", "alone" and others.  The input says what the adverb focuses on,
+  and the grammar where it stands:
+     (partic ((agent ...) (affected ((cat common) (lex "letter")))))
+     (focusing-1 ((lex "only") (on {^2 partic affected})))
+  "Ruth only opened the letter."  With (focus {^ partic affected}), which makes it
+  passive: "Only the letter was opened by Ruth."
+- on is a path to a constituent of the clause or of a clause below it, which
+  must be said.  {^2 proc} is the verb with all that follows it.
+  "She only wants to invite Sam", with (on {^2 partic phenomenon partic
+  affected}).
+- The numbers are the scope, widest first: "Ruth just didn't even open the
+  letter."  "Only Ruth opened only the letter."
+- (under-negation yes) or no: "Ruth didn't just open the letter."  "Ruth just
+  didn't open the letter."  Without it: yes for "only" and "just", no for "also"
+  and "too", and for all if the focus is the subject.  "Even" stands after "not",
+  but is never under it: "Ruth didn't even open the letter."
+- place is medial, adjacent or final:
+     "Ruth only opened the letter on Monday."   (medial)
+     "Ruth opened the letter only on Monday."   (adjacent)
+     "Ruth opened the letter on Monday too."    (final)
+  Without it:
+     "only", "just", "even", all others   adjacent to the subject, else medial
+     "also", "likewise", "similarly"      medial
+     "too", "as well"                     final; "either" in a negative clause
+     "alone", "for instance"              adjacent, after the focus
+     "especially"                         medial, but adjacent to the subject and
+                                          to a role of circum
+  If the medial place cannot be used, the adverb stands next to its focus.
+- Before a preposition: "only on Monday", "only to Sam".  Before the whole noun
+  phrase if the focus is a part of it, such as the describer.
+- The other slots stay as they are: (adverb ((lex "only"))) in the clause does
+  not say what is in focus.  "Ruth has never even opened the letter", with "never"
+  as adverb.
+- A clause does not unify if an adverb cannot be said as the input asks:
+  - on is missing, or leads to nothing or to something that is not said:
+    "What did Ruth only open?", with "only" on "what"
+  - the place is not possible: "only" with (place medial) on the subject
+  - the same word is in a slot of the clause or of the focus as well
+  - an adverb with (under-negation no) comes after one with yes
+  - under-negation cannot be said as it is given: with (under-negation no),
+    "just" cannot be in "Didn't Ruth open the letter?"
+  - "only" is on an adverbial in front, which needs the order "Only on Monday did
+    Ruth sleep"
+  - the clause is a conjunction: put the adverb in the conjuncts.
 
 
 CORRECTED SINCE 2.2:
 
-- 20 points were scored.  Two of the nurses are tired.
-- Utah Jazz has won.
-- The last two letters.  Twice the price.
-- Peter told Ruth a story.  Peter said a word to Ruth.  To whom did Peter
-  tell a story?  (addressee and verbalization)
-- Has Ruth already opened the letter?  Ruth is always tired.
-- What did Ruth become?  For whom did Ruth open the letter?
-- Peter hurt himself.  Her opening the letter surprised Peter.
-- Ruth, my sister, opened the letter.
-- Peter knows that Ruth opened the letter and that Bo read it.
-- The letter was opened by Ruth because she was tired.  In 2.2 the agent was
+- "20 points were scored."  "Two of the nurses are tired."
+- "Utah Jazz has won."
+- "The last two letters."  "Twice the price."
+- "Peter told Ruth a story."  "Peter said a word to Ruth."  "To whom did Peter
+  tell a story?"  (addressee and verbalization)
+- "Has Ruth already opened the letter?"  "Ruth is always tired."
+- "What did Ruth become?"  "For whom did Ruth open the letter?"
+- "Peter hurt himself."  "Her opening the letter surprised Peter."
+- "Ruth, my sister, opened the letter."
+- "Peter knows that Ruth opened the letter and that Bo read it."
+- "The letter was opened by Ruth because she was tired."  In 2.2 the agent was
   lost when a pronoun shared its index.
-- What was opened?  The letter that was opened.  Who was given the book by
-  Ruth?  Ruth was told by Peter that Dan slept.
-- Who's tired?, for I'm tired.  Who hurt himself?  By whom was the letter
-  opened?  I, Ruth, am tired.
-- The team opened the letter for them.  In 2.2: for they.
-- Don't be sad.
-- All of these letters.  Few of them.  In 2.2: All of this letters.  Few of the
-  them.
-- Peter sent the letter to two of my nurses.  Peter sent the letter to the two
-  nurses.  In 2.2: to 2 to my nurses, to the 2 nurses.
-- Who opened the letter?  The letters that Ruth opened.  In 2.2, with (partitive
-  yes) in the scope: Whom opened the letter?  The letters the that Ruth opened.
-- To whom do you think Ruth sent the letter?, also with (dative-move no).  In
+- "What was opened?"  "The letter that was opened."  "Who was given the book by
+  Ruth?"  "Ruth was told by Peter that Dan slept."
+- "Who's tired?", for "I'm tired."  "Who hurt himself?"  "By whom was the letter
+  opened?"  "I, Ruth, am tired."
+- "The team opened the letter for them."  In 2.2: "for they".
+- "Don't be sad."
+- "All of these letters."  "Few of them."  In 2.2: "All of this letters."  "Few of
+  the them."
+- "Peter sent the letter to two of my nurses."  "Peter sent the letter to the two
+  nurses."  In 2.2: "to 2 to my nurses", "to the 2 nurses".
+- "Who opened the letter?"  "The letters that Ruth opened."  In 2.2, with
+  (partitive yes) in the scope: "Whom opened the letter?"  "The letters the that
+  Ruth opened."
+- "To whom do you think Ruth sent the letter?", also with (dative-move no).  In
   2.2 the unification did not end.
-- Ruth came by the two trains.  Ruth came by this train.  In 2.2: by trains, by
-  train.
-- However, Ruth slept in the kitchen on Monday.  In 2.2 a relater with two
+- "Ruth came by the two trains."  "Ruth came by this train."  In 2.2: "by trains",
+  "by train".
+- "However, Ruth slept in the kitchen on Monday."  In 2.2 a relater with two
   adverbials did not unify.
-- Tomorrow, take the hammer and hit the nail.  In 2.2 a conjunction of
+- "Tomorrow, take the hammer and hit the nail."  In 2.2 a conjunction of
   imperatives lost its adverbials without a word.
-- The nurse who waited, in spite of the noise, opened the letter.  In 2.2 the
+- "The nurse who waited, in spite of the noise, opened the letter."  In 2.2 the
   second comma was missing.
 - FUF: after backtracking, a feature that is reached through a chain of paths
   could keep the value of the branch that failed.
@@ -381,14 +441,16 @@ CORRECTED SINCE 2.2:
 
 NOT YET IN SURGE 2.4:
 
-- The order of the roles of pred-modif: always this way home.  Way round:
+- The order of the roles of pred-modif: always "this way home".  Way round:
   constituents in the places themselves, as in place-c5 in inputs/surge24.lisp:
-  Bo often runs home this way now.
-- It was Ruth who opened the letter.  This letter, Ruth opened.  On the table
-  was a letter.  The letter was looked at.  Peter did too.  Ruth, however,
-  slept.  Ruth slept, didn't she?  The more Ruth sleeps, the happier she is.
-  There seems to be a problem.
-- A qualifier, describer or possessor of a whole conjunction: Ruth and Peter,
-  who are tired, slept.  Way round: conjoined nouns in the head: the king and
-  queen who opened the letter.
+  "Bo often runs home this way now."
+- "It was Ruth who opened the letter."  "This letter, Ruth opened."  "On the table
+  was a letter."  "The letter was looked at."  "Peter did too."  "Ruth, however,
+  slept."  "Ruth slept, didn't she?"  "The more Ruth sleeps, the happier she is."
+  "There seems to be a problem."
+- A qualifier, describer or possessor of a whole conjunction: "Ruth and Peter,
+  who are tired, slept."  Way round: conjoined nouns in the head: "the king and
+  queen who opened the letter".
 - The participant under scope must be in partic, if only as ((cat common)).
+- A focusing adverb next to a date or an address: put it in the prep, or in a
+  place that is not adjacent.
