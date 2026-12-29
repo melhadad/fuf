@@ -28,6 +28,14 @@
 ;;;                              without a position stay at the end:
 ;;;                              Where did Ruth sleep on Monday?
 ;;;                            - Added origin to circum
+;;;               29 Dec 2026: - The input can put the roles of circum in a place:
+;;;                              (end-adverbial-1 {^ circum time})
+;;;                              (see THE PLACES OF ADVERBIALS)
+;;;                            - The grammar uses only places that are free, and a
+;;;                              constituent only one; relaters are placed first
+;;;                            - A comma also after a disjunct that is not last
+;;;                            - result like the other disjuncts (position front)
+;;;                              instead of make-final-circum
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -136,6 +144,7 @@
     (:! header))))
 
 
+;; Relaters are placed before the adverbials: However, on Monday, Ruth slept.
 (def-conj relaters
   (relaters ((fset (time cond))))
   (:! time-relater)
@@ -145,7 +154,12 @@
   ;; Time-relaters = fronted "first", "next", "then" etc.
   (((relaters ((time none))))
    ((relaters ((time given)))
-    (front-adverbial-1 {^ relaters time})
+    (alt time-relater-place
+      (((control (eq (free-place 'front path) 'front-adverbial-1))
+	(front-adverbial-1 {^ relaters time}))
+       ;; The input has something in the first place: On Monday, however, Ruth slept.
+       ((control (eq (free-place 'front path) 'front-adverbial-2))
+	(front-adverbial-2 {^ relaters time}))))
     ;; However, Ruth slept.  This time, Ruth slept.  (np after SURGE 2.3)
     (relaters ((time ((cat ((alt (given adv))))
 		      (synt-funct conjunct)
@@ -155,23 +169,59 @@
   ;; Cond-relaters = fronted "then", "otherwise", "else" etc.
   (((relaters ((cond none))))
    ((relaters ((cond given)))
-    (front-adverbial-2 {^ relaters cond})
+    (alt cond-relater-place
+      (;; It is also the time-relater
+       ((control (place-in-clause '{^ relaters cond} path)))
+       ;; However, then Ruth slept.
+       ((control (and (not (place-in-clause '{^ relaters cond} path))
+		      (free '{^ front-adverbial-2} path)))
+	(front-adverbial-2 {^ relaters cond}))
+       ;; The input has something in the second place: Then, on Monday, Ruth slept.
+       ((control (and (not (place-in-clause '{^ relaters cond} path))
+		      (not (free '{^ front-adverbial-2} path))
+		      (free '{^ front-adverbial-1} path)))
+	(front-adverbial-1 {^ relaters cond}))))
     (relaters ((cond ((cat adv)
 		      (synt-funct conjunct))))))))
 
 
-;; An adverbial that is displaced takes no place in the clause (where the next one could be):
-;; Where did Ruth sleep on Monday?
+;;=============================================================================
+;; THE PLACES OF ADVERBIALS
+;;=============================================================================
+;;
+;; In front:       front-adverbial-1, front-adverbial-2
+;; In the middle:  pre-adverb, adverb, internal-adverb, post-adverb, mid-adverbial (see adverbs in clause.lisp)
+;; At the end:     end-adverbial-1 ... end-adverbial-5, final-adverbial
+;;
+;; The input can put a role of circum in one of them with a path:
+;;     (end-adverbial-1 {^ circum time}) (end-adverbial-2 {^ circum location})
+;;     Ruth slept yesterday in the garden.
+;; The grammar puts the other roles in the places that are free, in the order of predicate-modifiers and
+;; circumstantials.  (position front) or (position end) in a role of circum asks for one side, not for a number.
+;;
+;; Only roles of circum can be put in a place, and no constituent is in two places: legal-places (see
+;; simple-clause) refuses other inputs, and the grammar places a role only if place-in-clause does not find it.
+;; An adverbial that is displaced takes no place (where the next one could be):
+;;     Where did Ruth sleep on Monday?
+
+;; The branches of an alt that puts a role in the place that finder returns:
+;; (((control (eq (free-place 'end path) 'end-adverbial-1)) (end-adverbial-1 {^ circum time})) ...)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (defun place-branches (role finder kinds &rest features)
+    (mapcar #'(lambda (place)
+		(let ((name (car (path-last place))))
+		  `((control (eq ,finder ',name)) (,name ,role) ,@features)))
+	    (apply #'places kinds))))
+
 (defmacro make-map-pred-modif (sem-role)
-  (let ((path (make-path :l (list '^ 'pred-modif sem-role))))
+  (let* ((path (make-path :l (list '^ 'pred-modif sem-role)))
+	 (place `(place-in-clause ',path path)))
     `(def-alt ,(read-from-string
 		(concatenate 'string "map-" (string sem-role) "-pred-adjunct"))
        (((pred-modif ((,sem-role ((gap #(under yes)))))))
-	((end-adverbial-4 given) (end-adverbial-5 ,path))
-	((end-adverbial-3 given) (end-adverbial-4 ,path))
-	((end-adverbial-2 given) (end-adverbial-3 ,path))
-	((end-adverbial-1 given) (end-adverbial-2 ,path))
-	((end-adverbial-1 ,path))))))
+	((control ,place))
+	((control (not ,place))
+	 (alt end-place ,(place-branches path '(free-place 'end path) '(end))))))))
 
 
 (defmacro make-pred-modif (sem-role)
@@ -200,91 +250,38 @@
 	 (:! ,map-alt))))))
 
 
-;; An adverbial without a position goes to the end, the next one to the front.  But if the clause
-;; starts with a question or a relative pronoun, all go to the end:
-;; In the garden, Ruth slept on Monday.   When did Ruth sleep with Peter in the garden?
-(defmacro make-map-circum (sem-role synt-funct)
+;; usual returns the place of the role if the input gives no place and no position (see types.lisp).
+(defmacro make-map-circum (sem-role synt-funct &optional (usual '(usual-place path)))
   (let* ((path (make-path :l (list '^ 'circum sem-role)))
-	 (end-circum
-	  `(alt end-circum (((end-adverbial-4 given) (end-adverbial-5 ,path))
-			    ((end-adverbial-3 given) (end-adverbial-4 ,path))
-			    ((end-adverbial-2 given) (end-adverbial-3 ,path))
-			    ((end-adverbial-1 given) (end-adverbial-2 ,path))
-			    ((end-adverbial-1 ,path))))))
-    `(def-alt ,(read-from-string
-		(concatenate 'string "map-" (string sem-role)
-			             "-" (string synt-funct)))
-       (((circum ((,sem-role ((gap #(under yes)))))))
-	((circum ((,sem-role ((position given)))))
-	 (alt circum-position-given (:index ,(path-append path '{position}))
-	   (((circum ((,sem-role ((position front)
-				  (opt ((punctuation ((after ",")))))))))
-	     (alt front-circum
-                  (((front-adverbial-1 given) (front-adverbial-2 ,path))
-                   ((front-adverbial-1 ,path)))))
-	    ((circum ((,sem-role
-                       ((position end)
-                        (opt ((synt-funct #(under disjunct))
-                              (punctuation ((before ",")))))))))
-	     ,end-circum)
-	    ((circum ((,sem-role ((position header)
-				  (cat ((alt header-cat (address date))))))))
-	     (alt header-circum
-                  (((headers ((1 given)))
-                    (headers ((2 ,(path-append '{^} path))
-                              (2 ((punctuation ((before ","))))))))
-                   ((headers ((1 ,(path-append '{^} path)))))))))))
-	((control (and (starts-with-displaced #@{^ mood}) (not #@{^ end-adverbial-5})))
-	 (circum ((,sem-role ((opt ((synt-funct #(under disjunct))
-				    (punctuation ((before ",")))))))))
-	 ,end-circum)
-	((control (not (and (starts-with-displaced #@{^ mood}) (not #@{^ end-adverbial-5}))))
-	 (alt circum-position-unspecified
-           (((end-adverbial-5 given)
-	     (front-adverbial-2 ,path)
-	     (opt ((circum ((,sem-role ((punctuation ((after ","))))))))))
-	    ((end-adverbial-4 given)
-	     (front-adverbial-1 given)
-	     (end-adverbial-5 ,path)
-	     (opt ((circum ((,sem-role
-                             ((synt-funct #(under disjunct))
-                              (punctuation ((before ","))))))))))
-	    ((end-adverbial-4 given)
-	     (front-adverbial-1 ,path)
-	     (opt ((circum ((,sem-role ((punctuation ((after ","))))))))))
-	    ((end-adverbial-3 given)
-	     (front-adverbial-1 given)
-	     (opt ((circum ((,sem-role
-                             ((synt-funct #(under disjunct))
-                              (punctuation ((before ",")))))))))
-	     (end-adverbial-4 ,path))
-	    ((end-adverbial-3 given)
-	     (front-adverbial-1 ,path)
-	     (opt ((circum ((,sem-role ((punctuation ((after ","))))))))))
-	    ((end-adverbial-2 given)
-	     (front-adverbial-1 given)
-	     (opt ((circum ((,sem-role
-                             ((synt-funct #(under disjunct))
-                              (punctuation ((before ",")))))))))
-	     (end-adverbial-3 ,path))
-	    ((end-adverbial-2 given)
-	     (front-adverbial-1 ,path)
-	     (opt ((circum ((,sem-role
-                             ((punctuation ((after ","))))))))))
-	    ((end-adverbial-1 given)
-	     (front-adverbial-1 given)
-	     (opt ((circum ((,sem-role
-                             ((synt-funct #(under disjunct))
-                              (punctuation ((before ",")))))))))
-	     (end-adverbial-2 ,path))
-	    ((end-adverbial-1 given)
-	     (front-adverbial-1 ,path)
-	     (opt ((circum ((,sem-role
-                             ((punctuation ((after ","))))))))))
-	    ((end-adverbial-1 ,path)
-	     (opt ((circum ((,sem-role
-                             ((synt-funct #(under disjunct))
-                              (punctuation ((before ",")))))))))))))))))
+	 (place `(place-in-clause ',path path)))
+    (flet ((role (&rest features) `(circum ((,sem-role ,features)))))
+      (let ((fronted '(opt ((punctuation ((after ","))))))
+	    ;; Ruth slept, in contrast to Peter, in the garden.
+	    ;; (At the end of the sentence the linearizer drops the second comma.)
+	    (aside '(opt ((synt-funct #(under disjunct)) (punctuation ((before ",") (after ",")))))))
+	`(def-alt ,(read-from-string
+		    (concatenate 'string "map-" (string sem-role)
+				 "-" (string synt-funct)))
+	   (,(list (role '(gap #(under yes))))
+	    ((control (eq ,place 'front)) ,(role '(position front) fronted))
+	    ((control (eq ,place 'middle)) (complex none) ,(role aside))
+	    ((control (member ,place '(end final))) ,(role '(position end) aside))
+	    ((control (eq ,place 'header)) ,(role '(position header) '(cat ((alt header-cat (address date))))))
+	    ((control (not ,place))
+	     (alt circum-place
+	       ((,(role '(position given))
+		 (alt circum-position-given (:index ,(path-append path '{position}))
+		   ((,(role '(position front) fronted)
+		     (alt front-place ,(place-branches path '(free-place 'front path) '(front))))
+		    (,(role '(position end) aside)
+		     (alt end-place ,(place-branches path '(free-place 'end path) '(end))))
+		    (,(role '(position header) '(cat ((alt header-cat (address date)))))
+		     (alt header-circum
+		       (((control (free '{^ headers 1} path)) (headers ((1 ,(path-append '{^} path)))))
+			((control (not (free '{^ headers 1} path))) (headers ((2 ,(path-append '{^} path)))))))))))
+		((alt circum-position-unspecified
+		   (,@(place-branches path usual '(front) (role fronted))
+		    ,@(place-branches path usual '(end final) (role aside))))))))))))))
 
 
 (defmacro make-sent-adjunct (sem-role)
@@ -329,29 +326,6 @@
 		  (,sem-role ((:! ,cat-alt)
 			      (synt-funct disjunct)))))
 	 (:! ,map-alt))))))
-
-
-(defmacro make-final-circum (sem-role)
-  (let ((path (make-path :l (list '^ 'circum sem-role)))
-	(qrel-conj (read-from-string
-		    (concatenate 'string (string sem-role) "-qrel")))
-	(map-alt (read-from-string
-		  (concatenate 'string
-                               "map-" (string sem-role) "-disjunct")))
-	(cat-alt (read-from-string
-		  (concatenate 'string
-                               "cat-" (string sem-role) "-disjunct"))))
-    `(def-alt ,(read-from-string
-                (concatenate 'string (string sem-role) "-circum"))
-       (:demo ,(concatenate 'string "Is there a "
-			    (string sem-role)
-			    " circumstantial?"))
-       (((circum ((,sem-role none))))
-	((circum ((,sem-role given)
-		  (,sem-role ((opt ((punctuation ((before ",")))))
-			      (:! ,cat-alt)
-			      (synt-funct disjunct)))))
-	 (final-adverbial ,path))))))
 
 
 ;; The pronoun for a role that is mostly a person.  (animate no) in the role or its np makes it a thing:
@@ -417,12 +391,14 @@
     (headers ((fset (1 2))))
     (alt last-header
       (((headers ((2 given)))
-	(headers ((2 ((punctuation ((after "--"))))))))
+	(headers ((2 ((punctuation ((before ",") (after "--"))))))))
        ((headers ((1 given)))
 	(headers ((1 ((punctuation ((after "--"))))))))))
     (alt next-to-header
       (((front-adverbial-1 given)
 	(front-adverbial-1 ((punctuation ((capitalize yes))))))
+       ((front-adverbial-2 given)
+	(front-adverbial-2 ((punctuation ((capitalize yes))))))
        ((complex none)
 	(synt-roles ((subject given)
 		     (subject ((punctuation ((capitalize yes))))))))
@@ -824,7 +800,9 @@
 ;; "Detroit waived Bo, TO SEE HIM FLOURISH WITH PHOENIX."
 ;;=============================================================================
 ;;
-(make-final-circum result)
+(make-disjunct result)
+
+(make-map-circum result disjunct (last-place path))
 
 (def-alt cat-result-disjunct
   (((cat clause)
@@ -1270,7 +1248,9 @@
 (def-alt score (:demo "Is there a score role?")
   (((pred-modif ((score none))))
    ((pred-modif ((score ((cat #(under score))))))
-    (end-adverbial-1 {^ pred-modif score}))))
+    (:! map-score-pred-adjunct))))
+
+(make-map-pred-modif score)
 
 
 ;; ============================================================

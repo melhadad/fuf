@@ -17,6 +17,9 @@
 ;;;                             must have been sleeping (verb-after-modal)
 ;;;                           - Negation without a finite verb: not to open,
 ;;;                             not opening (front-not).  Do not be sad.
+;;;               29 Dec 2026 - Who opened it: the verb is not fronted
+;;;                             (inversion), and any adverb keeps its place:
+;;;                             Who probably opened it?
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -144,7 +147,6 @@
       (pattern (front-not aux dots have-1 dots beg dots going-to dots
 		    have-2 dots be-1 dots be-2 dots event dots)))
      ((interrogative interrogative)
-      (tensed-feature ((gap yes)))
       ;; If tensed-feature not bound yet, it means aux should be
       ;; fronted by the question.
       (alt aux-or-tensed (:wait {^ tensed-feature lex})
@@ -155,21 +157,14 @@
 	   ((notf ((gap yes)
 		   (lex {^ ^ ^ fronted-not lex})
 		   (cat {^ ^ ^ fronted-not cat}))))))
-      (alt adverb-interrogative
-           (:wait aux-specified)
-	  (((adverb none))
-	   ;; The first verb is an aux or "be": the adverb remains after the subject
-	   ;; Has Ruth already opened the letter?  Who was never seen?
-	   ;; Is Ruth always tired?
-	   ((aux given))
-	   ((simple no))
-	   ((voice passive) (copula no))
-	   ((event ((lex "be"))))
-	   ;; No aux: front adverb "who never owned this book"
-	   ((aux none)
-	    (adverb ((gap yes)
-		     (lex {^ ^ ^ fronted-adverb lex})
-		     (cat {^ ^ ^ fronted-adverb cat}))))))
+      (alt inversion (:wait aux-specified)
+	  (;; No aux, because the subject is asked (see simple-interrogative): the verb is not fronted.
+	   ;; Who never owned this book?
+	   ((inversion #(under no))
+	    ({^ fronted-aux} ((gap yes))))
+	   ;; Has Ruth already opened the letter?  Who was never seen?  Is Ruth always tired?
+	   ((control (not (eq #@{^ inversion} 'no)))
+	    (tensed-feature ((gap yes))))))
       (pattern (front-not aux dots have-1 dots beg dots going-to dots
 		    have-2 dots be-1 dots be-2 dots event dots))))))
 
@@ -886,6 +881,7 @@
 		({^ scope} ((synt-funct #(under subject))
 			    (clause-level ((embedded no)))))
 		(aux none)
+		(inversion no)
                 (aux-specified yes)
 		(event { ^ tensed-feature}))
 	       ((interrogative interrogative)

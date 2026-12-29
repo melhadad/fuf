@@ -32,6 +32,7 @@
 ;;;                            starts-with-displaced, deciding-conjunct,
 ;;;                            joint-person, person-inside, stands-for-preposition,
 ;;;                            and for ellipsis
+;;;               29 Dec 2026: Added functions for the places of adverbials
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -55,16 +56,17 @@
 ;; =====================
 ;; For (control ...) in the grammar, where path is the current level.
 
+(defun leads-to (constituent path)
+  "The absolute path of a constituent, after all the paths on the way"
+  (multiple-value-bind (value place missing)
+      (gdc *input* (absolute-path constituent path))
+    (declare (ignore value))
+    (path-append place missing)))
+
 (defun same-place (path1 path2 path)
   "Do two paths lead to the same constituent?
    (control (same-place '{^ scope} '{^ oblique 1} path))"
-  (multiple-value-bind (val1 place1 missing1)
-      (gdc *input* (absolute-path path1 path))
-    (declare (ignore val1))
-    (multiple-value-bind (val2 place2 missing2)
-	(gdc *input* (absolute-path path2 path))
-      (declare (ignore val2))
-      (and (path-equal place1 place2) (path-equal missing1 missing2)))))
+  (path-equal (leads-to path1 path) (leads-to path2 path)))
 
 (defun by-obj-scoped (path)
   "Is the scope of a passive clause what its by-phrase says?  By whom was the letter opened?
@@ -211,6 +213,84 @@
 	 (or (null preposition) (member preposition prepositions :test #'equal)))))
 
 
+;; THE PLACES OF ADVERBIALS in a clause (see adverbial.lisp)
+
+(defun places (&rest kinds)
+  "The places for adverbials: in the header, in front, in the middle, at the end, or the final one"
+  (mapcan #'(lambda (kind)
+	      (copy-list
+	       (ecase kind
+		 (header '({^ headers 1} {^ headers 2}))
+		 (front  '({^ front-adverbial-1} {^ front-adverbial-2}))
+		 (middle '({^ pre-adverb} {^ adverb} {^ internal-adverb} {^ post-adverb} {^ mid-adverbial}))
+		 (end    '({^ end-adverbial-1} {^ end-adverbial-2} {^ end-adverbial-3} {^ end-adverbial-4}
+			   {^ end-adverbial-5}))
+		 (final  '({^ final-adverbial})))))
+	  kinds))
+
+(defun legal-places (path)
+  "Does the input use the places for adverbials as it may?  In a place there is a constituent of its own, or a
+   path to a role in the circum of the same clause, and no role is in two places.  Refused are:
+   (front-adverbial-1 {^ circum time}) (end-adverbial-1 {^ circum time})          one role in two places
+   (circum ((time (... (position front))))) (end-adverbial-1 {^ circum time})
+   (end-adverbial-1 {^ partic agent})  (end-adverbial-1 {^ pred-modif manner})    not in circum
+   (end-adverbial-1 {^ circum time np})  (end-adverbial-1 {^ circum at-loc})      only a part of a role
+   (control (legal-places path))"
+  (let ((clause (leads-to '{^} path))
+	(circum (leads-to '{^ circum} path))
+	(roles nil))
+    (dolist (kind '(header front middle end final) t)
+      (dolist (place (places kind))
+	(let ((constituent (leads-to place path)))
+	  (cond ((path-equal constituent (path-append clause (path-cdr place)))) ; its own, or nothing
+		((and (path-equal (path-butlast constituent) circum)
+		      ;; the old roles are the np of location, origin and destination
+		      (not (member (car (path-last constituent)) '(at-loc in-loc on-loc from-loc to-loc)))
+		      (not (member constituent roles :test #'path-equal))
+		      (member (below constituent 'position) (list nil (if (eq kind 'final) 'end kind))))
+		 (push constituent roles))
+		(t (return-from legal-places nil))))))))
+
+(defun place-in-clause (role path)
+  "Has this adverbial a place already: header, front, middle, end or final?  nil if it has none.
+   It has one by the input, or because it is the same constituent as another role.
+   (end-adverbial-1 {^ circum time}) in the input: Ruth slept yesterday in the garden.
+   (control (eq (place-in-clause '{^ circum time} path) 'front))"
+  (find-if #'(lambda (kind)
+	       (some #'(lambda (place) (same-place place role path)) (places kind)))
+	   '(header front middle end final)))
+
+(defun free (place path)
+  "Is nothing in this place of the clause yet, not even a path?   (control (free '{^ front-adverbial-2} path))"
+  (and (null (gdp *input* (absolute-path place path)))
+       (path-equal (leads-to place path)
+		   (path-append (leads-to '{^} path) (path-cdr place)))))
+
+(defun free-place (kind path)
+  "The first free place of this kind, or nil   (control (eq (free-place 'end path) 'end-adverbial-1))"
+  (let ((place (find-if #'(lambda (place) (free place path)) (places kind))))
+    (and place (car (path-last place)))))
+
+(defun usual-place (path)
+  "Where does an adverbial of circum go if the input does not say it?  The first one goes to the end, the
+   second to the front, the others to the end.  But if the clause starts with a question or a relative
+   pronoun, all go to the end:
+   In the garden, Ruth slept on Monday.   When did Ruth sleep with Peter in the garden?
+   (control (eq (usual-place path) 'end-adverbial-1))"
+  (let ((end (free-place 'end path))
+	(front (free-place 'front path)))
+    (cond ((null end)			; five at the end: Yesterday, in France, Bo biked south 300 miles ...
+	   (if (free '{^ front-adverbial-2} path) 'front-adverbial-2 front))
+	  ((eq end 'end-adverbial-1) end)
+	  ((starts-with-displaced (gdp *input* (absolute-path '{^ mood} path))) end)
+	  ((eq front 'front-adverbial-1) front)
+	  (t end))))
+
+(defun last-place (path)
+  "Where does the result go if the input does not say it?  Behind all the others."
+  (or (free-place 'final path) (free-place 'end path)))
+
+
 ;; ELLIPSIS in conjoined clauses (see ellipsis in complex.lisp)
 ;; These functions look at finished constituents, given by their place: an absolute path.
 
@@ -254,7 +334,7 @@
    Not: Ruth opened the letter and the door opened.   Ruth slept and Peter slept.
         Ruth opened the letter and Peter opened it."
   (flet ((adverbial (clause)
-	   (or (below clause 'end-adverbial-1) (below clause 'final-adverbial)))
+	   (some #'(lambda (place) (below clause (car (path-last place)))) (places 'end 'final)))
 	 (new (role1 role2)
 	   (cond ((below role2 'gap) t)
 		 ((subsume 'personal-pronoun (below role2 'cat)) nil)

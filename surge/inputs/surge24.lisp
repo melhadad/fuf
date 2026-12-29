@@ -4899,6 +4899,7 @@
 ;; ============================================================
 ;; time2 and location2: a second time or place.
 ;; At the end a co-event has a comma only if it is a clause without a binder.
+;; A disjunct has a comma on both sides, but none before a period.
 ;; More categories for manner, means, comparison, co-event, addition, result, distance and
 ;; for the time of relaters.  code/adverbial.lisp.
 
@@ -5065,6 +5066,44 @@
                        (partic ((agent ((index {^5 partic agent index})))
                                 (affected ((cat personal-pronoun) (gender neuter)))))))))))
 
+(def-test disjunct-comma
+  "The nurse who waited, in spite of the noise, opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common)
+                    (lex "nurse")
+                    (animate yes)
+                    (qualifier ((cat clause)
+                                (mood relative)
+                                (restrictive yes)
+                                (tense past)
+                                (scope {^ partic agent})
+                                (proc ((type material) (effective no) (lex "wait")))
+                                (partic ((agent ((cat common) (animate yes)))))
+                                (circum ((concession ((cat pp)
+                                                      (np ((cat common) (lex "noise")))))))))))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test disjunct-comma-conjunction
+  "Ruth waited, in spite of the noise, and Peter left."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((tense past)
+                (proc ((type material) (effective no) (lex "wait")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))))
+                (circum ((concession ((cat pp) (np ((cat common) (lex "noise"))))))))
+               ((tense past)
+                (proc ((type material) (effective no) (lex "leave")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
 (def-test circum-origin
   "Ruth called Peter from Paris."
   ((cat clause)
@@ -5181,6 +5220,661 @@
    (partic ((agent ((cat proper) (lex "Ruth")))
             (location ((cat pp) (prep ((lex "in"))) (np ((cat proper) (lex "Paris")))))
             (attribute ((cat ap) (lex "tired")))))))
+
+;; ============================================================
+;; THE PLACES OF ADVERBIALS
+;; ============================================================
+;; A path puts a role of circum in a place: in front (front-adverbial-1, front-adverbial-2), in the
+;; middle (pre-adverb, adverb, internal-adverb, post-adverb, mid-adverbial) or at the end
+;; (end-adverbial-1 ... end-adverbial-5, final-adverbial).  The other roles take the places that
+;; are free.  The clause fails if a role is in two places, and if the path leads to anything but a
+;; role of its circum.  code/adverbial.lisp.
+
+(def-test place-end
+  "Ruth slept yesterday in the kitchen."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat adv) (lex "yesterday")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (end-adverbial-1 {^ circum time})
+   (end-adverbial-2 {^ circum location})))
+
+(def-test place-end-other
+  "Ruth slept in the kitchen yesterday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat adv) (lex "yesterday")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (end-adverbial-1 {^ circum location})
+   (end-adverbial-2 {^ circum time})))
+
+(def-test place-end-three
+  "Ruth worked in the garden with Peter on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "work")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (accompaniment ((cat pp)
+                            (prep ((lex "with")))
+                            (np ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (end-adverbial-1 {^ circum location})
+   (end-adverbial-2 {^ circum accompaniment})
+   (end-adverbial-3 {^ circum time})))
+
+(def-test place-end-first
+  "In the kitchen, Ruth slept yesterday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat adv) (lex "yesterday")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (end-adverbial-1 {^ circum time})))
+
+(def-test place-end-second
+  "Ruth slept in the kitchen yesterday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat adv) (lex "yesterday")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (end-adverbial-2 {^ circum time})))
+
+(def-test place-end-position
+  "Ruth slept yesterday in the kitchen."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat adv) (lex "yesterday")))
+            (location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (lex "kitchen")))
+                       (position end)))))
+   (end-adverbial-1 {^ circum time})))
+
+(def-test place-end-pred-modif
+  "Ruth went to Paris by train on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "go")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (pred-modif ((destination ((cat pp)
+                              (prep ((lex "to")))
+                              (np ((cat proper) (lex "Paris")))))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (means ((cat pp)
+                    (prep ((lex "by")))
+                    (np ((cat common) (determiner none) (lex "train")))))))
+   (end-adverbial-2 {^ circum means})
+   (end-adverbial-3 {^ circum time})))
+
+(def-test place-end-final
+  "Ruth slept in the kitchen yesterday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat adv) (lex "yesterday")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (final-adverbial {^ circum time})))
+
+(def-test place-end-all
+  "Ruth slept quietly for two hours with Peter in the kitchen on Monday, only to lose the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))
+            (accompaniment ((cat pp)
+                            (prep ((lex "with")))
+                            (np ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))))
+            (duration ((cat pp)
+                       (prep ((lex "for")))
+                       (np ((cat measure) (quantity ((value 2))) (unit ((lex "hour")))))))
+            (manner ((cat adv) (lex "quietly")))
+            (result ((cat clause)
+                     (mood to-infinitive)
+                     (binder ((lex "only")))
+                     (controlled {^ partic agent})
+                     (proc ((type material) (lex "lose")))
+                     (partic ((agent ((index {^4 partic agent index})))
+                              (affected ((cat common) (lex "letter")))))))))
+   (end-adverbial-1 {^ circum manner})
+   (end-adverbial-2 {^ circum duration})
+   (end-adverbial-3 {^ circum accompaniment})
+   (end-adverbial-4 {^ circum location})
+   (end-adverbial-5 {^ circum time})))
+
+(def-test place-front
+  "In the kitchen, Ruth slept on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (front-adverbial-1 {^ circum location})))
+
+(def-test place-front-two
+  "On Monday, in the kitchen, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (front-adverbial-1 {^ circum time})
+   (front-adverbial-2 {^ circum location})))
+
+(def-test place-front-two-other
+  "In the kitchen, on Monday, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (front-adverbial-1 {^ circum location})
+   (front-adverbial-2 {^ circum time})))
+
+(def-test place-front-end
+  "On Monday, Ruth worked in the garden with Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "work")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (accompaniment ((cat pp)
+                            (prep ((lex "with")))
+                            (np ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum time})
+   (end-adverbial-1 {^ circum location})
+   (end-adverbial-2 {^ circum accompaniment})))
+
+(def-test place-front-relater
+  "On Monday, however, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (relaters ((time ((lex "however")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test place-front-after-relater
+  "However, on Monday, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (relaters ((time ((lex "however")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (front-adverbial-2 {^ circum time})))
+
+(def-test place-front-position
+  "However, on Monday, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (relaters ((time ((lex "however")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position front)))))))
+
+(def-test place-relater-two
+  "However, Ruth slept in the kitchen on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (relaters ((time ((lex "however")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))))
+
+(def-test place-front-result
+  "Hence, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((result ((cat adv) (lex "hence") (position front)))))))
+
+(def-test place-adverb
+  "Ruth often slept in the kitchen."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((frequency ((cat adv) (lex "often")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (adverb {^ circum frequency})))
+
+(def-test place-pre-adverb
+  "Ruth often has slept in the kitchen."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((frequency ((cat adv) (lex "often")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (pre-adverb {^ circum frequency})))
+
+(def-test place-mid
+  "Peter told Ruth yesterday that Bo left."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (addressee ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (tense past)
+                            (proc ((type material) (effective no) (lex "leave")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender masculine)
+                                             (lex "Bo")))))))))
+   (circum ((time ((cat adv) (lex "yesterday")))))
+   (mid-adverbial {^ circum time})))
+
+(def-test place-mid-object
+  "Ruth opened yesterday the letter that Peter had sent."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (qualifier ((cat clause)
+                                   (mood relative)
+                                   (tense past-perfect)
+                                   (scope {^ partic affected})
+                                   (proc ((type material) (lex "send")))
+                                   (partic ((agent ((cat proper)
+                                                    (animate yes)
+                                                    (gender masculine)
+                                                    (lex "Peter")))
+                                            (affected ((cat common)))))))))))
+   (circum ((time ((cat adv) (lex "yesterday")))))
+   (mid-adverbial {^ circum time})))
+
+(def-test place-mid-passive
+  "The letter was opened yesterday by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat adv) (lex "yesterday")))))
+   (mid-adverbial {^ circum time})))
+
+(def-test place-mid-quoted
+  "``The letter is open,'' said Ruth yesterday in the kitchen."
+  ((cat clause)
+   (tense past)
+   (verb-fronted yes)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (position front)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat common) (lex "letter")))
+                                     (attribute ((cat ap) (lex "open")))))))))
+   (circum ((time ((cat adv) (lex "yesterday")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (mid-adverbial {^ circum time})
+   (end-adverbial-1 {^ circum location})))
+
+(def-test place-disjunct
+  "Ruth slept, in contrast to Peter, in the garden."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((contrast ((cat pp)
+                       (np ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (end-adverbial-1 {^ circum contrast})
+   (end-adverbial-2 {^ circum location})))
+
+(def-test place-c5
+  "Bo often runs home this way now."
+  ((cat clause)
+   (proc ((type material) (effective no) (lex "run")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Bo")))))
+   (circum ((frequency ((cat adv) (lex "often"))) (time ((cat adv) (lex "now")))))
+   (adverb {^ circum frequency})
+   (end-adverbial-1 ((cat adv) (lex "home")))
+   (end-adverbial-2 ((cat common) (distance near) (lex "way")))
+   (end-adverbial-3 {^ circum time})))
+
+(def-test place-c26
+  "Rather than panicking, when in doubt, concerning his position, Bo cautiously retreated five miles towards where he came from."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "retreat")))
+   (partic ((agent ((cat basic-proper) (lex "Bo") (gender masculine)))))
+   (pred-modif ((distance ((cat measure) (quantity ((value 5))) (unit ((lex "mile")))))
+                (destination ((cat clause)
+                              (mood bound-adverbial)
+                              (tense past)
+                              (binder ((lex "towards where")))
+                              (proc ((type material) (effective no) (lex "come from")))
+                              (partic ((agent ((cat personal-pronoun)
+                                               (index {^5 partic agent index})))))))))
+   (circum ((time ((cat clause)
+                   (mood verbless)
+                   (controlled {^ partic carrier})
+                   (proc ((type ascriptive)))
+                   (partic ((carrier ((index {^5 partic agent index})))
+                            (attribute ((cat pp)
+                                        (prep ((lex "in")))
+                                        (np ((cat common)
+                                             (denotation zero-article-thing)
+                                             (lex "doubt")))))))
+                   (circum ((matter ((cat pp)
+                                     (prep ((lex "concerning")))
+                                     (np ((cat common)
+                                          (possessor ((cat personal-pronoun)
+                                                      (index {^5 partic carrier index})))
+                                          (head ((lex "position")))))))))))
+            (manner ((cat adv) (lex "cautiously")))
+            (substitution ((cat clause)
+                           (mood present-participle)
+                           (controlled {^ partic processor})
+                           (proc ((type mental) (transitive no) (lex "panic")))
+                           (partic ((processor ((index {^5 partic agent index})))))))))
+   (front-adverbial-1 {^ circum substitution})
+   (front-adverbial-2 {^ circum time})
+   (adverb {^ circum manner})))
+
+(def-test place-question
+  "When did Ruth work in the garden with Peter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum time})
+   (proc ((type material) (effective no) (lex "work")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (accompaniment ((cat pp)
+                            (prep ((lex "with")))
+                            (np ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (end-adverbial-1 {^ circum location})
+   (end-adverbial-2 {^ circum accompaniment})))
+
+(def-test place-question-yes-no
+  "Did Ruth sleep yesterday in the kitchen?"
+  ((cat clause)
+   (mood yes-no)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat adv) (lex "yesterday")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (end-adverbial-1 {^ circum time})
+   (end-adverbial-2 {^ circum location})))
+
+(def-test place-question-subject
+  "Who often opened the box in the kitchen?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes))) (affected ((cat common) (lex "box")))))
+   (circum ((frequency ((cat adv) (lex "often")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (adverb {^ circum frequency})))
+
+(def-test place-question-pre-adverb
+  "Who never opened the box?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes))) (affected ((cat common) (lex "box")))))
+   (pre-adverb ((lex "never")))))
+
+(def-test place-relative
+  "The nurse that slept on Monday in the garden."
+  ((cat common)
+   (lex "nurse")
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ partic agent})
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat common)))))
+               (circum ((time ((cat pp)
+                               (prep ((lex "on")))
+                               (np ((cat proper) (lex "Monday")))))
+                        (location ((cat pp)
+                                   (prep ((lex "in")))
+                                   (np ((cat common) (lex "garden")))))))
+               (end-adverbial-1 {^ circum time})
+               (end-adverbial-2 {^ circum location})))))
+
+(def-test place-conjunction
+  "Ruth slept and Peter left on Monday in the kitchen."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((tense past)
+                (proc ((type material) (effective no) (lex "leave")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (end-adverbial-1 {^ circum time})
+   (end-adverbial-2 {^ circum location})))
+
+(def-test place-conjunction-relater
+  "However, Ruth slept and Peter left in the kitchen on Monday."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((tense past)
+                (proc ((type material) (effective no) (lex "leave")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))
+   (relaters ((time ((lex "however")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))))
+
+(def-test place-conjunction-imperative
+  "Tomorrow, take the hammer and hit the nail."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (common ((mood imperative)))
+   (distinct ~(((proc ((type material) (lex "take")))
+                (partic ((affected ((cat common) (lex "hammer"))))))
+               ((proc ((type material) (lex "hit")))
+                (partic ((affected ((cat common) (lex "nail"))))))))
+   (circum ((time ((cat adv) (lex "tomorrow") (position front)))))))
+
+(def-test place-header
+  "Saturday -- Ruth slept in the kitchen."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat date) (day-name ((lex "Saturday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))
+   (headers ((1 {^2 circum time})))))
+
+(def-test place-header-relater
+  "Saturday -- Then Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat date) (day-name ((lex "Saturday"))) (position header)))))
+   (relaters ((cond ((lex "then")))))))
+
+(def-test place-roles-together
+  "Ruth slept on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (frequency {^ time})))))
+
+(def-test place-twice
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (front-adverbial-1 {^ circum time})
+   (end-adverbial-1 {^ circum time})))
+
+(def-test place-twice-end
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (end-adverbial-1 {^ circum time})
+   (end-adverbial-2 {^ circum time})))
+
+(def-test place-twice-middle
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((frequency ((cat adv) (lex "often")))))
+   (adverb {^ circum frequency})
+   (end-adverbial-1 {^ circum frequency})))
+
+(def-test place-twice-position
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position front)))))
+   (end-adverbial-1 {^ circum time})))
+
+(def-test place-agent
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (end-adverbial-1 {^ partic agent})))
+
+(def-test place-object
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes))) (affected ((cat common) (lex "box")))))
+   (front-adverbial-1 {^ synt-roles object})))
+
+(def-test place-pred-modif
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "go")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (pred-modif ((destination ((cat pp)
+                              (prep ((lex "to")))
+                              (np ((cat proper) (lex "Paris")))))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (end-adverbial-1 {^ circum time})
+   (end-adverbial-2 {^ pred-modif destination})))
+
+(def-test place-relater
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (relaters ((time ((lex "however")))))
+   (pre-adverb {^ relaters time})))
+
+(def-test place-circum-np
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (end-adverbial-1 {^ circum time np})))
+
+(def-test place-other-clause
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "tell")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (addressee ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (verbalization ((cat clause)
+                            (tense past)
+                            (proc ((type material) (effective no) (lex "leave")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender masculine)
+                                             (lex "Bo")))))
+                            (circum ((location ((cat pp)
+                                                (prep ((lex "in")))
+                                                (np ((cat common) (lex "kitchen")))))))))))
+   (circum ((time ((cat adv) (lex "yesterday")))))
+   (front-adverbial-1 {^ partic verbalization circum location})))
 
 ;; ============================================================
 ;; DIRECT SPEECH

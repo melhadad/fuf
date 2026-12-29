@@ -208,6 +208,31 @@ COORDINATION:
 
 ADVERBIALS:
 
+- The order of the adverbials.  A path in the clause puts a role of circum in a
+  place:
+     (circum ((time ...) (location ...)))
+     (end-adverbial-1 {^ circum time})
+     (end-adverbial-2 {^ circum location})
+  Ruth slept yesterday in the kitchen.
+  The places are
+     in front       front-adverbial-1, front-adverbial-2
+     in the middle  pre-adverb, adverb, internal-adverb, post-adverb, and
+                    mid-adverbial, which is new, before the object:
+                    Peter told Ruth yesterday that Bo left.
+     at the end     end-adverbial-1 ... end-adverbial-5, final-adverbial
+  The roles without a place take the places that are free, in the same way as
+  before: with only (end-adverbial-1 {^ circum time}) the location goes to the
+  front, In the kitchen, Ruth slept yesterday.  (position front) and
+  (position end) in a role still ask for one side of the clause.
+- A role has one place.  A clause that has it in two does not unify, for
+  example with (front-adverbial-1 {^ circum time}) and (end-adverbial-1
+  {^ circum time}).  In 2.2 every role with a place was said again: On Monday
+  Ruth slept on Monday.
+- Only the roles of circum can be put in a place.  With a path to anything else
+  the clause does not unify: a participant, a role of pred-modif, a relater, a
+  part of a role, or a role of another clause.  As in 2.2, a place can also have
+  a constituent of its own: (end-adverbial-1 ((cat adv) (lex "home"))).
+- A conjunction of clauses has the places in front and at the end.
 - time2 and location2: Ruth slept on Monday at noon.
 - More categories: this way, smiling (manner); like a bird (comparison);
   with her back to the door (co-event); too (addition); far (distance);
@@ -236,6 +261,12 @@ CORRECTED SINCE 2.2:
   opened?  I, Ruth, am tired.
 - The team opened the letter for them.  In 2.2: for they.
 - Don't be sad.
+- However, Ruth slept in the kitchen on Monday.  In 2.2 a relater with two
+  adverbials did not unify.
+- Tomorrow, take the hammer and hit the nail.  In 2.2 a conjunction of
+  imperatives lost its adverbials without a word.
+- The nurse who waited, in spite of the noise, opened the letter.  In 2.2 the
+  second comma was missing.
 - FUF: after backtracking, a feature that is reached through a chain of paths
   could keep the value of the branch that failed.
 
@@ -244,8 +275,9 @@ NOT YET IN SURGE 2.4:
 
 - Which, whose and how many with a noun, except in the subject.  Way round:
   (question-pronoun ((lex "which letter"))): Which letter did Ruth open?
-- The order of the adverbials at the end of the clause: always in the kitchen
-  yesterday.  Way round: (position front) in one of them.
+- The order of the roles of pred-modif: always this way home.  Way round:
+  constituents in the places themselves, as in place-c5 in inputs/surge24.lisp:
+  Bo often runs home this way now.
 - It was Ruth who opened the letter.  This letter, Ruth opened.  On the table
   was a letter.  The letter was looked at.  Peter did too.  Ruth, however,
   slept.  Ruth slept, didn't she?  The more Ruth sleeps, the happier she is.

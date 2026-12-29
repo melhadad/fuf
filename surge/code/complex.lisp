@@ -29,6 +29,8 @@
 ;;;                              appositions (complex-number), also for pronouns:
 ;;;                              Ruth and I opened our letter (index-agreement)
 ;;;                            - The mood of conjoined questions
+;;;               29 Dec 2026: - The adverbials of a conjunction of clauses are not
+;;;                              lost: Tomorrow, take the hammer and hit the nail.
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -132,6 +134,7 @@
   ;; Check this alt together with constituent-cat below
   (alt complex-populate-common (:index cat)
     (((cat clause)
+      (control (legal-places path))
       (:! conjunction-mood)
       (common ((generic-mood {^2 generic-mood})
 	       (scope {^2 scope})
@@ -169,20 +172,23 @@
   (:! list)
 
   ;; For complex clauses, handle global adverbials
-  (opt complex-clause-adverbial
-    ((cat #(under clause))
-     (:! old-circum)
-     (:! predicate-modifiers)
-     (:! circumstantials)
-     ;; However, Ruth slept and Peter left.  (after SURGE 2.3)
-     (:& relaters)
-     ;; 12 Oct 97: ME & YD Removed old alt on mood -- put full mood here.
-     ;; This fixes the bug:
-     ;; "Near is the hour [when] bears bite people and dogs bite cats."
-     ;; "when" did not appear because the mood of bound was never traversed.
-     (:! mood)
-     ;; 12 Aug 14 (ME) Share all clause pattern treatment with clause
-     (:& clause-pattern))))
+  ;; (If they cannot be said the clause fails: an opt around it all left them out without a word.)
+  (alt complex-clause-adverbial (:index cat)
+    (((cat #(under clause))
+      (:! old-circum)
+      ;; However, Ruth slept and Peter left.  (after SURGE 2.3)
+      (:& relaters)
+      (:! predicate-modifiers)
+      (:! circumstantials)
+      ;; 12 Oct 97: ME & YD Removed old alt on mood -- put full mood here.
+      ;; This fixes the bug:
+      ;; "Near is the hour [when] bears bite people and dogs bite cats."
+      ;; "when" did not appear because the mood of bound was never traversed.
+      ;; Only the conjuncts have a mood: Tomorrow, take the hammer and hit the nail.
+      (opt mood-of-conjunction ((:! mood)))
+      ;; 12 Aug 14 (ME) Share all clause pattern treatment with clause
+      (:& clause-pattern))
+     ((control (not (subsume 'clause #@{^ cat})))))))
 
 
 ;; The mood of a conjunction of clauses, and who has the binder:

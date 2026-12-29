@@ -28,6 +28,8 @@
 ;;;                    slept.  The man that your father is.
 ;;;                  - A question keeps the preposition: On whom did she depend?
 ;;;                  - Who opened it?  For: Ruth and Peter (person-inside)
+;;;               29 Dec 2026
+;;;                  - Who never opened it?  The adverb is not fronted
 ;;; -----------------------------------------------------------------------
 
 (in-package "FUG5")
@@ -285,10 +287,9 @@
    ((mood wh)
     (:& scoped-question)
     ;; Add the question element in front.
-    ;; Adverb is fronted in cases like "who never owned this book"
+    ;; (In "who never owned this book" nothing else is fronted: see inversion in verb-group.lisp)
     (pattern
-     (stop-header dots question
-                  fronted-adverb fronted-aux fronted-not start dots)))
+     (stop-header dots question fronted-aux fronted-not start dots)))
 
    ((mood #(under wh-nominal))
     (:& scoped-question)

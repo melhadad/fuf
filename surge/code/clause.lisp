@@ -38,6 +38,10 @@
 ;;;                           (subject-verb-agreement)
 ;;;                         - Ruth was told by Peter that the letter was open
 ;;;                         - By her opening it, by what she said (by-obj-cat)
+;;;               29 Dec 26 - Only roles of circum in the places for adverbials,
+;;;                           each in one place (legal-places)
+;;;                         - Added mid-adverbial; final-adverbial has a place of
+;;;                           its own, after end-adverbial-5
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -53,10 +57,8 @@
                  front-adverbial-1 front-adverbial-2
                  dots start dots stop-kernel
                  end-adverbial-1 end-adverbial-2 end-adverbial-3
-                 end-adverbial-4 end-adverbial-5 end-addressee))
+                 end-adverbial-4 end-adverbial-5 final-adverbial end-addressee))
   (cset ((- stop-header start stop-kernel)))
-  (pattern (dots stop-kernel dots (* {^ final-adverbial}) end-addressee))
-  ;;  (cset ((- final-adverbial)))
   ;;  (pattern (dots stop-header (* {^ next-to-header}) dots))
   ;;  (cset ((- next-to-header)))
 )
@@ -74,6 +76,10 @@
   (lex-roles {^ lexical-roles})
   (circum   {^ circumstances})
   (pred-modif {^ predicate-modifiers})
+
+  ;; Only roles of circum in the places for adverbials, and each in one place
+  (control (legal-places path))
+
   (process ((type {^ process-type})
             (dative-move {^2 dative-move})
             (subcat {^2 oblique})))
@@ -202,9 +208,9 @@
 
   ;; Process optional participants
   (:! old-circum)
+  (:& relaters)
   (:! predicate-modifiers)
   (:! circumstantials)
-  (:& relaters)
   (:& clause-pattern)
   (:! clause-frame)
   (:& adverbs)
@@ -401,6 +407,7 @@
 ;; adverb          : Ruth has already opened the letter.     (placed in the verb group)
 ;; internal-adverb : The letter has been carefully opened.   (placed in the verb group)
 ;; post-adverb     : Ruth looked carefully at the letter.
+;; mid-adverbial   : Peter told Ruth yesterday that the letter was open.   (before the object)
 ;; They are adverbs, unless the input gives another category (after SURGE 2.3).
 
 (def-conj adverbs
@@ -421,12 +428,21 @@
     (((post-adverb none))
      ((post-adverb given)
       (post-adverb ((cat ((alt (given adv))))))
-      (pattern (dots process dots post-adverb dots {^ synt-roles iobject} dots stop-kernel dots))))))
+      (pattern (dots process dots post-adverb dots {^ synt-roles iobject} dots stop-kernel dots)))))
+  (alt mid-adverbial (:index mid-adverbial)
+    (((mid-adverbial none))
+     ((mid-adverbial given)
+      (mid-adverbial ((cat ((alt (given adv))))))
+      (alt mid-adverbial-place
+	(;; ``The letter is open,'' said Ruth yesterday.   ``The letter is open,'' Ruth told Peter yesterday.
+	 ((synt-roles ((object ((fronted #(under yes))))))
+	  (pattern (dots {^ synt-roles obj-comp} dots mid-adverbial dots stop-kernel dots)))
+	 ;; Peter told Ruth yesterday that the letter was open.
+	 ((pattern (dots process dots mid-adverbial {^ synt-roles object} dots stop-kernel dots)))))))))
 
 
 ;; Where is the particle?  (particle-position front) in the process puts it before the object,
 ;; as in SURGE 2.3.
-;; (stop-kernel keeps the object apart from the final-adverbial of clause-pattern.)
 (def-alt particle-position
   (:wait (({^ synt-roles object cat} given)))
   (;; ``The letter is open,'' pointed out Ruth.
