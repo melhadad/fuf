@@ -3263,10 +3263,12 @@
    (degree +)
    (orientation +)))
 
-;; @todo: Partitive
-#+ignore(def-test t195a
+(def-test t195a
     ("A large number of cars."
+     "A great number of cars."
+     "A good number of cars."
      "A lot of cars."
+     "Lots of cars."
      "Plenty of cars.")
   ((cat common)
    (lex "car")
@@ -3324,7 +3326,7 @@
    (evaluation +)
    (orientation +)))
 
-#+ignore(def-test t198a
+(def-test t198a
   "Enough of the cars."
   ((cat common)
    (lex "car")

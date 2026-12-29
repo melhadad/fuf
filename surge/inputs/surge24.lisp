@@ -2531,6 +2531,2441 @@
                (circum ((purpose ((animate no)))))))))
 
 ;; ============================================================
+;; WHICH, WHOSE, HOW MANY
+;; ============================================================
+;; (interrogative yes) in the noun phrase under the scope: the noun phrase itself is the question.
+;; Which is the default; what with (selective no); whose with (possessive yes); how many or how much with
+;; (quantitative yes).  With (partitive yes): which of the letters, how many of them.
+;; The scope is the noun phrase or the prepositional phrase that it is in, never the possessor alone.
+;; code/mood.lisp (displaced-itself), code/np.lisp (question-word), code/types.lisp (asks).
+
+(def-test wh-determiner
+  "Which letter did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (interrogative yes) (selective yes)))))))
+
+(def-test which-subject
+  "Which nurse opened the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "nurse") (interrogative yes) (animate yes)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test which-plural
+  "Which nurses are tired?"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic carrier})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "nurse") (interrogative yes) (number plural)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test what-noun
+  "What letter did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (interrogative yes) (selective no)))))))
+
+(def-test whose-noun
+  "Whose letter did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (interrogative yes) (possessive yes)))))))
+
+(def-test whose-noun-possessor
+  "Whose letter did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (possessor ((cat question-pronoun)))))))))
+
+(def-test whose-mother
+  "Whose mother's letter did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (possessor ((cat common)
+                                   (lex "mother")
+                                   (interrogative yes)
+                                   (possessive yes)))))))))
+
+(def-test which-possessor
+  "Which nurse's letter did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (possessor ((cat common) (lex "nurse") (interrogative yes)))))))))
+
+(def-test which-modifiers
+  "Which old letter that Peter sent did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (describer ((lex "old")))
+                       (qualifier ((cat clause)
+                                   (mood relative)
+                                   (restrictive yes)
+                                   (tense past)
+                                   (scope {^ partic affected})
+                                   (proc ((type material) (lex "send")))
+                                   (partic ((agent ((cat proper)
+                                                    (animate yes)
+                                                    (gender masculine)
+                                                    (lex "Peter")))
+                                            (affected ((cat common)))))))))))))
+
+(def-test which-in-qualifier
+  "The letter of which nurse did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (qualifier ((cat pp)
+                                   (prep ((lex "of")))
+                                   (np ((cat common) (lex "nurse") (interrogative yes)))))))))))
+
+(def-test which-name
+  "Which Ruth did Peter see?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic phenomenon})
+   (proc ((type mental) (lex "see")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat proper) (lex "Ruth") (interrogative yes)))))))
+
+(def-test which-two
+  "Which two letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (cardinal ((value 2)))))))))
+
+(def-test which-few
+  "Which few letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (selective yes)
+                       (orientation -)))))))
+
+(def-test which-other
+  "Which other letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (status "other")
+                       (number plural)))))))
+
+(def-test which-two-alone
+  "Which two did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (interrogative yes) (cardinal ((value 2)))))))))
+
+(def-test whose-alone
+  "Whose did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (interrogative yes) (possessive yes)))))))
+
+(def-test how-many
+  "How many letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (interrogative yes) (quantitative yes)))))))
+
+(def-test how-many-degree
+  "How many letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (degree +)
+                       (orientation +)
+                       (number plural)))))))
+
+(def-test how-much
+  "How much butter did Ruth eat?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "eat")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "butter")
+                       (interrogative yes)
+                       (quantitative yes)
+                       (countable no)))))))
+
+(def-test how-much-alone
+  "How much did Ruth eat?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "eat")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (interrogative yes) (quantitative yes) (countable no)))))))
+
+(def-test how-few
+  "How few letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (interrogative yes) (orientation -)))))))
+
+(def-test how-little
+  "How little butter did Ruth eat?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "eat")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "butter")
+                       (interrogative yes)
+                       (orientation -)
+                       (countable no)))))))
+
+(def-test how-many-more
+  "How many more letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (degree +)
+                       (orientation +)
+                       (comparative yes)))))))
+
+(def-test how-many-other
+  "How many other letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (status "other")
+                       (quantitative yes)))))))
+
+(def-test how-many-there
+  "How many letters are there?"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic located})
+   (proc ((type existential)))
+   (partic ((located ((cat common)
+                      (lex "letter")
+                      (interrogative yes)
+                      (degree +)
+                      (orientation +)
+                      (number plural)))))))
+
+(def-test how-many-cups
+  "How many cups of tea did Ruth drink?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "drink")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat partitive)
+                       (part ((cat common)
+                              (lex "cup")
+                              (interrogative yes)
+                              (quantitative yes)))
+                       (part-of ((cat common) (lex "tea") (countable no) (definite no)))))))))
+
+(def-test which-of
+  "Which of the letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (partitive yes)
+                       (number plural)))))))
+
+(def-test which-of-my
+  "Which of my letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (partitive yes)
+                       (number plural)
+                       (possessor ((cat personal-pronoun) (person first)))))))))
+
+(def-test which-of-them
+  "Which of them did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun)
+                       (number plural)
+                       (partitive yes)
+                       (interrogative yes)))))))
+
+(def-test which-of-the-two
+  "Which of the two letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (partitive yes)
+                       (number plural)
+                       (cardinal ((value 2)))))))))
+
+(def-test which-two-of
+  "Which two of my letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat partitive)
+                       (part ((cat common) (interrogative yes) (cardinal ((value 2)))))
+                       (part-of ((cat common)
+                                 (lex "letter")
+                                 (number plural)
+                                 (possessor ((cat personal-pronoun) (person first)))))))))))
+
+(def-test how-many-of-indefinite
+  "How many of the letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (quantitative yes)
+                       (partitive yes)
+                       (definite no)))))))
+
+(def-test how-many-of-these
+  "How many of these letters did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (quantitative yes)
+                       (partitive yes)
+                       (number plural)
+                       (distance near)))))))
+
+(def-test which-of-us
+  "Which of us opened the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun)
+                    (person first)
+                    (number plural)
+                    (partitive yes)
+                    (interrogative yes)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test which-two-of-them
+  "Which two of them did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat partitive)
+                       (part ((cat common) (interrogative yes) (cardinal ((value 2)))))
+                       (part-of ((cat personal-pronoun) (number plural)))))))))
+
+(def-test how-many-of-us
+  "How many of us opened the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat partitive)
+                    (part ((cat common) (interrogative yes) (quantitative yes)))
+                    (part-of ((cat personal-pronoun) (person first) (number plural)))))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test two-of-whom
+  "Two of whom opened the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat partitive)
+                    (part ((cat common) (definite no) (cardinal ((value 2)))))
+                    (part-of ((cat question-pronoun) (animate yes) (number plural)))))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test how-many-of-them
+  "How many of them did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun)
+                       (number plural)
+                       (partitive yes)
+                       (interrogative yes)
+                       (quantitative yes)))))))
+
+(def-test how-much-of
+  "How much of Ruth's butter did Peter eat?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "eat")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common)
+                       (lex "butter")
+                       (interrogative yes)
+                       (quantitative yes)
+                       (partitive yes)
+                       (countable no)
+                       (possessor ((cat proper)
+                                   (animate yes)
+                                   (gender feminine)
+                                   (lex "Ruth")))))))))
+
+(def-test how-much-of-it
+  "How much of it did Ruth eat?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "eat")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun)
+                       (number singular)
+                       (partitive yes)
+                       (interrogative yes)
+                       (quantitative yes)))))))
+
+(def-test what-kind-of
+  "What kind of letter did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat partitive)
+                       (part ((cat common)
+                              (lex "kind")
+                              (interrogative yes)
+                              (selective no)))
+                       (part-of ((cat common) (lex "letter") (countable no) (definite no)))))))))
+
+(def-test which-of-mass
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "eat")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "butter")
+                       (interrogative yes)
+                       (partitive yes)
+                       (countable no)
+                       (possessor ((cat proper)
+                                   (animate yes)
+                                   (gender feminine)
+                                   (lex "Ruth")))))))))
+
+(def-test which-mass
+  "Which butter did Ruth eat?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "eat")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "butter") (interrogative yes) (countable no)))))))
+
+(def-test which-of-singular
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (partitive yes)
+                       (number singular)))))))
+
+(def-test which-location
+  "In which garden did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum location})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (lex "garden") (interrogative yes)))))))))
+
+(def-test which-location-np
+  "Which garden did Ruth sleep in?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum location np})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (lex "garden") (interrogative yes)))))))))
+
+(def-test whose-location
+  "In whose garden did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum location})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common)
+                            (lex "garden")
+                            (interrogative yes)
+                            (possessive yes)))))))))
+
+(def-test which-recipient
+  "To which nurse did Peter give the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic possessor})
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected {^ possessor})
+            (possessed ((cat common) (lex "letter")))
+            (possessor ((cat common) (lex "nurse") (interrogative yes) (animate yes)))))))
+
+(def-test which-two-recipients
+  "To which two of my nurses did Peter send the letter?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic possessor})
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "send")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected {^ possessor})
+            (possessor ((cat partitive)
+                        (part ((cat common) (interrogative yes) (cardinal ((value 2)))))
+                        (part-of ((cat common)
+                                  (lex "nurse")
+                                  (number plural)
+                                  (possessor ((cat personal-pronoun) (person first)))))))
+            (possessed ((cat common) (lex "letter")))))
+   (dative-move no)))
+
+(def-test which-agent
+  "By which nurse was the letter opened?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat common) (lex "nurse") (interrogative yes) (animate yes)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test which-two-agents
+  "By which two of my nurses was the letter opened?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat partitive)
+                    (part ((cat common) (interrogative yes) (cardinal ((value 2)))))
+                    (part-of ((cat common)
+                              (lex "nurse")
+                              (number plural)
+                              (possessor ((cat personal-pronoun) (person first)))))))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test which-place
+  "Which town did Ruth go to?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ lex-roles place})
+   (proc ((type lexical)
+          (lex "go")
+          (subcat ((1 {^3 lex-roles agent})
+                   (1 ((cat np)))
+                   (2 ((cat pp) (prep ((lex "to"))) (np {^4 lex-roles place})))))))
+   (lex-roles ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (place ((cat common) (lex "town") (interrogative yes)))))))
+
+(def-test which-attribute
+  "What color is the door?"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic attribute})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "door")))
+            (attribute ((cat common) (lex "color") (interrogative yes) (selective no)))))))
+
+(def-test which-identifier
+  "Whose letter is this?"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic identifier})
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat demonstrative-pronoun) (distance near)))
+            (identifier ((cat common) (lex "letter") (interrogative yes) (possessive yes)))))))
+
+(def-test which-time
+  "At what time did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum time})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "at")))
+                   (np ((cat common) (lex "time") (interrogative yes) (selective no)))))))))
+
+(def-test which-day
+  "Which day did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum time})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat common) (lex "day") (interrogative yes)))))))
+
+(def-test which-adjective
+  "Which nurse is Ruth proud of?"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic attribute qualifier np})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap)
+                        (lex "proud")
+                        (qualifier ((cat pp)
+                                    (prep ((lex "of")))
+                                    (np ((cat common) (lex "nurse") (interrogative yes)))))))))))
+
+(def-test which-means
+  "By which train did Ruth come?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ pred-modif means})
+   (tense past)
+   (proc ((type material) (effective no) (lex "come")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (pred-modif ((means ((cat pp) (np ((cat common) (lex "train") (interrogative yes)))))))))
+
+(def-test how-many-hours
+  "How many hours did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ pred-modif duration})
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (pred-modif ((duration ((cat common)
+                           (lex "hour")
+                           (interrogative yes)
+                           (quantitative yes)))))))
+
+(def-test which-and-which
+  "Which nurse and which doctor opened the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common)
+                    (complex conjunction)
+                    (conjunction ((lex "and")))
+                    (distinct ~(((cat common) (lex "nurse") (interrogative yes))
+                                ((cat common) (lex "doctor") (interrogative yes))))))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test which-or
+  "Which letter or parcel did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (interrogative yes)
+                       (head ((cat np-head)
+                              (complex conjunction)
+                              (conjunction ((lex "or")))
+                              (distinct ~(((lex "letter")) ((lex "parcel"))))))))))))
+
+(def-test which-or-pp
+  "In which garden or on which roof did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum location})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (complex conjunction)
+                       (conjunction ((lex "or")))
+                       (distinct ~(((cat pp)
+                                    (prep ((lex "in")))
+                                    (np ((cat common) (lex "garden") (interrogative yes))))
+                                   ((cat pp)
+                                    (prep ((lex "on")))
+                                    (np ((cat common) (lex "roof") (interrogative yes))))))))))))
+
+(def-test who-which
+  "Who opened which letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (interrogative yes)))))))
+
+(def-test which-which
+  "Which nurse opened which letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "nurse") (interrogative yes) (animate yes)))
+            (affected ((cat common) (lex "letter") (interrogative yes)))))))
+
+(def-test which-how-many
+  "Which nurse opened how many letters?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (lex "nurse") (interrogative yes) (animate yes)))
+            (affected ((cat common)
+                       (lex "letter")
+                       (interrogative yes)
+                       (degree +)
+                       (orientation +)
+                       (number plural)))))))
+
+(def-test who-what-whom-when
+  "Who did what to whom when?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ lex-roles agent})
+   (proc ((type lexical)
+          (lex "do")
+          (subcat ((1 {^3 lex-roles agent})
+                   (2 {^3 lex-roles thing})
+                   (3 {^3 lex-roles person})
+                   (1 ((cat np)))
+                   (2 ((cat np)))
+                   (3 ((cat pp) (prep ((lex "to")))))))))
+   (lex-roles ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (thing ((cat question-pronoun) (animate no)))
+               (person ((np ((cat question-pronoun) (animate yes)))))))
+   (circum ((time ((cat adv) (lex "when")))))))
+
+(def-test which-negative
+  "Which letter didn't Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (interrogative yes)))))
+   (polarity negative)))
+
+(def-test which-long-distance
+  "Which letter do you think Ruth opened?"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic phenomenon partic affected})
+   (proc ((type mental) (lex "think") (object-clause that) (transitive yes)))
+   (partic ((processor ((cat personal-pronoun) (person second)))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common)
+                                             (lex "letter")
+                                             (interrogative yes)))))))))))
+
+(def-test which-long-distance-pp
+  "In which garden do you think Ruth slept?"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic phenomenon circum location})
+   (proc ((type mental) (lex "think") (transitive yes)))
+   (partic ((processor ((cat personal-pronoun) (person second)))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))
+                         (circum ((location ((cat pp)
+                                             (prep ((lex "in")))
+                                             (np ((cat common)
+                                                  (lex "garden")
+                                                  (interrogative yes)))))))))))))
+
+(def-test which-long-distance-recipient
+  "To which nurse does Dan think Peter sent the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic phenomenon partic possessor})
+   (proc ((type mental) (lex "think") (object-clause that) (transitive yes)))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Dan")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type composite) (relation-type possessive) (lex "send")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))
+                                  (affected {^ possessor})
+                                  (possessor ((cat common)
+                                              (lex "nurse")
+                                              (animate yes)
+                                              (interrogative yes)))
+                                  (possessed ((cat common) (lex "letter")))))))))))
+
+(def-test who-long-distance-recipient
+  "To whom does Dan think Peter sent the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic phenomenon partic possessor})
+   (proc ((type mental) (lex "think") (object-clause that) (transitive yes)))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Dan")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type composite) (relation-type possessive) (lex "send")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))
+                                  (affected {^ possessor})
+                                  (possessor ((cat common) (lex "nurse") (animate yes)))
+                                  (possessed ((cat common) (lex "letter")))))
+                         (dative-move no)))))))
+
+(def-test which-long-distance-number
+  "In which two of my gardens does Dan think Peter slept?"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic phenomenon circum location})
+   (proc ((type mental) (lex "think") (object-clause that) (transitive yes)))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Dan")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))))
+                         (circum ((location ((cat pp)
+                                             (prep ((lex "in")))
+                                             (np ((cat partitive)
+                                                  (part ((cat common)
+                                                         (definite no)
+                                                         (cardinal ((value 2)))
+                                                         (interrogative yes)))
+                                                  (part-of ((cat common)
+                                                            (lex "garden")
+                                                            (number plural)
+                                                            (possessor ((cat personal-pronoun)
+                                                                        (person first)))))))))))))))))
+
+(def-test which-embedded
+  "Peter knows which letter Ruth opened."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (tense past)
+                         (scope {^ partic affected})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common)
+                                             (lex "letter")
+                                             (interrogative yes)))))))))))
+
+(def-test which-embedded-pp
+  "Peter knows in which garden Ruth slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (tense past)
+                         (scope {^ circum location})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))
+                         (circum ((location ((cat pp)
+                                             (prep ((lex "in")))
+                                             (np ((cat common)
+                                                  (lex "garden")
+                                                  (interrogative yes)))))))))))))
+
+(def-test which-embedded-one
+  "They were amazed at which one they chose."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (number plural)))
+            (attribute ((cat ap)
+                        (lex "amazed")
+                        (qualifier ((cat pp)
+                                    (prep ((lex "at")))
+                                    (np ((cat clause)
+                                         (mood wh-nominal)
+                                         (tense past)
+                                         (scope {^ partic affected})
+                                         (proc ((type material) (lex "choose")))
+                                         (partic ((agent ((cat personal-pronoun)
+                                                          (number plural)))
+                                                  (affected ((cat common)
+                                                             (lex "one")
+                                                             (interrogative yes)))))))))))))))
+
+(def-test how-many-embedded
+  "I couldn't believe how many people understood."
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (epistemic-modality "could")
+   (proc ((type mental) (lex "believe")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (tense past)
+                         (scope {^ partic processor})
+                         (proc ((type mental) (transitive no) (lex "understand")))
+                         (partic ((processor ((cat common)
+                                              (lex "person")
+                                              (interrogative yes)
+                                              (degree +)
+                                              (orientation +)
+                                              (number plural)))))))))))
+
+(def-test which-infinitive
+  "Ruth knows which letter to open."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (scope {^ partic affected})
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common)
+                                             (lex "letter")
+                                             (interrogative yes)))))))))))
+
+(def-test how-many-infinitive
+  "Ruth knows how many letters to open."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (scope {^ partic affected})
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common)
+                                             (lex "letter")
+                                             (interrogative yes)
+                                             (quantitative yes)))))))))))
+
+(def-test what-infinitive
+  "Ruth knows what to open."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (scope {^ partic affected})
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (animate no)))))))))))
+
+(def-test how-infinitive
+  "Ruth knows how to open the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (scope {^ circum manner})
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))
+                         (circum ((manner ((cat adv)))))))))))
+
+(def-test where-infinitive
+  "Ruth knows where to sleep."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (scope {^ circum location})
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test which-infinitive-pp
+  "Ruth knows in which garden to sleep."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (scope {^ circum location})
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))
+                         (circum ((location ((cat pp)
+                                             (prep ((lex "in")))
+                                             (np ((cat common)
+                                                  (lex "garden")
+                                                  (interrogative yes)))))))))))))
+
+(def-test which-infinitive-recipient
+  "Ruth knows to which nurse to give the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (scope {^ partic possessor})
+                         (controlled {^ partic agent})
+                         (proc ((type composite) (relation-type possessive) (lex "give")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected {^ possessor})
+                                  (possessed ((cat common) (lex "letter")))
+                                  (possessor ((cat common)
+                                              (lex "nurse")
+                                              (interrogative yes)
+                                              (animate yes)))))))))))
+
+(def-test which-infinitive-negative
+  "Ruth knows which letter not to open."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (scope {^ partic affected})
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common)
+                                             (lex "letter")
+                                             (interrogative yes)))))
+                         (polarity negative)))))))
+
+(def-test which-infinitive-subject
+  "Which letter to open is the question."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat clause)
+                         (mood wh-infinitive)
+                         (scope {^ partic affected})
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((animate yes)))
+                                  (affected ((cat common)
+                                             (lex "letter")
+                                             (interrogative yes)))))))
+            (identifier ((cat common) (lex "question")))))))
+
+(def-test which-infinitive-noun
+  "The question of which letter to open."
+  ((cat common)
+   (lex "question")
+   (qualifier ((cat pp)
+               (prep ((lex "of")))
+               (np ((cat clause)
+                    (mood wh-infinitive)
+                    (scope {^ partic affected})
+                    (controlled {^ partic agent})
+                    (proc ((type material) (lex "open")))
+                    (partic ((agent ((animate yes)))
+                             (affected ((cat common) (lex "letter") (interrogative yes)))))))))))
+
+(def-test which-infinitive-adjective
+  "Ruth is not sure which letter to open."
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (formality formal)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap)
+                        (lex "sure")
+                        (qualifier ((cat clause)
+                                    (mood wh-infinitive)
+                                    (scope {^ partic affected})
+                                    (controlled {^ partic agent})
+                                    (proc ((type material) (lex "open")))
+                                    (partic ((agent ((animate yes)))
+                                             (affected ((cat common)
+                                                        (lex "letter")
+                                                        (interrogative yes)))))))))))))
+
+(def-test how-infinitive-told
+  "Peter told Ruth how to open the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "tell")
+          (subcat ((1 {^3 lex-roles teller})
+                   (2 {^3 lex-roles told})
+                   (3 {^3 lex-roles event})))))
+   (lex-roles ((teller ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+               (told ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (event ((cat clause)
+                       (mood wh-infinitive)
+                       (scope {^ circum manner})
+                       (controlled {^ partic agent})
+                       (proc ((type material) (lex "open")))
+                       (partic ((agent ((index {^4 told index})))
+                                (affected ((cat common) (lex "letter")))))))))))
+
+(def-test how-infinitive-and
+  "Ruth knows how to open the letter and where to sleep."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (complex conjunction)
+                         (distinct ~(((cat clause)
+                                      (mood wh-infinitive)
+                                      (scope {^ circum manner})
+                                      (controlled {^ partic agent})
+                                      (proc ((type material) (lex "open")))
+                                      (partic ((agent ((index {^8 processor index})))
+                                               (affected ((cat common) (lex "letter"))))))
+                                     ((cat clause)
+                                      (mood wh-infinitive)
+                                      (scope {^ circum location})
+                                      (controlled {^ partic agent})
+                                      (proc ((type material) (effective no) (lex "sleep")))
+                                      (partic ((agent ((index {^8 processor index}))))))))))))))
+
+(def-test whichever
+  "Ruth opened whichever letter Peter sent."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat clause)
+                       (mood wh-ever-nominal)
+                       (tense past)
+                       (scope {^ partic affected})
+                       (proc ((type material) (lex "send")))
+                       (partic ((agent ((cat proper)
+                                        (animate yes)
+                                        (gender masculine)
+                                        (lex "Peter")))
+                                (affected ((cat common)
+                                           (lex "letter")
+                                           (interrogative yes)))))))))))
+
+(def-test whichever-of
+  "Ruth opened whichever of the letters Peter sent."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat clause)
+                       (mood wh-ever-nominal)
+                       (tense past)
+                       (scope {^ partic affected})
+                       (proc ((type material) (lex "send")))
+                       (partic ((agent ((cat proper)
+                                        (animate yes)
+                                        (gender masculine)
+                                        (lex "Peter")))
+                                (affected ((cat common)
+                                           (lex "letter")
+                                           (partitive yes)
+                                           (interrogative yes)))))))))))
+
+(def-test however-many
+  "Ruth opened however many letters Peter sent."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat clause)
+                       (mood wh-ever-nominal)
+                       (tense past)
+                       (scope {^ partic affected})
+                       (proc ((type material) (lex "send")))
+                       (partic ((agent ((cat proper)
+                                        (animate yes)
+                                        (gender masculine)
+                                        (lex "Peter")))
+                                (affected ((cat common)
+                                           (lex "letter")
+                                           (interrogative yes)
+                                           (degree +)
+                                           (orientation +)
+                                           (number plural)))))))))))
+
+(def-test whosever
+  "Ruth kept whosever letter Peter opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "keep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat clause)
+                       (mood wh-ever-nominal)
+                       (tense past)
+                       (scope {^ partic affected})
+                       (proc ((type material) (lex "open")))
+                       (partic ((agent ((cat proper)
+                                        (animate yes)
+                                        (gender masculine)
+                                        (lex "Peter")))
+                                (affected ((cat common)
+                                           (lex "letter")
+                                           (interrogative yes)
+                                           (possessive yes)))))))))))
+
+(def-test whichever-possessor
+  "Ruth kept whichever nurse's letter Peter opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "keep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat clause)
+                       (mood wh-ever-nominal)
+                       (tense past)
+                       (scope {^ partic affected})
+                       (proc ((type material) (lex "open")))
+                       (partic ((agent ((cat proper)
+                                        (animate yes)
+                                        (gender masculine)
+                                        (lex "Peter")))
+                                (affected ((cat common)
+                                           (lex "letter")
+                                           (possessor ((cat common)
+                                                       (lex "nurse")
+                                                       (animate yes)
+                                                       (interrogative yes)))))))))))))
+
+(def-test whichever-two-of
+  "Ruth kept whichever two of my letters Peter opened."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "keep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat clause)
+                       (mood wh-ever-nominal)
+                       (tense past)
+                       (scope {^ partic affected})
+                       (proc ((type material) (lex "open")))
+                       (partic ((agent ((cat proper)
+                                        (animate yes)
+                                        (gender masculine)
+                                        (lex "Peter")))
+                                (affected ((cat partitive)
+                                           (part ((cat common)
+                                                  (definite no)
+                                                  (cardinal ((value 2) (digit no)))
+                                                  (interrogative yes)))
+                                           (part-of ((cat common)
+                                                     (lex "letter")
+                                                     (number plural)
+                                                     (possessor ((cat personal-pronoun)
+                                                                 (person first)))))))))))))))
+
+(def-test whichever-recipient
+  "To whichever sister Peter sent the book."
+  ((cat clause)
+   (mood wh-ever-nominal)
+   (tense past)
+   (scope {^ partic possessor})
+   (proc ((type composite) (relation-type possessive) (lex "send")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected {^ possessor})
+            (possessor ((cat common) (lex "sister") (animate yes) (interrogative yes)))
+            (possessed ((cat common) (lex "book")))))))
+
+(def-test wherever
+  "Wherever Peter slept."
+  ((cat clause)
+   (mood wh-ever-nominal)
+   (tense past)
+   (scope {^ circum location})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test whose-scope
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected possessor})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (possessor ((cat common) (lex "nurse")))))))))
+
+;; ============================================================
+;; QUESTIONS AND RELATIVE CLAUSES ABOUT SOME OF THE LETTERS
+;; ============================================================
+;; The scope can be a partitive, or have (partitive yes), a number or modifiers.  The pronoun agrees
+;; with it, but has none of these: Who opened the letter?, for some of the nurses opened it.
+;; code/mood.lisp (syntax-of-scoper), code/gr-modular.lisp (type-of-np-gap).
+;; A phrase with the relative pronoun inside is in front as a whole: the nurses, one of whom slept.
+;; code/mood.lisp (relative-pronoun, relative-itself), code/types.lisp (relative-part).
+
+(def-test scope-two-of
+  "What did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat partitive)
+                       (part ((cat common) (definite no) (cardinal ((value 2)))))
+                       (part-of ((cat common) (lex "letter") (number plural)))))))))
+
+(def-test scope-some-of-persons
+  "Who opened the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common)
+                    (lex "nurse")
+                    (animate yes)
+                    (partitive yes)
+                    (number plural)
+                    (orientation +)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test scope-two-of-agent
+  "By whom was the letter opened?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic agent})
+   (tense past)
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat partitive)
+                    (part ((cat common) (definite no) (cardinal ((value 2)))))
+                    (part-of ((cat common) (lex "nurse") (number plural) (animate yes)))))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test scope-two-of-recipient
+  "To whom did Peter send the letter?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic possessor})
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "send")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected {^ possessor})
+            (possessor ((cat partitive)
+                        (part ((cat common) (definite no) (cardinal ((value 2)))))
+                        (part-of ((cat common)
+                                  (lex "nurse")
+                                  (number plural)
+                                  (animate yes)))))
+            (possessed ((cat common) (lex "letter")))))
+   (dative-move no)))
+
+(def-test relative-two-of
+  "The letters that Ruth opened."
+  ((cat common)
+   (lex "letter")
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((cat partitive)
+                                   (part ((cat common)
+                                          (definite no)
+                                          (cardinal ((value 2)))))
+                                   (part-of ((cat common) (lex "letter") (number plural)))))))))))
+
+(def-test relative-some-of
+  "The letters that Ruth opened."
+  ((cat common)
+   (lex "letter")
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((cat common)
+                                   (lex "letter")
+                                   (partitive yes)
+                                   (number plural)
+                                   (orientation +)))))))))
+
+(def-test relative-some-of-persons
+  "The nurses who opened the letter."
+  ((cat common)
+   (lex "nurse")
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ partic agent})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat common)
+                                (lex "nurse")
+                                (animate yes)
+                                (partitive yes)
+                                (number plural)
+                                (orientation +)))
+                        (affected ((cat common) (lex "letter")))))))))
+
+(def-test relative-two-of-agent
+  "The nurses by whom the letter was opened."
+  ((cat common)
+   (lex "nurse")
+   (animate yes)
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (scope {^ partic agent})
+               (tense past)
+               (proc ((type material) (voice passive) (lex "open")))
+               (partic ((agent ((cat partitive)
+                                (part ((cat common) (definite no) (cardinal ((value 2)))))
+                                (part-of ((cat common)
+                                          (lex "nurse")
+                                          (number plural)
+                                          (animate yes)))))
+                        (affected ((cat common) (lex "letter")))))))))
+
+(def-test relative-two-of-recipient
+  "The nurses to whom Peter sent the letter."
+  ((cat common)
+   (lex "nurse")
+   (animate yes)
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (scope {^ partic possessor})
+               (tense past)
+               (proc ((type composite) (relation-type possessive) (lex "send")))
+               (partic ((agent ((cat proper)
+                                (animate yes)
+                                (gender masculine)
+                                (lex "Peter")))
+                        (affected {^ possessor})
+                        (possessor ((cat partitive)
+                                    (part ((cat common)
+                                           (definite no)
+                                           (cardinal ((value 2)))))
+                                    (part-of ((cat common)
+                                              (lex "nurse")
+                                              (number plural)
+                                              (animate yes)))))
+                        (possessed ((cat common) (lex "letter")))))
+               (dative-move no)))))
+
+(def-test relative-other-two
+  "The letters that Ruth opened."
+  ((cat common)
+   (lex "letter")
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((cat common)
+                                   (lex "letter")
+                                   (status "other")
+                                   (cardinal ((value 2)))))))))))
+
+(def-test relative-describer
+  "The letters that Ruth opened."
+  ((cat common)
+   (lex "letter")
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((cat common) (lex "letter") (describer ((lex "old")))))))))))
+
+(def-test relative-two-of-whose
+  "The man two of whose letters Ruth opened."
+  ((cat common)
+   (lex "man")
+   (animate yes)
+   (gender masculine)
+   (qualifier ((cat clause)
+               (mood possessive-relative)
+               (tense past)
+               (scope {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((cat partitive)
+                                   (part ((cat common)
+                                          (definite no)
+                                          (cardinal ((value 2)))))
+                                   (part-of ((cat common) (lex "letter") (number plural)))))))))))
+
+(def-test relative-some-of-whose
+  "The man some of whose letters Ruth opened."
+  ((cat common)
+   (lex "man")
+   (animate yes)
+   (gender masculine)
+   (qualifier ((cat clause)
+               (mood possessive-relative)
+               (tense past)
+               (scope {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((cat common)
+                                   (lex "letter")
+                                   (partitive yes)
+                                   (number plural)
+                                   (orientation +)))))))))
+
+(def-test relative-all-of-whose
+  "The man all of whose letters Ruth opened."
+  ((cat common)
+   (lex "man")
+   (animate yes)
+   (gender masculine)
+   (qualifier ((cat clause)
+               (mood possessive-relative)
+               (tense past)
+               (scope {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((cat common)
+                                   (lex "letter")
+                                   (partitive yes)
+                                   (number plural)
+                                   (total +)))))))))
+
+(def-test relative-one-of-whom
+  "The nurses, one of whom opened the letter."
+  ((cat common)
+   (lex "nurse")
+   (animate yes)
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive no)
+               (scope {^ partic agent})
+               (tense past)
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat partitive)
+                                (part ((cat common) (definite no) (cardinal ((value 1)))))
+                                (part-of ((cat relative-pronoun) (number plural)))))
+                        (affected ((cat common) (lex "letter")))))))))
+
+(def-test relative-two-of-which
+  "The letters two of which are open."
+  ((cat common)
+   (lex "letter")
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (scope {^ partic carrier})
+               (tense present)
+               (proc ((type ascriptive)))
+               (partic ((carrier ((cat partitive)
+                                  (part ((cat common)
+                                         (definite no)
+                                         (cardinal ((value 2)))))
+                                  (part-of ((cat relative-pronoun) (number plural)))))
+                        (attribute ((cat ap) (lex "open")))))))))
+
+(def-test relative-only-one-of-which
+  "The letters, only one of which is open."
+  ((cat common)
+   (lex "letter")
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive no)
+               (scope {^ partic carrier})
+               (tense present)
+               (proc ((type ascriptive)))
+               (partic ((carrier ((cat partitive)
+                                  (part ((cat common)
+                                         (definite no)
+                                         (cardinal ((value 1)))))
+                                  (part-of ((cat relative-pronoun) (number plural)))
+                                  (adverb ((lex "only")))))
+                        (attribute ((cat ap) (lex "open")))))))))
+
+(def-test relative-half-of-which
+  "The letters, half of which are open."
+  ((cat common)
+   (lex "letter")
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive no)
+               (scope {^ partic carrier})
+               (tense present)
+               (proc ((type ascriptive)))
+               (partic ((carrier ((cat partitive)
+                                  (part ((cat fraction) (num 1) (den 2) (digit no)))
+                                  (part-of ((cat relative-pronoun)))))
+                        (attribute ((cat ap) (lex "open")))))))))
+
+(def-test relative-half-of-which-mass
+  "Butter, half of which is open."
+  ((cat common)
+   (lex "butter")
+   (countable no)
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive no)
+               (scope {^ partic carrier})
+               (tense present)
+               (proc ((type ascriptive)))
+               (partic ((carrier ((cat partitive)
+                                  (part ((cat fraction) (num 1) (den 2) (digit no)))
+                                  (part-of ((cat relative-pronoun)))))
+                        (attribute ((cat ap) (lex "open")))))))))
+
+(def-test relative-to-two-of-whom
+  "The nurses, to two of whom Peter gave the letter."
+  ((cat common)
+   (lex "nurse")
+   (animate yes)
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive no)
+               (scope {^ partic possessor})
+               (tense past)
+               (dative-move no)
+               (proc ((type composite) (relation-type possessive) (lex "give")))
+               (partic ((agent ((cat proper)
+                                (animate yes)
+                                (gender masculine)
+                                (lex "Peter")))
+                        (affected {^ possessor})
+                        (possessed ((cat common) (lex "letter")))
+                        (possessor ((cat partitive)
+                                    (part ((cat common)
+                                           (definite no)
+                                           (cardinal ((value 2)))))
+                                    (part-of ((cat relative-pronoun) (number plural)))))))))))
+
+(def-test relative-by-one-of-whom
+  "The nurses, by one of whom the letter was opened."
+  ((cat common)
+   (lex "nurse")
+   (animate yes)
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive no)
+               (scope {^ partic agent})
+               (tense past)
+               (focus {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat partitive)
+                                (part ((cat common) (definite no) (cardinal ((value 1)))))
+                                (part-of ((cat relative-pronoun) (number plural)))))
+                        (affected ((cat common) (lex "letter")))))))))
+
+(def-test relative-in-one-of-which
+  "The gardens, in one of which Ruth slept."
+  ((cat common)
+   (lex "garden")
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive no)
+               (scope {^ circum location})
+               (tense past)
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (circum ((location ((cat pp)
+                                   (prep ((lex "in")))
+                                   (np ((cat partitive)
+                                        (part ((cat common)
+                                               (definite no)
+                                               (cardinal ((value 1)))))
+                                        (part-of ((cat relative-pronoun) (number plural)))))))))))))
+
+(def-test relative-author-of-which
+  "The letter, the author of which slept."
+  ((cat common)
+   (lex "letter")
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive no)
+               (scope {^ partic agent})
+               (tense past)
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat common)
+                                (lex "author")
+                                (animate yes)
+                                (qualifier ((np ((cat relative-pronoun)))))))))))))
+
+(def-test relative-in-garden-of-which
+  "The house, in the garden of which Ruth slept."
+  ((cat common)
+   (lex "house")
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive no)
+               (scope {^ circum location})
+               (tense past)
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (circum ((location ((cat pp)
+                                   (prep ((lex "in")))
+                                   (np ((cat common)
+                                        (lex "garden")
+                                        (qualifier ((cat pp)
+                                                    (prep ((lex "of")))
+                                                    (np ((cat relative-pronoun)))))))))))))))
+
+(def-test relative-likes-of-which
+  "An experience the likes of which you've never seen."
+  ((cat common)
+   (lex "experience")
+   (definite no)
+   (qualifier ((cat clause)
+               (mood relative)
+               (scope {^ partic phenomenon})
+               (tense present-perfect)
+               (proc ((type mental) (lex "see")))
+               (adverb ((lex "never")))
+               (partic ((processor ((cat personal-pronoun) (person second)))
+                        (phenomenon ((cat common)
+                                     (lex "like")
+                                     (number plural)
+                                     (qualifier ((np ((cat relative-pronoun)))))))))))))
+
+(def-test relative-whose-mother
+  "The man whose mother opened the letter."
+  ((cat common)
+   (lex "man")
+   (animate yes)
+   (qualifier ((cat clause)
+               (mood relative)
+               (scope {^ partic agent})
+               (tense past)
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat common)
+                                (lex "mother")
+                                (possessor ((cat relative-pronoun)))
+                                (animate yes)))
+                        (affected ((cat common) (lex "letter")))))))))
+
+(def-test relative-to-whose-mother
+  "The man, to whose mother Peter gave the letter."
+  ((cat common)
+   (lex "man")
+   (animate yes)
+   (qualifier ((cat clause)
+               (mood relative)
+               (restrictive no)
+               (scope {^ partic possessor})
+               (tense past)
+               (proc ((type composite) (relation-type possessive) (lex "give")))
+               (partic ((agent ((cat proper)
+                                (animate yes)
+                                (gender masculine)
+                                (lex "Peter")))
+                        (affected {^ possessor})
+                        (possessed ((cat common) (lex "letter")))
+                        (possessor ((cat common)
+                                    (lex "mother")
+                                    (possessor ((cat relative-pronoun)))
+                                    (animate yes)))))))))
+
+(def-test relative-two-of-which-long-distance
+  "The letters two of which Ruth thinks Peter opened."
+  ((cat common)
+   (lex "letter")
+   (number plural)
+   (qualifier ((cat clause)
+               (mood relative)
+               (scope {^ partic phenomenon partic affected})
+               (tense present)
+               (proc ((type mental) (lex "think") (object-clause that) (transitive yes)))
+               (partic ((processor ((cat proper)
+                                    (animate yes)
+                                    (gender feminine)
+                                    (lex "Ruth")))
+                        (phenomenon ((cat clause)
+                                     (mood bound-nominal)
+                                     (binder ((lex "")))
+                                     (tense past)
+                                     (proc ((type material) (lex "open")))
+                                     (partic ((agent ((cat proper)
+                                                      (animate yes)
+                                                      (gender masculine)
+                                                      (lex "Peter")))
+                                              (affected ((cat partitive)
+                                                         (part ((cat common)
+                                                                (definite no)
+                                                                (cardinal ((value 2)))))
+                                                         (part-of ((cat relative-pronoun)
+                                                                   (number plural)))))))))))))))
+
+;; ============================================================
+;; ONE OF THEM, NONE OF MY LETTERS, MINE
+;; ============================================================
+;; The whole in a partitive can be a pronoun or a name.  With (partitive yes) no is none of, and some, any,
+;; either and neither have of too.  (number singular) measures one thing: most of the letter.  Without a
+;; noun no is none and my is mine.
+;; code/np.lisp (partitive), code/determiner.lisp (pre-det, possessive-without-noun).
+
+(def-test one-of-them
+  "One of them is open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (definite no) (cardinal ((value 1)))))
+                      (part-of ((cat personal-pronoun) (number plural)))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test two-of-us
+  "Two of us are tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (definite no) (cardinal ((value 2)))))
+                      (part-of ((cat personal-pronoun) (person first) (number plural)))))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test each-of-us
+  "Each of us is tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (total +) (number singular)))
+                      (part-of ((cat personal-pronoun) (person first) (number plural)))))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test none-of-them-part
+  "None of them is open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (total -)))
+                      (part-of ((cat personal-pronoun) (number plural)))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test neither-of-them-part
+  "Neither of them is open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (total -) (reference-number dual)))
+                      (part-of ((cat personal-pronoun) (number plural)))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test half-of-it
+  "Half of it is open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat fraction) (num 1) (den 2) (digit no)))
+                      (part-of ((cat personal-pronoun) (gender neuter)))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test rest-of-us
+  "The rest of us are tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (lex "rest")))
+                      (part-of ((cat personal-pronoun) (person first) (number plural)))
+                      (number plural)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test oldest-of-them
+  "The oldest of them."
+  ((cat partitive)
+   (part ((cat common) (describer ((cat ap) (superlative yes) (lex "old")))))
+   (part-of ((cat personal-pronoun) (number plural)))))
+
+(def-test two-of-those
+  "Two of those are open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (definite no) (cardinal ((value 2)))))
+                      (part-of ((cat demonstrative-pronoun)
+                                (distance far)
+                                (number plural)))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test some-of-this
+  "Some of this is open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (definite no) (selective yes) (countable no)))
+                      (part-of ((cat demonstrative-pronoun) (distance near)))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test half-of-paris
+  "Half of Paris is open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat fraction) (num 1) (den 2) (digit no)))
+                      (part-of ((cat proper) (lex "Paris")))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test one-of-ruth-and-peter
+  "One of Ruth and Peter."
+  ((cat partitive)
+   (part ((cat common) (definite no) (cardinal ((value 1)))))
+   (part-of ((cat proper)
+             (complex conjunction)
+             (distinct ~(((cat proper) (animate yes) (gender feminine) (lex "Ruth"))
+                         ((cat proper) (animate yes) (gender masculine) (lex "Peter"))))))))
+
+(def-test one-of-them-object
+  "One of us opened two of them."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat partitive)
+                    (part ((cat common) (definite no) (cardinal ((value 1)))))
+                    (part-of ((cat personal-pronoun) (person first) (number plural)))))
+            (affected ((cat partitive)
+                       (part ((cat common) (definite no) (cardinal ((value 2)))))
+                       (part-of ((cat personal-pronoun) (number plural)))))))))
+
+(def-test one-of-them-passive
+  "Two of them were opened by one of us."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat partitive)
+                    (part ((cat common) (definite no) (cardinal ((value 1)))))
+                    (part-of ((cat personal-pronoun) (person first) (number plural)))))
+            (affected ((cat partitive)
+                       (part ((cat common) (definite no) (cardinal ((value 2)))))
+                       (part-of ((cat personal-pronoun) (number plural)))))))))
+
+(def-test one-of-them-recipient
+  "Ruth gave the letter to one of us."
+  ((cat clause)
+   (tense past)
+   (dative-move no)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected {^ possessor})
+            (possessed ((cat common) (lex "letter")))
+            (possessor ((cat partitive)
+                        (part ((cat common) (definite no) (cardinal ((value 1)))))
+                        (part-of ((cat personal-pronoun) (person first) (number plural)))))))))
+
+(def-test one-of-them-yes-no
+  "Did one of them open it?"
+  ((cat clause)
+   (mood yes-no)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat partitive)
+                    (part ((cat common) (definite no) (cardinal ((value 1)))))
+                    (part-of ((cat personal-pronoun) (number plural)))))
+            (affected ((cat personal-pronoun) (gender neuter)))))))
+
+(def-test one-of-them-who
+  "Who opened the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat partitive)
+                    (part ((cat common) (definite no) (cardinal ((value 1)))))
+                    (part-of ((cat personal-pronoun) (number plural)))
+                    (animate yes)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test all-of-the-letters-part
+  "All of them are open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (total +) (number plural)))
+                      (part-of ((cat personal-pronoun) (number plural)))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test not-one-of-them
+  "Not one of them."
+  ((cat partitive)
+   (part ((cat common) (definite no) (cardinal ((value 1)))))
+   (part-of ((cat personal-pronoun) (number plural)))
+   (adverb ((lex "not")))))
+
+(def-test almost-none-of-them
+  "Almost none of them."
+  ((cat partitive)
+   (part ((cat common) (total -)))
+   (part-of ((cat personal-pronoun) (number plural)))
+   (adverb ((lex "almost")))))
+
+(def-test only-two-of-the-letters
+  "Only two of the letters are open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat partitive)
+                      (part ((cat common) (definite no) (cardinal ((value 2)))))
+                      (part-of ((cat common) (lex "letter") (number plural)))
+                      (adverb ((lex "only")))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test none-of-the-letters
+  "None of the letters are open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "letter") (partitive yes) (total -)))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test none-of-my-letters
+  "None of my letters."
+  ((cat common)
+   (lex "letter")
+   (partitive yes)
+   (total -)
+   (possessor ((cat personal-pronoun) (person first)))))
+
+(def-test none-of-them
+  "None of them are open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (number plural) (partitive yes) (total -)))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test none-of-it
+  "None of it is open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (partitive yes) (total -)))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test neither-of-my-letters
+  "Neither of my letters."
+  ((cat common)
+   (lex "letter")
+   (partitive yes)
+   (total -)
+   (reference-number dual)
+   (possessor ((cat personal-pronoun) (person first)))))
+
+(def-test neither-of-the-two-letters
+  "Neither of the two letters."
+  ((cat common)
+   (lex "letter")
+   (partitive yes)
+   (total -)
+   (reference-number dual)
+   (cardinal ((value 2)))))
+
+(def-test both-of-them
+  "Both of them are open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (number dual) (partitive yes) (total +)))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test some-of-the-letters
+  "Some of the letters."
+  ((cat common) (lex "letter") (partitive yes) (selective yes)))
+
+(def-test some-of-them
+  "Some of them are open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun)
+                      (number plural)
+                      (partitive yes)
+                      (selective yes)))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test any-of-them
+  "Ruth didn't open any of them."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat personal-pronoun)
+                       (number plural)
+                       (partitive yes)
+                       (selective yes)
+                       (reference-polarity -)))))))
+
+(def-test either-of-the-letters
+  "Either of the letters."
+  ((cat common) (lex "letter") (partitive yes) (selective yes) (reference-number dual)))
+
+(def-test most-of-the-letter
+  "Most of the letter is open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (partitive yes)
+                      (number singular)
+                      (superlative yes)
+                      (orientation +)))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test all-of-my-letter
+  "All of my letter."
+  ((cat common)
+   (lex "letter")
+   (partitive yes)
+   (number singular)
+   (total +)
+   (possessor ((cat personal-pronoun) (person first)))))
+
+(def-test most-of-paris
+  "Most of Paris."
+  ((cat proper) (lex "Paris") (partitive yes) (superlative yes) (orientation +)))
+
+(def-test none-of-the-smiths
+  "None of the Smiths."
+  ((cat proper) (lex "Smith") (number plural) (partitive yes) (total -)))
+
+(def-test two-of-them-refused
+  "<fail>"
+  ((cat personal-pronoun) (partitive yes) (number plural) (cardinal ((value 2)))))
+
+(def-test no-more-letters
+  "No more letters."
+  ((cat common)
+   (lex "letter")
+   (total -)
+   (comparative yes)
+   (orientation +)
+   (number plural)))
+
+(def-test no-more-butter
+  "No more butter."
+  ((cat common) (lex "butter") (countable no) (total -) (comparative yes) (orientation +)))
+
+(def-test no-few-letters
+  "<fail>"
+  ((cat common) (lex "letter") (number plural) (total -) (orientation -)))
+
+(def-test all-enough-letters
+  "<fail>"
+  ((cat common)
+   (lex "letter")
+   (number plural)
+   (total +)
+   (evaluative yes)
+   (evaluation +)
+   (orientation +)))
+
+(def-test none
+  "Ruth opened none."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (head ((gap yes))) (total -)))))))
+
+(def-test mine
+  "Hers opened mine."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common)
+                    (head ((gap yes)))
+                    (possessor ((cat personal-pronoun) (gender feminine) (animate yes)))
+                    (animate yes)))
+            (affected ((cat common)
+                       (head ((gap yes)))
+                       (possessor ((cat personal-pronoun) (person first)))))))))
+
+(def-test mine-plural
+  "Mine are open."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (head ((gap yes)))
+                      (possessor ((cat personal-pronoun) (person first)))
+                      (number plural)))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test mine-attribute
+  "This letter is mine."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (lex "letter") (distance near)))
+            (attribute ((cat common)
+                        (head ((gap yes)))
+                        (possessor ((cat personal-pronoun) (person first)))))))))
+
+(def-test mine-yours
+  "My letter and yours."
+  ((cat common)
+   (complex conjunction)
+   (distinct ~(((cat common)
+                (lex "letter")
+                (possessor ((cat personal-pronoun) (person first))))
+               ((cat common)
+                (head ((gap yes)))
+                (possessor ((cat personal-pronoun) (person second))))))))
+
+(def-test mine-letter-of
+  "This letter of mine."
+  ((cat common)
+   (lex "letter")
+   (distance near)
+   (qualifier ((np ((cat common)
+                    (head ((gap yes)))
+                    (possessor ((cat personal-pronoun) (person first)))))))))
+
+(def-test mine-one-of
+  "One of mine."
+  ((cat partitive)
+   (part ((cat common) (definite no) (cardinal ((value 1)))))
+   (part-of ((cat common)
+             (head ((gap yes)))
+             (possessor ((cat personal-pronoun) (person first)))
+             (number plural)))))
+
+;; ============================================================
 ;; CLAUSES AS SUBJECTS, OBJECTS AND COMPLEMENTS
 ;; ============================================================
 ;; Without a mood, and with nothing in the process about it (subject-clause, object-clause), a
@@ -3366,6 +5801,229 @@
                       (part ((cat common) (lex "cup") (definite no)))
                       (part-of ((cat common) (countable no) (definite no) (lex "tea")))))
             (attribute ((lex "sweet")))))))
+
+;; ============================================================
+;; QUANTIFIERS AND NUMBERS
+;; ============================================================
+;; With (partitive yes) these, my or Ruth's is kept after of.  A noun phrase that cannot say all that is given
+;; does not unify.  code/determiner.lisp.
+
+(def-test quantifier-most-of
+  "Most of my letters."
+  ((cat common)
+   (lex "letter")
+   (partitive yes)
+   (number plural)
+   (superlative yes)
+   (orientation +)
+   (possessor ((cat personal-pronoun) (person first)))))
+
+(def-test quantifier-few-of
+  "A few of these letters."
+  ((cat common)
+   (lex "letter")
+   (partitive yes)
+   (number plural)
+   (orientation +)
+   (degree -)
+   (distance near)))
+
+(def-test quantifier-some-of
+  "Some of Ruth's butter."
+  ((cat common)
+   (lex "butter")
+   (partitive yes)
+   (countable no)
+   (orientation +)
+   (possessor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+
+(def-test quantifier-enough-of
+  "Enough of the letters."
+  ((cat common)
+   (lex "letter")
+   (partitive yes)
+   (number plural)
+   (evaluative yes)
+   (evaluation +)
+   (orientation +)))
+
+(def-test quantifier-more-of
+  "More of these letters."
+  ((cat common)
+   (lex "letter")
+   (partitive yes)
+   (number plural)
+   (comparative yes)
+   (orientation +)
+   (distance near)))
+
+(def-test quantifier-all-of
+  "All of these letters."
+  ((cat common) (lex "letter") (partitive yes) (number plural) (total +) (distance near)))
+
+(def-test quantifier-all-of-it
+  "All of it."
+  ((cat personal-pronoun) (partitive yes) (number singular) (total +)))
+
+(def-test quantifier-little-of-it
+  "Little of it."
+  ((cat personal-pronoun)
+   (partitive yes)
+   (number singular)
+   (countable no)
+   (orientation -)))
+
+(def-test quantifier-some-of-indefinite
+  "Some of my letters."
+  ((cat common)
+   (lex "letter")
+   (definite no)
+   (partitive yes)
+   (number plural)
+   (orientation +)
+   (possessor ((cat personal-pronoun) (person first)))))
+
+(def-test quantifier-some-of-them
+  "Some of them."
+  ((cat personal-pronoun) (partitive yes) (number plural) (definite no) (orientation +)))
+
+(def-test quantifier-few-of-them
+  "Few of them."
+  ((cat personal-pronoun) (partitive yes) (number plural) (orientation -)))
+
+(def-test quantifier-small-number
+  "A small number of letters."
+  ((cat common)
+   (lex "letter")
+   (definite no)
+   (partitive yes)
+   (number plural)
+   (orientation -)))
+
+(def-test quantifier-small-amount
+  "A small amount of butter."
+  ((cat common)
+   (lex "butter")
+   (definite no)
+   (partitive yes)
+   (countable no)
+   (orientation -)))
+
+(def-test quantifier-few
+  "Few letters."
+  ((cat common) (lex "letter") (definite no) (orientation -)))
+
+(def-test quantifier-some
+  "Some letters."
+  ((cat common) (lex "letter") (definite no) (orientation +)))
+
+(def-test number-other
+  "Two other letters."
+  ((cat common) (lex "letter") (status "other") (cardinal ((value 2))) (definite no)))
+
+(def-test other-number
+  "The other two letters."
+  ((cat common) (lex "letter") (status "other") (cardinal ((value 2)))))
+
+(def-test quantifier-other
+  "Few other letters."
+  ((cat common) (lex "letter") (status "other") (orientation -) (definite no)))
+
+(def-test determiner-indefinite-this
+  "<fail>"
+  ((cat common) (lex "letter") (definite no) (distance near)))
+
+(def-test letter-of-mine
+  "A letter of mine."
+  ((cat common)
+   (lex "letter")
+   (definite no)
+   (qualifier ((cat pp) (prep ((lex "of"))) (np ((cat trivial-proper) (lex "mine")))))))
+
+(def-test determiner-each
+  "Each letter."
+  ((cat common) (lex "letter") (total +) (number singular)))
+
+(def-test determiner-every
+  "Every letter."
+  ((cat common) (lex "letter") (total +) (number singular) (reference-type collective)))
+
+(def-test determiner-almost-every
+  "Almost every letter."
+  ((cat common) (lex "letter") (total +) (number singular) (adverb ((lex "almost")))))
+
+(def-test determiner-second-two
+  "The second two letters."
+  ((cat common) (lex "letter") (ordinal ((value 2))) (cardinal ((value 2)))))
+
+(def-test means-two
+  "Ruth came by the two trains."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "come")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (pred-modif ((means ((cat pp) (np ((cat common) (lex "train") (cardinal ((value 2)))))))))))
+
+(def-test means-this
+  "Ruth came by this train."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "come")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (pred-modif ((means ((cat pp) (np ((cat common) (lex "train") (distance near)))))))))
+
+(def-test partitive-recipient
+  "Peter sent the letter to two of my nurses."
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "send")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected {^ possessor})
+            (possessor ((cat partitive)
+                        (part ((cat common) (definite no) (cardinal ((value 2)))))
+                        (part-of ((cat common)
+                                  (lex "nurse")
+                                  (number plural)
+                                  (possessor ((cat personal-pronoun) (person first)))))))
+            (possessed ((cat common) (lex "letter")))))
+   (dative-move no)))
+
+(def-test partitive-recipient-first
+  "Peter sent two of my nurses the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "send")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected {^ possessor})
+            (possessor ((cat partitive)
+                        (part ((cat common) (definite no) (cardinal ((value 2)))))
+                        (part-of ((cat common)
+                                  (lex "nurse")
+                                  (number plural)
+                                  (possessor ((cat personal-pronoun) (person first)))))))
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test number-recipient
+  "Peter sent the letter to the two nurses."
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "send")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected {^ possessor})
+            (possessor ((cat common) (lex "nurse") (cardinal ((value 2)))))
+            (possessed ((cat common) (lex "letter")))))
+   (dative-move no)))
+
+(def-test ordinal-recipient
+  "Peter sent the letter to the second nurse."
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "send")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected {^ possessor})
+            (possessor ((cat common) (lex "nurse") (ordinal ((value 2)))))
+            (possessed ((cat common) (lex "letter")))))
+   (dative-move no)))
 
 ;; ============================================================
 ;; PRONOUNS AND WHAT THEY REFER TO

@@ -32,7 +32,16 @@
 ;;;                            starts-with-displaced, deciding-conjunct,
 ;;;                            joint-person, person-inside, stands-for-preposition,
 ;;;                            and for ellipsis
-;;;               29 Dec 2026: Added functions for the places of adverbials
+;;;               29 Dec 2026: Added functions for the places of adverbials, and for
+;;;                            questions with a noun: question-word, asks,
+;;;                            asks-itself, prepositional, counts-several,
+;;;                            one-or-mass, number-first, definite-after-of,
+;;;                            has-noun, needs-determiner, asking-part,
+;;;                            preposition-to-add, one-name, part-of-one,
+;;;                            partial-of, stands-alone, needs-words; and for
+;;;                            relative clauses: relative-part, in-front.
+;;;                            Added wh-infinitive
+;;;                            reference-type: distributive, collective
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -147,7 +156,7 @@
 (defun starts-with-displaced (mood)
   "Does a clause with this mood start with a displaced constituent?
    where Ruth slept, the garden in which Ruth slept.  Not: did Ruth sleep"
-  (some #'(lambda (type) (subsume type mood)) '(wh wh-nominal relative)))
+  (some #'(lambda (type) (subsume type mood)) '(wh wh-nominal wh-infinitive relative)))
 
 (defun deciding-conjunct (complex path)
   "Which conjunct gives a complex noun phrase its number and person?
@@ -202,6 +211,186 @@
 		   ((is 'pp place 'cat) (person (path-extend place 'np))))))
     (let ((np (absolute-path np path)))
       (and (not (below np 'animate)) (inside np)))))
+
+
+(defun question-word (np)
+  "Which part of the noun phrase at this absolute path asks, if it has (interrogative yes)?
+   quantifier   how many letters, how much of the butter: with (quantitative yes) or features like those of many
+   pre-det      which of the letters, which of them: with (partitive yes)
+   determiner   which letter, whose letter, and which few letters with (selective yes)
+   (control (eq (question-word (leads-to '{^} path)) 'quantifier))"
+  (flet ((given (feature) (below np feature))
+	 (yes (feature) (eq (below np feature) 'yes)))
+    (cond ((not (or (yes 'interrogative) (eq (below np 'reference 'interrogative) 'yes))) nil)
+	  ((and (or (yes 'quantitative) (given 'orientation) (given 'degree) (yes 'comparative))
+		(not (given 'cardinal))
+		(not (given 'selective))
+		(or (yes 'partitive) (not (or (yes 'possessive) (given 'possessor)))))
+	   'quantifier)
+	  ((yes 'partitive) 'pre-det)
+	  (t 'determiner))))
+
+(defun counts-several (path)
+  "Does this noun phrase have a quantifier that counts, but no number?  Then it is plural: few letters, most letters,
+   all of the letters.
+   (control (counts-several path))"
+  (let ((np (leads-to '{^} path)))
+    (flet ((given (feature) (below np feature)))
+      (and (not (given 'number)) (not (given 'cardinal)) (not (eq (given 'countable) 'no))
+	   (not (one-name np))
+	   (or (eq (given 'quantitative) 'yes) (given 'orientation) (given 'comparative)
+	       (given 'superlative) (given 'evaluative)
+	       (and (eq (given 'partitive) 'yes) (or (given 'total) (eq (given 'selective) 'yes))
+		    ;; all of it, none of it, but: neither of them
+		    (or (not (subsume 'pronoun (given 'cat))) (subsume 'dual (given 'reference-number)))))))))
+
+(defun one-name (np)
+  "Does the name at this absolute path stand for one thing, of which something is a part?  Most of Paris, but: most
+   of my Ruths, some other Smiths."
+  (and (subsume 'proper (below np 'cat)) (eq (below np 'partitive) 'yes) (not (eq (below np 'definite) 'no))
+       (notany #'(lambda (feature) (below np feature)) '(number cardinal possessor distance status describer))))
+
+(defun number-first (path)
+  "In this determiner, does the status follow the number?  Two other letters, how many other letters: if it is
+   indefinite.  But: the other two letters, which other two letters.
+   (control (number-first path))"
+  (let ((determiner (leads-to '{^} path)))
+    (and (below determiner 'status) (eq (below determiner 'definite) 'no))))
+
+(defun one-or-mass (path)
+  "Does a quantifier in this noun phrase measure one thing, and not count several?
+   much butter, much of it, much of the letter: (countable no), or (number singular) with (partitive yes)
+   (control (one-or-mass path))"
+  (let ((np (leads-to '{^} path)))
+    (or (eq (below np 'countable) 'no)
+	(and (eq (below np 'number) 'singular) (eq (below np 'partitive) 'yes)))))
+
+(defun part-of-one (path)
+  "Is a part of one thing measured?  Most of the letter, all of the letter, little of it: (number singular) with
+   (partitive yes) and a quantifier or total.  A name without a number is one thing: most of Paris.
+   (control (part-of-one path))"
+  (let ((np (leads-to '{^} path)))
+    (and (or (eq (below np 'number) 'singular) (one-name np))
+	 (eq (below np 'partitive) 'yes) (not (below np 'countable))
+	 (some #'(lambda (feature) (below np feature)) '(total orientation comparative superlative evaluative)))))
+
+(defun partial-of (path)
+  "Does this noun phrase have some, any or either, but only of what it says?  Some of the letters, any of them, with
+   (selective yes) and (partitive yes).   (control (partial-of path))"
+  (let ((np (leads-to '{^} path)))
+    (flet ((is (value feature) (eq (below np feature) value)))
+      (and (is 'yes 'partitive) (is 'yes 'selective) (not (is 'yes 'interrogative)) (not (below np 'total))
+	   (notany #'(lambda (feature) (below np feature))
+		   '(cardinal orientation comparative superlative evaluative fraction))))))
+
+(defun stands-alone (path)
+  "Is this determiner the only word before a noun that is not said?  Mine, none, none of the letters, all of them.
+   But: my two, my old, no other.   (control (stands-alone path))"
+  (let ((np (leads-to '{^2} path)))
+    (and (eq (below np 'head 'gap) 'yes)
+	 (notany #'(lambda (feature) (below np feature)) '(describer classifier cardinal ordinal status)))))
+
+(defun definite-after-of (path)
+  "Is this noun phrase indefinite, but not what follows its of?  Some of the letters, enough of my letters,
+   which of them, with (partitive yes) and (definite no).  If not: a lot of letters, a small number of letters.
+   (control (definite-after-of path))"
+  (let ((np (leads-to '{^} path)))
+    (flet ((is (value feature) (eq (below np feature) value)))
+      (and (is 'yes 'partitive) (is 'no 'definite)
+	   (or (is 'yes 'interrogative) (is 'yes 'selective) (below np 'total) (is 'yes 'comparative) (is 'yes 'superlative)
+	       (is 'yes 'evaluative) (and (is '+ 'orientation) (not (is '+ 'degree)))
+	       (below np 'possessor) (below np 'distance) (subsume 'pronoun (below np 'cat)))))))
+
+(defun prepositional (place)
+  "Is one prepositional phrase at this absolute path?  Its category can come later than its noun phrase:
+   To which nurse did Peter give the letter?   (control (prepositional (leads-to '{^ scoper} path)))"
+  (and (not (below place 'complex))
+       (or (subsume 'pp (below place 'cat)) (consp (below place 'np)))))
+
+(defun relative-part (place)
+  "Where in the phrase at this absolute path is a relative pronoun?  A list of features, or nil:
+   (part-of) two of whom, (qualifier np) the author of which, (possessor) whose letter; with np in front of it if
+   the phrase is a prepositional phrase: (np part-of) to two of whom
+   (control (relative-part (leads-to '{^ scoper} path)))"
+  (let ((np (if (prepositional place) '(np))))
+    (find-if #'(lambda (part) (subsume 'relative-pronoun (apply #'below place (append part '(cat)))))
+	     (mapcar #'(lambda (part) (append np part)) '((part-of) (qualifier np) (possessor))))))
+
+(defun preposition-to-add (synt-funct question-embedded preposition)
+  "Does the question about a noun phrase start with a preposition that its own place does not have?  Only for an
+   indirect object: To which nurse does Dan think Peter sent the letter?  (Dan thinks Peter sent the nurse the letter.)
+   Not: How many hours did Ruth sleep?
+   The last two arguments must be read through scope: question-embedded can be a path to itself, which FUF cuts.
+   (control (preposition-to-add #@{^ scoper synt-funct} #@{^ scope question-embedded} #@{^ scope question-prep lex}))"
+  (and (eq synt-funct 'iobject) (eq question-embedded 'yes) (stringp preposition)))
+
+(defun has-noun (np)
+  "Does the noun phrase at this absolute path have a noun or a name, in lex or in head?
+   (control (has-noun (leads-to '{^} path)))"
+  (or (below np 'lex) (below np 'head 'lex) (below np 'head 'cat) (below np 'head 'complex)))
+
+(defun needs-determiner (np)
+  "Has the noun phrase at this absolute path something that only a determiner says?  By car, but: by the noon train,
+   by my car, by two cars, by this train, by which train   (control (needs-determiner (leads-to '{^ np} path)))"
+  (or (eq (below np 'definite) 'yes)
+      (notevery #'(lambda (feature) (member (below np feature) '(nil no)))
+		'(possessor possessive distance total cardinal ordinal orientation comparative superlative evaluative
+		  interrogative status selective partitive quantitative fraction multiplier))))
+
+(defun needs-words (np)
+  "Has the pronoun or name at this absolute path something that only words before it say?  Some of us, most of Paris.
+   Not (partitive yes) alone, or (definite yes).   (control (not (needs-words (leads-to '{^} path))))"
+  (some #'(lambda (feature) (not (member (below np feature) '(nil no))))
+	'(interrogative total cardinal ordinal orientation comparative superlative evaluative selective status
+	  fraction multiplier)))
+
+(defun asks (place &optional headless)
+  "Does the constituent at this absolute path ask with words of its own?  Which letter, how many of them, how much,
+   which two, whose, in which garden, whose letter, the letter of which nurse, which nurse or doctor; under what.
+   (interrogative yes) is in the noun phrase or in a part of it, or a part is a question-pronoun.
+   nil if a noun phrase has no noun, number, quantifier or whose: what is said for it then is a pronoun.  Only
+   the part in a partitive needs none of them (headless): which of my letters."
+  (labels ((is (value place feature) (subsume value (below place feature)))
+	   (part (feature &optional headless) (asks-inside (path-extend place feature) headless))
+	   (asks-inside (place &optional headless)
+	     (and (consp (gdp *input* place)) (or (is 'question-pronoun place 'cat) (asks place headless))))
+	   (conjunct (list)
+	     (and (consp (below list 'car))
+		  (or (asks-inside (path-extend list 'car)) (conjunct (path-extend list 'cdr)))))
+	   (words ()
+	     (case (question-word place)
+	       ((quantifier pre-det) t)
+	       (determiner
+		(and (not (is 'pronoun place 'cat))
+		     (or headless (has-noun place) (below place 'cardinal) (eq (below place 'possessive) 'yes)))))))
+    (cond ((below place 'complex) (conjunct (path-extend place 'distinct)))
+	  ((prepositional place) (part 'np))
+	  ((is 'partitive place 'cat) (or (part 'part t) (part 'part-of)))
+	  ((or (null (below place 'cat)) (is 'np place 'cat))
+	   (or (words) (part 'possessor) (part 'qualifier))))))
+
+(defun asks-itself (constituent path)
+  "Is a constituent under scope the question itself?  Which letter did Ruth open?  In which garden did she sleep?
+   If not, a pronoun or an adverb asks for it: What did Ruth open?  Where did she sleep?
+   (control (asks-itself '{^ scoper} path))"
+  (asks (leads-to constituent path)))
+
+
+(defun in-front (constituent path)
+  "Are the words of a displaced constituent in front, as a question or as a relative marker?  Which letter did Ruth
+   open?  The letter, the author of which slept.   (control (in-front '{^} path))"
+  (or (asks-itself constituent path) (relative-part (leads-to constituent path))))
+
+(defun asking-part (phrase)
+  "Which part of the noun phrase at this absolute path asks, if the phrase does not have (interrogative yes) itself?
+   possessor   whose letter, which nurse's letter       qualifier   the letter of which nurse
+   part        which two of my letters                  part-of     two of which letters
+   (control (eq (asking-part (leads-to '{^} path)) 'possessor))"
+  (if (not (question-word phrase))
+      (find-if #'(lambda (part)
+		   (or (subsume 'question-pronoun (below phrase part 'cat))
+		       (asks (path-extend phrase part) (eq part 'part))))
+	       '(possessor part part-of qualifier))))
 
 
 (defun stands-for-preposition (phrase prepositions)
@@ -441,6 +630,9 @@
 (define-feature-type zero-article-thing (season institution meal illness
 						transportation))
 
+;; reference-type: each letter, every letter
+(define-feature-type non-specific (distributive collective))
+
 (define-feature-type number (singular plural))
 (define-feature-type plural (dual not-one))
 
@@ -671,6 +863,7 @@
 (define-feature-type participle (past-participle present-participle))
 (define-feature-type infinitive
     (to-infinitive for-to-infinitive bare-infinitive))
+(define-feature-type to-infinitive (wh-infinitive))
 (define-feature-type interrogative (yes-no wh))
 (define-feature-type wh (wh-full wh-possessive wh-partial))
 (define-feature-type bound (bound-nominal bound-adverbial))

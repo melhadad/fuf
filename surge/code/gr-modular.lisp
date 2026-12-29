@@ -24,6 +24,10 @@
 ;;;                           and objects of prepositions, cat utterance;
 ;;;                           a pronoun must unify as an np (only a subject that
 ;;;                           is not said need not)
+;;;               29 Dec 26 - a displaced np that asks (which letter) has all its
+;;;                           parts, and so has a relative phrase (the author of
+;;;                           which); a displaced partitive is unified, for its
+;;;                           number and animate
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -344,7 +348,8 @@
        ((cat #(under np))
         (alt np-gap (:ignore-when gap)
              (;; Not (gap none): an ellipsis is only known at the end (see complex.lisp).
-	      ((control (member #@{^ gap} '(nil none)))
+	      ;; Which letter did Ruth open?  The question has all the parts of this phrase.
+	      ((control (or (member #@{^ gap} '(nil none)) (subsume 'question-pronoun #@{^ cat}) (in-front '{^} path)))
                (alt type-of-np (:index cat)
                     (((:& partitive))
                      ((:& trivial-proper)) ;; For proper nouns quick
@@ -353,12 +358,14 @@
                      ((:& absolute-time))
                      ((:& address))
                      ((:& simple-np)))))
-              ((gap #(under yes))
+              ((control (not (or (subsume 'question-pronoun #@{^ cat}) (in-front '{^} path))))
+	       (gap #(under yes))
                ;; When there is a gap, try to optimize: do only the minimal
                ;; treatment required for agreement that could impact on
                ;; constituents outside the gapped np.
                (alt type-of-np-gap (:index cat)
-                    (((cat #(under partitive)))
+                    (;; Two of the letters: the part has its noun from part-of
+                     ((:& partitive))
                      ((cat #(under trivial-proper)))
                      ((cat #(under measure)))
                      ((cat #(under date)))
@@ -618,6 +625,7 @@
        ;; Only for a subject that is not said (to open the letter), if it does not
        ;; unify as an np.  Any other pronoun is an np, or the clause is wrong.
        ((cat pronoun)
+        (interrogative ((alt (none no))))
         (gap #(under yes)))
 
        ((cat simple-cardinal)
@@ -634,40 +642,11 @@
                              (/= #@{^ value} 1)))
 	       (number plural))
               ((number singular))))
-        ;; Stylistic rule: numbers less than 10 in letters, others in digits.
-        ;; Numbers with a sign are in digits: $5, 5% (but five percent with (digit no)).
-        (alt cardinal-value
-             (((prefix given)
-               (digit yes))
-              ((percent given)
-               (digit yes))
-              ((value given)
-               (control (and (integerp #@{^ value})
-                             (> #@{^ value} 0)
-                             (< #@{^ value} 11)))
-               (digit no))
-              ((digit yes))
-              ((digit #(under no)))
-              ((digit #(under roman))))))
+        (:! cardinal-value))
 
        ((cat simple-ordinal)
         (complex none)
-        (alt (((value given)
-               (control (and (integerp #@{^ value})
-                             (> #@{^ value} 0)
-                             (< #@{^ value} 11)))
-               (digit no))
-              ((value +)
-               (lex ((ralt ("next" "following" "subsequent")))))
-              ((value -)
-               (lex ((ralt ("preceding")))))
-              ((value <>)
-               (lex "other"))
-              ((value last)
-               (lex "last"))
-              ((digit yes))
-              ((digit #(under no)))
-              ((digit #(under roman))))))
+        (:! ordinal-value))
 
        ;; Compounds added on 4/24/93 to make "straight", "consecutive" and
        ;; "in a row" complements of cardinals & ordinals

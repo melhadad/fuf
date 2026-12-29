@@ -23,6 +23,13 @@ Tue Dec 29 2026  Michael Elhadad
 
 	* inputs/ir.lisp
 	(t404): Ellipsis of the verb, now also done inside a clause.
+	(t195a, t198a): No longer ignored: partitives with (definite no).
+	t195a has more alternatives (lots of cars, a great number of cars).
+
+	* inputs/np-tests.lisp
+	(np-det-18a): No longer ignored: Some of the ships.
+	(np-det-10-adv): No longer ignored: Practically every ship.
+	(np-det-10-distributive): No longer ignored: Each ship.
 
 	* inputs/t.lisp
 	(c102, c103): Changed controled to controlled.

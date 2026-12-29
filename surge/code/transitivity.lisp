@@ -21,6 +21,8 @@
 ;;;                            - He went home alone (after SURGE 2.3)
 ;;;                            - The preposition of the recipient in questions
 ;;;                              is now chosen in voice.lisp (recipient-embedded)
+;;;               29 Dec 2026: - The recipient has question-prep for prep, which
+;;;                              was the wrong word in: to two of my nurses
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -160,9 +162,9 @@
        ((participants ((verbalization given)
 		       (addressee given)
 		       ;; question-embedded: see recipient-embedded in voice.lisp
-		       (addressee ((prep ((alt (((lex {^4 process dative-prep})
-						 (lex given))
-						((lex "to"))))))))))
+		       (addressee ((question-prep ((alt (((lex {^4 process dative-prep})
+							  (lex given))
+							 ((lex "to"))))))))))
 	(oblique ((fset (1 2 3))
 		  (2 {^2 participants addressee})
 		  (3 {^2 participants verbalization})))))))
@@ -530,9 +532,10 @@
       (affected {^ carrier})
       (possessor {^ carrier})
       ;; question-embedded: see recipient-embedded in voice.lisp
-      (possessor ((prep ((alt (((lex {^4 process dative-prep})
-				(lex given))
-			       ((lex "to"))))))))
+      ;; Not prep, which is the of of a partitive: Peter sent the letter to two of my nurses.
+      (possessor ((question-prep ((alt (((lex {^4 process dative-prep})
+					 (lex given))
+					((lex "to"))))))))
       (possessed {^ attribute})))
     (oblique ((fset (1 2 3))
 	      (3 {^ ^ participants possessed})))

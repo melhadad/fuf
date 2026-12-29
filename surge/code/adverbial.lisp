@@ -16,7 +16,8 @@
 ;;;                              relaters, np and clause for manner, pp for
 ;;;                              comparison and co-event, adv for addition, distance
 ;;;                              and result, list for location
-;;;                            - By my car, by the noon train (means-determiner)
+;;;                            - By my car, by the noon train, by two cars
+;;;                              (means-determiner)
 ;;;                            - No comma before a final co-event with a binder
 ;;;                            - With what, against which plan: whom only for
 ;;;                              animate (person-asked)
@@ -893,10 +894,10 @@
 (make-pred-modif means)
 
 (def-alt means-determiner
-  ;; by car, but by the noon train, by my car  (after SURGE 2.3)
-  (((np ((definite #(under yes)))))
-   ((np ((possessor given))))
-   ((np ((determiner none))))))
+  ;; by car, but by the noon train, by my car, by two cars  (after SURGE 2.3)
+  (((control (needs-determiner (leads-to '{^ np} path))))
+   ((control (not (needs-determiner (leads-to '{^ np} path))))
+    (np ((determiner none))))))
 
 (def-alt cat-means-pred-adjunct (:index cat)
   (((cat adv))

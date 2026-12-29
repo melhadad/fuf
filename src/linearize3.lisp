@@ -54,6 +54,8 @@
 ;;;                          append-before, append-after and join in punctuation;
 ;;;                          prefix, percent, number-units and format of numbers.
 ;;;                          Question mark also if the mood is a path (conjunctions).
+;;;               29 Dec 26: A dual pronoun is plural: them, themselves.
+;;;                          Ever after an e: wherever, whosever.
 ;;; Package:      FUG5
 ;;; Status:       Experimental
 ;;; -----------------------------------------------------------------------
@@ -908,6 +910,7 @@
 
         ((eq reflexive-type 'reflexive)
          (when (eq animate 'no) (setq gender 'neuter))
+         (when (subsume 'plural number) (setq number 'plural))
          (setq lex "he")
          (unless (eq person 'third)
 	   (setq lex (cond ((lexfetch lex person)) (t lex))))
@@ -919,7 +922,7 @@
 
         ((eq reflexive-type 'reciprocal)
          ;;; constraints here should be: 1. (eq person 'plural)
-         (when (eq number 'plural)
+         (when (subsume 'plural number)
                (setq lex "each other"))
          (list lex))))
 
@@ -1150,7 +1153,7 @@
 	 (unless (eq person 'third)
 	   (setq lex (cond ((lexfetch lex person)) (t lex))))
 	 (unless (eq number 'singular)
-	   (setq lex (cond ((lexfetch lex number)) (t lex))))
+	   (setq lex (cond ((lexfetch lex (if (subsume 'plural number) 'plural number))) (t lex))))
 	 (unless (eq gender 'masculine)
 	   (setq lex (cond ((lexfetch lex gender)) (t lex))))
 	 (cond ((eq case 'subjective) lex)
@@ -1310,7 +1313,8 @@
        The value of both before and after must be a string of
        punctuation. The strings in append-before and append-after are
        joined to the first and to the last word: 90F.  For 's after an s it is
-       the apostrophe only: the king of the Netherlands' car.
+       the apostrophe only: the king of the Netherlands' car.  Ever after an e
+       has only one e: wherever, whosever.
        The string in join is put between the words in the place of a space: 5:05.
        Capitalize can be yes or no, or one of the methods of the function
        capitalize: title, every-word, all-words.  Default is no.
@@ -1344,9 +1348,9 @@
 	     (when (and last (stringp append-after))
 	       (let ((word (nth last lstring)))
 		 (setf (nth last lstring)
-		       (string-append word (if (and (equal append-after "'s") (ends-with word "s"))
-					       "'"
-					     append-after))))))
+		       (string-append word (cond ((and (equal append-after "'s") (ends-with word "s")) "'")
+						 ((and (equal append-after "ever") (ends-with word "e")) "ver")
+						 (t append-after)))))))
 	   (when (stringp before)
 	     (setq lstring (cons before lstring)))
 	   (when (stringp after)

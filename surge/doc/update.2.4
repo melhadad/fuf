@@ -60,6 +60,14 @@ CHANGED DEFAULTS:
   (dative-move yes) is now possible in them: Who gave Peter the book?
 - A modal with (tense past) is followed by have and the participle:
   Ruth must have slept.  In 2.2: Ruth must've sleeps.
+- A noun phrase whose determiner cannot say all that the input asks for does
+  not unify, for example (total -) with a possessor, no letter of mine.  In 2.2
+  a part was left out without a word: My letter.  With (partitive yes) as well
+  it is none of my letters, and for no letter of mine see NOUN PHRASES.
+  Words that contradict each other, no few letters, do not unify either.
+  (determiner none) still leaves out the whole determiner.
+- A noun phrase with a quantifier, and no number in the input, is plural:
+  Few letters.  In 2.2: Letter.
 - Conjoined clauses: ellipsis is done in more cases, and no longer where a
   tense, a polarity or a modal would be lost.  See COORDINATION.
 
@@ -124,8 +132,74 @@ CLAUSES:
 
 QUESTIONS AND RELATIVE CLAUSES:
 
+- Which, what, whose, how many and how much with a noun: (interrogative yes) in
+  the noun phrase under scope.
+     ((cat clause) (mood wh) (tense past) (scope {^ partic affected})
+      (proc ((type material) (lex "open")))
+      (partic ((agent ((cat proper) (lex "Ruth")))
+               (affected ((cat common) (lex "letter") (interrogative yes))))))
+  Which letter did Ruth open?  With one of these in the noun phrase as well:
+     (selective no)                          what letter
+     (possessive yes)                        whose letter
+     (quantitative yes)                      how many letters
+     (quantitative yes) (countable no)       how much butter
+     (orientation -)                         how few letters, how little butter
+     (quantitative yes) (comparative yes)    how many more letters
+     (partitive yes) (number plural)         which of the letters
+     (partitive yes) (quantitative yes)      how many of the letters
+  Without (interrogative yes) the question is as in 2.2: What did Ruth open?
+- The noun phrase keeps its other parts: Which old letter that Peter sent did
+  Ruth open?  Which two letters did Ruth open?  How many other letters did Ruth
+  open?  Which of my letters did Ruth open?  How much of it did Ruth eat?
+  It needs no noun: Which two did Ruth open?  How much did Ruth eat?
+- Which of is for several things that can be counted.  With (countable no) or
+  (number singular) it does not unify; for butter there are which butter and
+  how much of the butter.
+- A part of the noun phrase can ask: Which nurse's letter did Ruth open?  The
+  letter of which nurse did Ruth open?  Which two of my letters did Ruth open?
+  Which letter or parcel did Ruth open?
+- The scope is the noun phrase, or the pp that it is in: Which garden did Ruth
+  sleep in?  In which garden did Ruth sleep?  By which train did she come?  How
+  many hours did she sleep?  With the possessor alone as the scope the clause
+  does not unify.
+- They can also be in or from an embedded clause: Peter knows which letter Ruth
+  opened.  Which letter do you think Ruth opened?  To which nurse do you think
+  Peter sent it?  With (mood wh-ever-nominal): Ruth opened whichever letter
+  Peter sent.  Ruth kept whichever two of my letters he opened.
+- More than one question in a clause, with the scope on the first: Which nurse
+  opened which letter?  Who did what to whom when?
+- The scope of a question or a relative clause can be a partitive, or have a
+  quantifier: Who opened the letter?, for some of the nurses opened it.  The
+  nurses by whom the letter was opened.  The man some of whose letters Ruth
+  opened.
+- Relative clauses that start with a whole phrase.  The relative pronoun is in
+  the input, inside the phrase under scope:
+     ((cat common) (lex "nurse") (number plural) (animate yes)
+      (qualifier ((cat clause) (mood relative) (restrictive no) (tense past)
+                  (scope {^ partic agent})
+                  (proc ((type material) (lex "open")))
+                  (partic ((agent ((cat partitive)
+                                   (part ((cat common) (definite no)
+                                          (cardinal ((value 1)))))
+                                   (part-of ((cat relative-pronoun)))))
+                           (affected ((cat common) (lex "letter"))))))))
+  The nurses, one of whom opened the letter.  It can be the part-of of a
+  partitive, the possessor, or the noun phrase of a qualifier, and all this can
+  be in a pp: The letter, the author of which slept.  The nurses, to two of whom
+  Peter gave the letter.  The house, in the garden of which Ruth slept.
 - (mood wh-nominal), a question inside a clause: I know who opened the letter.
-  (mood wh-ever-nominal): Peter helps whoever sleeps.
+  (mood wh-ever-nominal): Peter helps whoever sleeps, wherever she slept.
+- (mood wh-infinitive), the same with an infinitive.  It has a scope, and
+  controlled says who does it, as in other infinitives:
+     (phenomenon ((cat clause) (mood wh-infinitive)
+                  (scope {^ partic affected}) (controlled {^ partic agent})
+                  (proc ((type material) (lex "open")))
+                  (partic ((agent ((index {^4 processor index})))
+                           (affected ((cat common) (lex "letter")
+                                      (interrogative yes)))))))
+  Ruth knows which letter to open.  Also how to open it, where to sleep, to
+  which nurse to give the letter, and after a noun, an adjective or a
+  preposition: the question of which letter to open.
 - (interrogative yes) in an adjective or adverb under scope:
   How tired is Ruth?  How quickly did Ruth open the letter?
 - The binder of a clause can be of any category: the day Ruth arrived.
@@ -171,6 +245,30 @@ NOUN PHRASES:
 - Possessors: also date, measure and partitive; the 's is at the end of the
   phrase: the king of England's car, three days' work.
 - Classifiers: also date, cardinal and absolute-time: a 5 p.m. meeting.
+- (partitive yes) and a quantifier keep the possessor or distance after of: Most
+  of my letters.  A few of these letters.  Some of Ruth's butter.  All of it.
+  With (definite no): A small number of letters.  A small amount of butter.
+- (partitive yes) with (total -): None of my letters.  None of it.  With
+  (reference-number dual) as well: Neither of them.  With (selective yes): Some
+  of the letters, any of them with (reference-polarity -), and either of my
+  letters with (reference-number dual).
+- (partitive yes) with (number singular) is about a part of one thing: Most of
+  the letter.  All of my letter.
+- In a (cat partitive), part-of can be a pronoun or a name: One of them is open.
+  The rest of us.  Two of these.  Half of Paris.  An adverb goes before it: Only
+  two of the letters are open.
+- (total -) (comparative yes): No more letters.  No less butter.
+- Noun phrases without a noun, with (head ((gap yes))): Ruth opened mine, with a
+  pronoun as possessor.  Hers is open.  Ruth opened none, with (total -).
+- No letter of mine, with such a noun phrase in the qualifier:
+     ((cat common) (lex "letter") (total -)
+      (qualifier ((cat pp) (prep ((lex "of")))
+                  (np ((cat common) (head ((gap yes)))
+                       (possessor ((cat personal-pronoun) (person first))))))))
+- (status "other") and a number: the other two letters, but two other letters
+  with (definite no).  An ordinal and a number: the second two letters.
+- (total +) (number singular) is each letter; every letter with (reference-type
+  collective) or an adverb: almost every letter, not every letter.
 - Pronouns that share their index with a conjunction, an apposition, a
   partitive or a measure: Ruth and Peter opened their letter.  Ruth, my sister,
   opened her letter.  Ruth or Peter opened his letter.  Two of the nurses opened
@@ -261,6 +359,16 @@ CORRECTED SINCE 2.2:
   opened?  I, Ruth, am tired.
 - The team opened the letter for them.  In 2.2: for they.
 - Don't be sad.
+- All of these letters.  Few of them.  In 2.2: All of this letters.  Few of the
+  them.
+- Peter sent the letter to two of my nurses.  Peter sent the letter to the two
+  nurses.  In 2.2: to 2 to my nurses, to the 2 nurses.
+- Who opened the letter?  The letters that Ruth opened.  In 2.2, with (partitive
+  yes) in the scope: Whom opened the letter?  The letters the that Ruth opened.
+- To whom do you think Ruth sent the letter?, also with (dative-move no).  In
+  2.2 the unification did not end.
+- Ruth came by the two trains.  Ruth came by this train.  In 2.2: by trains, by
+  train.
 - However, Ruth slept in the kitchen on Monday.  In 2.2 a relater with two
   adverbials did not unify.
 - Tomorrow, take the hammer and hit the nail.  In 2.2 a conjunction of
@@ -273,8 +381,6 @@ CORRECTED SINCE 2.2:
 
 NOT YET IN SURGE 2.4:
 
-- Which, whose and how many with a noun, except in the subject.  Way round:
-  (question-pronoun ((lex "which letter"))): Which letter did Ruth open?
 - The order of the roles of pred-modif: always this way home.  Way round:
   constituents in the places themselves, as in place-c5 in inputs/surge24.lisp:
   Bo often runs home this way now.

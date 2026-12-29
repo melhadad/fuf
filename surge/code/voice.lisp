@@ -34,6 +34,10 @@
 ;;;                            - An agent is left out only with (agentless yes).  If
 ;;;                              it cannot follow by (a that-clause) there is no
 ;;;                              passive
+;;;               29 Dec 2026: - To the two nurses, not: to the 2 nurses.  The
+;;;                              category of the dative is given at once
+;;;                            - To whom does Dan think Peter sent the letter?,
+;;;                              also with (dative-move no)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -370,8 +374,14 @@
 		  {^ synt-roles by-obj})))
 	(synt-roles ((fset (subject object dative))
 		     (subject {^2 oblique 1})
-		     (dative ((np {^3 oblique 2})
-			      (np ((clause-level {^4})))))
+		     ;; If cat comes later (see dative-cat) the constituents of the noun
+		     ;; phrase are not all unified: to the 2nd nurse.
+		     (dative ((cat pp)
+			      (np {^3 oblique 2})
+			      ;; not (clause-level {^4}), the whole clause: no end for
+			      ;; To whom does Dan think Peter sent the letter?
+			      (np ((clause-level ((scoped {^5 scoped})
+						  (embedded {^5 embedded})))))))
 		     (object  {^2 oblique 3})))
 	(oblique ((2 ((cset ((- realization)))
 		      (realization {^3 synt-roles dative}))))))
@@ -382,7 +392,8 @@
 		  {^ synt-roles obj-comp} {^ synt-roles iobject})))
 	(synt-roles ((fset (subject dative by-obj))
 		     (subject {^ ^ oblique 3})
-		     (dative ((np {^ ^ ^ oblique 2})))))
+		     (dative ((cat pp)
+			      (np {^ ^ ^ oblique 2})))))
 	(oblique ((2 ((cset ((- realization)))
 		      (realization {^3 synt-roles dative})))))))))))
 

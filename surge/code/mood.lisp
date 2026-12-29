@@ -30,6 +30,20 @@
 ;;;                  - Who opened it?  For: Ruth and Peter (person-inside)
 ;;;               29 Dec 2026
 ;;;                  - Who never opened it?  The adverb is not fronted
+;;;                  - Which letter did Ruth open?  In whose garden did she
+;;;                    sleep?  How many of them did she open?  The question is
+;;;                    the constituent under scope (see displaced-itself)
+;;;                  - Whichever letter: ever is given to the scope at once
+;;;                    (see ever-in-scope)
+;;;                  - A question or relative pronoun has the index and the
+;;;                    syntax of its scope, not its modifiers or partitive:
+;;;                    Who opened the letter?, for some of the nurses
+;;;                    (see syntax-of-scoper)
+;;;                  - The nurses, one of whom slept.  The letter, the author
+;;;                    of which slept.  The phrase with the relative pronoun is
+;;;                    in front as a whole (see relative-itself)
+;;;                  - Ruth knows which letter to open, how to open it
+;;;                    (wh-infinitive)
 ;;; -----------------------------------------------------------------------
 
 (in-package "FUG5")
@@ -81,7 +95,8 @@
        ;; (SURGE 2.3: wh with question-mode indirect)
        ((mood #(under wh-nominal))
 	(generic-mood declarative)
-	(scope ((gap yes))))
+	(scope ((gap yes)))
+	(:! ever-in-scope))
 
        ((mood #(under bound))
 	;; For conjunctions like:
@@ -160,8 +175,14 @@
 
 	   ;; For all other variants of infinitive -
            ;; ending infinitive with a "to".
+	   ;; wh-infinitive is an embedded question: Ruth knows which letter to open, where to go.
 	   ((mood infinitive)
-	    (process ((ending infinitive))))))))))))
+	    (process ((ending infinitive)))
+	    (alt infinitive-scope
+	      (((control (not (subsume 'wh-infinitive #@{^ mood}))))
+	       ((mood #(under wh-infinitive))
+		(binder none)
+		(scope ((gap yes)))))))))))))))
 
 (def-alt subject-mood
   (:demo "Is a subject required or does it need a special treatment?")
@@ -294,17 +315,20 @@
    ((mood #(under wh-nominal))
     (:& scoped-question)
     (pattern (stop-header dots question dots start dots))
-    (alt wh-ever (:index mood)
-      (;; whoever, whatever, wherever...
-       ((mood #(under wh-ever-nominal))
+    (alt wh-ever
+      (;; whoever, whatever, wherever; for whichever letter see ever-in-scope
+       ((control (and (subsume 'wh-ever-nominal #@{^ mood}) (not (asks-itself '{^ scoper} path))))
 	(question ((punctuation ((append-after "ever"))))))
-       ((mood wh-nominal)))))
+       ((control (not (and (subsume 'wh-ever-nominal #@{^ mood}) (not (asks-itself '{^ scoper} path)))))))))
 
    ;; MOOD RELATIVE
    ((mood relative)
     ;; Find pointer to scope realization - this is scoper.
     (alt relative-scope-realization
-         (((scope ((synt-funct given)))
+         (;; The prepositional phrase, as in scoped-question: the nurses by whom the letter was opened
+	  ((control (consp #@{^ scope realization}))
+	   (scoper {^ scope realization}))
+	  ((scope ((synt-funct given)))
 	   (scoper {^ scope}))
 	  ((scope ((realization head)))
 	   (scoper {^ scope}))
@@ -318,17 +342,27 @@
 
     (:! relative))
 
+   ;; Which letter to open, how to open it.  There is no tensed verb to invert.
+   ((mood #(under wh-infinitive))
+    (:& scoped-question)
+    (pattern (stop-header dots question dots start dots)))
+
    ;; OTHER MOODS -- Nothing to do here
    ((mood declarative))
    ((mood bound-nominal-declarative))
    ((mood bound-nominal-subjunctive))
    ((mood bound-adverbial))
-   ((mood non-finite))))
+   ((control (not (subsume 'wh-infinitive #@{^ mood})))
+    (mood non-finite))))
 
 (def-conj scoped-question
   ;; Find pointer to scope realization - this is scoper.
   (alt wh-scope-realization
-       (((scope ((synt-funct given)))
+       (;; By which two of the nurses was the letter opened?  The realization of the role is the
+	;; prepositional phrase, but the partitive in it has a synt-funct too.
+	((control (consp #@{^ scope realization}))
+	 (scoper {^ scope realization}))
+	((scope ((synt-funct given)))
 	 (scoper {^ scope}))
 	((scope ((realization head)))
 	 (scoper {^ scope}))
@@ -350,8 +384,77 @@
     (((control (person-inside '{^ scope} path))
       (scope ((animate yes))))
      ((control (not (person-inside '{^ scope} path))))))
-  (:! question-embedded))
+  (alt question-words
+    (;; Which letter did Ruth open?  In which garden did she sleep?
+     ((control (asks-itself '{^ scoper} path))
+      (:! displaced-itself))
+     ;; What did Ruth open?  Where did she sleep?
+     ((control (not (asks-itself '{^ scoper} path)))
+      (:! question-embedded)))))
 
+
+;; A wh-ever-nominal with a scope that asks itself: whichever letter Ruth opened, in however many gardens she slept.
+;; Ever is in the noun phrase, and must be there before that is unified (see ever-inside in np.lisp).
+(def-alt ever-in-scope
+  (((control (not (and (subsume 'wh-ever-nominal #@{^ mood}) (asks-itself '{^ scope} path)))))
+   ((control (and (subsume 'wh-ever-nominal #@{^ mood}) (asks-itself '{^ scope} path)))
+    (alt ever-in-np
+      (((control (prepositional (leads-to '{^ scope} path)))
+	(scope ((np ((wh-ever yes))))))
+       ((control (not (prepositional (leads-to '{^ scope} path))))
+	(scope ((wh-ever yes)))))))))
+
+
+;; The question is the displaced constituent itself: Which letter did Ruth open?  In which garden did she sleep?
+;; It is gapped in its own place, and the question has all its parts.
+;; The same with a relative marker: the nurses, to two of whom Peter gave the letter
+(defmacro def-displaced-itself (name front embedded)
+  (flet ((parts-of (constituent)
+	   (mapcar #'(lambda (part) (list part (path-extend constituent part)))
+		   '(pattern punctuation formality html
+		     adverb determiner cardinal ordinal describer classifier head qualifier ;; noun phrases
+		     all part prep part-of quantity unit				    ;; partitives, measures
+		     pre-conj constituent1 constituent2 conjunction constituent rest)))	    ;; conjunctions
+	 (value-of (path) `(gdp *input* (absolute-path ',path path))))	;; as #@ does
+    `(def-alt ,name
+       (;; By which nurse was the letter opened?  The noun phrase, which is the scope, is gapped too.
+	((control (prepositional (leads-to '{^ scoper} path)))
+	 (cset ((+ scoper) (- ,front)))
+	 (,front ((pattern (prep np))
+		    (punctuation {^2 scoper punctuation})
+		    (prep {^2 scoper prep})
+		    (np ,(parts-of '{^3 scoper np})))))
+	;; To which nurse does Dan think Peter sent the letter?  The preposition is not in the gap.
+	((control (preposition-to-add #@{^ scoper synt-funct}
+				      ,(value-of (path-extend '{^ scope} embedded)) #@{^ scope question-prep lex}))
+	 (cset ((+ scoper) (- ,front)))
+	 (,front ((pattern (prep np))
+		    (punctuation {^2 scoper punctuation})
+		    (prep {^2 scope question-prep})
+		    (prep ((cat prep)))
+		    (np ,(parts-of '{^3 scoper})))))
+	((control (not (or (prepositional (leads-to '{^ scoper} path))
+			   (preposition-to-add #@{^ scoper synt-funct}
+					       ,(value-of (path-extend '{^ scope} embedded))
+					       #@{^ scope question-prep lex}))))
+	 (cset ((+ scoper) (- ,front)))
+	 (,front ,(parts-of '{^2 scoper})))))))
+
+(def-displaced-itself displaced-itself question question-embedded)
+(def-displaced-itself relative-itself relative-marker relative-embedded)
+
+
+;; A pronoun has the syntax of the noun phrase that it stands for, except partitive:
+;; Who opened the letter?, for some of the nurses opened it
+(def-conj syntax-of-scoper
+  (syntax ((animate {^3 scoper syntax animate})
+	   (number {^3 scoper syntax number})
+	   (gender {^3 scoper syntax gender})
+	   (case {^3 scoper syntax case})
+	   (person {^3 scoper syntax person})
+	   (definite {^3 scoper syntax definite})
+	   (distance {^3 scoper syntax distance})
+	   (countable {^3 scoper syntax countable}))))
 
 
 (def-alt question-embedded (:index (scope question-embedded))
@@ -366,8 +469,7 @@
   ;; ***** Should check for other cats (adverb, ap).
   ;; ***** Should check features of verb to decide whether
   ;; ***** to use a pp or an np as question element
-  ;; ***** Should do questions like "to which house did you
-  ;; ***** go?" (long distance - scope is sub-constituent)
+  ;; "To which house did you go?": see displaced-itself.
   ;; The features needed to determine a relative or question pronoun are:
   ;; case, restrictive, animate, possessive.
   ;; We pass them explicitly so that we do not depend on the cat affected
@@ -396,7 +498,7 @@
 	       (restrictive {^2 scope restrictive})
 	       (animate {^2 scope animate})
 	       (possessive {^2 scope possessive})
-	       (syntax {^2 scoper syntax})
+	       (:& syntax-of-scoper)
 	       (semantics ((index {^3 scoper semantics index})))))
     (alt question-embedded-question
          (((question ((lex given)))
@@ -408,7 +510,9 @@
 	       (alt question-embedded-prep
                     (((prep {^2 scope question-prep})
 		      (prep ((lex given))))
-		     ((prep {^2 scope prep})
+		     ;; but not the of of a partitive: By whom was it opened?, for two of the nurses
+		     ((control (not (subsume 'partitive #@{^2 scope cat})))
+		      (prep {^2 scope prep})
 		      (prep given))
 		     ((prep {^2 scoper prep})
 		      (prep given))
@@ -429,10 +533,40 @@
 
 
 
+;; Where the pronoun is in a phrase that is the relative marker (see relative-part in types.lisp)
+(defmacro def-relative-pronoun (&rest places)
+  `(def-alt relative-pronoun
+     ,(mapcar #'(lambda (place)
+		  `((control (equal (relative-part (leads-to '{^ scoper} path)) ',place))
+		    (relative-pronoun ,(path-append '{^ scoper} (make-path :l place)))))
+	      places)))
+
+(def-relative-pronoun
+  (part-of) (qualifier np) (possessor)			;; two of whom, the author of which, whose letter
+  (np part-of) (np qualifier np) (np possessor))	;; to two of whom, in the garden of which, in whose garden
+
+
 (def-alt relative (:index (scoper relative-embedded))
   (:demo "Is the relative clause simple or embedded in a PP?")
   (:wait (({^ scope cat} #(under lexical-cat))))
-  (((mood simple-relative)
+  (;; The phrase has the relative pronoun inside, given in the input, and is in front as a whole:
+   ;; the nurses, two of whom opened the letter; the letter, the author of which slept;
+   ;; the nurses, to two of whom Peter gave the letter; the nurse whose letter Ruth opened
+   ((control (relative-part (leads-to '{^ scoper} path)))
+    (mood simple-relative)
+    (scoper ((gap yes)))
+    (:! relative-pronoun)
+    (alt relative-pronoun-animate
+      (((control #@{^2 semantics index animate})
+	(relative-pronoun ((animate {^3 semantics index animate}))))
+       ((control (not #@{^2 semantics index animate})))))
+    (relative-pronoun ((restrictive no)
+		       (number {^3 semantics index number})))
+    (cset ((- relative-pronoun)))
+    (:! relative-itself))
+
+   ((mood simple-relative)
+    (control (not (relative-part (leads-to '{^ scoper} path))))
     ;; Example: the woman who lives there
     ;;          the man whom I know
     ;;          the reason why I came
@@ -464,8 +598,9 @@
 		      (animate {^2 scope animate})
 		      (possessive {^2 scope possessive})
 		      (restrictive {^2 restrictive})
-		      (syntax {^2 scoper syntax})
-		      (semantics {^2 scoper semantics})))
+		      (:& syntax-of-scoper)
+		      ;; not the describers: the letter that Ruth opened, also if (lex "old") is in the affected
+		      (semantics ((index {^3 scoper semantics index})))))
     (alt relative-marker-restrictive
          (((relative-marker ((lex given)))
 	   (cset ((- relative-marker))))
@@ -554,6 +689,7 @@
 
    ;; embedded relative - scope is within a PP
    ((mood embedded-relative)
+    (control (not (relative-part (leads-to '{^ scoper} path))))
     (scoper ((relative-embedded yes)))
     ;; Example: the box in which we store the elixir
     ;;          an experience the likes of which you have never seen
@@ -572,7 +708,7 @@
 			   (restrictive {^3 scope restrictive})
 			   (animate {^3 scope animate})
 			   (possessive {^3 scope possessive})
-			   (semantics {^3 scoper np semantics})))))
+			   (semantics ((index {^4 scoper np semantics index})))))))
     (alt embedded-relative-marker
          (((relative-marker ((np ((lex given)))))
 	   (cset ((- relative-marker))))
@@ -595,9 +731,9 @@
    ;; wh-nominal and wh-ever-nominal are bound moods: see alt mood.
    ;; Example: What they did next was surprising
    ;;          Whoever did it will be sorry
-   ;; ***** The question is a pronoun or how + adjective, not yet a whole np:
    ;;          They were amazed at which one they chose
    ;;          I couldn't believe how many people understood
+   ;; With an infinitive it is a wh-infinitive: Ruth knows which letter to open
    ;; To rework when nominalization is implemented [cf Vendler]
    ))
 

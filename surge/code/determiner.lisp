@@ -19,6 +19,20 @@
 ;;;                          Twice the price
 ;;;                          Possessors: date (after SURGE 2.3), measure, partitive
 ;;;                          A possessive pronoun waits for the index it shares
+;;;               29 Dec 26: How many letters, how much butter (after SURGE 2.3)
+;;;                          Which of the letters.  Whichever letter
+;;;                          Most of my letters, enough of these letters
+;;;                          A small number of letters, a large amount of butter
+;;;                          Two other letters, but the other two letters
+;;;                          Almost every letter, by reference-type each or every
+;;;                          The second two letters
+;;;                          cardinal-value and ordinal-value (two or 2) are
+;;;                          used by the determiner too
+;;;                          None of my letters, neither of them (none-of)
+;;;                          Some, any or either of them (partial-of)
+;;;                          No more letters, but not: no few letters
+;;;                          Without a noun: none, all, mine, hers
+;;;                          (possessive-without-noun)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -148,19 +162,31 @@
   ;; neither and no.
   ;; How about a "none of" as a pre-det? Funny that no grammar I have
   ;; mentions "none" in the determiner section.
+  ;; 29 Dec 26: none of is now a pre-det, with (partitive yes): see none-of.
   (alt pre-det-total (:index total)
     (((total #(under +))
       (alt (((number plural))
             ((countable no))))
       (total-realized pre-det)
       (pre-det ((type total))))
+     ;; each letter, but all of it, all of the letter
      ((total #(under +))
+      (partitive no)
       (number singular)
       (countable yes)
       (total-realized det))
      ((total #(under -))
+      (partitive no)
+      ;; no letter, no more letters, but not: no few letters
+      (alt (((quantifier none))
+	    ((comparative #(under yes)))))
       (total-realized det)
       (pre-det none))
+     ;; none of my letters, neither of them
+     ((total #(under -))
+      (partitive #(under yes))
+      (total-realized pre-det)
+      (pre-det ((type total))))
      ((total none)
       (total-realized none))))
 
@@ -179,8 +205,25 @@
       (((cardinal none))
        ((cardinal given)
         (quantifier none)
-        (pattern (dots det dots cardinal))
-        (cardinal ((cat ((alt (cardinal compound-cardinal)))))))))
+	;; which of the two letters, both of the two letters; but two of the letters is (cat partitive)
+	(alt cardinal-partitive (:index partitive)
+	  (((partitive no))
+	   ((partitive #(under yes))
+	    (pre-det given))))
+        (alt cardinal-position
+	  (;; two other letters
+	   ((control (number-first path))
+	    (pattern (dots det dots cardinal dots deictic2 ordinal dots)))
+	   ;; the other two letters
+	   ((control (not (number-first path)))
+	    (pattern (dots det dots cardinal)))))
+        (cardinal ((cat ((alt (cardinal compound-cardinal))))))
+	;; Two or 2?  The number itself can be unified too late for this:
+	;; In which two of my gardens does Dan think Peter slept?
+	(alt cardinal-in-words
+	  (((control (numberp #@{^ cardinal value}))
+	    (cardinal ((:! cardinal-value))))
+	   ((control (not (numberp #@{^ cardinal value})))))))))
 
   ;; Quantifier system
   (:! quantifier)
@@ -200,19 +243,40 @@
 	;; Cooccurrence constraints with det (Quirk p.140 4.19)
 	;; Ignore half.
 	(pre-det ((cat article)))
-	(alt (((number #(under dual))
-	       (countable yes)
-	       (quantifier none)
-	       (pre-det ((lex "both"))))
-	      ((number plural)
-	       (countable yes)
-	       (pre-det ((lex "all"))))
-	      ((number singular)
-	       (countable yes)
-	       (pre-det ((lex "all")))
-	       (definite yes))
-	      ((countable no)
-	       (pre-det ((lex "all"))))))
+	(alt pre-det-total-word (:index total)
+	  (((total #(under +))
+	    ;; all the many letters, all my few letters, but not: all a few letters, all enough butter
+	    (alt total-and-quantifier
+	      (((quantifier none))
+	       ((definite yes)
+		(evaluative no)
+		(countable yes))
+	       ((definite yes)
+		(evaluative no)
+		(countable #(under no))
+		(orientation #(under -)))))
+	    (alt (((number #(under dual))
+		   (countable yes)
+		   (quantifier none)
+		   (pre-det ((lex "both"))))
+		  ((number plural)
+		   (countable yes)
+		   (pre-det ((lex "all"))))
+		  ((number singular)
+		   (countable yes)
+		   (pre-det ((lex "all")))
+		   (definite yes))
+		  ((countable no)
+		   (pre-det ((lex "all")))))))
+	   ((total #(under -))
+	    (quantifier none)
+	    (alt none-of (:index reference-number)
+	      (((reference-number #(under dual))
+		(countable yes)
+		(number plural)
+		(pre-det ((lex "neither"))))
+	       ((control (not (subsume 'dual #@{^ reference-number})))
+		(pre-det ((lex "none")))))))))
 	;; Put after head? Use of? Necessary for pronouns
 	;; "them all" "all of them"
 	;; For others, preferred when quantifier/cardinal is used.
@@ -229,6 +293,7 @@
                ;; all of them
 	       ((of ((cat prep) (lex "of")))
 		(partitive yes)
+		(definite yes)
 		(cset ((- of)))
 		(pattern (pre-det of det dots))
 		(deictic2 none)))))
@@ -241,6 +306,7 @@
                           ;; both the last 2 days
                           (pattern (pre-det det dots)))
                          ((partitive yes)
+                          (definite yes)
                           ;; both of the last 2 days
                           (of ((cat prep) (lex "of")))
                           (cset ((- of)))
@@ -252,10 +318,45 @@
                           ;; all the ships
                           (pattern (pre-det det dots)))
                          ((partitive yes)
+                          (definite yes)
                           ;; all of the ships
                           (of ((cat prep) (lex "of")))
                           (cset ((- of)))
                           (pattern (pre-det of det dots))))))))))))
+
+       ;; some of the letters, any of them, either of my letters
+       ((pre-det ((type partial) (cat article)))
+	(alt partial-of (:index reference-number)
+	  (((reference-number #(under dual))
+	    (countable yes)
+	    (number plural)
+	    (pre-det ((lex "either"))))
+	   ((control (not (subsume 'dual #@{^ reference-number})))
+	    (alt (:index reference-polarity)
+	      (((reference-polarity #(under -))
+		(pre-det ((lex "any"))))
+	       ((reference-polarity +)
+		(pre-det ((lex "some")))))))))
+	(partitive yes)
+	(definite yes)
+	(quantifier none)
+	(of ((cat prep) (lex "of")))
+	(cset ((- pre-det of)))
+	(pattern (pre-det of det dots)))
+
+       ;; which of the letters, which of them
+       ((pre-det ((type question) (cat article) (lex "which")))
+	(alt which-of-ever (:index wh-ever)
+	  (((wh-ever none))
+	   ((wh-ever #(under yes))
+	    (pre-det ((punctuation ((append-after "ever"))))))))
+	(partitive yes)
+	(definite yes)
+	(countable yes)
+	(number plural)
+	(of ((cat prep) (lex "of")))
+	(cset ((- pre-det of)))
+	(pattern (pre-det of det dots)))
 
        ;; type multiplier: Quirk p.142 4.20
        ((pre-det ((type multiplier)))
@@ -329,10 +430,51 @@
 		     ((type entire)
 		      (lex ((ralt ("entire" "complete" "whole"))))))))))))
 
+;; Stylistic rule: numbers less than 10 in letters, others in digits.
+;; Numbers with a sign are in digits: $5, 5% (but five percent with (digit no)).
+(def-alt cardinal-value
+  (((prefix given)
+    (digit yes))
+   ((percent given)
+    (digit yes))
+   ((value given)
+    (control (and (integerp #@{^ value})
+		  (> #@{^ value} 0)
+		  (< #@{^ value} 11)))
+    (digit no))
+   ((digit yes))
+   ((digit #(under no)))
+   ((digit #(under roman)))))
+
+(def-alt ordinal-value
+  (((value given)
+    (control (and (integerp #@{^ value})
+		  (> #@{^ value} 0)
+		  (< #@{^ value} 11)))
+    (digit no))
+   ((value +)
+    (lex ((ralt ("next" "following" "subsequent")))))
+   ((value -)
+    (lex ((ralt ("preceding")))))
+   ((value <>)
+    (lex "other"))
+   ((value last)
+    (lex "last"))
+   ((digit yes))
+   ((digit #(under no)))
+   ((digit #(under roman)))))
+
+
 (def-alt ordinal
   (((ordinal none))
    ((ordinal given)
+    ;; the first of them is (cat partitive)
+    (control (not (eq #@{^ head-cat} 'pronoun)))
     (ordinal ((cat ((alt (ordinal compound-ordinal))))))
+    (alt ordinal-in-words
+      (((control (numberp #@{^ ordinal value}))
+	(ordinal ((:! ordinal-value))))
+       ((control (not (numberp #@{^ ordinal value}))))))
     ;; Cf Winograd p.514
     ;; (definite yes) - another, a first option, a last option
     ;; Cf Quirk p.143 4.22
@@ -343,6 +485,10 @@
 	  ((cardinal none)
 	   (quantifier none)
 	   (number singular)
+	   (countable yes))
+	  ;; the second two letters
+	  ((cardinal given)
+	   (number plural)
 	   (countable yes)))))))
 
 
@@ -362,43 +508,102 @@
 		 (evaluative {^ ^ evaluative})
 		 (evaluation {^ ^ evaluation})))
     %TRACE-ON%
-    ;; Make it a ralt to allow going to the 3rd branch
-    (alt quantifier1 (:index countable) (:order :random)
-      (((countable yes)
-	(number plural)
-	(quantifier ((:! quant-count-plural))))
-
-       ((countable #(under no))
-	(quantifier ((:! quant-mass))))
-
-       ;; This is both for count-plur and mass
-       ;; a lot of, lots of, plenty of
-       ((definite no)
-	(alt (((number plural))
-	      ((countable #(under no)))))
-	(pre-det none)
-	(ordinal none)
-	(evaluative no)
-	(evaluation none)
-	(partitive yes)
-	(degree #(under +))
-	(orientation +)
-	(full-quantifier yes)
-	(quantifier
-	 ((system open)
-	  (orientation +)
-	  (pattern (quant-head of))
-	  (cset ((- quant-head of)))
-	  (quant-head ((cat phrase)
-		       (lex ((ralt ("a lot" "lots" "plenty"))))))
-	  (of ((cat prep) (lex "of"))))))))
+    (alt quantifier-question (:index (quantifier interrogative))
+      (((quantifier ((interrogative none)))
+	(:! quantifier1))
+       ((quantifier ((interrogative #(under yes))))
+	(:& how-many))))
     (alt quantifier-position
          (
           ;; some of the last butter
           ((partitive #(under yes))
            (pattern (dots quantifier dots det dots)))
+	  ;; how many other letters, a few other letters
+	  ((control (number-first path))
+	   (pattern (dots det dots quantifier dots deictic2 ordinal dots)))
           ;; the first many parts
-          ((pattern (dots det dots quantifier))))))))
+          ((control (not (number-first path)))
+	   (pattern (dots det dots quantifier))))))))
+
+
+;; Make it a ralt to allow going to the 3rd branch
+(def-alt quantifier1 (:index countable) (:order :random)
+  (((countable yes)
+    (number plural)
+    (quantifier ((:! quant-count-plural))))
+
+   ((countable #(under no))
+    (quantifier ((:! quant-mass))))
+
+   ;; This is both for count-plur and mass
+   ;; a lot of, lots of, plenty of
+   ((definite no)
+    (alt (((number plural))
+	  ((countable #(under no)))))
+    (pre-det none)
+    (ordinal none)
+    (evaluative no)
+    (evaluation none)
+    (comparative no)
+    (superlative no)
+    (partitive yes)
+    (degree #(under +))
+    (orientation +)
+    (full-quantifier yes)
+    (quantifier
+     ((system open)
+      (orientation +)
+      (pattern (quant-head of))
+      (cset ((- quant-head of)))
+      (quant-head ((cat phrase)
+		   (lex ((ralt ("a lot" "lots" "plenty"))))))
+      (of ((cat prep) (lex "of"))))))))
+
+
+;; How many letters, how much butter, how few of the letters, how many more letters   (how many after SURGE 2.3)
+(def-conj how-many
+  (quantifier ((how ((cat phrase) (lex "how")))
+	       (cset ((- how quant-head of)))
+	       (quant-head ((cat phrase)))
+	       (superlative no)
+	       (evaluative no)
+	       (alt how-much (:index countable)
+		 (((countable yes)
+		   ({^ number} plural)
+		   (alt how-many-more (:index comparative)
+		     (((comparative no)
+		       (alt (:index orientation)
+			   (((orientation +) (quant-head ((lex "many"))))
+			    ((orientation #(under -)) (quant-head ((lex "few")))))))
+		      ((comparative #(under yes))
+		       (alt (:index orientation)
+			   (((orientation +) (quant-head ((lex "many more"))))
+			    ((orientation #(under -)) (quant-head ((lex "many fewer"))))))))))
+		  ((countable #(under no))
+		   (alt how-much-more (:index comparative)
+		     (((comparative no)
+		       (alt (:index orientation)
+			   (((orientation +) (quant-head ((lex "much"))))
+			    ((orientation #(under -)) (quant-head ((lex "little")))))))
+		      ((comparative #(under yes))
+		       (alt (:index orientation)
+			   (((orientation +) (quant-head ((lex "much more"))))
+			    ((orientation #(under -)) (quant-head ((lex "much less"))))))))))))
+	       (alt how-many-of (:index partitive)
+		 (((partitive no)
+		   ({^ definite} no)
+		   ({^ full-quantifier} indef)
+		   (pattern (how quant-head)))
+		  ((partitive #(under yes))
+		   ({^ definite} yes)
+		   ({^ pre-det} none)
+		   (of ((cat prep) (lex "of")))
+		   (pattern (how quant-head of)))))))
+  ;; however many letters
+  (alt how-many-ever (:index wh-ever)
+    (((wh-ever none))
+     ((wh-ever #(under yes))
+      (quantifier ((how ((punctuation ((append-after "ever")))))))))))
 
 
 (def-alt quant-count-plural (:index orientation)
@@ -418,56 +623,68 @@
 		(alt ((({^ definite} yes)
 		       (degree #(under +))
 		       (lex ((ralt ("many" "several")))))
+		      ;; a few of the letters, some of the letters
+		      (({^ definite} yes)
+		       (partitive yes)
+		       ({^ full-quantifier} indef)
+		       (alt quant-cppos-part (:index degree)
+			 (((degree none)
+			   (lex "some"))
+			  ((degree #(under -))
+			   (lex "a few")))))
 		      (({^ definite} no)
 		       ({^ full-quantifier} yes)
 		       (alt quant-cppos-degree (:index degree)
 			 (((degree #(under +))
 			   (lex ((ralt ("a great many" "a good many")))))
 			  ((degree #(under -))
-			   (lex "a few")))))
+			   (lex "a few"))
+			  ;; some letters, like some butter
+			  ((degree none)
+			   (lex "some")))))
 		      (({^ definite} no)
 		       ({^ full-quantifier} indef)
 		       (degree #(under +))
 		       (lex ((ralt ("many" "several"))))))))
-	       ((comparative yes)
+	       ((comparative #(under yes))
 		(superlative no)
 		({^ pre-det} none)
-		({^ distance} none)
+		(:! quantifier-distance)
 		({^ full-quantifier} indef)
 		(lex "more"))
-	       ((superlative yes)
+	       ((superlative #(under yes))
 		(comparative no)
 		(degree +)
 		({^ pre-det} none)
-		({^ distance} none)
+		(:! quantifier-distance)
 		({^ full-quantifier} indef)
 		(lex "most")))))
 	   ((evaluative #(under yes))
 	    (alt quant-cppos-eval-dir (:index evaluation)
 	      (((evaluation +)
-		({^ definite} no)
-		({^ full-quantifier} yes)
-		(lex "enough"))
+		(:! enough))
 	       ((evaluation -)
 		(degree +)
 		({^ full-quantifier} indef)
 		(lex "too many")))))))
 	(:! quant-partitive))
        ((system open)
-	;; a/the/this/my great number of students
+	;; a great number of students
 	(partitive yes)
 	(interrogative no)
 	(evaluative no)
 	(evaluation none)
 	(superlative no)
 	(comparative no)
-	(degree +)
+	(degree #(under +))
+	({^ definite} no)
+	({^ full-quantifier} yes)
 	(pattern (quant-mod quant-head of))
 	(cset ((- quant-mod quant-head of)))
 	(quant-head ((cat noun) (lex ((alt (given "number"))))))
 	(quant-mod ((cat adj)
 		    (lex ((alt (given
-				((ralt ("large" "great" "good")))))))))
+				((ralt ("a large" "a great" "a good")))))))))
 	({^ head-case} objective)
 	(of ((cat prep) (lex "of")))))))
    ((orientation #(under -))
@@ -482,24 +699,22 @@
 		(superlative no)
 		({^ full-quantifier} indef)
 		(lex "few"))
-	       ((comparative yes)
+	       ((comparative #(under yes))
 		(superlative no)
 		({^ pre-det} none)
-		({^ distance} none)
+		(:! quantifier-distance)
 		({^ full-quantifier} indef)
 		(lex "fewer"))
-	       ((superlative yes)
+	       ((superlative #(under yes))
 		(comparative no)
 		({^ pre-det} none)
 		({^ definite} yes)
-		({^ distance} none)
+		(:! quantifier-distance)
 		(lex "fewest")))))
 	   ((evaluative #(under yes))
 	    (alt quant-cpneg-eval-dir (:index evaluation)
 	      (((evaluation +)
-		({^ definite} no)
-		({^ full-quantifier} yes)
-		(lex "enough"))
+		(:! enough))
 	       ((evaluation -)
 		({^ full-quantifier} indef)
 		(lex "too few")))))))
@@ -510,17 +725,40 @@
 	(superlative no)
 	(comparative no)
         ({^ partitive} yes)
+	({^ definite} no)
+	({^ full-quantifier} yes)
 	(pattern (quant-mod quant-head of))
 	(cset ((- quant-mod quant-head of)))
 	(quant-head ((cat noun) (lex "number")))
 	(quant-mod ((cat adj)))
 	(alt (((degree none)
-	       (quant-mod ((lex "small"))))
+	       (quant-mod ((lex "a small"))))
 	      ((degree #(under +))
-	       (quant-mod ((lex "tiny"))))
+	       (quant-mod ((lex "a tiny"))))
 	      ((quant-mod ((lex given))))))
 	(of ((cat prep) (lex "of")))))))))
 
+
+
+(def-alt enough (:index partitive)
+  ;; Under quantifier: enough letters, enough of the letters
+  (((partitive no)
+    ({^ definite} no)
+    ({^ full-quantifier} yes)
+    (lex "enough"))
+   ;; enough of my letters, enough of these letters
+   ((control (notevery #'(lambda (value) (member value '(nil none no)))
+		       (list #@{^ partitive} #@{^2 possessor} #@{^2 distance})))
+    (partitive yes)
+    ({^ full-quantifier} indef)
+    (lex "enough"))))
+
+
+(def-alt quantifier-distance (:index partitive)
+  ;; Under quantifier: more of these letters, not: these more letters
+  (((partitive yes))
+   ((partitive no)
+    ({^ distance} none))))
 
 
 (def-alt quant-partitive (:index partitive)
@@ -563,7 +801,7 @@
 	       ((orientation #(under -))
 		({^ full-quantifier} indef)
 		(lex "little")))))
-	   ((comparative yes)
+	   ((comparative #(under yes))
 	    (superlative no)
 	    ({^ pre-det} none)
 	    ({^ ordinal} none)
@@ -574,7 +812,7 @@
 	       ((orientation #(under -))
 		({^ full-quantifier} indef)
 		(lex "less")))))
-	   ((superlative yes)
+	   ((superlative #(under yes))
 	    (comparative no)
 	    ({^ pre-det} none)
 	    ({^ ordinal} none)
@@ -600,30 +838,32 @@
 		(lex "too little"))))))))))
     (:! quant-partitive))
    ((system open)
-    ;; a good deal of, a/the/my/this/some small/large quantity of
+    ;; a good deal of, a small/large quantity of
     (evaluative no)
     (evaluation none)
     (superlative no)
     (comparative no)
-    (degree +)
     ({^ partitive} yes)
+    ({^ definite} no)
+    ({^ full-quantifier} yes)
     (of ((cat prep) (lex "of")))
     (pattern (quant-mod quant-head of))
     (cset ((- quant-mod quant-head of)))
     (alt quant-mass-open (:index orientation)
       (((orientation +)
-	({^ full-quantifier} yes)
+	(degree #(under +))
 	(quant-head ((cat noun) (lex "deal")))
 	(quant-mod ((cat adj) (lex ((alt (given
 					  ((ralt ("a great" "a good"))))))))))
        ((quant-head ((cat noun) (lex ((ralt ("quantity" "amount"))))))
 	(alt quant-mass-open-partitive (:index orientation)
 	  (((orientation +)
+	    (degree #(under +))
 	    (quant-mod ((cat adj) (lex ((alt (given
-					      ((ralt ("large" "great"
-						      "good"))))))))))
+					      ((ralt ("a large" "a great"
+						      "a good"))))))))))
 	   ((orientation #(under -))
-	    (quant-mod ((cat adj) (lex "small"))))))))))))
+	    (quant-mod ((cat adj) (lex "a small"))))))))))))
 
 
 
@@ -645,7 +885,14 @@
    ;; but * several of cars
    ;; @TODO: Seems to be a recursive issue in partitives - not flat.
    ;; several of the many first issues
+   ;; But most of these letters, some of my butter, a few of Ruth's letters
    ((full-quantifier given)
+    (interrogative no)
+    (distance none)
+    (possessive no)
+    ;; all the many letters, but not: no few letters
+    (alt (((total none))
+	  ((total-realized #(under pre-det)))))
     (det ((cat article)))
     (:! article-det))
 
@@ -656,6 +903,9 @@
     (interrogative no)
     (distance none)
     (reference-type specific)
+    ;; all my letters, but not: every my letter, no my letter
+    (alt (((total none))
+	  ((total-realized #(under pre-det)))))
     (possessor {^ det})
     (:! possessive-det))
 
@@ -666,11 +916,13 @@
     ;; can be possessive question: "whose bag"
     ;; reference-type ?
     ;; selective / definite determined by question
-    (:! question-det))
+    (:& question-det))
 
    ((cat demonstrative-det)
     (definite yes)
-    ;; (total none)  ;; all this work
+    ;; all this work, but not: every this letter, no this letter
+    (alt (((total none))
+	  ((total-realized #(under pre-det)))))
     (selective none)
     (interrogative no)
     (possessive no)
@@ -694,19 +946,13 @@
     (alt (:index number)
 	(((number singular)
 	  (det ((lex "this"))))
-	 ((partitive #(under yes))
-	  (det ((lex "this"))))
-	 ((number plural)
-	  (partitive no)
+	 ((number #(under plural))
 	  (det ((lex "these")))))))
    ((distance #(under far))
     (alt (:index number)
 	(((number singular)
 	  (det ((lex "that"))))
-	 ((partitive #(under yes))
-	  (det ((lex "that"))))
-	 ((number plural)
-	  (partitive no)
+	 ((number #(under plural))
 	  (det ((lex "those")))))))))
 
 
@@ -721,8 +967,24 @@
     (cset ((- possessor det)))
     (possessor ((lex "whose"))))
 
+   ((possessor ((cat #(under question-pronoun))))
+    (cset ((- possessor det)))
+    (possessor ((lex "whose")
+		(alt whose-ever (:index wh-ever)
+		  (((wh-ever none))
+		   ;; whosever letter
+		   ((wh-ever #(under yes))
+		    (punctuation ((append-after "ever")))))))))
+
+   ;; Without a noun: Ruth opened mine.  A letter of hers.
+   ((control (stands-alone path))
+    (cset ((- possessor det)))
+    (possessor ((cat #(under pronoun))
+		(:! possessive-without-noun))))
+
    ((cset ((- possessor det)))  ;; must also say det even though det/poss
 				;; are conflated (bug with cset).
+    (control (not (stands-alone path)))
     (possessor
      ((cat #(under pronoun))
       (alt (:index person) (:wait person)
@@ -755,11 +1017,38 @@
 		(syntax ((case possessive))))))))
 
 
+(def-alt possessive-without-noun (:index person) (:wait person)
+  ;; Under possessor
+  (((person #(under first))
+    (alt (:index number) (:wait number)
+	(((number singular)
+	  (lex "mine"))
+	 ((number plural)
+	  (lex "ours")))))
+   ((person #(under second))
+    (lex "yours"))
+   ((person third)
+    (alt (:index number) (:wait number)
+	(((number singular)
+	  (alt (:index gender) (:wait gender)
+	      (((gender #(under masculine))
+		(lex "his"))
+	       ((gender #(under feminine))
+		(lex "hers"))
+	       ((gender neuter)
+		(lex "its")))))
+	 ((number #(under plural))
+	  (lex "theirs")))))))
+
+
 (def-alt article-det (:demo "Choose between A, THE and nothing")
   (((definite yes)
     ;; Deal with zero-article nouns
     (alt article-det-definite
 	 (((head-denotation #(under zero-article-thing))
+	   (det ((lex ""))))
+	  ;; Without a noun: all, all of the letters, both of us
+	  ((control (and (eq #@{^ pre-det type} 'total) (stands-alone path)))
 	   (det ((lex ""))))
           ((head-denotation #(under article-thing))
 	   (det ((lex "the"))))
@@ -777,15 +1066,9 @@
 	      ((number plural)
 	       (full-quantifier ((alt (none #(under indef)))))
 	       (det ((lex "the")))))))
+	  ;; both of them, many of them
 	  ((head-cat pronoun)
-	   (alt (((quantifier given)
-		  (full-quantifier ((alt (none #(under indef)))))
-		  (det ((lex "the"))))
-		 ((quantifier none)
-		  (det ((lex ""))))
-		 ((quantifier given)
-		  (full-quantifier #(under yes))
-		  (det ((lex "")))))))
+	   (det ((lex ""))))
 	  ((countable #(under no))
 	   ;; JR-added alt: three times *the* butter
 	   (ALT (((pre-det ((type #(under multiplier))))
@@ -836,7 +1119,20 @@
 	(det ((lex "")))))))))
 
 
-(def-alt question-det (:index possessive)
+(def-conj question-det
+  (:! question-det-word)
+  (alt question-det-ever (:index wh-ever)
+    (((wh-ever none))
+     ;; whichever letter, whosever letter
+     ((wh-ever #(under yes))
+      (possessor ((alt (none ((cat #(under pronoun)))))))
+      (det ((punctuation ((append-after "ever"))))))
+     ;; whichever nurse's letter
+     ((wh-ever #(under yes))
+      (possessor ((cat ((alt (common proper))))
+		  (determiner ((det ((punctuation ((append-after "ever")))))))))))))
+
+(def-alt question-det-word (:index possessive)
   (((possessive no)
     (selective yes)
     (det ((cat article) (lex "which"))))
@@ -883,9 +1179,11 @@
         ;; Adv/Every: "Almost, nearly, practically every person in the room."
         ;; Reference-number dual/Each: "On each leg" / "*On every leg"
         ;; Each distributive / Every collective
-        ;; @todo
-        (alt each-every)
-	(det ((lex ((alt ("each" "every")))))))
+        (alt each-every
+	  (((control (not (or (consp #@{^2 adverb}) (eq #@{^ reference-type} 'collective))))
+	    (det ((lex ((alt ("each" "every")))))))
+	   ((control (or (consp #@{^2 adverb}) (eq #@{^ reference-type} 'collective)))
+	    (det ((lex "every")))))))
        ((number #(under dual))
 	(quantifier none)
 	(det ((lex "both"))))
@@ -897,10 +1195,11 @@
       (((reference-number #(under dual))
 	(number singular)
 	(det ((lex "neither"))))
-       ((number singular)
+       ;; No letter, but without a noun: none, none of my letters
+       ((control (not (stands-alone path)))
 	(det ((lex "no"))))
-       ((number plural)
-	(det ((lex "no")))))))
+       ((control (stands-alone path))
+	(det ((lex "none")))))))
    ((total given)
     (total-realized pre-det)
     (det ((lex ""))))

@@ -37,6 +37,27 @@
 ;;;                            - I who am tired.  What is asked about needs no noun
 ;;;                              or name
 ;;;                            - Partitives and trivial-propers can be conjoined
+;;;               29 Dec 2026: - Which letter, whose letter, how many letters, which
+;;;                              of the letters (question-word)
+;;;                            - Few letters, most of them: plural by default
+;;;                            - A possessor, distance, cardinal or ordinal that
+;;;                              cannot be said is not left out: the phrase fails.
+;;;                              Only (determiner none) leaves out the determiner
+;;;                            - Some of the letters, also with (definite no)
+;;;                              (determiner-definite)
+;;;                            - Several of these letters, not: a lot of of these
+;;;                              letters
+;;;                            - With (cat np) a noun is never read as a pronoun
+;;;                            - An adverb in the determiner: practically every
+;;;                              ship (np-adverb-of-determiner)
+;;;                            - Whichever nurse's letter (ever-inside)
+;;;                            - One of them, the rest of us, most of Paris: the
+;;;                              whole of a partitive can be a pronoun or a name
+;;;                            - Only two of the letters (np-adverb)
+;;;                            - Some, any or either of my letters
+;;;                              (determiner-selective)
+;;;                            - Most of the letter: a part of one thing is not
+;;;                              counted (determiner-countable)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -124,7 +145,9 @@
   ;; Constituents are: part, part-of, prep, total
   (cat #(under partitive))
   (complex none)
-  (pattern (all part prep part-of))
+  (pattern (adverb all part prep part-of))
+  ;; only two of them, almost all of the letters
+  (:! np-adverb)
 ;;  (fset (all total part prep part-of
 ;;	     cat pattern sss synt-funct syntax clause-level semantics))
   (alt all-partitive (:index all)
@@ -142,12 +165,19 @@
 	     ;; Default head is the gap of the head of part-of
 	     (alt (((head given))
 		   ((lex given))
-		   ((head ((lex {^3 part-of head lex}) (gap yes)))))))
+		   ;; Several of these letters, not: a lot of of these letters
+		   ((partitive no)
+		    (head ((lex {^3 part-of head lex}) (gap yes)))))))
 	    ((cat measure))
 	    ((cat fraction))))))
   (part-of ((alt part-of-cat (:index cat)
 	      (((cat common))
-	       ((cat measure))))))
+	       ((cat measure))
+	       ;; most of Paris, one of Ruth and Peter
+	       ((cat #(under proper)))
+	       ;; one of them, the rest of us, some of this
+	       ((cat #(under pronoun))
+		(syntax ((case objective))))))))
   (synt-funct ((:! np-functions)))
   ;; Number agreement for partitive: all of <plural>
   (opt ((total #(under +))
@@ -156,6 +186,7 @@
 			     (/= #@{^ value} 1)))))
 	(part-of ((cat ((alt (#(under common) #(under measure)))))
 		  (number plural)))))
+  (:! ever-inside)
   ;; The verb agrees with the number of the partitive: that of the part (two of the letters are open,
   ;; a cup of tea is ready), but after a fraction or a percentage that of the whole
   ;; (23% of the letters are open, half of the sugar is here).
@@ -314,7 +345,6 @@
       (cset ((- determiner))))
      ((determiner ((cat det)
                    %TRACE-OFF%
-                   (definite  {^2 syntax definite})
                    (countable {^2 syntax countable})
                    (number    {^2 syntax number})
                    (quantitative {^2 reference quantitative})
@@ -328,16 +358,98 @@
                    (evaluative {^2 reference evaluative})
                    (evaluation {^2 reference evaluation})
                    (total     {^2 reference total})
-                   (selective {^2 reference selective})
                    (possessive {^2 reference possessive})
-                   (interrogative {^2 reference interrogative})
                    (orientation {^2 reference orientation})
                    (head-denotation {^2 semantics index denotation})
                    (reference-number {^2 semantics index reference-number})
                    (partitive {^2 partitive})
                    %TRACE-ON%
-                   )))
-     ((determiner none))))
+                   ))
+      (:! determiner-definite)
+      (:! determiner-selective)
+      (:! determiner-countable)
+      (:! question-word))
+     ;; Only if the input has (determiner none): a determiner that does not unify is not left out
+     ((control (eq #@{^ determiner} 'none))
+      (determiner none))))
+
+
+;; The determiner is definite like the noun phrase, but always after of: some of the letters, enough of my
+;; letters.
+(def-alt determiner-definite
+  (((control (definite-after-of path))
+    (determiner ((definite yes))))
+   ((control (not (definite-after-of path)))
+    (determiner ((definite {^2 syntax definite}))))))
+
+
+;; Some letters, any letter; but some of the letters, any of them, either of my letters
+(def-alt determiner-selective
+  (((control (not (partial-of path)))
+    (determiner ((selective {^2 reference selective}))))
+   ((control (partial-of path))
+    (determiner ((selective none)
+		 (pre-det ((type partial))))))))
+
+;; A part of one thing is not counted: most of the letter, little of it
+(def-alt determiner-countable
+  (((control (not (part-of-one path))))
+   ((control (part-of-one path))
+    (countable no))))
+
+
+;; What asks in a noun phrase with (interrogative yes)?
+(def-alt question-word
+  (;; which letter, whose letter
+   ((control (member (question-word (leads-to '{^} path)) '(nil determiner)))
+    (determiner ((interrogative {^2 reference interrogative})
+		 (wh-ever {^2 wh-ever}))))
+   ;; how many letters, how much of the butter
+   ((control (eq (question-word (leads-to '{^} path)) 'quantifier))
+    (alt how-many-or-much
+      (;; how many letters, how many of them
+       ((control (not (one-or-mass path)))
+	(countable yes)
+	(number plural))
+       ;; how much butter, how much of it, how much of the letter
+       ((control (one-or-mass path))
+	(countable no))))
+    (determiner ((interrogative no)
+		 (wh-ever {^2 wh-ever})
+		 (quantitative yes)
+		 (exact no)
+		 (quantifier ((interrogative yes))))))
+   ;; which of the letters, which of them: of several things, not of the butter
+   ((control (eq (question-word (leads-to '{^} path)) 'pre-det))
+    (countable yes)
+    (number plural)
+    (determiner ((interrogative no)
+		 (wh-ever {^2 wh-ever})
+		 (pre-det ((type question))))))))
+
+
+;; In a wh-ever-nominal, ever goes to the part that asks (for the phrase itself see wh-ever in the determiner):
+;; whichever nurse's letter, the letter of whichever nurse, whichever two of my letters, two of whichever letters
+(def-alt ever-inside (:index wh-ever)
+  (((wh-ever none))
+   ((wh-ever #(under yes))
+    (alt ever-in-part
+      (((control (null (asking-part (leads-to '{^} path)))))
+       ((control (eq (asking-part (leads-to '{^} path)) 'possessor))
+	(possessor ((wh-ever yes))))
+       ((control (eq (asking-part (leads-to '{^} path)) 'part))
+	(part ((wh-ever yes))))
+       ((control (eq (asking-part (leads-to '{^} path)) 'part-of))
+	(part-of ((wh-ever yes))))
+       ((control (eq (asking-part (leads-to '{^} path)) 'qualifier))
+	(qualifier ((np ((wh-ever yes)))))))))))
+
+
+;; An adverb before everything else: only Ruth, almost all the letters, not one of them
+(def-alt np-adverb (:index adverb)
+  (((adverb none))
+   ((adverb given)
+    (adverb ((cat ((alt (given adv)))))))))
 
 
 ;; BRANCH FOR SIMPLE-NP AND ITS SPECIALIZATIONS
@@ -360,10 +472,12 @@
   ;; General structure: head, syntax, semantics, determiner.
   (pattern (adverb dots head dots))
   (generic-cat np)
-  (alt np-adverb (:index adverb)
-    (((adverb none))
-     ((adverb given)
-      (adverb ((cat ((alt (given adv)))))))))
+  ;; practically every ship, with the adverb in the determiner
+  (alt np-adverb-of-determiner
+    (((control (consp #@{^ determiner adverb}))
+      (adverb {^ determiner adverb}))
+     ((control (not (consp #@{^ determiner adverb}))))))
+  (:! np-adverb)
 
   (:& np-propagate)
 
@@ -375,15 +489,24 @@
 
   ;; DETERMINER
   ;; If possible propagate distance to determiner
-  (opt det-distance ((determiner ((distance {^2 syntax distance})))))
+  (alt det-distance
+    (((determiner none))
+     ((determiner ((distance {^2 syntax distance}))))))
   ;; Check if possessor is defined here - it becomes the determiner
   (alt possessor (:index possessor)
     (((possessor given)
       (possessive yes)
+      (alt possessor-definite
+	(((control (definite-after-of path)))
+	 ((control (not (definite-after-of path)))
+	  (definite yes))))
+      ;; It is not displaced alone: Whose letter did Ruth open?  The scope is the letter.
+      (control (not (subsume 'yes #@{^ possessor gap})))
       (possessor ((syntax ((case possessive)))))
-      ;; JR: opt added
-      (opt ((determiner ((possessor {^2 possessor})
-			 (possessive yes))))))
+      (alt det-possessor
+	(((determiner none))
+	 ((determiner ((possessor {^2 possessor})
+		       (possessive yes)))))))
      ((possessor none)
       (possessive no))
      ((possessor nil)
@@ -395,6 +518,8 @@
   (semantics ((:! classifier)))
 
   (semantics ((:! qualifier)))
+
+  (:! ever-inside)
 
   (:! np-case))
 
@@ -408,16 +533,21 @@
     (np-type common)
     ;; @@@TODO: Check that common is not specified
     (alt common-determiner
-	 (((gap given) (determiner none))
+	 (((gap given)
+	   (control (not (in-front '{^} path)))
+	   (determiner none))
           ((determiner ((head-cat common)))
            (:! np-determiner)
 	   (pattern (adverb determiner dots)))
-	  ((determiner none))))
+	  ((control (eq #@{^ determiner} 'none))
+	   (determiner none))))
     (alt np-head
      (;; A displaced noun phrase needs no noun:
       ;; What did Ruth open?  (affected ((cat common) (animate no)))
+      ;; How many did she open?  How much did she eat?
       ((gap given)
-       (control (not (or #@{^ head lex} #@{^ head cat} #@{^ head complex})))
+       (control (not (has-noun (leads-to '{^} path))))
+       (head ((gap yes)))
        (cset ((- head))))
       ((head ((cat np-head)
               (synt-funct head)
@@ -464,8 +594,12 @@
     (countable ((alt (yes #(under no))))))
 
 
+   ;; With (cat np) a noun is always common, and the name of a person or a team proper.  If the determiner of the
+   ;; noun cannot be said, the phrase fails: it is not a pronoun.
+
    ;; PRONOUNS ------------------------------------------------
-   ((cat pronoun)
+   ((control (or (subsume 'pronoun #@{^ cat}) (not (has-noun (leads-to '{^} path)))))
+    (cat pronoun)
     (np-type pronoun)
     ;; pronouns allow no classifier.
     ;; all except quantified have no describer.
@@ -480,7 +614,9 @@
           (:! np-determiner)
           (determiner ((head-cat pronoun)))
 	  (pattern (adverb determiner head dots)))
-	 ((determiner none)
+	 ;; No number, quantifier or word like other is left out: two of them is (cat partitive)
+	 ((control (not (needs-words (leads-to '{^} path))))
+	  (determiner none)
 	  (pattern (adverb head dots)))))
     (cset ((- head)))        ;; do not recurse on head
     (head ((cat pronoun)     ;; known to morphology plus its args.
@@ -519,7 +655,8 @@
 
 
    ;; PROPER NOUNS -------------------------------------------
-   ((cat proper)
+   ((control (or (subsume 'proper #@{^ cat}) (subsume 'name #@{^ head cat}) (not (has-noun (leads-to '{^} path)))))
+    (cat proper)
     (np-type proper)
     ;; No is for names used like common nouns: every Monday, another Ruth  (after SURGE 2.3)
     (syntax ((person third)))
@@ -531,7 +668,7 @@
       (;; A displaced name need not be given either (see np-head above):
        ;; Whom did Ruth see?  (affected ((cat proper) (animate yes)))
        ((gap given)
-	(control (not (or #@{^ head lex} #@{^ head cat} #@{^ head complex})))
+	(control (not (has-noun (leads-to '{^} path))))
 	(cset ((- head))))
        ((:! proper-type)))))))
 
@@ -543,6 +680,8 @@
   ;; Pronoun-type: personal, demonstrative, question, quantified
   (((cat personal-pronoun)
     (np-type personal-pronoun)
+    ;; little of it: of what is known
+    (syntax ((definite ((alt (given yes))))))
     ;; are gender and person specific, default is third neuter.
     ;; If the pronoun refers to another constituent, wait for it:
     ;; The letter was opened by Ruth because she was tired.
@@ -625,6 +764,9 @@
 	(;; Ruth, Ruth of England, but:
 	 ;; the Smiths, the old Ruth, my Ruth, this Ruth, a Ruth
 	 ((determiner none)
+	  (interrogative ((alt (none no))))
+	  ;; most of Paris, all of Paris
+	  (control (not (needs-words (leads-to '{^} path))))
           (number singular)
           (denotation none)
 	  (syntax ((definite yes)))
@@ -698,14 +840,18 @@
 (def-conj np-number
   ;; Handle number, cardinal and ordinal for NPs
   ;; Only add cardinal to determiner if det is not none
-  (opt ((cardinal given)
-	(determiner any)   ;; for not-none
-	(determiner ((cardinal {^2 cardinal})))))
+  (alt det-cardinal
+    (((cardinal none))
+     ((determiner none))
+     ((cardinal given)
+      (determiner ((cardinal {^2 cardinal}))))))
 
   ;; Only add ordinal to determiner if det is not none
-  (opt ((ordinal given)
-	(determiner any)   ;; for not-none
-	(determiner ((ordinal {^2 ordinal})))))
+  (alt det-ordinal
+    (((ordinal none))
+     ((determiner none))
+     ((ordinal given)
+      (determiner ((ordinal {^2 ordinal}))))))
 
   ;; If cardinal is given, use its value to determine number.
   (alt number
@@ -740,7 +886,11 @@
          (alt number-shared (:wait number)
            (((number singular))
             ((number #(under plural))))))
-        ((syntax ((number singular))))
+        ;; few letters, most of the letters
+        ((control (counts-several path))
+         (syntax ((number plural))))
+        ((control (not (counts-several path)))
+         (syntax ((number singular))))
         ((syntax ((number #(under dual)))))
         ((syntax ((number #(under plural))))))))
 

@@ -10,15 +10,7 @@
 
 (in-package "FUG5")
 
-;; The following tests are incorrect: (NP-DET-10-ADV
-;;                                     NP-DET-10-DISTRIBUTIVE
-;;                                     NP-DET-18A)
-
 ;; @TODO:
-;; - Adv: practically every boy np-det-10-adv
-;; - Distributive / collective: every boy / all the boys np-det-10-distributive
-;; - Partitive: np-det-18a
-;;
 ;;; -  implementation of partitives.
 ;;; -  generic nouns (a feature?)
 ;;; -  such
@@ -156,8 +148,7 @@
    (number singular)
    (lex "ship")))
 
-;; @todo
-#+ignore(def-test np-det-10-adv
+(def-test np-det-10-adv
   "Practically every ship."
   ((cat np)
    (determiner ((total +)
@@ -181,8 +172,7 @@
    (reference-number plural)
    (lex "ship")))
 
-;; @todo
-#+ignore(def-test np-det-10-distributive
+(def-test np-det-10-distributive
   "Each ship."
   ((cat np)
    (total +)
@@ -254,9 +244,8 @@
    (reference-number plural)
    (selective yes)))
 
-;;; @TODO partitive
 ;;; some of the ships (unstressed)
-#+ignore(def-test np-det-18a
+(def-test np-det-18a
   "Some of the ships."
   ((cat common)
    (lex "ship")
@@ -386,8 +375,7 @@
    (orientation +)))
 
 
-;; This is a problem: either definite no/ partitive no
-;; or gets to be open-class "a great/good/large number of fuel"
+;; Also with (definite no), which in 2.2 gave the open class "a good deal of fuel"
 (def-test np-det-31a
   "Some of the fuel."
   ((cat common)
