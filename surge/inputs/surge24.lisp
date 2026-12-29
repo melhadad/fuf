@@ -1547,6 +1547,17 @@
                                             (gender feminine)
                                             (lex "Ruth")))))))))))
 
+(def-test passive-agentless-question
+  "What was opened?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (tense past)
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat proper) (gender feminine) (animate yes) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (animate no)))))
+   (agentless yes)))
+
 (def-test wh-reflexive
   "Whom did Peter hurt?"
   ((cat clause)

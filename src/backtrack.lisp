@@ -20,6 +20,9 @@
 ;;;               20 Oct 92: Added level to trace-format
 ;;;               11 Jan 96: Commented out code in update-pair (Charles
 ;;;                          Brendan notified the problem)
+;;;               28 Dec 26: The undo of an update resets the pair that was
+;;;                          updated.  It was looked for by its path, which led
+;;;                          to another pair through a chain of pointers.
 ;;; Package:      FUG5
 ;;; Macros:       backtrack, *fail*, update-pair, enrich
 ;;; -----------------------------------------------------------------------
@@ -199,7 +202,7 @@
     (setf *changes-made* t)     ;; Note that fd has changed
     (when *is-bk-failure*
       (trace-format *trace-bk-class* frame 5 "BK: Change at level ~s" path))
-    (nconc (frame-undo frame) `((u ,(second pair) ,(third pair) ,path)))
+    (nconc (frame-undo frame) `((u ,(second pair) ,(third pair) ,path ,pair)))
     (cond
      ;; This thing shouldn't happen
      ;; ((path-null path)
@@ -247,25 +250,18 @@
 	   (setf (cdr data) (cddr data)))
 
 	  ((eq type 'u) ; undo an update - reset old value
+	   ;; Reset the pair that was updated, do not look for it by its path:
+	   ;; when the path leads to a pointer (a chain of pointers), the
+	   ;; pair updated is the one at the end of the chain.
 	   (let ((old-value (car data))
 		 (old-status (second data))
-		 (new-pair (the-last-arc-of-path *input* (third data))))
-	     (cond ((path-null (third data))
+		 (path (third data))
+		 (pair (fourth data)))
+	     (cond ((path-null path)
 		    (setf *input* old-value))
-		   ((consp new-pair)
-		    (setf (third new-pair) old-status)
-		    (setf (second new-pair) old-value))
-		   ((null new-pair)
-		    ;; dont do anything: the part containing new-pair has
-		    ;; probably been already removed
-		    )
 		   (t
-		    (cerror "Continue"
-			    "Error in UNDO:~%~
-                             - new-pair is an atom! ~s~%~
-		             - old-value is ~s~%~
-		             - path is ~s~%"
-		       new-pair old-value (third data))))))
+		    (setf (third pair) old-status)
+		    (setf (second pair) old-value)))))
 
 	  ((eq type 'aa) ; undo an add-agenda: remove it for true - data=id
 	   (setf *agenda* (remove-if

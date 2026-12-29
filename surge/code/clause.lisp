@@ -75,6 +75,15 @@
             (subcat {^2 oblique})))
   (process-type {^ process process-type})
 
+  ;; No modal in imperatives, infinitives and participles.  It is also a part of
+  ;; mood, but there the clause would fail only after all the voices are tried.
+  (alt non-finite-modality
+    (((control (not (subsume 'non-finite #@{^ mood}))))
+     ((control (subsume 'non-finite #@{^ mood}))
+      (modality none)
+      (epistemic-modality none)
+      (deontic-modality none))))
+
   ;; General structure of a clause
   ;; lexical-roles      : semantic roles specific to a lexical item
   ;; participants       : semantic arguments of the process type
