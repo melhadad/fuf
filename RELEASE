@@ -1,13 +1,21 @@
-                                -------
-                                FUF 5.4
-                                -------
+                         ---------------------
+                         FUF 5.4 and SURGE 2.4
+                         ---------------------
 
 This distribution contains FUF 5.4, a system of natural language generation
-based on the formalism of Functional Unification Grammars.
-It is dated December 27, 2026.
+based on the formalism of Functional Unification Grammars, and SURGE 2.4, a
+large grammar of English written in FUF.
+It is dated December 29, 2026.
 
-Changes in December 2026: MIT License, support for recent versions of SBCL,
-prebuilt versions, and a Jupyter notebook that does not need Docker.
+Changes in December 2026:
+
+- SURGE 2.4 follows SURGE 2.2: corrections, more constructions, and most of
+  the improvements of SURGE 2.3.  Some defaults have changed.
+  See surge/doc/update.2.4.
+- FUF 5.4 has a better morphology and linearizer, and a correction of the
+  backtracking.  See doc/update.5.4.
+- MIT License, support for recent versions of SBCL, prebuilt versions, and a
+  Jupyter notebook that does not need Docker.
 
 The 2011 release was the first update since 1996.
 It has been ported to "more recent CommonLisp": defsystem, defpackage.

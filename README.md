@@ -7,7 +7,7 @@ and
 
 Systemic Unification-based Realization Grammar for English
 
-FUF 5.4 and SURGE 2.2
+FUF 5.4 and SURGE 2.4
 
 
 All the material included in this package is Copyright 1987-2027 by
@@ -26,6 +26,9 @@ It maps "deep syntax / lexicalized semantic" input specifications to fluent Engl
 
 SURGE is written in FUF.
 FUF is an interpreter written in CommonLisp.
+
+SURGE 2.4 is new in December 2026. It corrects errors of SURGE 2.2, adds constructions, and has a better morphology.
+Some defaults have changed. See [what is new](surge/doc/update.2.4).
 
 To try it, download a prebuilt version for Mac, Windows or Linux, with no Lisp installation needed.
 A Jupyter notebook is included, and a Dockerfile is provided. See the [instructions](install-fuf.md).

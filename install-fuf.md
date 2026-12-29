@@ -14,6 +14,8 @@ This is the quickest way to try FUF and SURGE. Each download is a single program
 
 All three were built on December 27, 2026, with SBCL 2.6.11 (released November 29, 2026). They contain FUF 5.4, SURGE 2.2, the SURGE test inputs and a notebook.
 
+**SURGE 2.4 is newer than these downloads.** For 2.4, use [Docker](#docker) or [install from source](#install-from-source).
+
 **Mac.** In Terminal, enter:
 
 ```
@@ -84,7 +86,7 @@ To use the Lisp prompt instead of the notebook, run `docker run --rm -it fuf sur
 ## Install from source
 
 1. Install [SBCL](https://www.sbcl.org/platform-table.html), a Common Lisp compiler. On macOS with Homebrew, use `brew install sbcl`.
-2. Get the source, which is on [GitHub](https://github.com/melhadad/fuf). Either unzip [fuf54.zip](https://bgunlp.github.io/fuf/fuf54.zip) in your home folder, or run `git clone https://github.com/melhadad/fuf.git` there. Both create a folder called `fuf`.
+2. Get the source, which is on [GitHub](https://github.com/melhadad/fuf). Run `git clone https://github.com/melhadad/fuf.git` in your home folder. This creates a folder called `fuf`. (The older [fuf54.zip](https://bgunlp.github.io/fuf/fuf54.zip) contains SURGE 2.2.)
 3. Start `sbcl` and enter:
 
 ```lisp
@@ -92,15 +94,17 @@ To use the Lisp prompt instead of the notebook, run `docker run --rm -it fuf sur
 (asdf:initialize-source-registry
   '(:source-registry (:tree (:home "fuf"))
                      :inherit-configuration))
-(asdf:load-system :surge22)
+(asdf:load-system :surge24)
 (in-package :fug5)
 ```
+
+In SURGE 2.2 this system was called `surge22`.
 
 The first load compiles the system and prints many warnings, which you can ignore.
 
 To avoid retyping the first two commands, put them in a file called `.sbclrc` in your home folder.
 
-These steps were tested with SBCL 2.6.11 on macOS.
+These steps were tested with SBCL 2.4.0 and 2.6.11 on macOS.
 
 ## Generate a sentence
 
@@ -117,6 +121,8 @@ Use `uni-string` to turn an input into a sentence:
 ```
 
 The easiest way to write a new input is to start from a similar one in `fuf/surge/inputs`.
+
+Inputs written for SURGE 2.2 can still be used, but some defaults have changed. See [what is new in SURGE 2.4](https://github.com/melhadad/fuf/blob/master/surge/doc/update.2.4).
 
 ## Test your inputs
 
@@ -138,7 +144,7 @@ If you keep tests in a file, start it with `(in-package :fug5)`. A successful te
 
 ```
 MY-TEST --> "This car is expensive."
-[Used 117 backtracking points - 32 wrong branches - 9 undos]
+[Used 149 backtracking points - 47 wrong branches - 11 undos]
 OK
 1 test run - 1 correct.
 ```
@@ -168,14 +174,14 @@ Tracing shows each step of the unification:
 Loading a test system also runs its tests:
 
 ```lisp
-(asdf:load-system :surge22-test)  ; SURGE
+(asdf:load-system :surge24-test)  ; SURGE
 (asdf:load-system :fuf54-test)    ; FUF example grammars
 ```
 
-All 646 SURGE tests pass with SBCL 2.6.11. A few tests of the older FUF example grammars fail.
+All 1,076 SURGE tests and 551 word forms are correct with SBCL 2.6.11. A few tests of the older FUF example grammars fail.
 
 ## Use Emacs
 
 For a more comfortable environment, use Emacs with [SLIME](https://slime.common-lisp.dev/), which you can install through [Quicklisp](https://www.quicklisp.org/beta/). Start Lisp with `M-x slime`, then enter the same commands as above.
 
-Last modified December 27, 2026 - Michael Elhadad
+Last modified December 29, 2026 - Michael Elhadad

@@ -21,3 +21,20 @@ New features of version 5.4:
 - The manual has not been updated.  It is still at level 5.2.
 
 
+Changes of December 2026, together with SURGE 2.4:
+
+- Morphology and linearizer (src/lexicon.lisp, src/linearize3.lisp): a or an
+  by sound, spelling of regular forms, more irregular verbs and plurals, -er or
+  more, contractions, capitals, quotes and brackets, numbers.  The features are
+  described in ../surge/doc/update.2.4, under MORPHOLOGY AND LINEARIZER.
+- New functions to add words: store-articles, store-degrees and store-words,
+  next to store-plurals, store-verbs and store-adjs.
+- Pronouns: (gender neuter) gives it, also with (animate yes).  Who, whom, what
+  and which are chosen by animate, not by gender.
+- Backtracking: the undo of an update now resets the feature that was updated.
+  When this was reached through a chain of paths, it could keep the value of a
+  branch that had failed.  This concerns all grammars: an input can now take
+  another branch, or unify where it failed before.
+- MIT License.  Runs on recent versions of SBCL (tested with 2.4.0 and 2.6.11).
+
+

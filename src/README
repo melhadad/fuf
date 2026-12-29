@@ -32,3 +32,9 @@ theory written by Yael Netzer (yaeln@cs.bgu.ac.il).
 
 The source code has been updated to run under SBCL and adapted to "modern" (aka 2011) 
 Common Lisp. Added defpackage and defsystem definitions.
+
+2026 Update:
+
+The morphology and the linearizer (lexicon.lisp, linearize3.lisp) have more
+words, rules and features, and backtracking is corrected.
+See ../doc/update.5.4.

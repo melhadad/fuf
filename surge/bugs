@@ -1,9 +1,4 @@
+What SURGE 2.4 cannot do yet is listed at the end of doc/update.2.4, and the
+corrected bugs of SURGE 2.2 are listed before it.
 
-NP2 --> "[Such] examples just like the unary ones."
-
-[Used 112 backtracking points - 44 wrong branches - 25 undos]
-
-[Used 112 backtracking points - 44 wrong branches - 25 undos]
-Expected "[Such] examples just like the unary ones."
-Instead  "Examples just like the unary ones."
-====================
+NP2, which was listed here, now gives "Such examples just like the unary ones."

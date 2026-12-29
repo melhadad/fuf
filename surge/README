@@ -1,4 +1,4 @@
-= SURGE 2.2
+= SURGE 2.4
 
 All the material included in this package is 
 
@@ -12,7 +12,7 @@ All the material included in this package is
 
 Released under the MIT License. See the file LICENSE.
 
-This distribution contains SURGE 2.2, a large generation grammar of English
+This distribution contains SURGE 2.4, a large generation grammar of English
 written in FUF.
 SURGE is packaged with a FUF interpreter written in CommonLisp.
 
@@ -20,14 +20,29 @@ SURGE is packaged with a FUF interpreter written in CommonLisp.
 == Installation Guide
 
 - Make sure FUF is installed correctly.
-- After loading FUF in Common Lisp, load the surge system.
+- After loading FUF in Common Lisp, load the system surge24.  To run the tests
+  too, load surge24-test.
 
 
 == Release Notes
+
+SURGE 2.4 (December 2026):
+
+- It corrects errors of SURGE 2.2 and adds constructions.  Some defaults have
+  changed.  See doc/update.2.4.
+
+- It has most of the improvements of SURGE 2.3, the version of Charles Callaway
+  (2005, with changes by Yael Netzer), programmed again.
+
+- inputs/surge24.lisp has tests of what is new, and inputs/words.lisp checks
+  the morphology.
+
+SURGE 2.2:
 
 - binding contains code to add treatment of obligatory
   pronominalization within a clause (examples like "John hates
   himself").  Examples in binding-examples.l illustrate limitations.
   This is work done by Yael Netzer (yaeln@cs.bgu.ac.il).
+  It has not been adapted to SURGE 2.4.
 
 - extensive unit tests have been added to adverbial system.

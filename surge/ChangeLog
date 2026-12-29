@@ -1,3 +1,29 @@
+Tue Dec 29 2026  Michael Elhadad
+
+	SURGE 2.4.  What is new is in doc/update.2.4.
+
+	* code/surge24.asd, inputs/surge24-test.asd: The systems were called
+	surge22 and surge22-test.
+
+	* inputs/surge24.lisp: New, tests of what is new in 2.4.
+
+	* inputs/words.lisp: New, tests of the morphology.
+
+	* inputs/circum.lisp
+	(c20): Corrected the path of the index: their 11th straight victory.
+	(c30, c47): Corrected the path of the index.
+	(c36, c37, c38, c39, c39bis): Changed homeopatically to homeopathically.
+	(c40): Changed relation-mode to mode.
+	(c42, c52): Removed then.
+	(c45): Moved (effective no) into the process.
+
+	* inputs/ir.lisp
+	(t404): Ellipsis of the verb, now also done inside a clause.
+
+	* inputs/t.lisp
+	(c102, c103): Changed controled to controlled.
+
+
 Mon Jul 17 15:57:53 1995  Michael Elhadad  <elhadad@cyan.bgu.ac.il>
 
 	* inputs/ir.l 
