@@ -5,6 +5,8 @@
 ;;; Author      : Michael Elhadad
 ;;; Created     : 21 Feb 91 (Derived from gr6)
 ;;; Modified    : 25 Feb 91 - Multiple bk-class allowed
+;;;               29 Dec 2026 - bk-class in the ralts of game-result-lex:
+;;;               without it a wrong verb was not tried again
 ;;; Language    : Common Lisp
 ;;; ------------------------------------------------------------
 
@@ -1447,14 +1449,14 @@
 					     (carrier {agent})
 					     (orientation -)
 					     (ao-conveyed lex-verb)))
-				      (lex ((ralt ("stun" "surprise")))))
+				      (lex ((ralt (bk-class (ao manner)) ("stun" "surprise")))))
 	      
 				     (({manner} ((concept narrow)
 						 (manner-conveyed verb)))
-				      (lex ((ralt ("edge" "nip")))))
+				      (lex ((ralt (bk-class (ao manner)) ("edge" "nip")))))
 	      
 				     ;; Neutral verbs
-				     ((lex ((ralt ("beat" "defeat" "down"))))))))
+				     ((lex ((ralt (bk-class (ao manner)) ("beat" "defeat" "down"))))))))
 
 			      ((concept move)
 			       (lex ((ralt ("walk" "run"))))))))

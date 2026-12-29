@@ -6,6 +6,7 @@
 ;;; Author:       Michael Elhadad
 ;;; Created:      10-Oct-88
 ;;; Modified:     06-Nov-90
+;;;               29 Dec 2026 - works also after gr8, gr9 or gr10
 ;;; Package:      FUG5
 ;;; -----------------------------------------------------------------------
 
@@ -23,6 +24,9 @@
   (setq *lexical-categories* (remove 'conj *lexical-categories*))
   (pushnew 'adj *lexical-categories*)
   (pushnew 'adv *lexical-categories*)
+  ;; Gr8, gr9 and gr10 leave a list without noun and adj
+  (register-categories-not-unified 'cat
+    '(verb noun adj prep conj relpro adv punctuation modal ordinal cardinal phrase))
   (reset-typed-features)
   (clear-bk-class)
   (define-bk-class 'ao 'ao)
