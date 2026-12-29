@@ -13,6 +13,10 @@
 ;;;                           - Place of the adverb with have and be:
 ;;;                             Has Ruth already left?  Ruth is always tired.
 ;;;                           - Added internal-adverb (after SURGE 2.3)
+;;;                           - Modals with all 36 tenses: must be sleeping,
+;;;                             must have been sleeping (verb-after-modal)
+;;;                           - Negation without a finite verb: not to open,
+;;;                             not opening (front-not).  Do not be sad.
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -39,9 +43,19 @@
      ((lex given))))
   (alt verb-polarity (:index polarity)
     (((polarity positive)
-      (notf none))
+      (notf none)
+      (front-not none))
      ((polarity #(under negative))
-      (notf ((lex "not") (cat adv))))))
+      (alt not-placement
+	(;; Ruth did not open the letter.  Do not open the letter.  (see notf-adverb-placement)
+	 ((control (not (non-finite-verb #@{^ ending} #@{^2 mood})))
+	  (notf ((lex "not") (cat adv)))
+	  (front-not none))
+	 ;; Without a finite verb it comes first, and there is no do:
+	 ;; Ruth tried not to open the letter.  Not opening the letter, she slept.
+	 ((control (non-finite-verb #@{^ ending} #@{^2 mood}))
+	  (notf none)
+	  (front-not ((lex "not") (cat adv)))))))))
   ;; the tensed feature may be the event or any of the auxs.
   (tensed-feature ((person { ^ ^ person})
 		   (number { ^ ^ number})
@@ -53,6 +67,10 @@
   ;; default is no modality
   (alt only-one-modal
       (((epistemic-modality none)
+	(deontic-modality none)
+	(modality none))
+       ;; Said as it is: Ruth takes the bus.
+       ((epistemic-modality #(under fact))
 	(deontic-modality none)
 	(modality none))
        ((epistemic-modality given)
@@ -123,7 +141,7 @@
   ;; don't put it here
   (alt pattern-interrogative (:index interrogative)
     (((interrogative none)
-      (pattern (aux dots have-1 dots beg dots going-to dots
+      (pattern (front-not aux dots have-1 dots beg dots going-to dots
 		    have-2 dots be-1 dots be-2 dots event dots)))
      ((interrogative interrogative)
       (tensed-feature ((gap yes)))
@@ -152,7 +170,7 @@
 	    (adverb ((gap yes)
 		     (lex {^ ^ ^ fronted-adverb lex})
 		     (cat {^ ^ ^ fronted-adverb cat}))))))
-      (pattern (aux dots have-1 dots beg dots going-to dots
+      (pattern (front-not aux dots have-1 dots beg dots going-to dots
 		    have-2 dots be-1 dots be-2 dots event dots))))))
 
 
@@ -174,9 +192,12 @@
 	       (:rt0 :none   :rt1)))
     (:! aspect-choice)
     (time-frame present)
-    (alt (((simple yes)
-	   (modality none))
-	  ((simple no))))
+    (alt present-modality (:index modality)
+      (((modality none)
+	(simple yes))
+       ;; must take
+       ((modality given)
+	(simple no))))
     (verb-aspect root)
     (tensed-feature ((tense present))))
 
@@ -188,9 +209,14 @@
 	       (:st  :none     :rt1)
 	       (:et  :none     :rt1)
 	       (:rt0 :none     :rt1)))
-    (alt (((simple yes)
-	   (modality none))
-	  ((simple no))))
+    (alt past-modality (:index modality)
+      (((modality none)
+	(simple yes))
+       ;; must have taken
+       ((modality given)
+	(simple no)
+	(first-verb {^ have-1})
+	(verb-aspect past-participle))))
     (time-frame past)
     (:! aspect-choice)
     (tensed-feature ((tense past))))
@@ -257,10 +283,6 @@
 	       (:rt1 :none :rt2)
 	       (:et :none :rt2)
 	       (:rt0 :none :rt2)))
-    (aux ((lex "will")
-	  (cat modal)))
-    (tensed-feature {^ aux})
-    (first-verb {^ aux})
     (have-1 ((ending root)))
     (:! aspect-choice)
     (verb-aspect past-participle))
@@ -277,8 +299,8 @@
 	       (:et :none :rt1)
 	       (:rt0 :none :rt1)))
     (aspect ((alt aspect-7 (event process))))
-    (be-1 ((tense past)))
-    (be-1 { ^ tensed-feature})
+    (first-verb {^ be-1})
+    (tensed-feature ((tense past)))
     (verb-aspect present-participle))
 
    ;; tense 8
@@ -293,8 +315,8 @@
 	       (:et :none :rt1)
 	       (:rt0 :none :rt1)))
     (aspect ((alt aspect-8 (event process))))
-    (be-1 ((tense present)))
-    (be-1 { ^ tensed-feature})
+    (first-verb {^ be-1})
+    (tensed-feature ((tense present)))
     (verb-aspect present-participle))
 
    ;; tense 9
@@ -309,8 +331,6 @@
 	       (:et :none :rt1)
 	       (:rt0 :none :rt1)))
     (aspect ((alt aspect-9 (event process))))
-    (aux ((lex "will")
-	  (cat modal)))
     (be-1 ((ending root)))
     (verb-aspect present-participle))
 
@@ -325,8 +345,8 @@
     (simple no)
     (:! aspect-choice)
     (verb-aspect root)
-    (beg ((tense past)))
-    (beg { ^ tensed-feature}))
+    (first-verb {^ beg})
+    (tensed-feature ((tense past))))
 
    ;; tense 11
    ;; I am going to take the bus.[a]
@@ -339,8 +359,8 @@
     (simple no)
     (:! aspect-choice)
     (verb-aspect root)
-    (beg ((tense present)))
-    (beg { ^ tensed-feature}))
+    (first-verb {^ beg})
+    (tensed-feature ((tense present))))
 
    ;; tense 12
    ;; I will be going to take.[a]
@@ -354,9 +374,7 @@
     (simple no)
     (:! aspect-choice)
     (verb-aspect root)
-    (beg ((ending root)))
-    (aux ((lex "will")
-	  (cat modal))))
+    (beg ((ending root))))
 
    ;; tense 13
    ;; I was going to have taken the bus.[a]
@@ -369,8 +387,8 @@
 	       (:rt0 :none :rt3) (:rt1 :none :rt3)
 	       (:rt2 :none :rt3) (:et :none :rt3)))
     (:! aspect-choice)
-    (beg ((tense past)))
-    (beg { ^ tensed-feature})
+    (first-verb {^ beg})
+    (tensed-feature ((tense past)))
     (have-2 ((ending root)))
     (verb-aspect past-participle))
 
@@ -385,8 +403,8 @@
 	       (:rt0 :none :rt3) (:rt1 :none :rt3)
 	       (:rt2 :none :rt3)))
     (:! aspect-choice)
-    (beg ((tense present)))
-    (beg { ^ tensed-feature})
+    (first-verb {^ beg})
+    (tensed-feature ((tense present)))
     (have-2 ((ending root)))
     (verb-aspect past-participle))
 
@@ -401,7 +419,6 @@
 	       (:rt0 :none :rt3) (:rt1 :none :rt3)
 	       (:rt2 :none :rt3)))
     (:! aspect-choice)
-    (aux ((lex "will") (cat modal)))
     (beg ((ending root)))
     (have-2 ((ending root)))
     (verb-aspect past-participle))
@@ -416,8 +433,8 @@
 	       (:rt0 :during :et) (:st :none :rt2)
 	       (:rt0 :none :rt2) (:rt1 :none :rt2)))
     (aspect ((alt (process event))))
-    (have-1 ((tense past)))
-    (have-1 { ^ tensed-feature})
+    (first-verb {^ have-1})
+    (tensed-feature ((tense past)))
     (be-1 ((ending past-participle)))
     (verb-aspect present-participle))
 
@@ -431,8 +448,8 @@
 	       (:rt0 :during :et) (:st :none :rt2)
 	       (:rt0 :none :rt2) (:rt1 :none :rt2)))
     (aspect ((alt (process event))))
-    (have-1 ((tense present)))
-    (have-1 { ^ tensed-feature})
+    (first-verb {^ have-1})
+    (tensed-feature ((tense present)))
     (be-1 ((ending past-participle)))
     (verb-aspect present-participle))
 
@@ -446,7 +463,6 @@
 	       (:rt0 :during :et) (:st :none :rt2)
 	       (:rt0 :none :rt2) (:rt1 :none :rt2)))
     (aspect ((alt (process event))))
-    (aux ((lex "will") (cat modal)))
     (have-1 ((ending root)))
     (be-1 ((ending past-participle)))
     (verb-aspect present-participle))
@@ -462,8 +478,8 @@
 	       (:rt0 :none :rt2) (:rt1 :none :rt2)
 	       (:et :none :rt2)))
     (aspect ((alt aspect-19 (process event))))
-    (beg ((tense past)))
-    (beg { ^ tensed-feature})
+    (first-verb {^ beg})
+    (tensed-feature ((tense past)))
     (be-1 ((ending root)))
     (verb-aspect present-participle))
 
@@ -478,8 +494,8 @@
 	       (:rt0 :none :rt2) (:rt1 :none :rt2)
 	       (:et :none :rt2)))
     (aspect ((alt aspect-20 (process event))))
-    (beg ((tense present)))
-    (beg { ^ tensed-feature})
+    (first-verb {^ beg})
+    (tensed-feature ((tense present)))
     (be-1 ((ending root)))
     (verb-aspect present-participle))
 
@@ -494,7 +510,6 @@
 	       (:rt0 :none :rt2) (:rt1 :none :rt2)
 	       (:et :none :rt2)))
     (aspect ((alt aspect-21 (process event))))
-    (aux ((lex "will") (cat modal)))
     (beg ((ending root)))
     (be-1 ((ending root)))
     (verb-aspect present-participle))
@@ -507,8 +522,8 @@
     (simple no)
     (time-frame past)
     ;; (tpattern ((:rt0 :precedes :et)))
-    (have-1 ((tense past)))
-    (have-1 { ^ tensed-feature})
+    (first-verb {^ have-1})
+    (tensed-feature ((tense past)))
     (beg ((ending past-participle)))
     (verb-aspect root)
     )
@@ -521,8 +536,8 @@
     (simple no)
     (time-frame present)
     ;; (tpattern ((:rt0 :precedes :et)))
-    (have-1 ((tense present)))
-    (have-1 { ^ tensed-feature})
+    (first-verb {^ have-1})
+    (tensed-feature ((tense present)))
     (beg ((ending past-participle)))
     (verb-aspect root)
     )
@@ -535,7 +550,6 @@
     (simple no)
     (time-frame future)
     ;; (tpattern ((:rt0 :precedes :et)))
-    (aux ((lex "will") (cat modal)))
     (have-1 ((ending root)))
     (beg ((ending past-participle)))
     (verb-aspect root)
@@ -553,8 +567,8 @@
 	       (:rt0 :precedes :rt3)))
     (:! aspect-choice)
     (verb-aspect past-participle)
-    (have-1 ((tense past)))
-    (have-1 {^ tensed-feature})
+    (first-verb {^ have-1})
+    (tensed-feature ((tense past)))
     (beg ((ending past-participle)))
     (have-2 ((ending root))))
 
@@ -570,8 +584,8 @@
 	       (:rt0 :precedes :rt3)))
     (:! aspect-choice)
     (verb-aspect past-participle)
-    (have-1 ((tense present)))
-    (have-1 {^ tensed-feature})
+    (first-verb {^ have-1})
+    (tensed-feature ((tense present)))
     (beg ((ending past-participle)))
     (have-2 ((ending root))))
 
@@ -587,7 +601,6 @@
 	       (:rt0 :precedes :rt3)))
     (:! aspect-choice)
     (verb-aspect past-participle)
-    (aux ((lex "will") (cat modal)))
     (have-1 ((ending root)))
     (beg ((ending past-participle)))
     (have-2 ((ending root))))
@@ -601,7 +614,7 @@
     (tpattern ((:rt1 :precedes :st) (:rt1 :precedes :rt0)
 	       (:rt0 :precedes :rt2) (:rt0 :during :et)))
     (aspect ((alt aspect-28 (event process))))
-    (tensed-feature {^ beg})          ;; first-verb
+    (first-verb {^ beg})
     (tensed-feature ((tense past)))
     (have-2 ((ending root)))
     (be-1 ((ending past-participle)))
@@ -616,8 +629,8 @@
     (tpattern ((:rt1 :equals :st) (:rt1 :precedes :rt0)
 	       (:rt0 :precedes :rt2) (:rt0 :during :et)))
     (aspect ((alt aspect-29 (event process))))
-    (beg ((tense present)))
-    (beg { ^ tensed-feature})
+    (first-verb {^ beg})
+    (tensed-feature ((tense present)))
     (have-2 ((ending root)))
     (be-1 ((ending past-participle)))
     (verb-aspect present-participle))
@@ -631,7 +644,6 @@
     (tpattern ((:st :precedes :rt1) (:rt1 :precedes :rt0)
 	       (:rt0 :precedes :rt2) (:rt0 :during :et)))
     (aspect ((alt aspect-30 (event process))))
-    (aux ((lex "will") (cat modal)))
     (beg ((ending root)))
     (have-2 ((ending root)))
     (be-1 ((ending past-participle)))
@@ -648,8 +660,8 @@
 	       (:st :none :rt3) (:rt0 :none :rt3) (:rt1 :none :rt3)
 	       (:rt2 :none :rt3) (:et :none :rt3)))
     (aspect ((alt (process event))))
-    (have-1 ((tense past)))
-    (have-1 { ^ tensed-feature})
+    (first-verb {^ have-1})
+    (tensed-feature ((tense past)))
     (beg ((ending past-participle)))
     (be-1 ((ending root)))
     (verb-aspect present-participle))
@@ -665,8 +677,8 @@
 	       (:st :none :rt3) (:rt0 :none :rt3) (:rt1 :none :rt3)
 	       (:rt2 :none :rt3) (:et :none :rt3)))
     (aspect ((alt (process event))))
-    (have-1 ((tense present)))
-    (have-1 { ^ tensed-feature})
+    (first-verb {^ have-1})
+    (tensed-feature ((tense present)))
     (beg ((ending past-participle)))
     (be-1 ((ending root)))
     (verb-aspect present-participle))
@@ -682,7 +694,6 @@
 	       (:st :none :rt3) (:rt0 :none :rt3) (:rt1 :none :rt3)
 	       (:rt2 :none :rt3) (:et :none :rt3)))
     (aspect ((alt (process event))))
-    (aux ((lex "will") (cat modal)))
     (have-1 ((ending root)))
     (beg ((ending past-participle)))
     (be-1 ((ending root)))
@@ -700,8 +711,8 @@
 	       (:rt0 :precedes :rt3)
 	       (:rt0 :during :et)))
     (aspect ((alt (process event))))
-    (have-1 ((tense past)))
-    (have-1 { ^ tensed-feature})
+    (first-verb {^ have-1})
+    (tensed-feature ((tense past)))
     (have-2 ((ending root)))
     (beg ((ending past-participle)))
     (be-1 ((ending past-participle)))
@@ -719,8 +730,8 @@
 	       (:rt0 :precedes :rt3)
 	       (:rt0 :during :et)))
     (aspect ((alt (process event))))
-    (have-1 ((tense present)))
-    (have-1 { ^ tensed-feature})
+    (first-verb {^ have-1})
+    (tensed-feature ((tense present)))
     (have-2 ((ending root)))
     (beg ((ending past-participle)))
     (be-1 ((ending past-participle)))
@@ -738,7 +749,6 @@
 	       (:rt0 :precedes :rt3)
 	       (:rt0 :during :et)))
     (aspect ((alt (process event))))
-    (aux ((lex "will") (cat modal)))
     (have-1 ((ending root)))
     (have-2 ((ending root)))
     (beg ((ending past-participle)))
@@ -757,6 +767,9 @@
 
 (def-alt modality
   (:demo "what modality is used w/ this verb?")
+  ;; The first verb of a tense (first-verb) is finite if there is no modal:  is sleeping, was sleeping
+  ;; After a modal it is not (verb-after-modal):  must be sleeping, must have been sleeping
+  ;; In the future the modal takes the place of will:  must take
   (
    ((modality none)
     %TRACE-OFF%
@@ -769,57 +782,52 @@
        ((time-frame future)
 	(aux ((lex "will") (cat modal))))
        )))
-   ((epistemic-modality fact)
-    (tensed-feature {^ first-verb})
-    (alt (:index time-frame)
-	(((time-frame present))
-	 ((time-frame past))
-	 ((time-frame future)
-	  (aux ((lex "will") (cat modal))))
-	 )))
    ((epistemic-modality inference)
-    (first-verb ((ending root)))
+    (:! verb-after-modal)
     (alt (:index time-frame)
 	(((time-frame present)
 	  (aux ((lex "must") (cat modal))))
 	 ((time-frame future)
-	  ;; there is already a will
-	  )
+	  (aux ((lex "will") (cat modal))))
 	 ((time-frame past)
-	  (aux ((lex "must've") (cat modal))))
+	  (aux ((lex "must") (cat modal))))
 	 )))
    ((epistemic-modality possible)
-    (first-verb ((ending root)))
+    (:! verb-after-modal)
     (alt (:index time-frame)
 	(((time-frame present)
 	  (aux ((lex "can") (cat modal))))
 	 ((time-frame future)
 	  (aux ((lex "can") (cat modal))))
 	 ((time-frame past)
-	  (aux ((lex "could have")))))))
+	  (aux ((lex "could") (cat modal)))))))
    ((epistemic-modality given)
-    (first-verb ((ending root)))
+    (:! verb-after-modal)
     (aux ((cat modal)
 	  (lex {^ ^ epistemic-modality}))))
    ((deontic-modality duty)
-    (first-verb ((ending root)))
-    (alt (:index time-frame)
-	(((time-frame present)
-	  (aux ((lex "must") (cat modal))))
-	 ((time-frame future)
-	  (aux ((lex "must") (cat modal))))
-	 ((time-frame past)
-	  (aux ((lex "must've") (cat modal))))
-	 )))
+    (:! verb-after-modal)
+    (aux ((lex "must") (cat modal))))
    ((deontic-modality given)
-    (first-verb ((ending root)))
+    (:! verb-after-modal)
     (aux ((cat modal)
 	  (lex {^ ^ deontic-modality}))))
    ((modality given)
-    (first-verb ((ending root)))
+    (:! verb-after-modal)
     (aux ((cat modal)
 	  (lex {^ ^ modality}))))
    ))
+
+(def-alt verb-after-modal
+  (;; must take, must be taking, must have taken
+   ((control (not (and (eq #@{^ time-frame} 'past)
+		       (not (same-place '{^ first-verb} '{^ have-1} path)))))
+    (first-verb ((ending root))))
+   ;; The past is said with have.  was taking: must have been taking
+   ((control (and (eq #@{^ time-frame} 'past)
+		  (not (same-place '{^ first-verb} '{^ have-1} path))))
+    (have-1 ((ending root)))
+    (first-verb ((ending past-participle))))))
 
 
 
@@ -832,8 +840,18 @@
     (alt simple-be (:index simple)
       ;; for simple tenses, don't add "do"
       (((simple yes)
-	;; (event {^ first-verb})
-	(event {^ tensed-feature}))
+	(alt imperative-be
+	  (;; But: Do not be sad.  Do be careful.
+	   ((control (and (eq #@{^2 mood} 'imperative)
+			  (or (eq #@{^ polarity} 'negative) (eq #@{^ insistence} 'yes))))
+	    (aux ((lex "do") (cat verb)))
+	    (aux {^ tensed-feature})
+	    (aux-specified yes)
+	    (event ((ending root))))
+	   ;; (event {^ first-verb})
+	   ((control (not (and (eq #@{^2 mood} 'imperative)
+			       (or (eq #@{^ polarity} 'negative) (eq #@{^ insistence} 'yes)))))
+	    (event {^ tensed-feature})))))
        ((simple no)
 	(event ((ending {^ ^ verb-aspect})))))))
    ;; then special case of all copulae: passive is themselves
@@ -848,9 +866,16 @@
        ((simple yes)
 	(alt simple-polarity (:index polarity)
 	  (((polarity negative)   ;; e.g. I did not see it.
-	    (aux ((lex "do") (cat verb)))
-	    (aux {^ tensed-feature})
-	    (event ((ending root))))
+	    (alt finite-negative
+	      (((control (not (non-finite-verb #@{^ ending} #@{^2 mood})))
+		(aux ((lex "do") (cat verb)))
+		(aux {^ tensed-feature})
+		(event ((ending root))))
+	       ;; not to see it, not seeing it
+	       ((control (non-finite-verb #@{^ ending} #@{^2 mood}))
+		(aux none)
+		(aux-specified yes)
+		(event {^ tensed-feature})))))
 	   ((polarity positive) 	;; e.g. I saw it
 	    (alt simple-interrogative (:index interrogative)
                  (:wait {^ scope synt-funct})
@@ -899,7 +924,7 @@
 
 
 (def-alt notf-adverb-placement (:index polarity)
-  ;; ***** WORK ON NEGATION OF NON-FINITE
+  ;; For the negation of non-finite verbs see verb-polarity.
   ;; @@TODO: HERE - AUX NONE must wait - for what?????
   (((polarity positive)
     (adverb none))

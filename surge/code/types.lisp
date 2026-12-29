@@ -1,7 +1,8 @@
 ;;; -*- Mode:Lisp; Syntax:Common-Lisp; Package: -*-
 ;;; -----------------------------------------------------------------------
 ;;; File:         types.lisp
-;;; Description:  All type definitions used in the grammar
+;;; Description:  All type definitions used in the grammar,
+;;;               and the functions used in its control expressions
 ;;; Author:       Michael Elhadad
 ;;; Created:      19 Dec 1991
 ;;; Modified:     23 Dec 1991: added "grouping" types to make hierarchy
@@ -25,6 +26,8 @@
 ;;;                            Added object-case, possessive-determiner,
 ;;;                            wh-nominal, wh-ever-nominal, absolute-time and
 ;;;                            utterance; complex adv
+;;;                            Added functions for (control ...): same-place,
+;;;                            non-finite-verb
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -42,6 +45,27 @@
   (types-postscript '(participant process-class) "transitivity.map.ps")
   (types-postscript 'semantic-cat "semantic.map.ps")
   (types-postscript '(lexical-cat adv det) "cat.map.ps"))
+
+
+;; FUNCTIONS FOR CONTROL
+;; =====================
+;; For (control ...) in the grammar, where path is the current level.
+
+(defun same-place (path1 path2 path)
+  "Do two paths lead to the same constituent?
+   (control (same-place '{^ scope} '{^ oblique 1} path))"
+  (multiple-value-bind (val1 place1 missing1)
+      (gdc *input* (absolute-path path1 path))
+    (declare (ignore val1))
+    (multiple-value-bind (val2 place2 missing2)
+	(gdc *input* (absolute-path path2 path))
+      (declare (ignore val2))
+      (and (path-equal place1 place2) (path-equal missing1 missing2)))))
+
+(defun non-finite-verb (ending mood)
+  "Does a verb group with this ending have no finite verb?  To open, opening, (that Ruth) open.
+   In spite of its ending the imperative is negated like a finite verb: do not open."
+  (and ending (not (eq ending 'none)) (not (eq mood 'imperative))))
 
 
 ;; TYPE DECLARATIONS

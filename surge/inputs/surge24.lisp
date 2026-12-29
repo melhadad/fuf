@@ -1084,6 +1084,217 @@
                                  (affected ((cat common) (lex "letter")))))))))))
 
 ;; ============================================================
+;; MODALS AND NEGATION
+;; ============================================================
+;; The modals with every tense: modality in code/verb-group.lisp.  In the past they take have.
+;; Not before an infinitive or a participle, without do: verb-polarity in code/verb-group.lisp.
+
+(def-test modal-progressive
+  "Ruth must be sleeping."
+  ((cat clause)
+   (tense present-progressive)
+   (epistemic-modality inference)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test modal-past
+  "Ruth could have opened the letter."
+  ((cat clause)
+   (tense past)
+   (epistemic-modality possible)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-past-must
+  "Ruth must have slept."
+  ((cat clause)
+   (tense past)
+   (epistemic-modality inference)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test modal-past-progressive
+  "Ruth must have been sleeping."
+  ((cat clause)
+   (tense past-progressive)
+   (epistemic-modality inference)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test modal-perfect
+  "Ruth should have slept."
+  ((cat clause)
+   (tense present-perfect)
+   (epistemic-modality "should")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test modal-past-passive
+  "The letter must have been opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (deontic-modality duty)
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-past-question
+  "Could Ruth have slept?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (epistemic-modality possible)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test modal-past-negative
+  "Ruth may not have slept."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (epistemic-modality "may")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test modal-future
+  "Ruth will sleep."
+  ((cat clause)
+   (tense future)
+   (epistemic-modality inference)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test modal-fact
+  "Ruth sleeps."
+  ((cat clause)
+   (epistemic-modality fact)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test negative-non-finite
+  "Ruth tried not to open the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "try")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (polarity negative)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test negative-non-finite-imperative
+  "Do not be sad."
+  ((cat clause)
+   (mood imperative)
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((attribute ((cat ap) (lex "sad")))))))
+
+(def-test negative-infinitive-adverb
+  "Ruth tried not always to open the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "try")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (polarity negative)
+                         (adverb ((lex "always")))
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test negative-infinitive-perfect
+  "Ruth tried not to have opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "try")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (polarity negative)
+                         (tense present-perfect)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test negative-infinitive-passive
+  "Ruth tried not to be seen by Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "try")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (polarity negative)
+                         (controlled {^ partic affected})
+                         (proc ((type material) (voice passive) (lex "see")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))
+                                  (affected ((index {^4 processor index})))))))))))
+
+(def-test negative-participle
+  "Not opening the letter, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((co-event ((cat clause)
+                       (position front)
+                       (mood present-participle)
+                       (polarity negative)
+                       (controlled {^ partic agent})
+                       (proc ((type material) (lex "open")))
+                       (partic ((agent ((index {^5 partic agent index})))
+                                (affected ((cat common) (lex "letter")))))))))))
+
+(def-test negative-qualifier
+  "The letters not opened by Ruth."
+  ((cat common)
+   (number plural)
+   (lex "letter")
+   (qualifier ((cat clause)
+               (mood past-participle)
+               (polarity negative)
+               (controlled {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((index {^4 index})))))))))
+
+(def-test negative-subjunctive
+  "Peter demanded that Ruth not open the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "demand") (object-clause that)))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-subjunctive)
+                         (polarity negative)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test negative-imperative-adverb
+  "Do not always open the letter."
+  ((cat clause)
+   (mood imperative)
+   (polarity negative)
+   (adverb ((lex "always")))
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))))
+
+;; ============================================================
 ;; EMBEDDED QUESTIONS
 ;; ============================================================
 ;; (mood wh-nominal) and (mood wh-ever-nominal), with a scope as in (mood wh): code/mood.lisp.
