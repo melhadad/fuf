@@ -29,7 +29,7 @@ SURGE is packaged with a FUF interpreter written in CommonLisp.
 SURGE 2.4 (December 2026):
 
 - It corrects errors of SURGE 2.2 and adds constructions.  Some defaults have
-  changed.  See doc/update.2.4.
+  changed.  See doc/update.2.4.md.
 
 - It has most of the improvements of SURGE 2.3, the version of Charles Callaway
   (2005, with changes by Yael Netzer), programmed again.

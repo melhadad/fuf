@@ -1,6 +1,6 @@
 Tue Dec 29 2026  Michael Elhadad
 
-	SURGE 2.4.  What is new is in doc/update.2.4.
+	SURGE 2.4.  What is new is in doc/update.2.4.md.
 
 	* code/surge24.asd, inputs/surge24-test.asd: The systems were called
 	surge22 and surge22-test.

@@ -28,7 +28,7 @@ SURGE is written in FUF.
 FUF is an interpreter written in CommonLisp.
 
 SURGE 2.4 is new in December 2026. It corrects errors of SURGE 2.2, adds constructions, and has a better morphology.
-Some defaults have changed. See [what is new](surge/doc/update.2.4).
+Some defaults have changed. See [what is new](surge/doc/update.2.4.md).
 
 To try it, download a prebuilt version for Mac, Windows or Linux, with no Lisp installation needed.
 A Jupyter notebook is included, and a Dockerfile is provided. See the [instructions](install-fuf.md).

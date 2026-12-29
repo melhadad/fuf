@@ -122,7 +122,7 @@ Use `uni-string` to turn an input into a sentence:
 
 The easiest way to write a new input is to start from a similar one in `fuf/surge/inputs`.
 
-Inputs written for SURGE 2.2 can still be used, but some defaults have changed. See [what is new in SURGE 2.4](https://github.com/melhadad/fuf/blob/master/surge/doc/update.2.4).
+Inputs written for SURGE 2.2 can still be used, but some defaults have changed. See [what is new in SURGE 2.4](https://github.com/melhadad/fuf/blob/master/surge/doc/update.2.4.md).
 
 ## Test your inputs
 
