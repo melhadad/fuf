@@ -26,6 +26,35 @@ CHANGED DEFAULTS:
 - No comma before a co-event with a binder at the end: Ruth opened the letter
   without reading it, but: Ruth sat in the garden, reading a letter.
   (punctuation ((before ","))) in the co-event asks for a comma.
+- Noun phrases joined by and are plural: Ruth and Peter are tired.  With or,
+  nor and but the last one decides: Ruth or the sisters are tired.  In an
+  apposition, and with as well as, rather than and but not, it is the first:
+  Ruth as well as the sisters is tired.
+  In 2.2 two noun phrases were singular, and three or more were plural.
+  (number singular) or (number plural) in the conjunction overrides it.
+- In a wh-question and in a relative clause, adverbials without a position stay
+  at the end: Where did Ruth sleep on Monday?
+  In 2.2 the second one went to the front: On Monday, where did Ruth sleep?
+  In statements and yes-no questions it still does.
+- A question about a prepositional phrase has its preposition in front:
+  On whom did Ruth depend?  In spite of what did Ruth sleep?
+  2.2 lost it in most roles: What did Ruth depend?
+- With whom, for whom and against whom in a relative clause only if the noun is
+  a person, with (animate yes) or a gender: the nurse with whom Ruth slept, the
+  cat with which Ruth slept.  In 2.2 it was always whom.
+- Pronouns agree with what they refer to (see NOUN PHRASES).
+- A passive leaves out an agent that is given only with (agentless yes).  When
+  the agent cannot follow by, as a clause with that, it does not unify.
+  In 2.2 the agent was lost without a word: Peter was surprised.
+- A question with ask or tell has the same order as the statement:
+  Who asked Peter to open the letter?  What did Peter tell Ruth?
+  In 2.2: Who asked to open the letter to Peter?
+  Questions with give are as in 2.2, Who gave the book to Peter?, and
+  (dative-move yes) is now possible in them: Who gave Peter the book?
+- A modal with (tense past) is followed by have and the participle:
+  Ruth must have slept.  In 2.2: Ruth must've sleeps.
+- Conjoined clauses: ellipsis is done in more cases, and no longer where a
+  tense, a polarity or a modal would be lost.  See COORDINATION.
 
 
 MORPHOLOGY AND LINEARIZER (FUF: src/lexicon.lisp, src/linearize3.lisp):
@@ -72,15 +101,36 @@ CLAUSES:
   Ruth said, ``The letter is open.''   With (position front) in it, and
   (verb-fronted yes) in the clause: ``The letter is open,'' said Ruth.
   (cat utterance) for ``The letter,'' said Ruth, ``is open.''
+- Modals with all 36 tenses: Ruth must be sleeping.  Ruth must have been
+  sleeping.  Could Ruth have slept?
+- Negation without a finite verb: Ruth tried not to open the letter.  Not
+  opening the letter, Ruth slept.  Peter demanded that Ruth not open the letter.
+- A clause after by: Peter was surprised by Ruth's opening the letter.  Peter
+  was surprised by what Ruth opened.
 
 
-QUESTIONS:
+QUESTIONS AND RELATIVE CLAUSES:
 
 - (mood wh-nominal), a question inside a clause: I know who opened the letter.
   (mood wh-ever-nominal): Peter helps whoever sleeps.
 - (interrogative yes) in an adjective or adverb under scope:
   How tired is Ruth?  How quickly did Ruth open the letter?
 - The binder of a clause can be of any category: the day Ruth arrived.
+- With what did Ruth sleep?, with (animate no) in the adverbial or in its np.
+  To whom did Ruth run?, with (animate yes).  In 2.2: With who did Ruth sleep?
+  To where did Ruth run?
+- Who also for a conjunction, apposition or partitive with a person in it:
+  Who opened the letter?, for Ruth and Peter opened the letter.
+- The preposition of the input is kept: Without whom did Ruth sleep?
+- Duration and distance: other adverbials can follow.
+  For how long did Ruth sleep in the kitchen?
+- Relative clauses on circumstantials: the garden where Ruth slept, the day
+  during which Ruth slept, the way in which Ruth slept, the purpose for which
+  Ruth slept.  Where and when are for in, at and on.  Other prepositions stay:
+  the house near which Ruth slept, the meeting after which Ruth slept.
+- The noun phrase under scope can have a cat without a noun or a name: What did
+  Ruth open?, with (affected ((cat common) (animate no))).
+- (agentless yes) and a question about the agent contradict each other.
 
 
 PHRASES:
@@ -108,6 +158,16 @@ NOUN PHRASES:
 - Possessors: also date, measure and partitive; the 's is at the end of the
   phrase: the king of England's car, three days' work.
 - Classifiers: also date, cardinal and absolute-time: a 5 p.m. meeting.
+- Pronouns that share their index with a conjunction, an apposition, a
+  partitive or a measure: Ruth and Peter opened their letter.  Ruth, my sister,
+  opened her letter.  Ruth or Peter opened his letter.  Two of the nurses opened
+  their letter.  Ruth and I opened our letter.  Ruth and Peter washed
+  themselves.  In 2.2 they were it, its and itself.
+  Their own number, person and gender come first: The team opened the letter
+  because they were tired.  The ship lost her crew.
+  An index path that leads to a role the clause does not have is not used.
+- (gender neuter) in a pronoun gives it, also with (animate yes):
+  The dog hurt its leg.
 - Dates: modifier, qualifier and cardinal days: early June, June 13, 1999.
 - (cat absolute-time) with hour, minute, period: 5:05 p.m.
 
@@ -116,7 +176,21 @@ COORDINATION:
 
 - pre-conj: both Ruth and Peter, either Ruth or Peter.
 - (joint yes) in a complex possessor: Ruth and Peter's car.
-- Adverbs, dates and measures can be conjoined.
+- Adverbs, dates, measures, partitives and addresses can be conjoined.
+- Ellipsis in conjoined clauses, at every level and for any number of clauses:
+  Ruth opened the letter and Peter the door.            (the same verb)
+  Ruth opened the letter, closed the door and slept.    (the same subject)
+  Ruth opened the letter and the door.                  (both)
+  The verb is said if its tense, polarity, modality, voice or adverb is not the
+  same: Ruth opened the letter and Peter did not open the door.
+  Subjects are the same if they share their index, or have the same concept in
+  it.  But a pronoun after a noun is said: Ruth opened the letter and she closed
+  the door.
+  With three or more clauses it is all or none: a verb (or a subject) is left
+  out in all clauses after the first, or in none.
+  (verbal-ellipsis no) and (subject-ellipsis no) in the conjunction: say all.
+- Questions: Did Ruth open the letter and close the door?  What did Ruth open
+  and what did Peter close?
 
 
 ADVERBIALS:
@@ -125,6 +199,8 @@ ADVERBIALS:
 - More categories: this way, smiling (manner); like a bird (comparison);
   with her back to the door (co-event); too (addition); far (distance);
   by the noon train (means); only to lose it (result).
+- origin is also a role of circum: Ruth called Peter from Paris.  2.2 left it
+  out without a word.
 
 
 CORRECTED SINCE 2.2:
@@ -139,20 +215,31 @@ CORRECTED SINCE 2.2:
 - Peter hurt himself.  Her opening the letter surprised Peter.
 - Ruth, my sister, opened the letter.
 - Peter knows that Ruth opened the letter and that Bo read it.
+- The letter was opened by Ruth because she was tired.  In 2.2 the agent was
+  lost when a pronoun shared its index.
+- What was opened?  The letter that was opened.  Who was given the book by
+  Ruth?  Ruth was told by Peter that Dan slept.
+- Who is tired?, for I am tired.  Who hurt himself?  By whom was the letter
+  opened?  I, Ruth, am tired.
+- The team opened the letter for them.  In 2.2: for they.
+- Do not be sad.
+- FUF: after backtracking, a feature that is reached through a chain of paths
+  could keep the value of the branch that failed.
 
 
-KNOWN PROBLEMS:
+NOT YET IN SURGE 2.4:
 
-- In a conjunction of clauses with the same verb the second one loses its
-  tense, polarity and modality.  Way round: (verbal-ellipsis no).
-- A passive clause can lose its agent when a pronoun shares the index of the
-  agent.  Way round: give the gender in the index too.
-- In questions, ask and tell with a clause put the person last: Who asked to
-  open the letter to Peter?
-- Modals with the past and the progressive tenses: Ruth must is sleeping.
-  Ways round: (epistemic-modality "must be") with (lex "sleeping"), and
-  (tense present-perfect) with (epistemic-modality "could") for could have slept.
-- Negation of infinitives, and of be in the imperative: Ruth tried to do not
-  sleep.  Way round: (binder ((lex "not"))) in the infinitive clause.
-- The verb is singular after a conjunction of two names.  Way round: give the
-  number of the conjunction, (number plural).
+- Which, whose and how many with a noun, except in the subject.  Way round:
+  (question-pronoun ((lex "which letter"))): Which letter did Ruth open?
+- The order of the adverbials at the end of the clause: always in the kitchen
+  yesterday.  Way round: (position front) in one of them.
+- It was Ruth who opened the letter.  This letter, Ruth opened.  On the table
+  was a letter.  The letter was looked at.  Peter did too.  Ruth, however,
+  slept.  Ruth slept, didn't she?  The more Ruth sleeps, the happier she is.
+  There seems to be a problem.
+- A qualifier, describer or possessor of a whole conjunction: Ruth and Peter,
+  who are tired, slept.  Way round: conjoined nouns in the head: the king and
+  queen who opened the letter.
+- The participant under scope must be in partic, if only as ((cat common)).
+- Negative questions are formal: Did not Ruth open the letter?
+  With (formality informal): Didn't Ruth open the letter?
