@@ -10,6 +10,7 @@
 ;;;               28 Dec 2026 SURGE 2.4 VERSION - after SURGE 2.3 (Charles
 ;;;                           Callaway): absolute-time; dates with modifier and
 ;;;                           qualifier, June 13, 1999, June 13 to 15
+;;;                           Addresses can be conjoined
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -22,6 +23,7 @@
 
 (def-conj address
   (cat #(under address))
+  (complex none)
   (pattern (num side st-name st-type bldg-name bldg-type
                 apt apt-num hood quadrant
                 po-box po-box-num city state zip country))

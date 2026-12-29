@@ -28,10 +28,13 @@
 ;;;                              phrase
 ;;;                            - A pronoun waits for the gender and number of the
 ;;;                              constituent whose index it shares
+;;;                            - The same for conjunctions, partitives and measures
+;;;                              (index-agreement)
 ;;;                            - Its own number, person and gender come before those
 ;;;                              of the index: the team ... they.  An index of a role
 ;;;                              that the clause does not have is not used
 ;;;                              (pronoun-index, pronoun-gender)
+;;;                            - Partitives and trivial-propers can be conjoined
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -47,6 +50,7 @@
   ;; and do not want any of the expensive np processing.
   ;; ***** Do defaults for number and other features...
   (cat #(under trivial-proper))
+  (complex none)
   (pattern (head))
   (head ((lex {^2 lex})
 	 (cat noun))))
@@ -117,6 +121,7 @@
   ;; A sort of NP of the form: a cup of tea, 12 of 13 3 point shots.
   ;; Constituents are: part, part-of, prep, total
   (cat #(under partitive))
+  (complex none)
   (pattern (all part prep part-of))
 ;;  (fset (all total part prep part-of
 ;;	     cat pattern sss synt-funct syntax clause-level semantics))
@@ -159,6 +164,7 @@
      ((part ((percent given)))
       (number {^ part-of number}))
      ((number {^ part number}))))
+  (:& index-agreement)
   )
 
 
@@ -186,6 +192,7 @@
   (alt measure-number
     (((number given))
      ((number {^ quantity number}))))
+  (:& index-agreement)
 
   ;; Measure used as a classifier does not put an s on unit
   (alt measure-unit-number

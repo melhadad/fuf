@@ -339,7 +339,8 @@
        ;; If there is a gap in the constituent, don't do anything at all.
        ((cat #(under np))
         (alt np-gap (:ignore-when gap)
-             (((gap none)
+             (;; Not (gap none): an ellipsis is only known at the end (see complex.lisp).
+	      ((control (member #@{^ gap} '(nil none)))
                (alt type-of-np (:index cat)
                     (((:& partitive))
                      ((:& trivial-proper)) ;; For proper nouns quick

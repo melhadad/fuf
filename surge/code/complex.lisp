@@ -22,6 +22,13 @@
 ;;;                              has the mood and the binder (conjunction-mood)
 ;;;                            - After SURGE 2.3 (Charles Callaway): pre-conj (both,
 ;;;                              either, neither); relaters; complex adv
+;;;                            - Ellipsis: decided at the end, at every level and
+;;;                              for any number of clauses; not if a tense, a
+;;;                              polarity or a modality would be lost
+;;;                            - Number, person and gender of conjunctions and
+;;;                              appositions (complex-number), also for pronouns:
+;;;                              Ruth and I opened our letter (index-agreement)
+;;;                            - The mood of conjoined questions
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -131,11 +138,13 @@
 	       (restrictive {^2 restrictive})))
       (alt common-mood
         (;; Peter tried to open the letter and to read it.
-	 ((mood #(under non-finite))
+	 ;; Did Ruth open the letter and did Peter close the door?
+	 ((mood ((alt common-mood-given (#(under non-finite) #(under interrogative)))))
 	  (common ((mood {^2 mood}))))
 	 ;; ME Added 17 Jul 95
 	 ((common ((mood {^ generic-mood})))))))
      ((cat np)
+      (:& index-agreement)
       ;; Ruth's and Peter's cars, but with (joint yes): Ruth and Peter's car
       (alt joint-possessor
         (((joint #(under yes))
@@ -152,7 +161,8 @@
       (number plural))
      ((cat pp))
      ((cat np-head))
-     ((cat partitive))
+     ((cat partitive)
+      (:& index-agreement))
      ((cat adj))))
 
   ;; Recurse through elements of list
@@ -180,6 +190,8 @@
 ;; Peter knows that Ruth opened the letter and Bo read it.        (mood bound-nominal) in the conjunction
 ;; If a conjunction that is a subject, object or complement has no mood, it follows from the first conjunct.
 ;; If this has none either, see open-mood in clause.lisp.
+;; The mood of a question is also that of the conjunction, which ends in a question mark:
+;; What did Ruth open and did Peter close the door?
 (def-alt conjunction-mood
   (((distinct ((car ((mood #(under bound-nominal))))))
     (alt conjunction-binder
@@ -188,9 +200,16 @@
        ((mood #(under bound-nominal))
 	(binder ((gap yes))))
        ((control (and #@{^ mood} (not (subsume 'bound-nominal #@{^ mood}))))))))
+   ((distinct ((car ((mood #(under interrogative))))))
+    (alt question-mood
+      (((control (not #@{^ mood}))
+	(mood {^ distinct car mood}))
+       ((control #@{^ mood})))))
    ((control (and (not (subsume 'bound-nominal #@{^ distinct car mood}))
+		  (not (subsume 'interrogative #@{^ distinct car mood}))
 		  (or #@{^ mood} (not (member #@{^ synt-funct} '(subject object subj-comp)))))))
    ((control (and (not (subsume 'bound-nominal #@{^ distinct car mood}))
+		  (not (subsume 'interrogative #@{^ distinct car mood}))
 		  (not #@{^ mood}) (member #@{^ synt-funct} '(subject object subj-comp))))
     (alt conjuncts-mood
       (((distinct ((car ((mood given)))))
@@ -203,13 +222,14 @@
 
 
 ;; DERIVE THE FEATURES OF COMPLEX CONSTITUENT FROM CONJUNCTS *****
-;; Here only done for number.
+;; Here only done for number, person and gender (see complex-number).
 (def-alt list
   (:demo "How many conjuncts are there: 0, 1, 2, or more?")
   (((distinct ((car none)))                 ;; the list is empty
     (cset ()))                              ;; do not recurse on anything
    ((distinct ((cdr ((car none)))))         ;; the list has only 1 elt
-    (number {constituent number})
+    (number {^ constituent number})
+    (person {^ constituent person})
     (constituent ((cat ((alt (given {^ ^ common cat}))))))
     (constituent ((generic-cat {^ ^ common cat})))
     (constituent ((:! constituent-cat)))
@@ -218,9 +238,6 @@
     (cset ((= constituent) (- common))))
 
    ((distinct ((cdr ((cdr ((car none))))))) ;; list has only 2 elts
-    ;; Too complicated to determine when conjunction is plural
-    ;; John and Mary are here.
-    ;; (number plural)
     (opt ((conjunction ((cat conj) (lex "and"))))) ;; default
     (constituent1 {^ distinct car})
     (constituent2 {^ distinct cdr car})
@@ -231,6 +248,7 @@
     (constituent2 ((generic-cat {^ ^ common cat})))
     (constituent1 ((:! constituent-cat)))
     (constituent2 ((:! constituent-cat)))
+    (:! complex-number)
     (alt complex-type (:index complex)
       (((complex conjunction)
 	(constituent1 ((punctuation ((after ((alt (given none))))))))
@@ -250,11 +268,9 @@
 
     ;; Add a special treatment for clauses
     ;; Would do similar for other cases of ellipsis *****
-    ;; Ellipsis for more than 2 conjuncts looks hard to do *****
-    (opt ((:& ellipsis))))
+    (:! clause-ellipsis))
 
    ((distinct ((cdr ((cdr ((car given))))))) ;; list w/more than 3 elts
-    (number plural)
     (constituent {^ distinct car})
     (constituent ((cat ((alt (given {^ ^ common cat}))))))
     (constituent ((:! constituent-cat)))
@@ -270,35 +286,77 @@
 	   (restrictive {^ ^ restrictive})
 	   (conjunction {^ ^ conjunction})
 	   (distinct {^ ^ distinct cdr})))
+    (:! complex-number)
+    (rest ((verbal-ellipsis {^ ^ verbal-ellipsis})
+	   (subject-ellipsis {^ ^ subject-ellipsis})))
+    (:! clause-ellipsis)
     (pattern (dots start pre-conj constituent rest stop-kernel dots))
     (cset ((+ constituent rest) (- common start stop-kernel))))))
 
 
+;; NUMBER, PERSON AND GENDER of a complex noun phrase, for the verb and for pronouns (index-agreement).
+;; If the input gives the number, this one is used:
+;; Bread and butter is good.                (number singular)
+;; The function deciding-conjunct in types.lisp has examples of the other cases.
+(def-alt complex-number
+  (((control (eq (deciding-conjunct '{^} path) 'all))
+    (number plural)
+    (alt joint-person
+      (;; Ruth and I opened our letter.
+       ((control (eq (joint-person '{^} path) 'first)) (person first))
+       ((control (eq (joint-person '{^} path) 'second)) (person second))
+       ((control (not (joint-person '{^} path)))))))
+   ;; Ruth, my sister, opened her letter.
+   ((control (eq (deciding-conjunct '{^} path) 'first))
+    (number {^ distinct car number})
+    (person {^ distinct car person})
+    (gender {^ distinct car gender})
+    (animate {^ distinct car animate}))
+   ;; Ruth or Peter opened his letter.
+   ((control (eq (deciding-conjunct '{^} path) 'last))
+    (alt last-conjunct
+      (((control #@{^ rest})
+	(number {^ rest number})
+	(person {^ rest person})
+	(gender {^ rest gender})
+	(animate {^ rest animate}))
+       ((control (not #@{^ rest}))
+	(number {^ constituent2 number})
+	(person {^ constituent2 person})
+	(gender {^ constituent2 gender})
+	(animate {^ constituent2 animate})))))
+   ((control (eq (deciding-conjunct '{^} path) 'none)))))
+
+
+;; ELLIPSIS in conjoined clauses
+;; Ruth opened the letter and Peter the door.               (verbal-ellipsis yes)
+;; Ruth opened the letter and closed the door.              (subject-ellipsis yes)
+;; Ruth opened the letter and the door.                     both
+;; Ruth opened the letter, closed the door and slept.       In a list of clauses: all or none.
+;; Ruth opened the letter and Peter did not open the door.  No ellipsis: another polarity.
+;; The functions same-verb and same-subject in types.lisp say when.  To have everything said:
+;; (verbal-ellipsis no), (subject-ellipsis no).
 (def-conj ellipsis
-  (cat #(under clause))
-  (alt verb-ellipsis (:wait process)
-    (:ignore-when (;; JR-1/18/93 (cat verbal-clause)
-		     ({^ constituent1 complex} given)    ;; JR-10/9/92
-		     ({^ constituent2 complex} given)))  ;; JR-10/9/92
-    ((({^ constituent1 process lex} given)  ;; JR-10/9/92
-      ({^ constituent2 process lex} given)  ;; JR-10/9/92
-      ({^ constituent1 process lex} {^4 constituent2 process lex})
-      ({^ constituent2 process gap} yes)
-      (verbal-ellipsis yes))
+  ;; Nothing has the feature end-of-unification: these alts wait until all the rest is finished.
+  (alt verb-ellipsis (:wait end-of-unification)
+    (((control (every-conjunct 'same-verb '{^} path))
+      (verbal-ellipsis yes)
+      (distinct ((cdr ((car ((process ((gap yes)))
+			     (particle ((gap yes)))
+			     (fronted-aux ((gap yes))))))))))
      ((verbal-ellipsis no))))
 
-  ;; Add ellipsis of subject
-  (alt subject-ellipsis
-       (:wait (({^ constituent1 synt-roles subject semantics} given)
-               ({^ constituent2 synt-roles subject semantics} given)))
-    (:ignore-when (;; JR-2/11/93 (cat verbal-clause)
-		     ({^ constituent1 complex} given)   ;; JR-10/9/92
-		     ({^ constituent2 complex} given))) ;; JR-10/9/92
-    ((({^ constituent1 synt-roles subject semantics}
-       {^5 constituent2 synt-roles subject semantics})
-      ({^ constituent2 synt-roles subject gap} yes)
-      (subject-ellipsis yes))
+  (alt subject-ellipsis (:wait end-of-unification)
+    (((control (every-conjunct 'same-subject '{^} path))
+      (subject-ellipsis yes)
+      (distinct ((cdr ((car ((synt-roles ((subject ((gap yes)))))
+			     (fronted-aux ((gap yes))))))))))
      ((subject-ellipsis no)))))
+
+(def-alt clause-ellipsis
+  (((control (and (subsume 'clause #@{^ cat}) (eq #@{^ complex} 'conjunction)))
+    (:& ellipsis))
+   ((control (not (and (subsume 'clause #@{^ cat}) (eq #@{^ complex} 'conjunction)))))))
 
 
 ;; Check this alt together with populate-common above

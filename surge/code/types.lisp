@@ -28,7 +28,8 @@
 ;;;                            utterance; complex adv
 ;;;                            Added functions for (control ...): same-place,
 ;;;                            coreferent, anaphoric, shared-index, agrees,
-;;;                            non-finite-verb
+;;;                            non-finite-verb, deciding-conjunct, joint-person, and
+;;;                            for ellipsis
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -125,6 +126,144 @@
   "Does a verb group with this ending have no finite verb?  To open, opening, (that Ruth) open.
    In spite of its ending the imperative is negated like a finite verb: do not open."
   (and ending (not (eq ending 'none)) (not (eq mood 'imperative))))
+
+(defun deciding-conjunct (complex path)
+  "Which conjunct gives a complex noun phrase its number and person?
+   all:    Ruth and her sister are tired.
+   last:   Ruth or her sisters are tired.  Ruth or I am tired.
+   first:  Ruth, my sister, is tired.  Ruth as well as her sisters is tired.
+   none:   It is not a noun phrase, or its number is given.
+   (control (eq (deciding-conjunct '{^} path) 'last))"
+  (let* ((complex (absolute-path complex path))
+	 (conjunction (below complex 'conjunction 'lex)))
+    (cond ((not (or (subsume 'np (below complex 'cat))
+		    (subsume 'partitive (below complex 'cat))))
+	   'none)
+	  ((below complex 'number) 'none)
+	  ((eq (below complex 'complex) 'apposition) 'first)
+	  ((member conjunction '(nil "and" "&" ",") :test #'equal) 'all)
+	  ((member conjunction '("as well as" "rather than" "but not") :test #'equal) 'first)
+	  (t 'last))))
+
+(defun joint-person (complex path)
+  "The person of noun phrases joined by and.  first: Ruth and I (we); second: Ruth and you (you);
+   nil: all are third, or the person of the complex is given.
+   (control (eq (joint-person '{^} path) 'first))"
+  (let ((complex (absolute-path complex path)))
+    (if (not (below complex 'person))
+	(flet ((some-conjunct (person)
+		 (do ((list (path-extend complex 'distinct) (path-extend list 'cdr)))
+		     ((not (consp (below list 'car))) nil)
+		   (if (subsume person (below list 'car 'person)) (return t)))))
+	  (cond ((some-conjunct 'first) 'first)
+		((some-conjunct 'second) 'second))))))
+
+
+;; ELLIPSIS in conjoined clauses (see ellipsis in complex.lisp)
+;; These functions look at finished constituents, given by their place: an absolute path.
+
+(defun every-conjunct (test complex path)
+  "Is test true of every conjunct and the one before it?  Only for coordinated constituents:
+   A and B, but not: A because B, either A or B
+   (control (every-conjunct 'same-verb '{^} path))"
+  (let ((complex (absolute-path complex path)))
+    (and (member (below complex 'conjunction 'lex) '("and" "or" "but" "than") :test #'equal)
+	 (not (below complex 'pre-conj))
+	 (do* ((list1 (path-extend complex 'distinct) list2)
+	       (list2 (path-extend list1 'cdr) (path-extend list1 'cdr)))
+	      ((not (consp (below list2 'car))) t)
+	   (if (not (funcall test (path-extend list1 'car) (path-extend list2 'car)))
+	       (return nil))))))
+
+(defun same-referent (np1 np2)
+  "Do two NPs refer to the same thing?  They do if they are one constituent, share their index,
+   or have the same concept in their index."
+  (flet ((same (path) (same-place (path-append np1 path) (path-append np2 path) nil)))
+    (or (same '{}) (same '{index}) (same '{index concept})
+	(and (below np1 'index 'concept)
+	     (equal (below np1 'index 'concept) (below np2 'index 'concept))))))
+
+(defun fronted-constituent (clause)
+  "Does clause start with a constituent of its own?
+   Who opened the letter, what Ruth opened, that Ruth opened the letter"
+  (or (and (below clause 'scope) (not (eq (below clause 'mood) 'yes-no)))
+      (subsume 'bound (below clause 'mood))))
+
+(defun bare-verb (clause)
+  "Is nothing said with the verb?  Not: did not open, did open, never opened"
+  (not (or (eq (below clause 'process 'polarity) 'negative)
+	   (eq (below clause 'process 'insistence) 'yes)
+	   (below clause 'process 'adverb)
+	   (below clause 'process 'internal-adverb))))
+
+(defun new-complements (clause1 clause2)
+  "Does clause2 have the same complements as clause1, and something new in all of them?
+   Ruth opened the letter and Peter the door.   Ruth slept on Monday and Peter on Tuesday.
+   Not: Ruth opened the letter and the door opened.   Ruth slept and Peter slept.
+        Ruth opened the letter and Peter opened it."
+  (flet ((adverbial (clause)
+	   (or (below clause 'end-adverbial-1) (below clause 'final-adverbial)))
+	 (new (role1 role2)
+	   (cond ((below role2 'gap) t)
+		 ((subsume 'personal-pronoun (below role2 'cat)) nil)
+		 ((same-referent role1 role2) nil)
+		 ((below role2 'np) (not (equal (below role1 'np 'lex) (below role2 'np 'lex))))
+		 ((below role2 'lex) (not (equal (below role1 'lex) (below role2 'lex))))
+		 (t t))))
+    (let ((found (adverbial clause2)))
+      (and (eq (null (adverbial clause1)) (null (adverbial clause2)))
+	   (dolist (role '(object iobject subj-comp obj-comp dative by-obj) found)
+	     (let ((role1 (path-append clause1 (make-path :l (list 'synt-roles role))))
+		   (role2 (path-append clause2 (make-path :l (list 'synt-roles role)))))
+	       (cond ((and (null (below role1)) (null (below role2))))
+		     ((and (below role1) (below role2) (new role1 role2)) (setf found t))
+		     (t (return nil)))))))))
+
+(defun same-verb (clause1 clause2)
+  "Can the verb of clause2 be left out, because it is the one of clause1?
+   Ruth opened the letter and Peter the door."
+  (and (below clause1 'process 'lex)
+       (equal (below clause1 'mood) (below clause2 'mood))
+       (every #'(lambda (feature)
+		  (equal (below clause1 'process feature) (below clause2 'process feature)))
+	      '(lex particle voice tense epistemic-modality deontic-modality))
+       (bare-verb clause1)
+       (bare-verb clause2)
+       (not (fronted-constituent clause1))
+       (not (fronted-constituent clause2))
+       (new-complements clause1 clause2)
+       ;; Ruth gave Peter a book and Ann a pen, but not: Ruth gave Peter a book and Dan Ann a pen
+       (or (not (below clause2 'synt-roles 'iobject))
+	   (same-subject clause1 clause2))))
+
+(defun same-subject (clause1 clause2)
+  "Can the subject of clause2 be left out, because it is the one of clause1?
+   Ruth opened the letter and closed the door."
+  (let ((np1 (path-append clause1 '{synt-roles subject}))
+	(np2 (path-append clause2 '{synt-roles subject})))
+    (and (below np1 'cat)
+	 (below np2 'cat)
+	 (not (fronted-constituent clause1))
+	 (not (fronted-constituent clause2))
+	 (or (and (same-referent np1 np2)
+		  ;; One constituent is said in both places or in none.
+		  (not (same-place np1 np2 nil))
+		  ;; A pronoun after a noun is wanted: Ruth opened the letter and she closed the door.
+		  (or (subsume 'pronoun (below np1 'cat))
+		      (not (subsume 'pronoun (below np2 'cat)))))
+	     ;; There is a cat in the garden and a dog in the house.
+	     (and (subsume 'existential (below clause1 'process-type))
+		  (subsume 'existential (below clause2 'process-type))
+		  (same-verb clause1 clause2)))
+	 ;; The auxiliary of a question goes too: Did Ruth open the letter and close the door?
+	 ;; It must be the same.  Not: Did Ruth open the letter and will Ruth close the door?
+	 (or (not (eq (below clause2 'mood) 'yes-no))
+	     (and (every #'(lambda (feature)
+			     (equal (below clause1 'fronted-aux feature)
+				    (below clause2 'fronted-aux feature)))
+			 '(lex tense person number))
+		  (not (eq (below clause1 'process 'polarity) 'negative))
+		  (not (eq (below clause2 'process 'polarity) 'negative)))))))
 
 
 ;; TYPE DECLARATIONS

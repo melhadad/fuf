@@ -8,6 +8,7 @@
 ;;;               19 Dec 91 Changed to use def-test.
 ;;;               01 Dec 95 Added HTML examples
 ;;;               31 Mar 97 Added Comparative/Superlative examples (Yael)
+;;;               28 Dec 2026 t404: ellipsis inside a clause
 ;;; Language    : Common Lisp
 ;;; ------------------------------------------------------------
 
@@ -5348,9 +5349,12 @@
 ;; common.  Note that you still can have an effect of ellipsis, as shown in
 ;; t405. [I don't know why t404 does not do ellipsis of the verb when it is
 ;; embedded in the circum/temporal-background, need to check that.]
+;; [28 Dec 2026: the paths in the def-conj ellipsis were right at the top level
+;; only.  SURGE 2.4 does the ellipsis at every level; (verbal-ellipsis no) in
+;; the conjunction gives "and dogs bite cats", as before.]
 
 (def-test t404
-  "Near is the hour when bears bite people and dogs bite cats."
+  "Near is the hour when bears bite people and dogs cats."
   ((cat clause)
    (process ((type ascriptive)
 	     (voice passive)
