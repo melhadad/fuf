@@ -307,7 +307,8 @@
             (affected ((cat personal-pronoun) (case reflexive) (gender masculine)))))))
 
 (def-test multiplier-one
-  "Twice the price."
+  ("Twice the price."
+   "Double the price.")
   ((cat common) (lex "price") (multiplier ((value 2)))))
 
 (def-test spelling-quizzes
@@ -1307,6 +1308,27 @@
                    (partic ((agent ((cat proper) (lex "Ruth")))))))))))
 
 ;; ============================================================
+;; QUESTIONS AND RELATIVE CLAUSES
+;; ============================================================
+;; Ask, tell and give: dative-move-question and recipient-embedded in code/voice.lisp.
+;; The question word is singular and third person (Who is tired?); an index that is shared with a
+;; passive agent; passives without an agent.
+;; The question keeps the preposition: On whom did Ruth depend?  It asks who for a conjunction or a
+;; partitive with a person in it: person-inside in code/types.lisp.
+;; Adverbials under scope: person-asked and make-qrel in code/adverbial.lisp.  The other
+;; adverbials then stay at the end, if they have no position.
+
+(def-test wh-reflexive
+  "Whom did Peter hurt?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "hurt")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat personal-pronoun) (case reflexive) (gender masculine)))))))
+
+;; ============================================================
 ;; CLAUSES AS SUBJECTS, OBJECTS AND COMPLEMENTS
 ;; ============================================================
 ;; Without a mood, and with nothing in the process about it (subject-clause, object-clause), a
@@ -2142,6 +2164,33 @@
                       (part ((cat common) (lex "cup") (definite no)))
                       (part-of ((cat common) (countable no) (definite no) (lex "tea")))))
             (attribute ((lex "sweet")))))))
+
+;; ============================================================
+;; PRONOUNS AND WHAT THEY REFER TO
+;; ============================================================
+;; A pronoun with the index of another constituent agrees with it.  Its own number, person and
+;; gender come first: the team ... they, the ship ... she.
+;; An index path that leads to a role the clause does not have is not used.
+;; gender neuter gives it, also with (animate yes).
+
+(def-test pronoun-neuter
+  "It slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun) (animate yes) (gender neuter)))))))
+
+(def-test pronoun-neuter-possessor
+  "The dog hurt its leg."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "hurt")))
+   (partic ((agent ((cat common) (animate yes) (lex "dog")))
+            (affected ((cat common)
+                       (possessor ((cat personal-pronoun)
+                                   (index {^4 partic agent index})
+                                   (gender neuter)))
+                       (lex "leg")))))))
 
 ;; ============================================================
 ;; DATES AND TIMES

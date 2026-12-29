@@ -43,7 +43,9 @@
 ;;;                          Consonants are doubled by syllable (form-past, form-ing,
 ;;;                          form-adj, pluralize): visited, preferred, quizzes.
 ;;;                          Plural of compounds, verbs with a particle.
-;;;                          Pronouns: animate follows from gender; yourselves.
+;;;                          Pronouns: animate follows from gender; yourselves;
+;;;                          whom for a reflexive; it for the gender neuter, even
+;;;                          if animate is yes.
 ;;;                          Fixed morph-fraction for halves.
 ;;;                          -er or more by the form of the word (inflected-degree-p).
 ;;;                          After SURGE 2.3 (Charles Callaway):
@@ -51,6 +53,7 @@
 ;;;                          end-punctuation; capitalize title, every-word, all-words;
 ;;;                          append-before, append-after and join in punctuation;
 ;;;                          prefix, percent, number-units and format of numbers.
+;;;                          Question mark also if the mood is a path (conjunctions).
 ;;; Package:      FUG5
 ;;; Status:       Experimental
 ;;; -----------------------------------------------------------------------
@@ -82,7 +85,7 @@
       (values
        (capitalize
 	(punctuate (linearize list (make-path) :cat-attribute cat-attribute)
-		   (subsume 'interrogative (second (safe-assoc 'mood list)))
+		   (subsume 'interrogative (incr-gdp 'mood list (make-path)))
 		   (incr-gdp 'end-punctuation list (make-path)))
 	(incr-gdp 'capitalize list (make-path)))
        *unknown-cat*))))
@@ -769,7 +772,7 @@
 
 (defun CHECK-GENDER (gender)
   "Return gender, DEFAULT is MASCULINE."
-  (cond ((member gender '(masculine feminine neutral)) gender)
+  (cond ((member gender '(masculine feminine neuter)) gender)
 	(t  'masculine)))
 
 (defun CHECK-DISTANCE (distance)
@@ -1139,23 +1142,19 @@
 	       ((eq distance 'far) "that")
 	       (t "this")))
 	((or (eq pronoun-type 'relative) (eq pronoun-type 'relative-pronoun))
-	 (when (eq animate 'no) (setq gender 'neuter))
 	 (cond ((and (eq restrictive 'yes)
                      (eq animate 'no)) "that")
 	       ((member case '(possessive possessive-determiner)) "whose")
-	       ((eq case 'objective)
-		(if (eq gender 'neuter) "which" "whom"))
-	       ((eq gender 'neuter) "which")
+	       ;; animate decides, not the gender: the dog who opened its mouth
 	       ((eq animate 'no) "which")
+	       ((member case '(objective reflexive)) "whom")
 	       (t "who")))
 	((or (eq pronoun-type 'question) (eq pronoun-type 'question-pronoun))
-	 (when (eq animate 'no) (setq gender 'neuter))
 	 (cond ((eq restrictive 'yes) "which")
 	       ((member case '(possessive possessive-determiner)) "whose")
-	       ((eq case 'objective)
-		(if (eq gender 'neuter) "what" "whom"))
-	       ((eq gender 'neuter) "what")
 	       ((eq animate 'no) "what")
+	       ;; Peter hurt himself.  Whom did Peter hurt?
+	       ((member case '(objective reflexive)) "whom")
 	       (t "who")))
 	((or (eq pronoun-type 'quantified) (eq pronoun-type 'quantified-pronoun))
 	 lex)))
