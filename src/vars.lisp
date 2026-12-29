@@ -269,8 +269,10 @@ to be refreshed.")
   "The quote \" where it opens. It is the same string as *closing-quote*, but another object")
 (defvar *closing-quote* (make-string 1 :initial-element #\")
   "The quote \" where it closes")
-(defvar *informal* nil
-  "Is the constituent that is linearized part of one with (formality informal)?")
+(defvar *formality* 'formal
+  "The formality of an FD that does not give it: informal contracts its verbs (She doesn't know),
+   formal does not (She does not know).  A constituent inside another one has the same formality,
+   unless it gives its own.  A grammar can set it: in SURGE it is informal")
 
 (defvar *restart* :restart)
 

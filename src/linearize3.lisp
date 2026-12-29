@@ -49,7 +49,7 @@
 ;;;                          Fixed morph-fraction for halves.
 ;;;                          -er or more by the form of the word (inflected-degree-p).
 ;;;                          After SURGE 2.3 (Charles Callaway):
-;;;                          contractions with (formality informal); quotes;
+;;;                          contractions, by the feature formality; cannot; quotes;
 ;;;                          end-punctuation; capitalize title, every-word, all-words;
 ;;;                          append-before, append-after and join in punctuation;
 ;;;                          prefix, percent, number-units and format of numbers.
@@ -84,7 +84,7 @@
 	(list "<fail>")
       (values
        (capitalize
-	(punctuate (linearize list (make-path) :cat-attribute cat-attribute)
+	(punctuate (contract (linearize list (make-path) :cat-attribute cat-attribute))
 		   (subsume 'interrogative (incr-gdp 'mood list (make-path)))
 		   (incr-gdp 'end-punctuation list (make-path)))
 	(incr-gdp 'capitalize list (make-path)))
@@ -420,11 +420,12 @@
 
 ;; ------------------------------------------------------------
 ;; CONTRACTIONS
-;; A constituent with (formality informal) contracts its verbs:
-;; Ruth doesn't know. She's tired. Who's opened it? Let's go.
+;; (formality informal) contracts verbs: Ruth doesn't know. She's tired. Who's opened it?
+;; (formality formal) does not: Ruth does not know. She is tired. Ruth cannot go.
+;; A constituent that has neither is like the one around it, and the whole FD like *formality*.
 ;; ------------------------------------------------------------
-;; LINEARIZE puts marks between the words of an informal constituent. They are symbols, to tell
-;; them from words:
+;; LINEARIZE puts marks between the words. They are symbols, to tell them from words:
+;;   formal     the next word is part of a formal constituent.
 ;;   auxiliary  the next word is the auxiliary have: She's opened it, but She has a letter.
 ;;   gap        a constituent is missing here: I know how tired she is today.
 ;;   end        the end of a constituent of several words: The man who opened it is tired.
@@ -449,6 +450,8 @@
 	 (entry (and (stringp word) (stringp verb) (assoc verb *contractions* :test #'string=)))
 	 (short (and entry (member word (cddr entry) :test #'string-equal) (second entry))))
     (cond (negative (values negative (cddr words)))
+	  ((and (stringp word) (string-equal word "can") (eq (first rest) 'formal) (equal (second rest) "not"))
+	   (values (string-append word "not") (cddr rest)))
 	  ((and short
 		(or auxiliary (not (member verb '("have" "has" "had") :test #'string=)))
 		(not (contracted-not after-word))
@@ -469,13 +472,18 @@
   "Can WORD be contracted with a verb before REST? Not when the verb is stressed:
      at the end of a sentence or before punctuation:   I know who she is.
      before a gap, if WORD is the subject:             I know how tired she is today.
-     between a question word and a last pronoun:       Who is she?"
+     between a question word and a pronoun, if the
+     pronoun is last, or if a verb and its object or
+     attribute are missing after it (two gaps):        Who is she? Where is it now?"
   (let* ((words (remove-if #'(lambda (word) (or (symbolp word) (opens-p word))) rest))
-	 (next (first words)))
+	 (next (first words))
+	 (after-next (rest (member next rest))))
     (cond ((or (null next) (not (spoken-p next))) nil)
-	  ((member word '("who" "what" "where" "how" "that") :test #'string-equal)
+	  ((member word '("who" "what" "where" "how") :test #'string-equal)
 	   (not (and (member next '("I" "you" "he" "she" "it" "we" "they") :test #'string=)
-		     (or (null (second words)) (not (spoken-p (second words)))))))
+		     (or (null (second words))
+			 (not (spoken-p (second words)))
+			 (and (eq (first after-next) 'gap) (eq (second after-next) 'gap))))))
 	  (t (not (eq (car rest) 'gap))))))
 
 
@@ -492,14 +500,13 @@
        constituent, the constituent does not appear in the result.
        The features punctuation have a special effect described
        in documentation of function list-punctuation.
-       (formality informal) asks for contractions."
+       The feature formality says whether verbs are contracted.
+       The result also has the marks that CONTRACT needs."
   (cond
     ((leaf-p fd) nil)
-    ((and (not *informal*) (subsume 'informal (incr-gdp 'formality fd path)))
-     (let ((*informal* t))
-       (contract (linearize fd path :cat-attribute cat-attribute))))
     (t
-     (let* ((pattern     (incr-gdp 'pattern fd path))
+     (let* ((*formality* (formality fd path))
+	    (pattern     (incr-gdp 'pattern fd path))
 	    (gap         (incr-gdp 'gap fd path))
 	    (punctuation (incr-gdp 'punctuation fd path))
 	    (punct-path  (path-extend path 'punctuation))
@@ -536,10 +543,11 @@
 	           (let ((cat (incr-gdp cat-attribute fd path))
 		         (lex (incr-gdp 'lex fd path)))
 	             (list-punctuation punctuation punct-path
-                                       (mark-article
-					(morph cat lex fd path
-					       :cat-attribute cat-attribute)
-					(check-a-an (incr-gdp 'a-an fd path))))))))
+                                       (mark-formal
+					(mark-article
+					 (morph cat lex fd path
+						:cat-attribute cat-attribute)
+					 (check-a-an (incr-gdp 'a-an fd path)))))))))
 	    (html        (incr-gdp 'html fd path))
             (hpath       (path-extend path 'html)))
 	(if (and html
@@ -549,9 +557,22 @@
                            (list (html-tag html hpath :end))))
           lin-const)))))
 
+(defun FORMALITY (fd path)
+  "The formality of the constituent FD: its own, or that of the constituent around it."
+  (let ((formality (incr-gdp 'formality fd path)))
+    (cond ((subsume 'informal formality) 'informal)
+	  ((subsume 'formal formality) 'formal)
+	  (t *formality*))))
+
+(defun MARK-FORMAL (words)
+  "Adds to the WORDS of a constituent without a pattern the marks that CONTRACT needs."
+  (if (eq *formality* 'formal)
+      (mapcan #'(lambda (word) (list 'formal word)) words)
+    words))
+
 (defun MARK-CONSTITUENT (words fd path)
-  "Adds to the WORDS of FD, a part of an informal constituent, the marks that CONTRACT needs."
-  (cond ((not *informal*) words)
+  "Adds to the WORDS of FD, a part of a constituent, the marks that CONTRACT needs."
+  (cond ((eq *formality* 'formal) words)
 	((null words) (unless (member (incr-gdp 'gap fd path) '(nil none)) (list 'gap)))
 	((eq (incr-gdp 'auxiliary fd path) 'yes) (cons 'auxiliary words))
 	((> (count-if #'spoken-p words) 1) (append words (list 'end)))
@@ -1309,8 +1330,9 @@
 	   (when (and lstring (stringp join))
 	     (setq lstring (list (join-words lstring join))))
 	   (when capitalize
+	     ;; What depends on the next word is decided before the words change
 	     (when (member capitalize '(title every-word all-words))
-	       (setq lstring (choose-articles lstring)))
+	       (setq lstring (choose-articles (contract lstring))))
 	     (setq lstring (capitalize lstring capitalize)))
 	   (let ((first (position-if #'stringp lstring))
 		 (last  (position-if #'stringp lstring :from-end t)))

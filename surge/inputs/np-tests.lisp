@@ -1501,7 +1501,7 @@
 ;;;=============================================
 
 (def-test res-rel-1
-  "This microscope was made for an aristocratic amateur scientist, who would have used it in his cabinet de curiosite."
+  "This microscope was made for an aristocratic amateur scientist, who'd have used it in his cabinet de curiosite."
   ((cat clause)
    (proc ((type material)
 	  (agentive no)

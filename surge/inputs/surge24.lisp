@@ -349,13 +349,13 @@
 ;; ============================================================
 ;; CONTRACTIONS
 ;; ============================================================
-;; (formality informal) on a clause contracts its negation, auxiliaries and pronouns.
+;; Verbs are contracted: (gr) sets *formality* to informal.  (formality formal) in a constituent,
+;; or in one around it, gives the full forms.  (formality informal) inside it contracts again.
 ;; *contractions* in src/lexicon.lisp, CONTRACT in src/linearize3.lisp.
 
 (def-test informal-not
   "Ruth didn't open the letter."
   ((cat clause)
-   (formality informal)
    (tense past)
    (polarity negative)
    (proc ((type material) (lex "open")))
@@ -365,7 +365,6 @@
 (def-test informal-not-question
   "Didn't Ruth open the letter?"
   ((cat clause)
-   (formality informal)
    (mood yes-no)
    (tense past)
    (polarity negative)
@@ -376,7 +375,6 @@
 (def-test informal-is
   "She's tired."
   ((cat clause)
-   (formality informal)
    (proc ((type ascriptive)))
    (partic ((carrier ((cat personal-pronoun) (gender feminine)))
             (attribute ((cat ap) (lex "tired")))))))
@@ -384,7 +382,6 @@
 (def-test informal-is-not
   "She isn't tired."
   ((cat clause)
-   (formality informal)
    (polarity negative)
    (proc ((type ascriptive)))
    (partic ((carrier ((cat personal-pronoun) (gender feminine)))
@@ -393,7 +390,6 @@
 (def-test informal-am-not
   "I'm not tired."
   ((cat clause)
-   (formality informal)
    (polarity negative)
    (proc ((type ascriptive)))
    (partic ((carrier ((cat personal-pronoun) (person first)))
@@ -402,7 +398,6 @@
 (def-test informal-am-not-question
   "Aren't I right?"
   ((cat clause)
-   (formality informal)
    (mood yes-no)
    (polarity negative)
    (proc ((type ascriptive)))
@@ -412,7 +407,6 @@
 (def-test informal-main-have
   "She has a letter."
   ((cat clause)
-   (formality informal)
    (proc ((type possessive)))
    (partic ((possessor ((cat personal-pronoun) (gender feminine)))
             (possessed ((cat common) (lex "letter") (definite no)))))))
@@ -420,7 +414,6 @@
 (def-test informal-has
   "She's opened the letter."
   ((cat clause)
-   (formality informal)
    (tense present-perfect)
    (proc ((type material) (lex "open")))
    (partic ((agent ((cat personal-pronoun) (gender feminine)))
@@ -429,7 +422,6 @@
 (def-test informal-who-has
   "Who's opened the letter?"
   ((cat clause)
-   (formality informal)
    (mood wh)
    (scope {^ partic agent})
    (tense present-perfect)
@@ -438,9 +430,8 @@
             (affected ((cat common) (lex "letter") (definite yes)))))))
 
 (def-test informal-what-has
-  "What's she opened?"
+  "What has she opened?"
   ((cat clause)
-   (formality informal)
    (mood wh)
    (scope {^ partic affected})
    (tense present-perfect)
@@ -451,7 +442,6 @@
 (def-test informal-is-last
   "What is she?"
   ((cat clause)
-   (formality informal)
    (mood wh)
    (scope {^ partic attribute})
    (proc ((type ascriptive)))
@@ -461,7 +451,6 @@
 (def-test informal-what-is
   "What's the problem?"
   ((cat clause)
-   (formality informal)
    (mood wh)
    (scope {^ partic attribute})
    (proc ((type ascriptive)))
@@ -471,7 +460,6 @@
 (def-test informal-is-first
   "Is she tired?"
   ((cat clause)
-   (formality informal)
    (mood yes-no)
    (proc ((type ascriptive)))
    (partic ((carrier ((cat personal-pronoun) (gender feminine)))
@@ -480,7 +468,6 @@
 (def-test informal-will
   "She'll open the letter."
   ((cat clause)
-   (formality informal)
    (tense future)
    (proc ((type material) (lex "open")))
    (partic ((agent ((cat personal-pronoun) (gender feminine)))
@@ -489,7 +476,6 @@
 (def-test informal-will-not
   "She won't open the letter."
   ((cat clause)
-   (formality informal)
    (tense future)
    (polarity negative)
    (proc ((type material) (lex "open")))
@@ -499,7 +485,6 @@
 (def-test informal-had
   "She'd opened the letter."
   ((cat clause)
-   (formality informal)
    (tense past-perfect)
    (proc ((type material) (lex "open")))
    (partic ((agent ((cat personal-pronoun) (gender feminine)))
@@ -508,7 +493,6 @@
 (def-test informal-had-not
   "She hadn't opened the letter."
   ((cat clause)
-   (formality informal)
    (tense past-perfect)
    (polarity negative)
    (proc ((type material) (lex "open")))
@@ -518,7 +502,6 @@
 (def-test informal-relative
   "The man who opened it is tired."
   ((cat clause)
-   (formality informal)
    (proc ((type ascriptive)))
    (partic ((carrier ((cat common)
                       (animate yes)
@@ -535,7 +518,6 @@
 (def-test informal-relative-is
   "The man who's tired is old."
   ((cat clause)
-   (formality informal)
    (proc ((type ascriptive)))
    (partic ((carrier ((cat common)
                       (lex "man")
@@ -550,14 +532,12 @@
 (def-test informal-there
   "There's a letter."
   ((cat clause)
-   (formality informal)
    (proc ((type existential)))
    (partic ((located ((cat common) (lex "letter") (definite no)))))))
 
 (def-test informal-embedded
   "I know what it is."
   ((cat clause)
-   (formality informal)
    (proc ((type mental) (lex "know")))
    (partic ((processor ((cat personal-pronoun) (person first)))
             (phenomenon ((cat clause)
@@ -571,7 +551,6 @@
 (def-test informal-embedded-adverb
   "I know what it is now."
   ((cat clause)
-   (formality informal)
    (proc ((type mental) (lex "know")))
    (partic ((processor ((cat personal-pronoun) (person first)))
             (phenomenon ((cat clause)
@@ -586,15 +565,132 @@
 (def-test informal-imperative
   "Don't open the letter."
   ((cat clause)
-   (formality informal)
    (mood imperative)
    (polarity negative)
    (proc ((type material) (lex "open")))
    (partic ((affected ((cat common) (lex "letter") (definite yes)))))))
 
-(def-test informal-part
+(def-test informal-where-now
+  "Where is it now?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic location})
+   (proc ((type locative)))
+   (partic ((located ((cat personal-pronoun) (gender neuter)))
+            (location ((cat adv) (lex "here")))))
+   (circum ((time ((cat adv) (lex "now")))))))
+
+(def-test informal-that
+  "That's it."
+  ((cat clause)
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat demonstrative-pronoun) (distance far)))
+            (identifier ((cat personal-pronoun) (gender neuter)))))))
+
+(def-test informal-let-us
+  "Let us in."
+  ((cat clause)
+   (mood imperative)
+   (proc ((type material) (lex "let")))
+   (partic ((affected ((cat personal-pronoun) (person first) (number plural)))))
+   (pred-modif ((direction ((cat adv) (lex "in")))))))
+
+(def-test informal-cannot
+  "Ruth can't open the letter."
+  ((cat clause)
+   (deontic-modality "can")
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test informal-cannot-question
+  "Can't Ruth open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (deontic-modality "can")
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test informal-must-not
+  "Ruth must not open the letter."
+  ((cat clause)
+   (deontic-modality "must")
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test formal-not
+  "Ruth did not open the letter."
+  ((cat clause)
+   (formality formal)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test formal-not-question
+  "Did not Ruth open the letter?"
+  ((cat clause)
+   (formality formal)
+   (mood yes-no)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test formal-is
+  "She is tired."
+  ((cat clause)
+   (formality formal)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test formal-cannot
+  "Ruth cannot open the letter."
+  ((cat clause)
+   (formality formal)
+   (deontic-modality "can")
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test formal-cannot-question
+  "Cannot Ruth open the letter?"
+  ((cat clause)
+   (formality formal)
+   (mood yes-no)
+   (deontic-modality "can")
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test formal-part
+  "I don't know that she is not tired."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat personal-pronoun) (person first)))
+            (phenomenon ((cat clause)
+                         (formality formal)
+                         (mood bound)
+                         (polarity negative)
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+                                  (attribute ((cat ap) (lex "tired")))))))))
+   (polarity negative)))
+
+(def-test formal-part-informal
   "I do not know that she isn't tired."
   ((cat clause)
+   (formality formal)
    (proc ((type mental) (lex "know")))
    (partic ((processor ((cat personal-pronoun) (person first)))
             (phenomenon ((cat clause)
@@ -605,6 +701,19 @@
                          (partic ((carrier ((cat personal-pronoun) (gender feminine)))
                                   (attribute ((cat ap) (lex "tired")))))))))
    (polarity negative)))
+
+(def-test formal-quoted
+  "Peter said, ``She is tired.''"
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (quoted yes)
+                            (formality formal)
+                            (proc ((type ascriptive)))
+                            (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+                                     (attribute ((cat ap) (lex "tired")))))))))))
 
 ;; ============================================================
 ;; PUNCTUATION, CAPITALS AND NUMBERS
@@ -682,6 +791,19 @@
    (proc ((type material) (lex "open")))
    (partic ((agent ((cat common) (lex "queen")))
             (affected ((cat common) (lex "letter") (definite no)))))))
+
+(def-test capitals-part-not
+  "Peter knows That She Isn't Tired."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound)
+                         (punctuation ((capitalize title)))
+                         (polarity negative)
+                         (proc ((type ascriptive)))
+                         (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+                                  (attribute ((cat ap) (lex "tired")))))))))))
 
 (def-test capitals-inside
   "iPhone."
@@ -1187,7 +1309,7 @@
                                   (affected ((cat common) (lex "letter")))))))))))
 
 (def-test negative-non-finite-imperative
-  "Do not be sad."
+  "Don't be sad."
   ((cat clause)
    (mood imperative)
    (polarity negative)
@@ -1286,7 +1408,7 @@
                                   (affected ((cat common) (lex "letter")))))))))))
 
 (def-test negative-imperative-adverb
-  "Do not always open the letter."
+  "Don't always open the letter."
   ((cat clause)
    (mood imperative)
    (polarity negative)
@@ -1984,7 +2106,7 @@
                                 (lex "Peter")))))))))
 
 (def-test who-first-person
-  "Who is tired?"
+  "Who's tired?"
   ((cat clause)
    (mood wh)
    (scope {^ partic carrier})
@@ -2796,7 +2918,7 @@
                                              (affected ((cat common) (lex "letter")))))))))))))
 
 (def-test ap-qualifier-for-to
-  "It is easy for Peter to open the letter."
+  "It's easy for Peter to open the letter."
   ((cat clause)
    (proc ((type ascriptive)))
    (partic ((carrier ((cat personal-pronoun) (gender neuter)))
@@ -2839,7 +2961,7 @@
    (describer ((cat ap) (lex "long") (modifier ((cat adv) (lex "very")))))))
 
 (def-test ap-modifier-modified
-  "Ruth is not very old."
+  "Ruth isn't very old."
   ((cat clause)
    (proc ((type ascriptive)))
    (partic ((carrier ((cat proper) (lex "Ruth")))
@@ -4153,7 +4275,7 @@
                          (affected ((cat common) (lex "door") (index ((concept door))))))))))))
 
 (def-test ellipsis-verb-negative
-  "Ruth opened the letter and Peter did not open the door."
+  "Ruth opened the letter and Peter didn't open the door."
   ((cat clause)
    (complex conjunction)
    (distinct ~(((cat clause)
@@ -4397,7 +4519,7 @@
                          (affected ((cat common) (lex "parcel"))))))))))
 
 (def-test ellipsis-verb-three-negative
-  "Ruth opened the letter, Peter did not open the door and Dan opened the parcel."
+  "Ruth opened the letter, Peter didn't open the door and Dan opened the parcel."
   ((cat clause)
    (complex conjunction)
    (distinct ~(((cat clause)
@@ -4912,7 +5034,7 @@
                                         (np ((cat common) (lex "door")))))))))))))
 
 (def-test circum-co-event-habitual
-  "Ruth sings whenever she is happy."
+  "Ruth sings whenever she's happy."
   ((cat clause)
    (proc ((type material) (effective no) (lex "sing")))
    (partic ((agent ((cat proper)
@@ -5012,7 +5134,7 @@
                      (partic ((agent ((index {^5 partic agent index})))))))))))
 
 (def-test circum-manner-as
-  "Ruth slept as she had promised."
+  "Ruth slept as she'd promised."
   ((cat clause)
    (tense past)
    (proc ((type material) (effective no) (lex "sleep")))
@@ -5258,7 +5380,7 @@
                                      (attribute ((lex "open")))))))))))
 
 (def-test quoted-front-not
-  "``The letter is open,'' Ruth did not say."
+  "``The letter is open,'' Ruth didn't say."
   ((cat clause)
    (tense past)
    (polarity negative)

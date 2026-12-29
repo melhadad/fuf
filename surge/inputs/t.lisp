@@ -43,7 +43,7 @@
 
 
 (def-test c103
-  "How is TPR controlled?"
+  "How's TPR controlled?"
   ((cat clause)
    (mood wh)
    (scope {^ pred-modif manner})

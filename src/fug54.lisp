@@ -45,6 +45,7 @@
    *default-external-function*
    *dictionary*
    *disjunctive-attributes*
+   *formality*
    *input*
    *lexical-categories*
    *special-attributes*

@@ -27,6 +27,10 @@ Changes of December 2026, together with SURGE 2.4:
   by sound, spelling of regular forms, more irregular verbs and plurals, -er or
   more, contractions, capitals, quotes and brackets, numbers.  The features are
   described in ../surge/doc/update.2.4, under MORPHOLOGY AND LINEARIZER.
+- Contractions depend on the feature formality, informal or formal, and where
+  an input does not give it, on the variable *formality*.  It is formal in FUF,
+  so that other grammars say what they said before; SURGE sets it to informal.
+  Can not is now written cannot, or can't.
 - New functions to add words: store-articles, store-degrees and store-words,
   next to store-plurals, store-verbs and store-adjs.
 - Pronouns: (gender neuter) gives it, also with (animate yes).  Who, whom, what

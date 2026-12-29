@@ -20,6 +20,10 @@ surge22-test.
 
 CHANGED DEFAULTS:
 
+- Verbs are contracted: Ruth doesn't know.  She's tired.  Who's opened it?
+  (formality formal) in the input gives the full forms: Ruth does not know.
+  Ruth cannot sleep.  2.2 had only these, and can not in two words.
+  More under MORPHOLOGY AND LINEARIZER.
 - A clause that is a subject or an object, when neither the clause (mood) nor
   the process (subject-clause, object-clause) says how: that, if it has a
   tense or a subject of its own, and an infinitive otherwise.
@@ -76,8 +80,14 @@ MORPHOLOGY AND LINEARIZER (FUF: src/lexicon.lisp, src/linearize3.lisp):
   (store-degrees '(("common" "er")))          commoner, not more common
   (store-words 'doubles-final '("travel"))    travelled, as in British spelling
   (store-words 'oes '("halo"))                haloes, not halos
-- (formality informal) contracts the verbs of a constituent:
-  Ruth didn't open it.  Who's opened it?  She's tired.
+- Contractions: Ruth didn't open it.  I can't stay.  They'll know.
+  (formality formal) in a constituent gives the full forms in all of it, and
+  (formality informal) in a part of it contracts that part again.
+  (setq *formality* 'formal) does it for all inputs of a session.
+  Must not, might not and shall not stay, and so does a verb after a noun:
+  Ruth is tired.
+- Negative questions: Didn't Ruth open the letter?  With (formality formal):
+  Did not Ruth open the letter?
 - (end-punctuation "!") at the top of the FD.  none: no punctuation.
 - (capitalize title) at the top of the FD or in punctuation: The House of Cards.
   Also every-word, all-words and no.
@@ -185,7 +195,7 @@ COORDINATION:
   Ruth opened the letter, closed the door and slept.    (the same subject)
   Ruth opened the letter and the door.                  (both)
   The verb is said if its tense, polarity, modality, voice or adverb is not the
-  same: Ruth opened the letter and Peter did not open the door.
+  same: Ruth opened the letter and Peter didn't open the door.
   Subjects are the same if they share their index, or have the same concept in
   it.  But a pronoun after a noun is said: Ruth opened the letter and she closed
   the door.
@@ -222,10 +232,10 @@ CORRECTED SINCE 2.2:
   lost when a pronoun shared its index.
 - What was opened?  The letter that was opened.  Who was given the book by
   Ruth?  Ruth was told by Peter that Dan slept.
-- Who is tired?, for I am tired.  Who hurt himself?  By whom was the letter
+- Who's tired?, for I'm tired.  Who hurt himself?  By whom was the letter
   opened?  I, Ruth, am tired.
 - The team opened the letter for them.  In 2.2: for they.
-- Do not be sad.
+- Don't be sad.
 - FUF: after backtracking, a feature that is reached through a chain of paths
   could keep the value of the branch that failed.
 
@@ -244,5 +254,3 @@ NOT YET IN SURGE 2.4:
   who are tired, slept.  Way round: conjoined nouns in the head: the king and
   queen who opened the letter.
 - The participant under scope must be in partic, if only as ((cat common)).
-- Negative questions are formal: Did not Ruth open the letter?
-  With (formality informal): Didn't Ruth open the letter?

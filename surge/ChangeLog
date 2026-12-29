@@ -9,6 +9,10 @@ Tue Dec 29 2026  Michael Elhadad
 
 	* inputs/words.lisp: New, tests of the morphology.
 
+	* inputs/ir.lisp, inputs/circum.lisp, inputs/np-tests.lisp, inputs/t.lisp:
+	Contractions, the new default, in the sentences of 54 tests (doesn't,
+	who's, I'll).  The inputs are the same.
+
 	* inputs/circum.lisp
 	(c20): Corrected the path of the index: their 11th straight victory.
 	(c30, c47): Corrected the path of the index.

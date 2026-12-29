@@ -238,7 +238,7 @@
 
 ;; Tests: complex time PP
 (def-test c8
-  "I will call you on Monday, at noon."
+  "I'll call you on Monday, at noon."
   ((cat clause)
    (tense future)
    (process ((type verbal) (lex "call")))
@@ -309,7 +309,7 @@
 ;; Tests: duration as finite clause
 ;;        reason as PP
 (def-test c11
-  "Because of his injury, Bo did not play until the playoffs started."
+  "Because of his injury, Bo didn't play until the playoffs started."
   ((cat clause)
    (tense past)
    (polarity negative)
@@ -336,7 +336,7 @@
 ;;        co-event as present-participle clause
 ;;        present-participle clause with subject
 (def-test c12
-  "With his knees hampering him, Blackman has not played since becoming a Knick."
+  "With his knees hampering him, Blackman hasn't played since becoming a Knick."
   ((cat clause)
    (tense present-perfect)
    ;; note the tense constraint: past tense in the matrix
@@ -733,7 +733,7 @@
 ;; Tests: behalf
 ;;        condition as finite clause
 (def-test c23
-  "If he is 100 percent fit, Bo will play for the Raiders on Sunday."
+  "If he's 100 percent fit, Bo will play for the Raiders on Sunday."
   ((cat clause)
    (tense future)
    (process ((type material) (effective no) (lex "play")))
@@ -766,7 +766,7 @@
 ;;        substitution as PP
 ;;        concession as finite clause
 (def-test c24
-  "Even though he was not a starter at the beginning of the season, if fully fit, Bo will start tomorrow, instead of Smith."
+  "Even though he wasn't a starter at the beginning of the season, if fully fit, Bo will start tomorrow, instead of Smith."
   ((cat clause)
    (tense future)
    (process ((type material) (agentive no) (lex "start")))
@@ -807,7 +807,7 @@
 ;; Tests: condition as past-participle clause
 ;;        concession as PP
 (def-test c25
-  "If defeated tonight, the Raiders will not make the playoffs, despite their better division record."
+  "If defeated tonight, the Raiders won't make the playoffs, despite their better division record."
   ((cat clause)
    (tense future)
    (polarity negative)
@@ -948,7 +948,7 @@
 ;; Tests: negative comparison as PP
 ;;        concessive-condition as finite clause
 (def-test c28
-  "Unlike Barkley, Jordan can dominate, even if he is not 100 percent fit."
+  "Unlike Barkley, Jordan can dominate, even if he isn't 100 percent fit."
   ((cat clause)
    (epistemic-modality possible)
    (process ((type material) (effective no) (lex "dominate")))
@@ -1684,7 +1684,7 @@
 ;; Variation on Grant-permission
 ;; Position default is end
 (def-test c48bis
-  "You are not allowed to smoke within 10 feet."
+  "You aren't allowed to smoke within 10 feet."
   ((cat clause)
    (process ((type lexical) (lex "allow")
              (object-clause to-infinitive)
@@ -1825,7 +1825,7 @@
 (def-test c51
   ;; "For over a year, he had been beating his way along the south shore."
   ;; (The Great Gabsy, Chap 6).
-  "For one year, he had been beating his way along the south shore."
+  "For one year, he'd been beating his way along the south shore."
   ((cat clause)
    (proc ((type material) (lex "beat")))
    (tense past-perfect-progressive)
@@ -1849,7 +1849,7 @@
 (def-test c52
   ;; "If the film lasts more than one hour, I can't stay."
   ;; Encode stay with Framenet state_continue
-  "If the film lasts one hour, I can not stay."
+  "If the film lasts one hour, I can't stay."
   ((cat clause)
    (proc ((type lexical) (lex "stay")
           (subcat ((1 ((cat np)))

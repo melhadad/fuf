@@ -17,6 +17,7 @@
 ;;;               31 Mar 97 - added support for comparative/superlative (Yael)
 ;;;               31 Aug 14 - completed support for comp/superlative
 ;;;               28 Dec 26 - SURGE 2.4 VERSION
+;;;                           contractions are the default (*formality*);
 ;;;                           added degree-phrase, for adjectives and adverbs;
 ;;;                           after SURGE 2.3 (Charles Callaway): adverb phrases,
 ;;;                           post-modifier, more categories of modifiers, qualifiers
@@ -236,6 +237,9 @@
   ;; (define-bk-class 'dative-move 'dative-move)
 
   (setf *any-at-unification* nil)
+
+  ;; Ruth doesn't know.   With (formality formal) in the input: Ruth does not know.
+  (setf *formality* 'informal)
 
   (reset-surge-types)
 

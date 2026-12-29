@@ -468,22 +468,22 @@
 
 (setq *negative-contractions*
       ;; (verb contraction [only before this word])
+      ;; Must not, might not and shall not stay: mustn't, mightn't and shan't are rare in American texts.
       '(("am" "aren't" "I")		; Aren't I right?
 	("are" "aren't") ("can" "can't") ("could" "couldn't") ("did" "didn't")
 	("do" "don't") ("does" "doesn't") ("had" "hadn't") ("has" "hasn't")
-	("have" "haven't") ("is" "isn't") ("might" "mightn't") ("must" "mustn't")
-	("need" "needn't") ("shall" "shan't") ("should" "shouldn't") ("was" "wasn't")
-	("were" "weren't") ("will" "won't") ("would" "wouldn't")))
+	("have" "haven't") ("is" "isn't") ("need" "needn't") ("should" "shouldn't")
+	("was" "wasn't") ("were" "weren't") ("will" "won't") ("would" "wouldn't")))
 
 (setq *contractions*
       ;; (verb contraction words that take it...)
+      ;; Not let's: the input does not tell Let us go! from Let us in!
       '(("am" "'m" "I")
 	("are" "'re" "you" "we" "they")
 	("had" "'d" "I" "you" "he" "she" "it" "we" "they" "who")
-	("has" "'s" "he" "she" "it" "that" "there" "who" "what" "where")
+	("has" "'s" "he" "she" "it" "that" "there" "who")	; not what: What has Ruth opened?
 	("have" "'ve" "I" "you" "we" "they")
 	("is" "'s" "he" "she" "it" "that" "there" "here" "who" "what" "where" "how")
-	("us" "'s" "let")		; Let's go
 	("will" "'ll" "I" "you" "he" "she" "it" "we" "they" "that" "there" "who")
 	("would" "'d" "I" "you" "he" "she" "it" "we" "they" "who")))
 
