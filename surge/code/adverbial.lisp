@@ -18,6 +18,16 @@
 ;;;                              and result, list for location
 ;;;                            - By my car, by the noon train (means-determiner)
 ;;;                            - No comma before a final co-event with a binder
+;;;                            - With what, against which plan: whom only for
+;;;                              animate (person-asked)
+;;;                            - Relative clauses: by which, in which, for which;
+;;;                              the house near which, but where for in, at, on;
+;;;                              the nurse to whom (make-qrel)
+;;;                            - In spite of what?  synt-funct of a disjunct is last
+;;;                            - In questions and relative clauses adverbials
+;;;                              without a position stay at the end:
+;;;                              Where did Ruth sleep on Monday?
+;;;                            - Added origin to circum
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -101,6 +111,7 @@
     (:! distance-circum)
     (:! location-circum)
     (:! location2-circum)
+    (:! origin-circum)
     ;; (:! result-circum)
     (:! duration-circum)
     (:! frequency-circum)
@@ -149,11 +160,14 @@
 		      (synt-funct conjunct))))))))
 
 
+;; An adverbial that is displaced takes no place in the clause (where the next one could be):
+;; Where did Ruth sleep on Monday?
 (defmacro make-map-pred-modif (sem-role)
   (let ((path (make-path :l (list '^ 'pred-modif sem-role))))
     `(def-alt ,(read-from-string
 		(concatenate 'string "map-" (string sem-role) "-pred-adjunct"))
-       (((end-adverbial-4 given) (end-adverbial-5 ,path))
+       (((pred-modif ((,sem-role ((gap #(under yes)))))))
+	((end-adverbial-4 given) (end-adverbial-5 ,path))
 	((end-adverbial-3 given) (end-adverbial-4 ,path))
 	((end-adverbial-2 given) (end-adverbial-3 ,path))
 	((end-adverbial-1 given) (end-adverbial-2 ,path))
@@ -178,18 +192,30 @@
        (((pred-modif ((,sem-role none))))
 	((pred-modif ((,sem-role given)
 		      (,sem-role ((:& ,qrel-conj)
-				  (synt-funct pred-adjunct)
-				  (:! ,cat-alt)))))
+				  (:! ,cat-alt)
+				  ;; Last: a question about it (displaced-constituent) waits for
+				  ;; synt-funct, and needs the preposition.
+				  (synt-funct pred-adjunct)))))
          (cset ((+ ,(make-path :l (list '^ 'pred-modif sem-role)))))
 	 (:! ,map-alt))))))
 
 
+;; An adverbial without a position goes to the end, the next one to the front.  But if the clause
+;; starts with a question or a relative pronoun, all go to the end:
+;; In the garden, Ruth slept on Monday.   When did Ruth sleep with Peter in the garden?
 (defmacro make-map-circum (sem-role synt-funct)
-  (let ((path (make-path :l (list '^ 'circum sem-role))))
+  (let* ((path (make-path :l (list '^ 'circum sem-role)))
+	 (end-circum
+	  `(alt end-circum (((end-adverbial-4 given) (end-adverbial-5 ,path))
+			    ((end-adverbial-3 given) (end-adverbial-4 ,path))
+			    ((end-adverbial-2 given) (end-adverbial-3 ,path))
+			    ((end-adverbial-1 given) (end-adverbial-2 ,path))
+			    ((end-adverbial-1 ,path))))))
     `(def-alt ,(read-from-string
 		(concatenate 'string "map-" (string sem-role)
 			             "-" (string synt-funct)))
-       (((circum ((,sem-role ((position given)))))
+       (((circum ((,sem-role ((gap #(under yes)))))))
+	((circum ((,sem-role ((position given)))))
 	 (alt circum-position-given (:index ,(path-append path '{position}))
 	   (((circum ((,sem-role ((position front)
 				  (opt ((punctuation ((after ",")))))))))
@@ -200,11 +226,7 @@
                        ((position end)
                         (opt ((synt-funct #(under disjunct))
                               (punctuation ((before ",")))))))))
-	     (alt end-circum (((end-adverbial-4 given) (end-adverbial-5 ,path))
-			      ((end-adverbial-3 given) (end-adverbial-4 ,path))
-			      ((end-adverbial-2 given) (end-adverbial-3 ,path))
-			      ((end-adverbial-1 given) (end-adverbial-2 ,path))
-			      ((end-adverbial-1 ,path)))))
+	     ,end-circum)
 	    ((circum ((,sem-role ((position header)
 				  (cat ((alt header-cat (address date))))))))
 	     (alt header-circum
@@ -212,7 +234,12 @@
                     (headers ((2 ,(path-append '{^} path))
                               (2 ((punctuation ((before ","))))))))
                    ((headers ((1 ,(path-append '{^} path)))))))))))
-	((alt circum-position-unspecified
+	((control (and (starts-with-displaced #@{^ mood}) (not #@{^ end-adverbial-5})))
+	 (circum ((,sem-role ((opt ((synt-funct #(under disjunct))
+				    (punctuation ((before ",")))))))))
+	 ,end-circum)
+	((control (not (and (starts-with-displaced #@{^ mood}) (not #@{^ end-adverbial-5}))))
+	 (alt circum-position-unspecified
            (((end-adverbial-5 given)
 	     (front-adverbial-2 ,path)
 	     (opt ((circum ((,sem-role ((punctuation ((after ","))))))))))
@@ -277,8 +304,8 @@
        (((circum ((,sem-role none))))
 	((circum ((,sem-role given)
 		  (,sem-role ((:& ,qrel-conj)
-			      (synt-funct sent-adjunct)
-			      (:! ,cat-alt)))))
+			      (:! ,cat-alt)
+			      (synt-funct sent-adjunct)))))
 	 (:! ,map-alt))))))
 
 
@@ -298,8 +325,9 @@
 			    " circumstantial?"))
        (((circum ((,sem-role none))))
 	((circum ((,sem-role given)
-		  (,sem-role ((synt-funct disjunct)
-			      (:! ,cat-alt)))))
+		  ;; synt-funct is last, because a question waits for it and needs the preposition
+		  (,sem-role ((:! ,cat-alt)
+			      (synt-funct disjunct)))))
 	 (:! ,map-alt))))))
 
 
@@ -320,26 +348,65 @@
 			    " circumstantial?"))
        (((circum ((,sem-role none))))
 	((circum ((,sem-role given)
-		  (,sem-role ((synt-funct disjunct)
-			      (opt ((punctuation ((before ",")))))
-			      (:! ,cat-alt)))))
+		  (,sem-role ((opt ((punctuation ((before ",")))))
+			      (:! ,cat-alt)
+			      (synt-funct disjunct)))))
 	 (final-adverbial ,path))))))
 
 
+;; The pronoun for a role that is mostly a person.  (animate no) in the role or its np makes it a thing:
+;; With whom did Ruth sleep?   With what did Ruth sleep?
+(def-alt person-asked
+  (((animate given))
+   ((np ((animate given)))
+    (animate {^ np animate}))
+   ((question-pronoun ((animate yes))))))
+
+;; The pronoun for a role that is mostly a place: To where did Ruth go?   To whom did Ruth go?
+(def-alt place-asked
+  (((animate #(under yes)))
+   ((np ((animate #(under yes))))
+    (animate {^ np animate}))
+   ((question-pronoun ((lex ((alt (given "where")))))))))
+
 ;; Macro to define stereotypical conjs grouping the features concerning
 ;; questions and relatives
+;; With :q-pron person or thing and :rel-mark thing the pronoun is chosen in the grammar: whom, what, which.
+;; person and thing say what the role mostly is.  With :q-pron place it is where, but whom for a person.
+;; :q-prep is for an input without a preposition: the way in which Ruth slept.  Leave it out when the
+;; role has the right one by default, with or without, as in accompaniment.
+;; :rel-for are the prepositions that a marker like where stands for:
+;; the house where Ruth slept (in, at or on it), but the house near which Ruth slept.
 (defmacro make-qrel (sem-role &key (q-prep 'none)
 			           (q-pron 'none)
              			   (rel-mark 'none)
+				   (rel-for nil)
 				   (q-embedded 'yes)
-				   (rel-embedded 'yes))
+				   (rel-embedded (if rel-for 'no 'yes)))
   `(def-conj ,(read-from-string
                (concatenate 'string (string sem-role) "-qrel"))
-     (question-prep ((lex ((alt (given ,q-prep))))))
-     (question-pronoun ((lex ((alt (given ,q-pron))))))
-     (relative-marker ((lex ((alt (given ,rel-mark))))))
+     (alt question-prep
+       (((control (and (stringp #@{^ prep lex}) (not #@{^ question-prep})))
+	 (question-prep {^ prep}))
+	((control (not (and (stringp #@{^ prep lex}) (not #@{^ question-prep}))))
+	 (question-prep ((lex ((alt (given ,q-prep)))))))))
+     ,@(case q-pron
+	 (person '((:! person-asked)))
+	 (place '((:! place-asked)))
+	 (thing nil)
+	 (t `((question-pronoun ((lex ((alt (given ,q-pron)))))))))
      (question-embedded ((alt (given ,q-embedded))))
-     (relative-embedded ((alt (given ,rel-embedded))))))
+     ,@(cond (rel-for
+	      `((alt marker-for-preposition
+		  (((control (stands-for-preposition #@{^} ',rel-for))
+		    (relative-marker ((lex ((alt (given ,rel-mark))))))
+		    (relative-embedded ((alt (given ,rel-embedded)))))
+		   ((control (not (stands-for-preposition #@{^} ',rel-for)))
+		    (relative-embedded yes))))))
+	     ((eq rel-mark 'thing)
+	      `((relative-embedded ((alt (given ,rel-embedded))))))
+	     (t `((relative-marker ((lex ((alt (given ,rel-mark))))))
+		  (relative-embedded ((alt (given ,rel-embedded)))))))))
 
 
 ;; Putting punctuation in the header and capitalize the first constituent
@@ -396,7 +463,7 @@
 (make-map-pred-modif location)
 
 (make-qrel location
-           :q-pron "where" :rel-mark "where" :q-embedded no :rel-embedded no)
+           :q-pron "where" :rel-mark "where" :rel-for ("in" "at" "on") :q-embedded no)
 
 
 ;;=============================================================================
@@ -423,7 +490,7 @@
 
 (make-map-circum location2 sent-adjunct)
 (make-qrel location2
-           :q-pron "where" :rel-mark "where" :q-embedded no :rel-embedded no)
+           :q-pron "where" :rel-mark "where" :rel-for ("in" "at" "on") :q-embedded no)
 
 
 ;; Note old formalism roles can't be scoped or controlled.
@@ -463,7 +530,15 @@
 
 (make-map-pred-modif origin)
 
-(make-qrel origin :q-prep "from" :q-pron "where" :rel-mark "which")
+(make-qrel origin :q-prep "from" :q-pron place :rel-mark thing)
+
+;; ORIGIN circumstantial, e.g., "FROM KANSAS CITY, Bo called her."
+(make-sent-adjunct origin)
+
+(def-alt cat-origin-sent-adjunct
+  (((:! cat-origin-pred-adjunct))))
+
+(make-map-circum origin sent-adjunct)
 
 ;; Note old formalism roles can't be scoped or controlled.
 (def-alt from-loc (:demo "Is there a from-loc role (old input formalism)?")
@@ -489,7 +564,7 @@
 
 (make-map-pred-modif destination)
 
-(make-qrel destination :q-prep "to" :q-pron "where" :rel-mark "which")
+(make-qrel destination :q-prep "to" :q-pron place :rel-mark thing)
 
 ;; Note old formalism roles can't be scoped or controlled.
 (def-alt to-loc (:demo "Is there a to-loc role (old input formalism)?")
@@ -513,7 +588,7 @@
 
 (make-map-pred-modif direction)
 
-(make-qrel direction :q-prep "towards" :q-pron "where" :rel-mark "which")
+(make-qrel direction :q-prep "towards" :q-pron place :rel-mark thing)
 
 
 ;;=============================================================================
@@ -527,7 +602,7 @@
 
 (make-map-pred-modif path)
 
-(make-qrel path :q-prep "towards" :q-pron "where" :rel-mark "which")
+(make-qrel path :q-prep "via" :q-pron place :rel-mark thing)
 
 
 ;;=============================================================================
@@ -584,7 +659,7 @@
 (make-map-circum time sent-adjunct)
 
 (make-qrel time
-           :q-pron "when" :rel-mark "when" :q-embedded no :rel-embedded no)
+           :q-pron "when" :rel-mark "when" :rel-for ("in" "at" "on") :q-embedded no)
 
 ;; A second time  (after SURGE 2.3)
 (make-sent-adjunct time2)
@@ -594,7 +669,7 @@
 
 (make-map-circum time2 sent-adjunct)
 (make-qrel time2
-           :q-pron "when" :rel-mark "when" :q-embedded no :rel-embedded no)
+           :q-pron "when" :rel-mark "when" :rel-for ("in" "at" "on") :q-embedded no)
 
 ;;=============================================================================
 ;; TIME pred-modif, e.g., "You filed LATE."
@@ -634,7 +709,8 @@
   (((cat common)) ((cat measure)) ((cat adv))))
 
 (make-map-pred-modif duration)
-(make-qrel duration :q-prep "for" :q-pron "how long" :rel-mark "during which")
+(make-qrel duration :q-prep "for" :q-pron "how long"
+	             :rel-mark "during which" :rel-for ("for" "during"))
 
 ;;=============================================================================
 ;; DURATION adjunct (There is a duration adjunct and a duration pred-modif).
@@ -671,8 +747,7 @@
    ((cat adv))))
 
 (make-map-circum frequency sent-adjunct)
-(make-qrel frequency :q-pron "how often" :rel-mark "at which"
-                     :q-embedded no :rel-embedded no)
+(make-qrel frequency :q-prep "at" :q-pron "how often" :rel-mark thing :q-embedded no)
 
 
 ;;====================------===================================================
@@ -741,7 +816,7 @@
 (make-map-circum reason disjunct)
 
 (make-qrel reason
-           :q-pron "why" :rel-mark "why" :q-embedded no :rel-embedded no)
+           :q-pron "why" :rel-mark "why" :rel-for ("for") :q-embedded no)
 
 
 ;;=========================-===================================================
@@ -774,7 +849,7 @@
 
 (make-map-circum opposition sent-adjunct)
 
-(make-qrel opposition :q-pron "whom" :q-prep "against" :rel-mark "whom")
+(make-qrel opposition :q-pron person :q-prep "against" :rel-mark thing)
 
 
 ;;=========================-===================================================
@@ -804,13 +879,14 @@
 	  (:! map-addition-sent-adjunct))
 
 	 ;; But if it is a PP then map it as a disjunct
-	 ((circum ((addition ((cat pp)))))
+	 ((circum ((addition ((cat pp)
+			      (prep ((lex ((alt (given "in addition to"))))))))))
 	  (:! map-addition-disjunct)))))))
 
 (make-map-circum addition disjunct)
 (make-map-circum addition sent-adjunct)
 
-(make-qrel addition :q-pron "what" :q-prep "in addition to" :rel-mark "which")
+(make-qrel addition :q-pron thing :q-prep "in addition to" :rel-mark thing)
 
 
 ;;====================------===================================================
@@ -852,7 +928,7 @@
 
 (make-map-pred-modif means)
 
-(make-qrel means :q-pron "how" :q-embedded no :rel-embedded no)
+(make-qrel means :q-prep "by" :q-pron "how" :rel-mark thing :q-embedded no)
 
 
 ;;=============================================================================
@@ -888,8 +964,7 @@
 
 (make-map-pred-modif instrument)
 
-(make-qrel instrument :q-pron "how" :rel-mark "with which"
-	              :q-embedded no :rel-embedded no)
+(make-qrel instrument :q-pron "how" :rel-mark thing :q-embedded no)
 
 
 ;;=============================================================================
@@ -912,7 +987,7 @@
 
 (make-map-circum purpose sent-adjunct)
 
-(make-qrel purpose :q-pron "why" :q-embedded no :rel-embedded no)
+(make-qrel purpose :q-prep "for" :q-pron "why" :rel-mark thing :q-embedded no)
 
 
 ;;=============================================================================
@@ -926,7 +1001,7 @@
 
 (make-map-circum behalf sent-adjunct)
 
-(make-qrel behalf :q-pron "whom" :q-prep "for" :rel-mark "whom")
+(make-qrel behalf :q-pron person :q-prep "for" :rel-mark thing)
 
 
 ;;=============================================================================
@@ -945,7 +1020,7 @@
 
 (make-map-circum accompaniment sent-adjunct)
 
-(make-qrel accompaniment :q-pron "whom" :q-prep "with" :rel-mark "whom")
+(make-qrel accompaniment :q-pron person :rel-mark thing)
 
 
 ;;=============================================================================
@@ -972,7 +1047,7 @@
 
 (make-map-pred-modif manner)
 
-(make-qrel manner :q-pron "how" :q-embedded no :rel-embedded no)
+(make-qrel manner :q-prep "in" :q-pron "how" :rel-mark thing :q-embedded no)
 
 
 ;;=============================================================================
@@ -1102,7 +1177,8 @@
 
 (def-alt cat-comparison-pred-adjunct  (:index cat)
   (;; Ruth sings like a bird.  (pp after SURGE 2.3)
-   ((cat #(under pp))
+   ((proc none)
+    (cat pp)
     (prep ((lex ((alt (given "like")))))))
    ((cat clause)
     (mood ((alt (bound-adverbial present-participle past-participle
@@ -1111,7 +1187,8 @@
 
 (make-map-pred-modif comparison)
 
-(make-qrel comparison :q-pron "how" :q-embedded no :rel-embedded no)
+;; The nurse like whom Ruth sings
+(make-qrel comparison :q-pron "how" :rel-mark thing :q-embedded no)
 
 
 ;;=============================================================================
@@ -1141,7 +1218,7 @@
 
 (make-map-pred-modif matter)
 
-(make-qrel matter :q-pron "what" :q-prep "about" :rel-mark "about which")
+(make-qrel matter :q-pron thing :q-prep "about" :rel-mark thing)
 
 
 ;;=============================================================================

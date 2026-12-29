@@ -29,7 +29,9 @@
 ;;;                            Added functions for (control ...): same-place,
 ;;;                            by-obj-scoped, agent-in-front, coreferent, anaphoric,
 ;;;                            shared-index, agrees, non-finite-verb,
-;;;                            deciding-conjunct, joint-person, and for ellipsis
+;;;                            starts-with-displaced, deciding-conjunct,
+;;;                            joint-person, person-inside, stands-for-preposition,
+;;;                            and for ellipsis
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -140,6 +142,11 @@
    In spite of its ending the imperative is negated like a finite verb: do not open."
   (and ending (not (eq ending 'none)) (not (eq mood 'imperative))))
 
+(defun starts-with-displaced (mood)
+  "Does a clause with this mood start with a displaced constituent?
+   where Ruth slept, the garden in which Ruth slept.  Not: did Ruth sleep"
+  (some #'(lambda (type) (subsume type mood)) '(wh wh-nominal relative)))
+
 (defun deciding-conjunct (complex path)
   "Which conjunct gives a complex noun phrase its number and person?
    all:    Ruth and her sister are tired.
@@ -170,6 +177,38 @@
 		   (if (subsume person (below list 'car 'person)) (return t)))))
 	  (cond ((some-conjunct 'first) 'first)
 		((some-conjunct 'second) 'second))))))
+
+
+(defun person-inside (np path)
+  "Is there a person in np: a conjunction, an apposition, a partitive or a prepositional phrase?
+   Ruth and Peter opened the letter, two of the nurses opened it.   Who opened the letter?
+   nil if np itself says whether it is animate.   (control (person-inside '{^ scope} path))"
+  (labels ((is (value place feature) (subsume value (below place feature)))
+	   (person (place)
+	     (if (below place 'animate)
+		 (is 'yes place 'animate)
+	       (or (is 'masculine place 'gender) (is 'feminine place 'gender)
+		   (is 'first place 'person) (is 'second place 'person)
+		   (is 'compound-proper place 'cat)
+		   (inside place))))
+	   (inside (place)
+	     (cond ((below place 'complex)
+		    (do ((list (path-extend place 'distinct) (path-extend list 'cdr)))
+			((not (consp (below list 'car))) nil)
+		      (if (person (path-extend list 'car)) (return t))))
+		   ((is 'partitive place 'cat) (person (path-extend place 'part-of)))
+		   ((is 'pp place 'cat) (person (path-extend place 'np))))))
+    (let ((np (absolute-path np path)))
+      (and (not (below np 'animate)) (inside np)))))
+
+
+(defun stands-for-preposition (phrase prepositions)
+  "Can a marker like where stand for the preposition of this adverbial?  It is one of these prepositions,
+   or not given, and the input does not ask for it with (relative-embedded yes).
+   (control (stands-for-preposition #@{^} '(\"in\" \"at\" \"on\")))"
+  (let ((preposition (value-in (value-in phrase 'prep) 'lex)))
+    (and (not (eq (value-in phrase 'relative-embedded) 'yes))
+	 (or (null preposition) (member preposition prepositions :test #'equal)))))
 
 
 ;; ELLIPSIS in conjoined clauses (see ellipsis in complex.lisp)

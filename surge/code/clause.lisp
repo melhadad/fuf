@@ -34,6 +34,8 @@
 ;;;                           post-adverb; particle-position; verb-fronted;
 ;;;                           reflexive verbs; clauses as complements; direct
 ;;;                           speech (def-conj quotation)
+;;;                         - Who is tired? for: I am tired
+;;;                           (subject-verb-agreement)
 ;;;                         - Ruth was told by Peter that the letter was open
 ;;;                         - By her opening it, by what she said (by-obj-cat)
 ;;; -----------------------------------------------------------------------
@@ -257,9 +259,19 @@
 	 (deontic-modality {^ ^ deontic-modality})
 	 (tense  {^ ^ tense})
 	 (polarity {^ ^ polarity})
-	 (insistence {^ ^ insistence})
-	 (person {^ ^ synt-roles subject person})
-	 (number {^ ^ synt-roles subject number})))
+	 (insistence {^ ^ insistence})))
+  (alt subject-verb-agreement (:index (synt-roles subject displaced))
+    (((synt-roles ((subject ((displaced #(under question))))))
+      (alt question-agreement (:wait {^ synt-roles subject person})
+	(;; I am tired.  Who is tired?
+	 ((synt-roles ((subject ((person ((alt (#(under first) #(under second)))))
+				 (animate yes)))))
+	  (verb ((person third)
+		 (number singular))))
+	 ((verb ((person {^ ^ synt-roles subject person})
+		 (number {^ ^ synt-roles subject number})))))))
+     ((verb ((person {^ ^ synt-roles subject person})
+	     (number {^ ^ synt-roles subject number}))))))
 
   ;; particle is for verbs like "take off"
   ;; This is for MOVABLE particles only.
@@ -453,8 +465,9 @@
     (synt-roles
      ((object ((cat personal-pronoun)
 	       (case reflexive)
-	       (person {^2 subject person})
-	       (number {^2 subject number})
+	       ;; Like the verb: I hurt myself.  Who hurt himself?
+	       (person {^3 verb person})
+	       (number {^3 verb number})
 	       (gender {^2 subject gender})
 	       (animate {^2 subject animate}))))))))
 

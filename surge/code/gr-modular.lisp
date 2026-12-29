@@ -489,6 +489,12 @@
         (generic-cat pp)
         (pattern (prep np))
         (prep ((cat prep) (lex given)))
+        ;; The object of a displaced phrase is not said either, so it needs no noun:
+        ;; For how long did Ruth sleep in the garden?
+        (alt pp-gap
+             (((control (member #@{^ gap} '(nil none))))
+              ((gap #(under yes))
+               (np ((gap yes))))))
         ;; Ruth looked at the letter / at herself.
         (alt prep-object-case
              (((np ((case #(under object-case)))))

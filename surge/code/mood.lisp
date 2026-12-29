@@ -22,6 +22,12 @@
 ;;;                    wh with question-mode indirect), wh-ever-nominal
 ;;;                  - After SURGE 2.3 (Charles Callaway): how + adjective or
 ;;;                    adverb, binders of any category
+;;;                  - Added displaced (question, relative) in the constituent
+;;;                    that the clause starts with
+;;;                  - Without whom did Ruth sleep?  The garden where Ruth
+;;;                    slept.  The man that your father is.
+;;;                  - A question keeps the preposition: On whom did she depend?
+;;;                  - Who opened it?  For: Ruth and Peter (person-inside)
 ;;; -----------------------------------------------------------------------
 
 (in-package "FUG5")
@@ -303,6 +309,7 @@
 	   (scoper {^ scope}))
 	  ((scoper {^ scope realization}))))
     (scoper ((gap yes)
+	     (displaced relative)
 	     (clause-level ((scoped yes)))
 	     (relative-marker {^2 scope relative-marker})
 	     (relative-embedded {^2 scope relative-embedded})))
@@ -324,11 +331,24 @@
 	 (scoper {^ scope}))
 	((scope ((realization head)))
 	 (scoper {^ scope}))
-	((scoper {^ scope realization}))))
+	((scope ((realization given)))
+	 (scoper {^ scope realization}))))
   (scoper ((gap yes)
+	   (displaced question)
 	   (clause-level ((scoped yes)))
 	   (question-pronoun {^2 scope question-pronoun})
 	   (question-embedded {^2 scope question-embedded})))
+  ;; A question about a prepositional phrase keeps the preposition: On whom did Ruth depend?
+  ;; An adverbial with a pronoun of its own (where, when, how) has (question-embedded no).
+  (alt question-preposition
+    (((control (and (subsume 'pp #@{^ scope cat}) (not #@{^ scope question-embedded})))
+      (scope ((question-embedded yes))))
+     ((control (not (and (subsume 'pp #@{^ scope cat}) (not #@{^ scope question-embedded})))))))
+  ;; Ruth and Peter opened the letter.  Who opened the letter?
+  (alt scope-person
+    (((control (person-inside '{^ scope} path))
+      (scope ((animate yes))))
+     ((control (not (person-inside '{^ scope} path))))))
   (:! question-embedded))
 
 
@@ -386,7 +406,7 @@
     (question ((cat pp)
 	       (alt question-embedded-prep
                     (((prep {^2 scope question-prep})
-		      (prep given))
+		      (prep ((lex given))))
 		     ((prep {^2 scope prep})
 		      (prep given))
 		     ((prep {^2 scoper prep})
@@ -399,7 +419,8 @@
 		    (animate {^3 scope animate})
 		    (possessive {^3 scope possessive})
 		    (syntax ((case objective)))
-		    (semantics {^3 scoper np semantics})))
+		    ;; not the describers: With whom?, not With whom old?
+		    (semantics ((index {^4 scoper np semantics index})))))
 	       ;; If lex for pronoun is already given don't bother with it.
 	       (alt (((np ((lex given)))
 		      (cset ((- np prep))))
@@ -421,11 +442,21 @@
     ;; clause. Scope inherits the relevant features from the
     ;; head of the enclosing NP.
 
+    (alt simple-relative-scoper
+      (;; An adverbial with its own marker is not always a noun phrase:
+       ;; the garden where Ruth slept
+       ((scoper ((synt-funct #(under synt-adverbial))
+		 (relative-embedded #(under no)))))
+       ((scoper ((cat simple-np)
+		 (lex {^3 head lex})
+		 (semantics ((index {^4 semantics index}))))))))
+    ;; It follows from the index, but who or that needs it now: the nurse who opened the letter
+    (alt simple-relative-animate
+      (((control #@{^ scoper semantics index animate})
+	(scoper ((animate {^ semantics index animate}))))
+       ((control (not #@{^ scoper semantics index animate})))))
     (scoper ((gap yes)
-	     (relative-embedded no)
-	     (cat simple-np)
-	     (lex {^3 head lex})
-	     (semantics ((index {^4 semantics index})))))
+	     (relative-embedded no)))
     (relative-marker {^ scoper relative-marker})
     (relative-marker ((cat relative-pronoun)
 		      (restrictive {^2 scope restrictive})
@@ -436,6 +467,11 @@
 		      (semantics {^2 scoper semantics})))
     (alt relative-marker-restrictive
          (((relative-marker ((lex given)))
+	   (cset ((- relative-marker))))
+	  ;; The man that your father is.  Never who for what somebody is.
+	  ((scope ((synt-funct #(under subj-comp))))
+	   (relative-marker ((restrictive #(under yes))
+			     (lex "that")))
 	   (cset ((- relative-marker))))
 	  ;; Rule (Winograd p.479 B.1.4)
 	  ;; Stylistic rule: restrictive pronoun -> that vs. which
@@ -524,7 +560,11 @@
     (scoper ((np ((semantics ((index {^5 semantics index})))))))
     (relative-marker ((cat pp)
 		      (pattern (prep np))
-		      (prep {^2 scoper prep})
+		      (alt relative-embedded-prep
+			(((prep {^2 scoper question-prep})
+			  (prep ((lex given))))
+			 ((prep {^2 scoper prep}))))
+		      (prep ((cat prep)))
 		      (np {^2 scoper relative-marker})
 		      (np ((cat relative-pronoun)
 			   (syntax ((case objective)))

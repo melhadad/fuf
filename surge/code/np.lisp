@@ -34,6 +34,8 @@
 ;;;                              of the index: the team ... they.  An index of a role
 ;;;                              that the clause does not have is not used
 ;;;                              (pronoun-index, pronoun-gender)
+;;;                            - I who am tired.  What is asked about needs no noun
+;;;                              or name
 ;;;                            - Partitives and trivial-propers can be conjoined
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
@@ -405,11 +407,6 @@
   (((cat common)
     (np-type common)
     ;; @@@TODO: Check that common is not specified
-    ;; @@@TODO: gap
-    #+ignore(alt np-common-gap
-     (((gap given)
-       (head ((gap {^2 gap}))))
-      ((gap none))))
     (alt common-determiner
 	 (((gap given) (determiner none))
           ((determiner ((head-cat common)))
@@ -417,8 +414,11 @@
 	   (pattern (adverb determiner dots)))
 	  ((determiner none))))
     (alt np-head
-     (((gap given)
-       (head none))
+     (;; A displaced noun phrase needs no noun:
+      ;; What did Ruth open?  (affected ((cat common) (animate no)))
+      ((gap given)
+       (control (not (or #@{^ head lex} #@{^ head cat} #@{^ head complex})))
+       (cset ((- head))))
       ((head ((cat np-head)
               (synt-funct head)
               (a-an {^2 syntax a-an})
@@ -527,7 +527,13 @@
       (((syntax ((definite yes))))
        ((syntax ((definite #(under no))))
 	(countable ((alt (yes #(under no))))))))
-    (:! proper-type))))
+    (alt proper-name
+      (;; A displaced name need not be given either (see np-head above):
+       ;; Whom did Ruth see?  (affected ((cat proper) (animate yes)))
+       ((gap given)
+	(control (not (or #@{^ head lex} #@{^ head cat} #@{^ head complex})))
+	(cset ((- head))))
+       ((:! proper-type)))))))
 
 
 
@@ -566,12 +572,19 @@
     (np-type relative-pronoun)
     (determiner ((distance none)))
     (head ((pronoun-type relative)))
-    (syntax ((person third))))
+    ;; I who am tired
+    (syntax ((alt relative-person
+		  (((person third))
+		   ((person given) (animate yes)))))))
    ((cat question-pronoun)
     (np-type question-pronoun)
     (determiner ((distance none)))
     (head ((pronoun-type question)))
-    (syntax ((person third)))
+    ;; The person is given if it is that of the constituent asked about:
+    ;; I opened the letter.  Who opened the letter?
+    (syntax ((alt question-person
+		  (((person third))
+		   ((person given) (animate yes))))))
     (semantics ((describer none))))
    ;; - describers come after head: "something green"
    ((cat quantified-pronoun)

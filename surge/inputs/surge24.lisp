@@ -1924,6 +1924,37 @@
                                  (affected ((cat np)))))))
             (phenomenon ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
 
+(def-test wh-conjunction
+  "Who opened the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common)
+                    (complex conjunction)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test wh-partitive
+  "Whom did Ruth see?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat partitive)
+                       (part ((value 2) (digit no)))
+                       (part-of ((cat common) (animate yes) (lex "nurse") (number plural)))))))))
+
 (def-test wh-reflexive
   "Whom did Peter hurt?"
   ((cat clause)
@@ -1933,6 +1964,449 @@
    (proc ((type material) (lex "hurt")))
    (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
             (affected ((cat personal-pronoun) (case reflexive) (gender masculine)))))))
+
+(def-test wh-lexical-preposition
+  "On whom did Ruth depend?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ lex-roles influence})
+   (proc ((type lexical)
+          (lex "depend")
+          (subcat ((1 {^3 lex-roles agent})
+                   (2 {^3 lex-roles influence})
+                   (2 ((cat pp) (prep ((lex "on")))))))))
+   (lex-roles ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (influence ((cat pp)
+                           (np ((cat proper)
+                                (animate yes)
+                                (gender masculine)
+                                (lex "Peter")))))))))
+
+(def-test who-first-person
+  "Who is tired?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic carrier})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test who-himself
+  "Who hurt himself?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "hurt") (reflexive yes)))
+   (partic ((agent ((cat common) (lex "boy") (animate yes) (gender masculine)))))))
+
+(def-test who-by-whom
+  "By whom was the letter opened?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (lex "open") (voice passive)))
+   (partic ((agent ((cat personal-pronoun) (person first)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test wh-duration
+  "For how long did Ruth sleep in the kitchen?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum duration})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))))))
+
+(def-test wh-duration-object
+  "For how long did Ruth open the letter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum duration})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test wh-distance
+  "How far did Ruth sleep with Peter?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum distance})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((accompaniment ((cat pp)
+                            (prep ((lex "with")))
+                            (np ((cat proper) (lex "Peter")))))))))
+
+(def-test wh-with-whom
+  "With whom did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum accompaniment})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((accompaniment ((cat pp)
+                            (prep ((lex "with")))
+                            (np ((cat common) (lex "nurse")))))))))
+
+(def-test wh-with-what
+  "With what did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum accompaniment})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((accompaniment ((animate no)))))))
+
+(def-test wh-in-spite-of-what
+  "In spite of what did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum concession})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((concession ((cat pp) (np ((cat common) (lex "letter")))))))))
+
+(def-test wh-instead-of-whom
+  "Instead of whom did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum substitution})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((substitution ((cat pp)
+                           (np ((cat proper)
+                                (animate yes)
+                                (gender masculine)
+                                (lex "Peter")))))))))
+
+(def-test wh-about-whom
+  "About whom did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ pred-modif matter})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (pred-modif ((matter ((cat pp)
+                         (np ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))))
+
+(def-test wh-to-whom
+  "To whom did Ruth run?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ pred-modif destination})
+   (proc ((type material) (effective no) (lex "run")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (pred-modif ((destination ((cat pp) (np ((cat common) (animate yes) (lex "nurse")))))))))
+
+(def-test wh-without-whom
+  "Without whom did Ruth sleep?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum accompaniment})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((accompaniment ((accomp-polarity -)))))))
+
+(def-test wh-stub-common
+  "What did Ruth open?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (animate no)))))))
+
+(def-test wh-stub-proper
+  "Whom did Ruth see?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes)))))))
+
+(def-test wh-stub-passive
+  "By whom was the letter opened?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic agent})
+   (proc ((type material) (voice passive) (lex "open")))
+   (partic ((agent ((cat common) (animate yes))) (affected ((cat common) (lex "letter")))))))
+
+(def-test wh-adverbial-order
+  "Where did Ruth sleep on Monday?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ circum location})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test wh-adverbial-order-two
+  "What did Ruth open in the kitchen on Monday?"
+  ((cat clause)
+   (mood wh)
+   (tense past)
+   (scope {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((animate no)))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "kitchen")))))
+            (time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test wh-adverbial-order-embedded
+  "Peter knows what Ruth opened in the kitchen on Monday."
+  ((cat clause)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (tense past)
+                         (scope {^ partic affected})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((animate no)))))
+                         (circum ((location ((cat pp)
+                                             (prep ((lex "in")))
+                                             (np ((cat common) (lex "kitchen")))))
+                                  (time ((cat pp)
+                                         (prep ((lex "on")))
+                                         (np ((cat proper) (lex "Monday")))))))))))))
+
+(def-test relative-adverbial-order
+  "The letter that Ruth opened in the kitchen on Monday."
+  ((cat common)
+   (lex "letter")
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ partic affected})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((animate no)))))
+               (circum ((location ((cat pp)
+                                   (prep ((lex "in")))
+                                   (np ((cat common) (lex "kitchen")))))
+                        (time ((cat pp)
+                               (prep ((lex "on")))
+                               (np ((cat proper) (lex "Monday")))))))))))
+
+(def-test relative-stub
+  "The nurse who opened the letter."
+  ((cat common)
+   (lex "nurse")
+   (animate yes)
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ partic agent})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat np))) (affected ((cat common) (lex "letter")))))))))
+
+(def-test relative-stub-conjoined
+  "The bear, which bites people and which sleeps."
+  ((cat common)
+   (lex "bear")
+   (qualifier ((cat clause)
+               (complex conjunction)
+               (distinct ~(((cat clause)
+                            (restrictive no)
+                            (scope {^ partic agent})
+                            (proc ((type material) (lex "bite")))
+                            (partic ((agent ((cat common)))
+                                     (affected ((cat common)
+                                                (countable no)
+                                                (lex "people"))))))
+                           ((cat clause)
+                            (restrictive no)
+                            (scope {^ partic agent})
+                            (proc ((type material) (effective no) (lex "sleep")))
+                            (partic ((agent ((cat common))))))))))))
+
+(def-test relative-where
+  "The garden where Ruth slept."
+  ((cat common)
+   (lex "garden")
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ circum location})
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))))
+
+(def-test relative-during-which
+  "The day during which Ruth slept."
+  ((cat common)
+   (lex "day")
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ circum duration})
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))))
+
+(def-test relative-with-which
+  "The cat with which Ruth slept."
+  ((cat common)
+   (lex "cat")
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ circum accompaniment})
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (circum ((accompaniment ((animate no)))))))))
+
+(def-test relative-about-which
+  "The plan about which Ruth slept."
+  ((cat common)
+   (lex "plan")
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ pred-modif matter})
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (pred-modif ((matter ((animate no)))))))))
+
+(def-test relative-to-whom
+  "The nurse to whom Ruth ran."
+  ((cat common)
+   (animate yes)
+   (lex "nurse")
+   (qualifier ((cat clause)
+               (restrictive yes)
+               (tense past)
+               (scope {^ pred-modif destination})
+               (proc ((type material) (effective no) (lex "run")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (pred-modif ((destination ((cat pp)
+                                          (np ((cat common)
+                                               (animate yes)
+                                               (index {^6 semantics index})))))))))))
+
+(def-test relative-like-which
+  "A bird like which Ruth sings."
+  ((cat common)
+   (definite no)
+   (lex "bird")
+   (qualifier ((cat clause)
+               (restrictive yes)
+               (scope {^ pred-modif comparison})
+               (proc ((type material) (effective no) (lex "sing")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (pred-modif ((comparison ((cat pp)
+                                         (np ((cat common) (index {^6 semantics index})))))))))))
+
+(def-test relative-manner-predicate
+  "The way in which Ruth slept."
+  ((cat common)
+   (lex "way")
+   (qualifier ((cat clause)
+               (restrictive yes)
+               (tense past)
+               (scope {^ pred-modif manner})
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))))
+
+(def-test relative-like-whom
+  "The nurse like whom Ruth sang."
+  ((cat common)
+   (lex "nurse")
+   (animate yes)
+   (qualifier ((cat clause)
+               (restrictive yes)
+               (tense past)
+               (scope {^ pred-modif comparison})
+               (proc ((type material) (effective no) (lex "sing")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))))
+
+(def-test relative-near-which
+  "The house near which Ruth slept."
+  ((cat common)
+   (lex "house")
+   (qualifier ((cat clause)
+               (restrictive yes)
+               (tense past)
+               (scope {^ circum location})
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (circum ((location ((cat pp)
+                                   (prep ((lex "near")))
+                                   (np ((cat common) (index {^6 semantics index})))))))))))
+
+(def-test relative-after-which
+  "The meeting after which Ruth slept."
+  ((cat common)
+   (lex "meeting")
+   (qualifier ((cat clause)
+               (restrictive yes)
+               (tense past)
+               (scope {^ circum time})
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (circum ((time ((cat pp)
+                               (prep ((lex "after")))
+                               (np ((cat common) (index {^6 semantics index})))))))))))
+
+(def-test relative-with-which-manner
+  "The care with which Ruth opened the letter."
+  ((cat common)
+   (lex "care")
+   (qualifier ((cat clause)
+               (restrictive yes)
+               (tense past)
+               (scope {^ circum manner})
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((cat common) (lex "letter")))))
+               (circum ((manner ((cat pp)
+                                 (prep ((lex "with")))
+                                 (np ((cat common) (index {^6 semantics index})))))))))))
+
+(def-test relative-in-which
+  "The way in which Ruth slept."
+  ((cat common)
+   (lex "way")
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ circum manner})
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (circum ((manner ((animate no)))))))))
+
+(def-test relative-for-which
+  "The purpose for which Ruth slept."
+  ((cat common)
+   (lex "purpose")
+   (qualifier ((cat clause)
+               (mood relative)
+               (tense past)
+               (scope {^ circum purpose})
+               (proc ((type material) (effective no) (lex "sleep")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+               (circum ((purpose ((animate no)))))))))
 
 ;; ============================================================
 ;; CLAUSES AS SUBJECTS, OBJECTS AND COMPLEMENTS
@@ -4468,6 +4942,15 @@
                        (proc ((type material) (lex "read")))
                        (partic ((agent ((index {^5 partic agent index})))
                                 (affected ((cat personal-pronoun) (gender neuter)))))))))))
+
+(def-test circum-origin
+  "Ruth called Peter from Paris."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "call")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (circum ((origin ((cat pp) (np ((cat proper) (lex "Paris")))))))))
 
 (def-test circum-addition-adverb
   "Ruth slept too."
