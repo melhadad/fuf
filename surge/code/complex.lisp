@@ -36,6 +36,10 @@
 ;;;                              inversion of its own
 ;;;               30 Dec 2026: Does Ruth have to open the letter and close the door?
 ;;;                            The letter was looked at by Ruth and the door by Peter
+;;;                            Interjection, response and addressee of a conjunction of
+;;;                            clauses: Alas, Ruth slept and Peter left.
+;;;                            An adverb in the middle of a conjunction of clauses is
+;;;                            refused; it was left out (nothing-inside)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -140,6 +144,8 @@
   (alt complex-populate-common (:index cat)
     (((cat clause)
       (control (legal-places path))
+      ;; Words in the middle are said in one of the conjuncts: Ruth slept and Peter, however, left.
+      (control (nothing-inside path))
       (:& no-focusing)
       ;; A tag is in the last conjunct, a cleft or a topic in any of them
       (cleft none)
@@ -190,6 +196,8 @@
       (:! old-circum)
       ;; However, Ruth slept and Peter left.  (after SURGE 2.3)
       (:& relaters)
+      ;; Peter, take the hammer and hit the nail.
+      (:! clause-frame)
       (:! predicate-modifiers)
       (:! circumstantials)
       ;; 12 Oct 97: ME & YD Removed old alt on mood -- put full mood here.

@@ -50,6 +50,8 @@
 ;;;               30 Dec 26 - The letter was looked at by Ruth: focus on the phrase or
 ;;;                           on its np (passive.lisp)
 ;;;                         - Ruth put up with the letter (particle-position)
+;;;                         - Ruth, however, slept (parenthetical.lisp); position in
+;;;                           interjection, and middle in addressee
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -62,10 +64,11 @@
 
 (def-conj clause-pattern
   (pattern (dots stop-header dots
-                 front-adverbial-1 front-adverbial-2
+                 front-adverbial-1 after-front-1 front-adverbial-2 after-front-2
                  dots start dots stop-kernel focusing-before-adverbials
                  end-adverbial-1 end-adverbial-2 end-adverbial-3
-                 end-adverbial-4 end-adverbial-5 focusing-final final-adverbial cleft-end tag-question
+                 end-adverbial-4 end-adverbial-5 focusing-final final-adverbial before-cleft-end cleft-end
+                 parenthetical-end tag-question
                  end-addressee))
   (cset ((- stop-header start stop-kernel)))
   ;;  (pattern (dots stop-header (* {^ next-to-header}) dots))
@@ -115,10 +118,11 @@
   ;; disjuncts          : peripheral movable optional syntactic constituents
   ;; sentence-adjuncts  : central movable optional syntactic constituents
   ;; predicate-adjuncts : non-movable optional syntactic constituents
-  ;; relaters           : if, then, firstly
-  ;; interjection       : Oh, the letter is open.  With (emphatic yes): Oh!
+  ;; relaters           : if, then, firstly, however, of course, I think (see parenthetical.lisp)
+  ;; interjection       : Oh, the letter is open.  With (emphatic yes): Oh!  With (position middle): Ruth, alas, slept.
   ;; response           : Yes, the letter is open.
   ;; addressee          : Ruth, open the letter.  With (position end): Open the letter, Ruth.
+  ;;                      With (position middle): This letter, Peter, is open.
   ;; headers            : news-genre - time - location - ...
   ;;
   ;; Processing of semantic arguments:
@@ -155,7 +159,7 @@
                     opposition manner means comparison matter standard
                     perspective to-loc from-loc at-loc on-loc in-loc))))
 
-  (relaters ((fset (time cond))))
+  (relaters ((fset (time cond comment))))
   (headers ((fset (1 2))))
 
   ;; Choice is either lexical-roles or partic or none but not both
@@ -376,12 +380,15 @@
   (:! verb-phrase-ellipsis)
 
   ;; One alt for all: another one for a clause without them would lengthen the search
-  (alt cleft-topic-inversion-and-tag
-    (((control (not (or (needs-cleft path) (has-topic path) (inversion-kind path) (has-tag path)))))
-     ((control (or (needs-cleft path) (has-topic path) (inversion-kind path) (has-tag path)))
+  (alt cleft-topic-inversion-parenthetical-and-tag
+    (((control (not (or (needs-cleft path) (has-topic path) (inversion-kind path) (has-tag path)
+			(has-parenthetical path)))))
+     ((control (or (needs-cleft path) (has-topic path) (inversion-kind path) (has-tag path)
+		   (has-parenthetical path)))
       (:! cleft)
       (:! topic)
       (:! inversion)
+      (:! parentheticals)
       (:! tag))))
 
   ;; Last: it fails for good if a focusing adverb cannot be said as the input asks
@@ -404,7 +411,7 @@
     (:! interjection)
     (:! response)
     (:! addressee)
-    (pattern (dots stop-header interjection response front-addressee dots start dots)))))
+    (pattern (dots stop-header front-interjection response front-addressee dots start dots)))))
 
 (def-alt interjection (:index interjection)
   (((interjection none))
@@ -415,11 +422,20 @@
 	(;; The linearizer starts a new sentence after !
 	 ((emphatic #(under yes))
 	  (punctuation ((after "!"))))
-	 ((punctuation ((after ((alt (given ","))))))))))))))
+	 ((punctuation ((after ((alt (given ",")))))))))))
+    (alt interjection-position
+      (((control (member #@{^ interjection position} '(nil none front)))
+	(front-interjection {^ interjection}))
+       ;; Ruth slept, alas.
+       ((control (eq #@{^ interjection position} 'end))
+	(:! interjection-at-the-end))
+       ;; Ruth, alas, slept.   See parentheticals
+       ((control (member #@{^ interjection position} '(middle after-auxiliary)))))))))
 
 (def-alt response (:index response)
   (((response none))
    ((response given)
+    (control (member #@{^ response position} '(nil none front)))
     (response ((cat ((alt (given phrase))))
 	       (punctuation ((after ((alt (given ",")))))))))))
 
@@ -433,7 +449,9 @@
 	(end-addressee {^ addressee}))
        ((addressee ((position front)
 		    (punctuation ((after ((alt (given ","))))))))
-	(front-addressee {^ addressee})))))))
+	(front-addressee {^ addressee}))
+       ;; This letter, Peter, is open.   See parentheticals
+       ((control (member #@{^ addressee position} '(middle after-auxiliary)))))))))
 
 
 ;; ============================================================

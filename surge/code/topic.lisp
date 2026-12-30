@@ -4,7 +4,8 @@
 ;;; Description:  Topicalization: This letter, Ruth opened.
 ;;; Author:       Michael Elhadad
 ;;; Created:      29 Dec 2026  SURGE 2.4 VERSION
-;;; Modified:     30 Dec 2026: The subject of a passive with a preposition (said-part)
+;;; Modified:     30 Dec 2026: The subject of a passive with a preposition (said-part);
+;;;                              after-topic: This letter, however, Ruth opened.
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -119,7 +120,7 @@
 	    (topic-focus ((punctuation ((after ","))))))
 	   ;; Only this letter did Ruth open.   On the table was a letter.
 	   ((control (inversion-kind path)))))
-	(pattern (dots front-adverbial-2 dots topic-focus dots start dots)))
+	(pattern (dots front-adverbial-2 dots topic-focus after-topic dots start dots)))
        ;; Fail without trying another voice: see define-bk-class in gr-modular.lisp
        ((control (not (topic-possible path)))
 	(topic-refused yes)

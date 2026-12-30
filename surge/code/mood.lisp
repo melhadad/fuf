@@ -48,7 +48,7 @@
 ;;;                  - Tag questions: Ruth slept, didn't she?
 ;;;                  - Was it Ruth who opened the letter?  No verb is fronted
 ;;;                    in the clause itself (see cleft.lisp)
-;;;               30 Dec 2026
+;;;               30 Dec 2026 What, however, did Ruth open? (after-question)
 ;;;                  - The letter wants to be looked at: controlled can lead to
 ;;;                    the prepositional phrase (see passive.lisp)
 ;;; -----------------------------------------------------------------------
@@ -338,7 +338,7 @@
     ;; Add the question element in front.
     ;; (In "who never owned this book" nothing else is fronted: see inversion in verb-group.lisp)
     (pattern
-     (stop-header dots question fronted-aux fronted-not start dots)))
+     (stop-header dots question after-question fronted-aux fronted-not start dots)))
 
    ((mood #(under wh-nominal))
     (:& scoped-question)
@@ -373,7 +373,7 @@
    ;; Which letter to open, how to open it.  There is no tensed verb to invert.
    ((mood #(under wh-infinitive))
     (:& scoped-question)
-    (pattern (stop-header dots question dots start dots)))
+    (pattern (stop-header dots question after-question dots start dots)))
 
    ;; OTHER MOODS -- Nothing to do here
    ((mood declarative))

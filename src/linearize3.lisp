@@ -58,6 +58,8 @@
 ;;;                          Ever after an e: wherever, whosever.
 ;;;                          moved and moved-here: a constituent is said in another
 ;;;                          place than its own (moved-p).
+;;;               30 Dec 26: No comma after a dash or an opening quote, no dash before
+;;;                          the end of a sentence (drop-marks-at-dashes).
 ;;; Package:      FUG5
 ;;; Status:       Experimental
 ;;; -----------------------------------------------------------------------
@@ -357,6 +359,19 @@
 	  (cons nil words)
 	  words))
 
+(defun DROP-MARKS-AT-DASHES (words)
+  "No comma after a dash, an opening quote or an opening bracket: Ruth said, ``However, Peter slept.''
+   No dash before the mark that ends the sentence, and never two: Ruth slept -- however."
+  (mapcan #'(lambda (last word next)
+	      (unless (or (and (equal word ",") last
+			       (or (equal last "--") (eq last *opening-quote*) (find (last-char last) "([`")))
+			  (and (equal word "--")
+			       (or (equal last "--") (member next '("." "?" "!") :test #'equal))))
+		(list word)))
+	  (cons nil words)
+	  words
+	  (append (cdr words) (list nil))))
+
 ;; ------------------------------------------------------------
 ;; Rules:
 ;; 1/ don't put spaces after opening brackets and quotes.
@@ -388,7 +403,8 @@
   (unless (eq end 'none)
     (setf sentence (end-sentence sentence (cond ((stringp end) end) (question-flag "?") (t ".")))))
 
-  (setf sentence (capitalize-after-marks (drop-weak-marks (move-quotes (choose-articles sentence)))))
+  (setf sentence (capitalize-after-marks
+		  (drop-weak-marks (move-quotes (drop-marks-at-dashes (choose-articles sentence))))))
 
   (if (null sentence)
       (list "<fail>")

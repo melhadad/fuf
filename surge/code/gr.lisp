@@ -9,7 +9,7 @@
 ;;; Modified:     18 Jan 93: added adverbial, mood, special & nba (JR)
 ;;;                5 Jul 95: SURGE 2.2 VERSION
 ;;;               29 Dec 26: SURGE 2.4 VERSION: added focusing, cleft, topic,
-;;;                          inversion, passive
+;;;                          inversion, passive, parenthetical
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -38,6 +38,7 @@
     (load "topic.l")
     (load "inversion.l")
     (load "passive.l")
+    (load "parenthetical.l")
     (load "transitivity.l")
     (load "voice.l")
     (load "adverbial.l")
@@ -64,6 +65,7 @@
     (require "topic" "topic.lisp")
     (require "inversion" "inversion.lisp")
     (require "passive" "passive.lisp")
+    (require "parenthetical" "parenthetical.lisp")
     (require "clause" "clause.lisp")
     (require "verb-group" "verb-group.lisp")
     (require "np" "np.lisp")

@@ -24,6 +24,7 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - [Topicalization](#topicalization)
 - [Inversion](#inversion)
 - [Prepositional passives](#prepositional-passives)
+- [Parentheticals](#parentheticals)
 - [Phrases](#phrases)
 - [Noun phrases](#noun-phrases)
 - [Coordination and ellipsis](#coordination-and-ellipsis)
@@ -68,6 +69,13 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - **The passive of a verb with only one participant** does not unify. In 2.2: "Ruth was slept."
 - **`focus` on the noun phrase in a prepositional phrase** makes the clause passive, "The letter was looked at by Ruth", or
   it does not unify. In 2.2 it was ignored. See [Prepositional passives](#prepositional-passives).
+- **`position` in a relater** is no longer ignored, and an unknown one does not unify: `(position end)` gives "Ruth slept,
+  however." In 2.2 it was always in front. The same for `(position middle)` in a role of `circum`. See
+  [Parentheticals](#parentheticals).
+- **A relater in front has a comma on both sides:** "Peter knows that, however, Ruth slept." In 2.2: "Peter knows that
+  however, Ruth slept." Only "then" is as before: "Take the hammer and then, hit the nail."
+- **`pre-adverb`, `adverb` and the other places in the middle** of a conjunction of clauses do not unify. In 2.2 the words
+  were lost. They belong in one of the conjuncts.
 - **A question with "ask" or "tell"** has the same order as the statement: "Who asked Peter to open the letter?" "What
   did Peter tell Ruth?" In 2.2: "Who asked to open the letter to Peter?"
   Questions with "give" are as in 2.2, "Who gave the book to Peter?", and `(dative-move yes)` is now possible in them:
@@ -118,6 +126,8 @@ In FUF: [src/lexicon.lisp](../../src/lexicon.lisp), [src/linearize3.lisp](../../
   and `no`.
 - In `punctuation`: quotes and brackets in `before` and `after` are placed correctly; `append-before` and
   `append-after` join a sign to a word ("80F").
+- A comma after a dash or an opening quote is left out, and so is a dash before the end of the sentence: "Ruth slept --
+  however."
 - `moved` and `moved-here`: a constituent with `(moved yes)` is not said in its own place, but where a feature
   `moved-here` leads to it. Clefts use it.
 - Cardinals: `(percent yes)`, `(prefix "$")`, `(number-units "million")`, `(format comma)`: "23%", "$8", "five
@@ -127,7 +137,9 @@ In FUF: [src/lexicon.lisp](../../src/lexicon.lisp), [src/linearize3.lisp](../../
 ## Clauses
 
 - `interjection`, `response`, `addressee`: "Oh, yes, Ruth, the letter is open".
-  `(position end)` in the addressee: "Open the letter, Ruth".
+  `(position end)` in the addressee: "Open the letter, Ruth". For a place inside the clause see
+  [Parentheticals](#parentheticals). They can also be in a conjunction of clauses: "Peter, take the hammer and hit the
+  nail."
 - `pre-adverb`, `internal-adverb`, `post-adverb` next to `adverb`: "Ruth probably has already carefully opened the
   letter".
 - `(particle-position front)` in the process: "Ruth picked up the letter". Before a prepositional phrase the particle is
@@ -458,6 +470,57 @@ preposition stays after the verb.
   puts in a place, a conjunction of prepositional phrases, and `focus` on the `np` of a phrase that cannot be the subject.
 
 
+## Parentheticals
+
+Words between commas inside the clause. A relater has a `position`:
+
+```lisp
+((cat clause)
+ (tense past)
+ (proc ((type material) (effective no) (lex "sleep")))
+ (partic ((agent ((cat proper) (lex "Ruth")))))
+ (relaters ((time ((cat adv) (lex "however") (position middle))))))
+```
+
+| `position` | |
+| --- | --- |
+| `front` | "However, Ruth slept." |
+| `middle` | "Ruth, however, slept." |
+| `after-auxiliary` | "Ruth has, however, opened the letter." "Ruth is, however, tired." |
+| `end` | "Ruth slept, however." |
+
+`comment` is a new role of `relaters`, next to `time` and `cond`, for what the speaker thinks of it: a word, a phrase or a
+clause. It is in the middle by default, and the two others in front: "However, Ruth, of course, slept." In a clause such as
+"I think" the object is `none`:
+
+```lisp
+(relaters ((comment ((cat clause)
+                     (proc ((type mental) (lex "think")))
+                     (partic ((processor ((cat personal-pronoun) (person first)))
+                              (phenomenon none)))))))
+```
+
+"Ruth, I think, slept." In the same way "Ruth, as you know, slept" and "Ruth, it seems, slept".
+
+- `middle` is after the first phrase of the clause: the subject, or what is in front of it. "On Monday, however, Ruth
+  slept." "What, however, did Ruth open?" "This letter, however, Ruth opened." "Never, however, has Ruth opened the
+  letter." In a cleft it is after the phrase that is moved: "It was Ruth, however, who opened the letter."
+- It is after the subject in a yes-no question and in a clause inside another one: "Did Ruth, however, sleep?" "Peter knows
+  that Ruth, however, slept." "The nurse who, however, slept." After "there" it is after the auxiliary: "There was, however,
+  a letter."
+- `after-auxiliary` is after the subject if there is no auxiliary, if it is in front of the subject, and with a modal of
+  several words: "Ruth, however, slept." "What did Ruth, however, open?" "Ruth, however, has to open the letter."
+- `middle` and `after-auxiliary` are also possible in a role of `circum`, in the interjection and in the addressee: "Ruth, on
+  Monday, opened the letter." "Ruth, alas, slept." "This letter, Peter, is open." The interjection can also have
+  `(position end)`.
+- The commas are the default. `(punctuation ((before "(") (after ")")))` gives "Ruth (however) slept", and `"--"` "Ruth --
+  however -- slept".
+- An adverb without commas is still in `pre-adverb` or `adverb`: "Ruth probably has already opened the letter."
+- Not unified are: two in one place ("Ruth, however, of course, slept"), `middle` in a command, `after-auxiliary` in a
+  command without an auxiliary, and both in a conjunction of clauses: there they belong in a conjunct, "Ruth slept and
+  Peter, however, didn't sleep."
+
+
 ## Phrases
 
 - Adverbs have the same modifiers, comparative, superlative and qualifiers as adjectives: "Ruth ran much faster than
@@ -604,7 +667,8 @@ A path in the clause puts a role of `circum` in a place. "Ruth slept yesterday i
   `(front-adverbial-1 {^ circum time})` and `(end-adverbial-1 {^ circum time})`. In 2.2 every role with a place was
   said again: "On Monday Ruth slept on Monday."
 - Only the roles of `circum` can be put in a place. With a path to anything else the clause does not unify: a
-  participant, a role of `pred-modif`, a relater, a part of a role, or a role of another clause. As in 2.2, a place can
+  participant, a role of `pred-modif`, a relater (it has a [position](#parentheticals)), a part of a role, or a role of another
+  clause. As in 2.2, a place can
   also have a constituent of its own: `(end-adverbial-1 ((cat adv) (lex "home")))`.
 - A conjunction of clauses has the places in front and at the end.
 
@@ -714,7 +778,6 @@ A clause does not unify if an adverb cannot be said as the input asks:
   [inputs/surge24.lisp](../inputs/surge24.lisp): "Bo often runs home this way now."
 - "This letter, Ruth opened it."
 - "Had Ruth opened the letter, Peter would have slept."
-- "Ruth, however, slept."
 - "The more Ruth sleeps, the happier she is."
 - "There seems to be a problem."
 - A qualifier, describer or possessor of a whole conjunction: "Ruth and Peter, who are tired, slept."

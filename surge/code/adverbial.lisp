@@ -42,6 +42,11 @@
 ;;;                              the nurse opened (the capital)
 ;;;               30 Dec 2026: This bed was slept in by Ruth: the phrase is not said
 ;;;                              in its place (passive.lisp)
+;;;                            - relaters: position, the role comment (Ruth, of
+;;;                              course, slept), a comma also before a relater
+;;;                              in front: Peter knows that, however, Ruth slept.
+;;;                            - (position middle) in a role of circum
+;;;                              (parenthetical.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -151,8 +156,9 @@
 
 
 ;; Relaters are placed before the adverbials: However, on Monday, Ruth slept.
+;; position is front, middle, after-auxiliary or end: see parenthetical.lisp for all but front.
 (def-conj relaters
-  (relaters ((fset (time cond))))
+  (relaters ((fset (time cond comment))))
   (:! time-relater)
   (:! cond-relater))
 
@@ -160,22 +166,59 @@
   ;; Time-relaters = fronted "first", "next", "then" etc.
   (((relaters ((time none))))
    ((relaters ((time given)))
-    (alt time-relater-place
-      (((control (eq (free-place 'front path) 'front-adverbial-1))
-	(front-adverbial-1 {^ relaters time}))
-       ;; The input has something in the first place: On Monday, however, Ruth slept.
-       ((control (eq (free-place 'front path) 'front-adverbial-2))
-	(front-adverbial-2 {^ relaters time}))))
     ;; However, Ruth slept.  This time, Ruth slept.  (np after SURGE 2.3)
     (relaters ((time ((cat ((alt (given adv))))
-		      (synt-funct conjunct)
-		      (punctuation ((after ","))))))))))
+		      (synt-funct conjunct)))))
+    (alt time-relater-position
+      (((control (eq (relater-position 'time path) 'front))
+	(alt time-relater-place
+	  (((control (eq (free-place 'front path) 'front-adverbial-1))
+	    (front-adverbial-1 {^ relaters time}))
+	   ;; The input has something in the first place: On Monday, however, Ruth slept.
+	   ((control (eq (free-place 'front path) 'front-adverbial-2))
+	    (front-adverbial-2 {^ relaters time}))))
+	(relaters ((time ((:! commas-in-front))))))
+       ((control (eq (relater-position 'time path) 'end))
+	(:! time-at-the-end))
+       ;; Ruth, however, slept.   See parentheticals
+       ((control (member (relater-position 'time path) '(middle after-auxiliary))))
+       ((control (eq (relater-position 'time path) 'refused))
+	(parenthetical-refused yes)
+	(parenthetical-refused none)))))))
+
+;; Peter knows that, however, Ruth slept.   But: Take the hammer and then, hit the nail.
+;; (At the start of a sentence the linearizer drops the first comma.)
+(def-alt commas-in-front
+  (((control (equal #@{^ lex} "then"))
+    (punctuation ((after ((alt (given ",")))))))
+   ((control (not (equal #@{^ lex} "then")))
+    (punctuation ((before ((alt (given ",")))) (after ((alt (given ",")))))))))
 
 (def-alt cond-relater (:demo "Is there a cond-relater?")
   ;; Cond-relaters = fronted "then", "otherwise", "else" etc.
+  ;; One alt for cond and comment: another one for a clause without them would lengthen the search
+  (((relaters ((cond none) (comment none))))
+   ((alt (((relaters ((cond given)))) ((relaters ((comment given))))))
+    (:! cond-relater-position)
+    (:! comment-relater))))
+
+(def-alt cond-relater-position
   (((relaters ((cond none))))
    ((relaters ((cond given)))
-    (alt cond-relater-place
+    (relaters ((cond ((cat adv)
+		      (synt-funct conjunct)))))
+    (alt cond-position
+      (((control (eq (relater-position 'cond path) 'front))
+	(:! cond-relater-place))
+       ((control (eq (relater-position 'cond path) 'end))
+	(:! cond-at-the-end))
+       ;; Ruth, then, slept.   See parentheticals
+       ((control (member (relater-position 'cond path) '(middle after-auxiliary))))
+       ((control (eq (relater-position 'cond path) 'refused))
+	(parenthetical-refused yes)
+	(parenthetical-refused none)))))))
+
+(def-alt cond-relater-place
       (;; It is also the time-relater
        ((control (place-in-clause '{^ relaters cond} path)))
        ;; However, then Ruth slept.
@@ -187,8 +230,29 @@
 		      (not (free '{^ front-adverbial-2} path))
 		      (free '{^ front-adverbial-1} path)))
 	(front-adverbial-1 {^ relaters cond}))))
-    (relaters ((cond ((cat adv)
-		      (synt-funct conjunct))))))))
+
+;; What the speaker thinks of it: Ruth, of course, slept.   Ruth, I think, slept.   In the middle, if the input does not say
+;; where.  A word, a phrase, or a clause whose object is not said: (partic ((processor ...) (phenomenon none)))
+(def-alt comment-relater (:demo "Is there a comment?")
+  (((relaters ((comment none))))
+   ((relaters ((comment given)))
+    (relaters ((comment ((cat ((alt (given adv))))
+			 (synt-funct disjunct)))))
+    (alt comment-position
+      (((control (eq (relater-position 'comment path) 'front))
+	(alt comment-place
+	  (((control (eq (free-place 'front path) 'front-adverbial-1))
+	    (front-adverbial-1 {^ relaters comment}))
+	   ;; However, of course, Ruth slept.
+	   ((control (eq (free-place 'front path) 'front-adverbial-2))
+	    (front-adverbial-2 {^ relaters comment}))))
+	(relaters ((comment ((:! commas-in-front))))))
+       ((control (eq (relater-position 'comment path) 'end))
+	(:! comment-at-the-end))
+       ((control (member (relater-position 'comment path) '(middle after-auxiliary))))
+       ((control (eq (relater-position 'comment path) 'refused))
+	(parenthetical-refused yes)
+	(parenthetical-refused none)))))))
 
 
 ;;=============================================================================
@@ -278,7 +342,14 @@
 	    ((control (eq ,place 'header)) ,(role '(position header) '(cat ((alt header-cat (address date))))))
 	    ((control (not ,place))
 	     (alt circum-place
-	       ((,(role '(position given))
+	       (;; Ruth, on Monday, slept.   See parentheticals in parenthetical.lisp
+		((control (member (below (leads-to ',path path) 'position) '(middle after-auxiliary)))
+		 (complex none))
+		;; An unknown position
+		((control (not (member (below (leads-to ',path path) 'position) '(nil none front end header middle after-auxiliary))))
+		 (parenthetical-refused yes)
+		 (parenthetical-refused none))
+		(,(role '(position given))
 		 (alt circum-position-given (:index ,(path-append path '{position}))
 		   ((,(role '(position front) fronted)
 		     (alt front-place ,(place-branches path '(free-place 'front path) '(front))))
@@ -288,7 +359,8 @@
 		     (alt header-circum
 		       (((control (free '{^ headers 1} path)) (headers ((1 ,(path-append '{^} path)))))
 			((control (not (free '{^ headers 1} path))) (headers ((2 ,(path-append '{^} path)))))))))))
-		((alt circum-position-unspecified
+		((control (member (below (leads-to ',path path) 'position) '(nil none front end header)))
+		 (alt circum-position-unspecified
 		   (,@(place-branches path usual '(front) (role fronted))
 		    ,@(place-branches path usual '(end final) (role aside))))))))))))))
 

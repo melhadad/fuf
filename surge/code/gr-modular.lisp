@@ -33,7 +33,8 @@
 ;;;                           the bk-class focusing-refused
 ;;;                         - the bk-classes ellipsis-refused, tag-refused,
 ;;;                           cleft-refused, topic-refused,
-;;;                           inversion-refused and passive-refused;
+;;;                           inversion-refused, passive-refused and
+;;;                           parenthetical-refused;
 ;;;                           cat tag-question
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
@@ -254,6 +255,7 @@
   (define-bk-class 'topic-refused 'topic-refused)	; see topic.lisp
   (define-bk-class 'inversion-refused 'inversion-refused) ; see inversion.lisp
   (define-bk-class 'passive-refused 'passive-refused)	; see passive.lisp
+  (define-bk-class 'parenthetical-refused 'parenthetical-refused) ; see parenthetical.lisp
 
   (setf *any-at-unification* nil)
 

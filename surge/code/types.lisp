@@ -49,6 +49,7 @@
 ;;;                            Ruth doesn't have to open it (not-inside-modal)
 ;;;                            same-subject compares the verb in front: Must Ruth open the
 ;;;                            letter and does she close the door?
+;;;                            bare-verb: not with a parenthetical in the verb group
 ;;;                            Added place-or-passive: This bed was slept in
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
@@ -536,6 +537,7 @@
 	   (eq (below clause 'process 'insistence) 'yes)
 	   (below clause 'process 'adverb)
 	   (below clause 'process 'internal-adverb)
+	   (below clause 'process 'parenthetical)
 	   (below clause 'process 'focusing-adverb)
 	   (below clause 'process 'focusing-over-not)
 	   (below clause 'process 'focusing-over-adverb))))

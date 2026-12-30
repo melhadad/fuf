@@ -4,7 +4,8 @@
 ;;; Description:  Clefts: It was Ruth who opened the letter.  What Ruth opened was the letter.
 ;;; Author:       Michael Elhadad
 ;;; Created:      29 Dec 2026  SURGE 2.4 VERSION
-;;; Modified:     30 Dec 2026: The subject of a passive with a preposition (said-part)
+;;; Modified:     30 Dec 2026: The subject of a passive with a preposition (said-part);
+;;;                              after-cleft-focus: It was Ruth, however, who slept.
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -311,7 +312,7 @@
       (cleft-marker ((lex "who"))))
      ((control (not (cleft-who path)))
       (cleft-marker ((lex "that"))))))
-  (pattern (dots front-adverbial-2 dots cleft-clause cleft-focus cleft-marker dots start dots)))
+  (pattern (dots front-adverbial-2 dots cleft-clause cleft-focus after-cleft-focus cleft-marker dots start dots)))
 
 ;; What Ruth opened was the letter.
 (def-conj what-cleft

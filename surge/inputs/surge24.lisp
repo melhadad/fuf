@@ -19433,6 +19433,2358 @@
                        (np ((cat common) (distance near) (lex "bed")))))))))
 
 ;; ============================================================
+;; PARENTHETICALS
+;; ============================================================
+;; position in a relater, a role of circum, the interjection or the addressee: middle (Ruth, however, slept),
+;; after-auxiliary (Ruth has, however, slept), end (Ruth slept, however).  comment is a third role of the relaters: Ruth,
+;; of course, slept.  Ruth, I think, slept.  See code/parenthetical.lisp.  In "<fail>" two are in one place, or the clause
+;; has no such place.
+
+(def-test par-ruth-opened-the-letter-and-however-closed-the-door
+  "Ruth opened the letter and, however, closed the door."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test par-ruth-opened-the-letter-and-peter-however-the-door
+  "Ruth opened the letter and Peter, however, the door."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")
+                                 (index ((concept p)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test par-ruth-has-opened-the-letter-and-peter-has-however-opened-the-door
+  "Ruth has opened the letter and Peter has, however, opened the door."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense present-perfect)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense present-perfect)
+                (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")
+                                 (index ((concept p)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test par-ruth-however-opened-the-letter-and-peter-the-door
+  "Ruth, however, opened the letter and Peter the door."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")
+                                 (index ((concept p)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test par-first-ruth-opened-the-letter-and-then-closed-the-door
+  "First, Ruth opened the letter and then, closed the door."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (relaters ((time ((cat adv) (lex "first")))))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (relaters ((time ((cat adv) (lex "then")))))
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test par-alas-ruth-slept-and-peter-slept
+  "Alas, Ruth slept and Peter slept."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (interjection ((lex "alas")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-sam-ruth-slept-and-peter-slept
+  "Sam, Ruth slept and Peter slept."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (addressee ((cat proper) (lex "Sam")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-yes-ruth-slept-and-peter-slept
+  "Yes, Ruth slept and Peter slept."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (response ((lex "yes")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-ruth-slept-and-peter-slept-alas
+  "Ruth slept and Peter slept, alas."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (interjection ((lex "alas") (position end)))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-ruth-slept-and-peter-slept-sam
+  "Ruth slept and Peter slept, Sam."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (addressee ((cat proper) (lex "Sam") (position end)))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-refused-conj-inter
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (interjection ((lex "alas") (position middle)))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-refused-cleft-on-it
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position middle)))))
+   (cleft ((on {^2 circum time})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-it-was-on-monday-that-ruth-slept
+  "It was on Monday that Ruth slept."
+  ((cat clause)
+   (tense past)
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (cleft ((on {^2 circum time})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-it-was-on-monday-however-that-ruth-slept
+  "It was on Monday, however, that Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (cleft ((on {^2 circum time})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-refused-so-aux
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test par-on-the-table-was-however-a-letter
+  "On the table was, however, a letter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (inversion yes)
+   (front-adverbial-1 {^ circum location})
+   (proc ((type material) (effective no) (lex "be")))
+   (partic ((agent ((cat common) (definite no) (lex "letter")))))
+   (circum ((location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test par-for-ruth-however-to-sleep
+  "For Ruth, however, to sleep."
+  ((cat clause)
+   (mood for-to-infinitive)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-peter-knows-what-however-to-open
+  "Peter knows what, however, to open."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (scope {^ partic affected})
+                         (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test par-that-ruth-slept-however-surprised-peter
+  "That Ruth slept, however, surprised Peter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type lexical)
+          (lex "surprise")
+          (subcat ((1 {^3 lex-roles a}) (2 {^3 lex-roles b})))))
+   (lex-roles ((a ((cat clause)
+                   (tense past)
+                   (proc ((type material) (effective no) (lex "sleep")))
+                   (partic ((agent ((cat proper)
+                                    (animate yes)
+                                    (gender feminine)
+                                    (lex "Ruth")))))))
+               (b ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test par-ruth-slept-peter-however-said
+  "``Ruth slept,'' Peter, however, said."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (tense past)
+                            (proc ((type material) (effective no) (lex "sleep")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))))
+                            (quoted yes)
+                            (position front)))))))
+
+(def-test par-ruth-this-time-slept
+  "Ruth, this time, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat common) (distance near) (lex "time") (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-unfortunately-slept
+  "Ruth, unfortunately, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat adv) (lex "unfortunately")))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-gave-peter-the-letter-however
+  "Ruth gave Peter the letter, however."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position end)))))
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test par-however-ruth-slept
+  "However, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position front)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-however-ruth-slept-default
+  "However, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however")))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-however-slept
+  "Ruth, however, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-slept-however
+  "Ruth slept, however."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position end)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-however-has-opened-the-letter
+  "Ruth, however, has opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-has-however-opened-the-letter
+  "Ruth has, however, opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-however-slept-after-auxiliary
+  "Ruth, however, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-of-course-slept
+  "Ruth, of course, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-of-course-ruth-slept
+  "Of course, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))
+                        (position front)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-slept-of-course
+  "Ruth slept, of course."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))
+                        (position end)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-has-in-fact-opened-the-letter
+  "Ruth has, in fact, opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((comment ((cat pp)
+                        (prep ((lex "in")))
+                        (np ((cat common) (determiner none) (lex "fact")))
+                        (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-of-course-slept-lex
+  "Ruth, of course, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((lex "of course")))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-then-slept
+  "Ruth, then, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((cond ((cat adv) (lex "then") (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-slept-then
+  "Ruth slept, then."
+  ((cat clause)
+   (tense past)
+   (relaters ((cond ((cat adv) (lex "then") (position end)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-then-ruth-slept
+  "Then Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((cond ((cat adv) (lex "then")))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-i-think-slept
+  "Ruth, I think, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat clause)
+                        (proc ((type mental) (lex "think")))
+                        (partic ((processor ((cat personal-pronoun) (person first)))
+                                 (phenomenon none)))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-as-you-know-slept
+  "Ruth, as you know, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat clause)
+                        (mood bound-adverbial)
+                        (binder ((lex "as")))
+                        (proc ((type mental) (lex "know")))
+                        (partic ((processor ((cat personal-pronoun) (person second)))
+                                 (phenomenon none)))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-it-seems-slept
+  "Ruth, it seems, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat clause)
+                        (tense present)
+                        (proc ((type lexical)
+                               (lex "seem")
+                               (subcat ((1 {^3 lex-roles a})))))
+                        (lex-roles ((a ((cat personal-pronoun)))))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-peter-said-slept
+  "Ruth, Peter said, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat clause)
+                        (tense past)
+                        (proc ((type verbal) (lex "say")))
+                        (partic ((sayer ((cat proper)
+                                         (animate yes)
+                                         (gender masculine)
+                                         (lex "Peter")))
+                                 (verbalization none)))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-im-afraid-slept
+  "Ruth, I'm afraid, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat clause)
+                        (tense present)
+                        (proc ((type ascriptive)))
+                        (partic ((carrier ((cat personal-pronoun) (person first)))
+                                 (attribute ((cat ap) (lex "afraid")))))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-slept-i-think
+  "Ruth slept, I think."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat clause)
+                        (proc ((type mental) (lex "think")))
+                        (partic ((processor ((cat personal-pronoun) (person first)))
+                                 (phenomenon none)))
+                        (position end)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-i-think-ruth-slept
+  "I think, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat clause)
+                        (proc ((type mental) (lex "think")))
+                        (partic ((processor ((cat personal-pronoun) (person first)))
+                                 (phenomenon none)))
+                        (position front)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-did-ruth-open-the-letter-do-you-think
+  "Did Ruth open the letter, do you think?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (relaters ((comment ((cat clause)
+                        (mood yes-no)
+                        (proc ((type mental) (lex "think")))
+                        (partic ((processor ((cat personal-pronoun) (person second)))
+                                 (phenomenon none)))
+                        (position end)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-however-ruth-of-course-slept
+  "However, Ruth, of course, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however")))
+              (comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-however-slept-of-course
+  "Ruth, however, slept, of course."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))
+              (comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))
+                        (position end)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-of-course-has-however-opened-the-letter
+  "Ruth, of course, has, however, opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))
+              (comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-however-of-course-ruth-slept
+  "However, of course, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however")))
+              (comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))
+                        (position front)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-refused-both-in-the-middle
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))
+              (comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-refused-both-after-subject
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))
+              (comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-refused-both-end
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position end)))
+              (comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))
+                        (position end)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-refused-unknown
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position top)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-refused-unknown-comment
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))
+                        (position top)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-refused-unknown-circum
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position top)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-is-however-tired
+  "Ruth is, however, tired."
+  ((cat clause)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test par-ruth-however-is-tired
+  "Ruth, however, is tired."
+  ((cat clause)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test par-she-is-however-tired
+  "She is, however, tired."
+  ((cat clause)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender feminine) (animate yes)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test par-she-isnt-however-tired
+  "She isn't, however, tired."
+  ((cat clause)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender feminine) (animate yes)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test par-ruth-didnt-however-open-the-letter
+  "Ruth didn't, however, open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-however-didnt-open-the-letter
+  "Ruth, however, didn't open the letter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-she-however-isnt-tired
+  "She, however, isn't tired."
+  ((cat clause)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (gender feminine) (animate yes)))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test par-ruth-however-has-to-open-the-letter
+  "Ruth, however, has to open the letter."
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-must-however-open-the-letter
+  "Ruth must, however, open the letter."
+  ((cat clause)
+   (deontic-modality must)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-will-however-open-the-letter
+  "Ruth will, however, open the letter."
+  ((cat clause)
+   (tense future)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-has-however-been-opening-the-letter
+  "Ruth has, however, been opening the letter."
+  ((cat clause)
+   (tense present-perfect-progressive)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-was-however-opening-the-letter
+  "Ruth was, however, opening the letter."
+  ((cat clause)
+   (tense past-progressive)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-however-isnt-going-to-open-the-letter
+  "Ruth, however, isn't going to open the letter."
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "is going to")
+   (polarity negative)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-did-however-open-the-letter
+  "Ruth did, however, open the letter."
+  ((cat clause)
+   (tense past)
+   (insistence yes)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-the-letter-was-however-opened-by-ruth
+  "The letter was, however, opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open") (voice passive)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-the-letter-however-was-opened-by-ruth
+  "The letter, however, was opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (lex "open") (voice passive)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-has-however-already-opened-the-letter
+  "Ruth has, however, already opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (adverb ((lex "already")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-however-probably-has-opened-the-letter
+  "Ruth, however, probably has opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (pre-adverb ((lex "probably")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-however-has-already-opened-the-letter
+  "Ruth, however, has already opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (adverb ((lex "already")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-however-never-opened-the-letter
+  "Ruth, however, never opened the letter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (adverb ((lex "never")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-however-never-opened-the-letter-aux
+  "Ruth, however, never opened the letter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (adverb ((lex "never")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-there-was-however-a-letter
+  "There was, however, a letter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))))))
+
+(def-test par-there-has-however-been-a-letter
+  "There has, however, been a letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))))))
+
+(def-test par-was-there-however-a-letter
+  "Was there, however, a letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))))))
+
+(def-test par-there-was-however-a-letter-aux
+  "There was, however, a letter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))))))
+
+(def-test par-did-ruth-however-open-the-letter
+  "Did Ruth, however, open the letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-did-ruth-however-open-the-letter-aux
+  "Did Ruth, however, open the letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-who-however-opened-the-letter
+  "Who, however, opened the letter?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic agent})
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-who-however-opened-the-letter-aux
+  "Who, however, opened the letter?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic agent})
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-who-has-however-opened-the-letter
+  "Who has, however, opened the letter?"
+  ((cat clause)
+   (tense present-perfect)
+   (mood wh)
+   (scope {^ partic agent})
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-what-however-did-ruth-open
+  "What, however, did Ruth open?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-what-did-ruth-however-open
+  "What did Ruth, however, open?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-what-of-course-did-ruth-however-open
+  "What, of course, did Ruth, however, open?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))
+              (comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-however-what-did-ruth-open
+  "However, what did Ruth open?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (relaters ((time ((cat adv) (lex "however")))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-what-did-ruth-open-however
+  "What did Ruth open, however?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (relaters ((time ((cat adv) (lex "however") (position end)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-is-ruth-however-tired
+  "Is Ruth, however, tired?"
+  ((cat clause)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (mood yes-no)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test par-didnt-ruth-however-open-the-letter
+  "Didn't Ruth, however, open the letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (polarity negative)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-on-monday-however-ruth-slept
+  "On Monday, however, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position front)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-on-monday-ruth-however-slept
+  "On Monday, Ruth, however, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position front)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-however-on-monday-ruth-slept
+  "However, on Monday, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position front)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-on-monday-however-what-did-ruth-open
+  "On Monday, however, what did Ruth open?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position front)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-on-monday-however-ruth-slept-in-the-garden
+  "On Monday, however, Ruth slept in the garden."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position front)))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-on-monday-however-ruth-slept-in-the-garden-order
+  "On Monday, however, Ruth slept in the garden."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-however-slept-on-monday
+  "Ruth, however, slept on Monday."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-this-letter-however-ruth-opened
+  "This letter, however, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (topic ((on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))))
+
+(def-test par-this-letter-ruth-however-opened
+  "This letter, Ruth, however, opened."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (topic ((on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))))
+
+(def-test par-on-monday-however-this-letter-ruth-opened
+  "On Monday, however, this letter, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (topic ((on {^2 partic affected})))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position front)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))))
+
+(def-test par-however-this-letter-ruth-opened
+  "However, this letter, Ruth opened."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however")))))
+   (topic ((on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))))
+
+(def-test par-never-however-has-ruth-opened-the-letter
+  "Never, however, has Ruth opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-never-has-ruth-however-opened-the-letter
+  "Never has Ruth, however, opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-only-this-letter-however-did-ruth-open
+  "Only this letter, however, did Ruth open."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))))
+
+(def-test par-on-the-table-however-was-a-letter
+  "On the table, however, was a letter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (inversion yes)
+   (front-adverbial-1 {^ circum location})
+   (proc ((type material) (effective no) (lex "be")))
+   (partic ((agent ((cat common) (definite no) (lex "letter")))))
+   (circum ((location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test par-so-however-did-peter
+  "So, however, did Peter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test par-it-was-ruth-however-who-opened-the-letter
+  "It was Ruth, however, who opened the letter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (cleft ((on {^2 partic agent})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-was-it-ruth-however-who-opened-the-letter
+  "Was it Ruth, however, who opened the letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (cleft ((on {^2 partic agent})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-what-ruth-opened-however-was-the-letter
+  "What Ruth opened, however, was the letter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (cleft ((on {^2 partic affected}) (type wh)))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-it-was-the-letter-of-course-that-ruth-has-opened
+  "It was the letter, of course, that Ruth has opened."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))))))
+   (cleft ((on {^2 partic affected}) (tense past)))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-it-was-ruth-who-however-opened-the-letter
+  "It was Ruth who, however, opened the letter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (cleft ((on {^2 partic agent})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-it-was-ruth-who-opened-the-letter-however
+  "It was Ruth who opened the letter, however."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position end)))))
+   (cleft ((on {^2 partic agent})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-what-ruth-opened-was-the-letter-however
+  "What Ruth opened was the letter, however."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position end)))))
+   (cleft ((on {^2 partic affected}) (type wh)))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-peter-knows-that-ruth-however-slept
+  "Peter knows that Ruth, however, slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))))
+
+(def-test par-peter-knows-that-however-ruth-slept
+  "Peter knows that, however, Ruth slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (relaters ((time ((cat adv) (lex "however")))))
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))))
+
+(def-test par-peter-knows-that-on-monday-however-ruth-slept
+  "Peter knows that on Monday, however, Ruth slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                         (circum ((time ((cat pp)
+                                         (prep ((lex "on")))
+                                         (np ((cat proper) (lex "Monday")))
+                                         (position front)))))
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))))
+
+(def-test par-peter-however-knows-that-ruth-slept
+  "Peter, however, knows that Ruth slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))))
+
+(def-test par-the-nurse-who-however-opened-the-letter-is-tired
+  "The nurse who, however, opened the letter is tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "nurse")
+                      (animate yes)
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ partic agent})
+                                  (tense past)
+                                  (relaters ((time ((cat adv)
+                                                    (lex "however")
+                                                    (position middle)))))
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((agent ((cat common) (animate yes)))
+                                           (affected ((cat common) (lex "letter")))))))))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test par-the-letter-that-ruth-however-opened-is-tired
+  "The letter that Ruth, however, opened is tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (animate no)
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ partic affected})
+                                  (tense past)
+                                  (relaters ((time ((cat adv)
+                                                    (lex "however")
+                                                    (position middle)))))
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((agent ((cat proper)
+                                                   (animate yes)
+                                                   (gender feminine)
+                                                   (lex "Ruth")))
+                                           (affected ((cat common)))))))))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test par-the-letter-that-however-ruth-opened-is-tired
+  "The letter that, however, Ruth opened is tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (animate no)
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ partic affected})
+                                  (tense past)
+                                  (relaters ((time ((cat adv) (lex "however")))))
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((agent ((cat proper)
+                                                   (animate yes)
+                                                   (gender feminine)
+                                                   (lex "Ruth")))
+                                           (affected ((cat common)))))))))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test par-the-letter-that-ruth-opened-however-is-tired
+  "The letter that Ruth opened, however, is tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (animate no)
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ partic affected})
+                                  (tense past)
+                                  (relaters ((time ((cat adv)
+                                                    (lex "however")
+                                                    (position end)))))
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((agent ((cat proper)
+                                                   (animate yes)
+                                                   (gender feminine)
+                                                   (lex "Ruth")))
+                                           (affected ((cat common)))))))))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test par-peter-wants-however-to-sleep
+  "Peter wants, however, to sleep."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood infinitive)
+                         (controlled {^ partic agent})
+                         (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test par-peter-knows-what-ruth-however-opened
+  "Peter knows what Ruth, however, opened."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (mood wh-nominal)
+                         (scope {^ partic affected})
+                         (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test par-ruth-slept-because-peter-however-opened-the-letter
+  "Ruth slept because Peter, however, opened the letter."
+  ((cat clause)
+   (tense past)
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (binder ((lex "because")))
+                     (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                     (tense past)
+                     (proc ((type material) (lex "open")))
+                     (partic ((agent ((cat proper)
+                                      (animate yes)
+                                      (gender masculine)
+                                      (lex "Peter")))
+                              (affected ((cat common) (lex "letter")))))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-slept-and-peter-however-didnt-sleep
+  "Ruth slept and Peter, however, didn't sleep."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                (polarity negative)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-ruth-slept-but-however-peter-didnt-sleep
+  "Ruth slept but, however, Peter didn't sleep."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "but")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (relaters ((time ((cat adv) (lex "however")))))
+                (polarity negative)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-ruth-slept-and-peter-slept-however
+  "Ruth slept and Peter slept, however."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (relaters ((time ((cat adv) (lex "however") (position end)))))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-however-ruth-slept-and-peter-slept
+  "However, Ruth slept and Peter slept."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (relaters ((time ((cat adv) (lex "however")))))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-of-course-ruth-slept-and-peter-slept
+  "Of course, Ruth slept and Peter slept."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (relaters ((comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))))))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-refused-conj-middle
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-refused-conj-aux
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-refused-conj-pre-adverb
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (pre-adverb ((lex "probably")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-refused-conj-adverb
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (adverb ((lex "probably")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-refused-conj-circum
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position middle)))))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-ruth-slept-and-peter-however-did-not-vpe
+  "Ruth slept and Peter, however, did not."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                (polarity negative)
+                (verb-phrase-ellipsis yes)
+                (formality formal)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-peter-didnt-however
+  "Peter didn't, however."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (polarity negative)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test par-peter-however-did
+  "Peter, however, did."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test par-peter-however-did-middle
+  "Peter, however, did."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test par-refused-imperative
+  "<fail>"
+  ((cat clause)
+   (mood imperative)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-open-the-letter-however
+  "Open the letter, however."
+  ((cat clause)
+   (mood imperative)
+   (relaters ((time ((cat adv) (lex "however") (position end)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-of-course-open-the-letter
+  "Of course, open the letter."
+  ((cat clause)
+   (mood imperative)
+   (relaters ((comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-dont-however-open-the-letter
+  "Don't, however, open the letter."
+  ((cat clause)
+   (mood imperative)
+   (polarity negative)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-refused-imperative-aux
+  "<fail>"
+  ((cat clause)
+   (mood imperative)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-however-open-the-letter
+  "However, open the letter."
+  ((cat clause)
+   (mood imperative)
+   (relaters ((time ((cat adv) (lex "however")))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-however-slept-didnt-she
+  "Ruth, however, slept, didn't she?"
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-slept-however-didnt-she
+  "Ruth slept, however, didn't she?"
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position end)))))
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-only-ruth-however-slept
+  "Only Ruth, however, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (focusing-1 ((lex "only") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-however-only-opened-the-letter
+  "Ruth, however, only opened the letter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-has-however-also-opened-the-letter
+  "Ruth has, however, also opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (focusing-1 ((lex "also") (on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-slept-too-however
+  "Ruth slept too, however."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position end)))))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-peter-said-however-ruth-slept
+  "Peter said, ``However, Ruth slept.''"
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (tense past)
+                            (relaters ((time ((cat adv) (lex "however")))))
+                            (proc ((type material) (effective no) (lex "sleep")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))))
+                            (quoted yes)))))))
+
+(def-test par-peter-said-ruth-however-slept
+  "Peter said, ``Ruth, however, slept.''"
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "say")))
+   (partic ((sayer ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (verbalization ((cat clause)
+                            (tense past)
+                            (relaters ((time ((cat adv) (lex "however") (position middle)))))
+                            (proc ((type material) (effective no) (lex "sleep")))
+                            (partic ((agent ((cat proper)
+                                             (animate yes)
+                                             (gender feminine)
+                                             (lex "Ruth")))))
+                            (quoted yes)))))))
+
+(def-test par-ruth-and-peter-however-slept
+  "Ruth and Peter, however, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat np)
+                    (complex conjunction)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test par-ruth-my-sister-however-slept
+  "Ruth, my sister, however, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat np)
+                    (complex apposition)
+                    (restrictive no)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat common)
+                                 (lex "sister")
+                                 (possessor ((cat personal-pronoun) (person first))))))))))))
+
+(def-test par-ruth-however-slept-parentheses
+  "Ruth (however) slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv)
+                     (lex "however")
+                     (position middle)
+                     (punctuation ((before "(") (after ")")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-however-slept-dashes
+  "Ruth -- however -- slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv)
+                     (lex "however")
+                     (position middle)
+                     (punctuation ((before "--") (after "--")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-slept-however-dashes
+  "Ruth slept -- however."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv)
+                     (lex "however")
+                     (position end)
+                     (punctuation ((before "--") (after "--")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-i-think-slept-parentheses
+  "Ruth (I think) slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat clause)
+                        (proc ((type mental) (lex "think")))
+                        (partic ((processor ((cat personal-pronoun) (person first)))
+                                 (phenomenon none)))
+                        (punctuation ((before "(") (after ")")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-did-ruth-open-the-letter-however
+  "Did Ruth open the letter -- however?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (relaters ((time ((cat adv)
+                     (lex "however")
+                     (position end)
+                     (punctuation ((before "--") (after "--")))))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-saturday-however-ruth-slept
+  "Saturday -- However, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however")))))
+   (circum ((time ((cat date) (day-name ((lex "Saturday")))))))
+   (headers ((1 {^2 circum time})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-saturday-ruth-however-slept
+  "Saturday -- Ruth, however, slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (circum ((time ((cat date) (day-name ((lex "Saturday")))))))
+   (headers ((1 {^2 circum time})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-saturday-of-course-ruth-slept
+  "Saturday -- Of course, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (relaters ((comment ((cat pp)
+                        (prep ((lex "of")))
+                        (np ((cat common) (determiner none) (lex "course")))
+                        (position front)))))
+   (circum ((time ((cat date) (day-name ((lex "Saturday")))))))
+   (headers ((1 {^2 circum time})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-on-monday-slept
+  "Ruth, on Monday, slept."
+  ((cat clause)
+   (tense past)
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-has-on-monday-opened-the-letter
+  "Ruth has, on Monday, opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position after-auxiliary)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-on-monday-slept-in-the-garden
+  "Ruth, on Monday, slept in the garden."
+  ((cat clause)
+   (tense past)
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position middle)))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-when-peter-opened-the-letter-slept
+  "Ruth, when Peter opened the letter, slept."
+  ((cat clause)
+   (tense past)
+   (circum ((time ((cat clause)
+                   (position middle)
+                   (tense past)
+                   (mood bound-adverbial)
+                   (binder ((lex "when")))
+                   (proc ((type material) (lex "open")))
+                   (partic ((agent ((cat proper)
+                                    (animate yes)
+                                    (gender masculine)
+                                    (lex "Peter")))
+                            (affected ((cat common) (lex "letter")))))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-because-she-was-tired-slept
+  "Ruth, because she was tired, slept."
+  ((cat clause)
+   (tense past)
+   (circum ((reason ((cat clause)
+                     (position middle)
+                     (mood bound-adverbial)
+                     (binder ((lex "because")))
+                     (tense past)
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat personal-pronoun)
+                                        (gender feminine)
+                                        (animate yes)))
+                              (attribute ((cat ap) (lex "tired")))))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-on-monday-slept-pre-adverb
+  "Ruth on Monday slept."
+  ((cat clause)
+   (tense past)
+   (pre-adverb {^ circum time})
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-refused-time-and-however
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-what-on-monday-did-ruth-open
+  "What, on Monday, did Ruth open?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic affected})
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position middle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-when-did-ruth-sleep
+  "When did Ruth sleep?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ circum time})
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))
+                   (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-this-letter-peter-is-open
+  "This letter, Peter, is open."
+  ((cat clause)
+   (addressee ((cat proper)
+               (animate yes)
+               (gender masculine)
+               (lex "Peter")
+               (position middle)))
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (distance near) (lex "letter")))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test par-did-you-peter-sleep
+  "Did you, Peter, sleep?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (addressee ((cat proper)
+               (animate yes)
+               (gender masculine)
+               (lex "Peter")
+               (position middle)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun) (person second)))))))
+
+(def-test par-peter-ruth-slept
+  "Peter, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (addressee ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-slept-peter
+  "Ruth slept, Peter."
+  ((cat clause)
+   (tense past)
+   (addressee ((cat proper) (animate yes) (gender masculine) (lex "Peter") (position end)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-slept-however-peter
+  "Ruth slept, however, Peter."
+  ((cat clause)
+   (tense past)
+   (relaters ((time ((cat adv) (lex "however") (position end)))))
+   (addressee ((cat proper) (animate yes) (gender masculine) (lex "Peter") (position end)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-alas-slept
+  "Ruth, alas, slept."
+  ((cat clause)
+   (tense past)
+   (interjection ((lex "alas") (position middle)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-alas-ruth-slept
+  "Alas, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (interjection ((lex "alas")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-slept-alas
+  "Ruth slept, alas."
+  ((cat clause)
+   (tense past)
+   (interjection ((lex "alas") (position end)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-alas-however-ruth-slept
+  "Alas, however, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (interjection ((lex "alas")))
+   (relaters ((time ((cat adv) (lex "however")))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-refused-emphatic
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (interjection ((lex "alas") (emphatic yes) (position middle)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-alas-however-ruth-slept-emphatic-interjection
+  "Alas! However, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (interjection ((lex "alas") (emphatic yes)))
+   (relaters ((time ((cat adv) (lex "however")))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-refused-response
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (response ((lex "yes") (position middle)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-however-slept-pre-adverb
+  "Ruth, however, slept."
+  ((cat clause)
+   (tense past)
+   (pre-adverb ((cat adv) (lex "however") (punctuation ((before ",") (after ",")))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test par-ruth-has-however-opened-the-letter-adverb
+  "Ruth has, however, opened the letter."
+  ((cat clause)
+   (tense present-perfect)
+   (adverb ((cat adv) (lex "however") (punctuation ((before ",") (after ",")))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test par-ruth-slept-however-final
+  "Ruth slept, however."
+  ((cat clause)
+   (tense past)
+   (final-adverbial ((cat adv) (lex "however") (punctuation ((before ",") (after ",")))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+;; ============================================================
 ;; ADVERBIALS
 ;; ============================================================
 ;; time2 and location2: a second time or place.

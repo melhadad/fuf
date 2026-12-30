@@ -6,6 +6,7 @@
 ;;; Created:      29 Dec 2026  SURGE 2.4 VERSION
 ;;; Modified:     30 Dec 2026: Never does Ruth have to open the letter
 ;;;                            So was this bed, for: slept in
+;;;                            after-so, after-subject: So, however, did Peter.
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -266,11 +267,11 @@
        ((control (eq (inversion-kind path) 'auxiliary))
 	(:& inverted-auxiliary)
 	(pattern (dots front-adverbial-2 dots topic-focus dots fronted-aux start dots
-		       {^ synt-roles subject} fronted-not dots process dots)))
+		       {^ synt-roles subject} after-subject fronted-not dots process dots)))
        ;; So did Peter.   Neither did Peter: not is not said.
        ((control (eq (inversion-kind path) 'so))
 	(:& inverted-auxiliary)
-	(pattern (dots front-adverbial-2 dots focusing-in-front fronted-aux start dots)))
+	(pattern (dots front-adverbial-2 dots focusing-in-front after-so fronted-aux start dots)))
        ;; Fail without trying another voice: see define-bk-class in gr-modular.lisp
        ((control (eq (inversion-kind path) 'refused))
 	(inversion-refused yes)

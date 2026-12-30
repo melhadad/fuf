@@ -178,7 +178,7 @@ Loading a test system also runs its tests:
 (asdf:load-system :fuf54-test)    ; FUF example grammars
 ```
 
-All 2,394 SURGE tests and 551 word forms are correct with SBCL 2.6.11. A few tests of the older FUF example grammars fail.
+All 2,583 SURGE tests and 551 word forms are correct with SBCL 2.6.11. A few tests of the older FUF example grammars fail.
 
 ## Use Emacs
 

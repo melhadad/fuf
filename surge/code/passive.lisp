@@ -4,7 +4,7 @@
 ;;; Description:  Passive of a verb with a preposition: The letter was looked at by Ruth.
 ;;; Author:       Michael Elhadad
 ;;; Created:      30 Dec 2026  SURGE 2.4 VERSION
-;;; Modified:
+;;; Modified:     30 Dec 2026: The places after-front-1 and after-front-2 in the patterns
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -253,19 +253,19 @@
 	(alt particle-after-object
 	  (;; Sam was taken it out on by Ruth.
 	   ((control (particle-after-object path))
-	    (pattern (dots stop-header dots front-adverbial-1 front-adverbial-2 dots start {^ synt-roles subject}
+	    (pattern (dots stop-header dots front-adverbial-1 after-front-1 front-adverbial-2 after-front-2 dots start {^ synt-roles subject}
 		      dots process dots {^ synt-roles object} particle preposition-after-verb dots stop-kernel dots)))
 	   ((control (not (particle-after-object path)))
-	    (pattern (dots stop-header dots front-adverbial-1 front-adverbial-2 dots start {^ synt-roles subject}
+	    (pattern (dots stop-header dots front-adverbial-1 after-front-1 front-adverbial-2 after-front-2 dots start {^ synt-roles subject}
 		      dots process dots {^ synt-roles object} preposition-after-verb dots stop-kernel dots))))))
        ;; The letter was put up with by Ruth.
        ((control (and (not (third-in-passive path)) (stringp #@{^ process particle})))
 	(:! after-the-preposition)
-	(pattern (dots stop-header dots front-adverbial-1 front-adverbial-2 dots start {^ synt-roles subject}
+	(pattern (dots stop-header dots front-adverbial-1 after-front-1 front-adverbial-2 after-front-2 dots start {^ synt-roles subject}
 		      dots process particle preposition-after-verb dots stop-kernel dots)))
        ((control (not (or (third-in-passive path) (stringp #@{^ process particle}))))
 	(:! after-the-preposition)
-	(pattern (dots stop-header dots front-adverbial-1 front-adverbial-2 dots start {^ synt-roles subject}
+	(pattern (dots stop-header dots front-adverbial-1 after-front-1 front-adverbial-2 after-front-2 dots start {^ synt-roles subject}
 		      dots process preposition-after-verb dots stop-kernel dots))))))
    ;; Fail without trying more: see define-bk-class in gr-modular.lisp
    ((control (not (passive-possible path)))
