@@ -94,6 +94,9 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - **A conjunction of noun phrases with a possessor, a describer, a classifier, a number or a feature of the determiner**
   does not unify, and neither does a conjunction of prepositional phrases or adjectives with a modifier. In 2.2 these were
   lost without a word. See [Modifiers of a conjunction](#modifiers-of-a-conjunction).
+- **A clause with "be" or "become"** whose attribute or carrier cannot be said does not unify, for example with an unknown
+  category, or `(polarity -)` in the adjective. Nor does one with a participant of another process, such as `agent`. In 2.2
+  all its words were lost: "It is."
 - **Conjoined clauses:** ellipsis is done in more cases, and no longer where a tense, a polarity or a modal would be
   lost. See [Coordination and ellipsis](#coordination-and-ellipsis).
 

@@ -24109,6 +24109,127 @@
                                 ((cat common) (lex "queen") (animate yes))))))))))
 
 ;; ============================================================
+;; ATTRIBUTES THAT CANNOT BE SAID
+;; ============================================================
+;; If the attribute or the carrier cannot be said, or be has a participant that is not its own, the clause does not unify.
+;; It was: It is.  See ascriptive-mode in code/transitivity.lisp.
+
+(def-test attr-ruth-is-less-happy
+  "Ruth is less happy."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "happy") (polarity negative)))))))
+
+(def-test attr-ruth-is-happier
+  "Ruth is happier."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "happy") (comparative yes)))))))
+
+(def-test attr-ruth-was-the-nurse
+  "Ruth was the nurse."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (identifier ((cat common) (lex "nurse")))))))
+
+(def-test attr-refused-polarity
+  "<fail>"
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "happy") (polarity -)))))))
+
+(def-test attr-refused-comparative
+  "<fail>"
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "happy") (comparative foo)))))))
+
+(def-test attr-refused-comparative-and-superlative
+  "<fail>"
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "happy") (comparative yes) (superlative yes)))))))
+
+(def-test attr-refused-category-of-the-attribute
+  "<fail>"
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat foo) (lex "happy")))))))
+
+(def-test attr-refused-category-of-the-carrier
+  "<fail>"
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat foo) (lex "happy"))) (attribute ((cat ap) (lex "tired")))))))
+
+(def-test attr-refused-attribute-in-the-past
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "happy") (polarity -)))))))
+
+(def-test attr-refused-attribute-in-the-negative
+  "<fail>"
+  ((cat clause)
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "happy") (polarity -)))))))
+
+(def-test attr-refused-attribute-in-a-question
+  "<fail>"
+  ((cat clause)
+   (mood yes-no)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "happy") (polarity -)))))))
+
+(def-test attr-refused-attribute-of-become
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive) (lex "become")))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "happy") (polarity -)))))))
+
+(def-test attr-refused-agent-of-be
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))
+            (agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test attr-refused-agent-of-an-equative
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (identifier ((cat common) (lex "nurse")))
+            (agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test attr-refused-attribute-of-an-equative
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (identifier ((cat common) (lex "nurse")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+;; ============================================================
 ;; ADVERBIALS
 ;; ============================================================
 ;; time2 and location2: a second time or place.

@@ -25,6 +25,8 @@
 ;;;                              was the wrong word in: to two of my nurses
 ;;;               30 Dec 2026: This house was lived in by Ruth.  Who was spoken to?
 ;;;                              (passive.lisp)
+;;;                            - An attribute that cannot be said: the clause fails.
+;;;                              It gave: It is  (ascriptive-mode)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -273,8 +275,10 @@
 		  (object-clause none))))
        ((process ((lex given)))))))
    ((process ((mode equative)))
-    ;; So that relatives and questions select "which" and no "what"
-    (participants ((identifier ((restrictive yes)))))
+    ;; Only these two: if the attribute of Ruth is tired cannot be said, this is no way out (it gave: It is)
+    (participants ((fset (identified identifier))
+		   ;; So that relatives and questions select "which" and no "what"
+		   (identifier ((restrictive yes)))))
     (oblique ((fset (1 2))
 	      (2 {^ ^ participants identifier})))
     (alt verb-be-equative
