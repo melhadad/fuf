@@ -44,6 +44,7 @@
 ;;;                           a constituent without a category is not It is
 ;;;                         - adverb in ap, adverb phrases and pp: very tired,
 ;;;                           right in the garden; cat adj is one word
+;;;                         - the bk-class tense-refused
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -272,6 +273,7 @@
   (define-bk-class 'correlation-refused 'correlation-refused) ; see correlation.lisp
   (define-bk-class 'raising-refused 'raising-refused)	; see raising.lisp
   (define-bk-class 'category-refused 'category-refused)	; see types.lisp
+  (define-bk-class 'tense-refused 'tense-refused)	; see types.lisp
 
   (setf *any-at-unification* nil)
 

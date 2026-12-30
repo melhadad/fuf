@@ -56,6 +56,8 @@
 ;;;                         - Ruth seems to sleep, Peter seems to (raising.lisp)
 ;;;                         - A constituent without a category is not It is; no future
 ;;;                           in an infinitive (category-refused, tense-possible)
+;;;                         - tpattern and aspect can be in the clause, like tense
+;;;                           (tense-by-tpattern, tense-refused)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -104,6 +106,11 @@
             (dative-move {^2 dative-move})
             (subcat {^2 oblique})))
   (process-type {^ process process-type})
+
+  ;; (tpattern ((:et :before :st))): Ruth read the letter.   See tpat.lisp
+  (tense #(external tense-by-tpattern))
+  (tense-refused #(external tense-refused))
+  (tense-refused none)
 
   ;; No modal in imperatives, infinitives and participles.  It is also a part of
   ;; mood, but there the clause would fail only after all the voices are tried.
@@ -297,6 +304,8 @@
 	 (epistemic-modality {^ ^ epistemic-modality})
 	 (deontic-modality {^ ^ deontic-modality})
 	 (tense  {^ ^ tense})
+	 (tpattern {^ ^ tpattern})
+	 (aspect {^ ^ aspect})
 	 (polarity {^ ^ polarity})
 	 (insistence {^ ^ insistence})
 	 (raising {^ ^ raising})))

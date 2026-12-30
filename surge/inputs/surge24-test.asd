@@ -13,6 +13,7 @@
                (:file "inputex")
                (:file "t")
                (:file "surge24")
+               (:file "tpattern")
                (:file "words")
                (:file "test")))
 

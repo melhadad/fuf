@@ -7,6 +7,9 @@
 ;;; Modified:     24 July 1990
 ;;;               07 Apr 1991 (Michael Elhadad: added comments, fixed few
 ;;;               bugs.  Not tested properly yet)
+;;;              30 Dec 2026 SURGE 2.4 VERSION: rewritten.  Patterns that
+;;;               contradict each other do not unify, whatever times they
+;;;               relate; find-tense: the simplest tense for a pattern
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -15,343 +18,273 @@
 ;;; Released under the MIT License. See the file LICENSE.
 ;;; -----------------------------------------------------------------------
 
-;;; WARNING: THIS TPATTERN UNIFIER DOES NOT WORK PROPERLY
-;;; IT WORKS ENOUGH TO RUN EXAMPLES BUT NEEDS TO BE FIXED.
-
-;;; This files implements a "tpattern unifier" for use with FUF.
-;;; tpattern stands for "temporal pattern."  tpatterns are used in grammars to
-;;; encode the semantics of tense.
-;;; tpattern express temporal relations between the speech time, the event
-;;; time (the time when the event we are describing happens) and several
-;;; reference times (up to five in this implementation).
-;;; Each one of these actually refers to an interval of time.
-;;; Relations between these temporal intervals can be: :precedes,
-;;; :includes, :equal, :overlaps, :meets, :before, :during, :in or some
-;;; more generic relations :any, :given, or :none.
-;;; For example, to describe an event in the past, one might do:
-;;; (tpattern (:et :before :st))
-;;; meaning that the event time occured before the speech time.
-;;; Reference times are necessary to account for complex temporal relations
-;;; like the one expressed by the following:
-;;; I am going to be taking the bus.
-;;; The grammar in GR4T takes  a tpattern in input and maps it to one of
-;;; the 36 tenses of the English grammar identified by Halliday that is
-;;; compatible with the tpattern specification.  The grammar tries to
-;;; select the simplest tense compatible with the input specification.
-;;; (Note that GR4T also functions without tpattern if the tense is
-;;; specified by name).
+;;; tpattern stands for "temporal pattern": the semantics of tense, as relations between
+;;;   :st            the speech time
+;;;   :et            the event time, when what the clause describes happens
+;;;   :rt0 ... :rt4  reference times
+;;; Each of them is an interval of time.  An event in the past is
+;;;   (tpattern ((:et :before :st)))                                        Ruth read the letter.
+;;; Reference times are for relations with more steps:
+;;;   (tpattern ((:rt0 :precedes :rt1) (:rt1 :precedes :st)))               Ruth had read the letter.
+;;;   (tpattern ((:st :equals :rt1) (:rt1 :precedes :rt0)))                 Ruth is going to read the letter.
+;;; :rt0 is next to the event: it is the event time, or, for a process or a state, it lies during it.  This is
+;;; aspect, event by default:
+;;;   (tpattern ((:rt0 :precedes :st) (:rt0 :during :et)))                  Ruth was reading the letter.
+;;;   (aspect process) (tpattern ((:rt0 :precedes :st) (:rt0 :during :et))) Ruth read the letter.
 ;;;
-;;; The tpattern unifier takes two tpattern descriptions and "unifies" them
-;;; together to return a tpattern that is more specific than both of its
-;;; inputs arguments.
+;;; The relations are those of Allen (1983, Communications of the ACM 26:11):
+;;;   :before    A is over before B starts            :meets     B starts when A ends
+;;;   :overlaps  A starts first and ends during B     :equals    the same interval
+;;;   :during    A is inside B                        :in        the same, also with a common start or end
+;;;   :precedes  :before, :meets or :overlaps         :includes  one of the two is in the other, or they are equal
+;;;   :any       any of them
+;;; Two more are for the grammar:
+;;;   :none      there is no relation.  (:st :none :rt1): this tense has no :rt1, and none of the times after it
+;;;   :given     the other pattern must have a relation between the two
 ;;;
-;;; The tpattern unifier is registered with FUF as the procedural
-;;; unification method for the tpattern attribute (cf FUF manual for
-;;; procedural unification methods).  This way, when FUF encounters a
-;;; tpattern attribute, it uses the tpattern unifier instead of the generic
-;;; FUF unification method.
-;;;
-;;; The tpattern unifier also includes a syntax checker that is used by
-;;; FD-P and GRAMMAR-P to check if tpatterns are used appropriately.
-;;;
+;;; tpattern is a procedural type of FUF (see the FUF manual).  Two patterns unify if there can be intervals for which
+;;; both are true: (:et :before :st) and ((:rt0 :equals :et) (:rt0 :equals :st)) do not unify.  The relations that
+;;; follow from the others are computed as in Allen's paper, but they are not added to the result.
 
 (in-package "FUG5")
 
-;;; ***** UNCOMMENT TO USE IN PACKAGE ADVISOR
-;;; (export 'tpattern)
-
-(defvar *tpattern-max-refs* 5 "the maximum number of references allowed in a
-tpattern element.  This should be equal to (length *tpattern-ref-keywords*)")
-(defvar *tpattern-ref-keywords* '((:rt0) (:rt1) (:rt2) (:rt3) (:r4)))
-(defvar *tpattern-debug* nil)
-
-(defun tpattern-reset-tpattern-ref-keywords ()
-  (setq *tpattern-ref-keywords* '((:rt0) (:rt1) (:rt2) (:rt3) (:r4))))
-
-(defvar *tpattern-speech-time-keyword* :st)
-(defvar *tpattern-event-time-keyword* :et)
-(defvar *tpattern-reversable-operands* '(:includes :equals))
-
-(defun reset-tpattern-types ()
-  (define-feature-type :any      (:precedes :includes))
-  (define-feature-type :given    (:precedes :includes))
-  (define-feature-type :precedes (:overlaps :meets :before))
-  (define-feature-type :includes (:during :in :equals)))
-
-(defun tpattern-check-operand (potential-op)
-  "This function checks a tpattern operand for legality.  A legal t-pattern
-operand is either the speech time  symbol, the event-time symbol, or one of
-the reference time symbols."
-  (tpattern-reset-tpattern-ref-keywords)
-  (or
-   (eq potential-op *tpattern-speech-time-keyword*)
-   (eq potential-op *tpattern-event-time-keyword*)
-   (assoc potential-op *tpattern-ref-keywords*))
-  )
-
-
-(defun tpattern-check-operator (potential-operator)
-  "This function checks a tpattern operator for legality.  A legal tpattern
-operator is a member of *tpattern-operators*."
-  (tpattern-reset-tpattern-ref-keywords)
-  (or
-   (eq   :none  potential-operator)
-   (eq   :given potential-operator)
-   (subsume :any   potential-operator))
-  )
-
-
-(defun tpattern-reset-graph ()
-  (tpattern-reset-tpattern-ref-keywords)
-  `((,(copy-tree *tpattern-event-time-keyword*))
-    (,(copy-tree *tpattern-speech-time-keyword*))
-    ,@(copy-tree *tpattern-ref-keywords*))
-  )
-
-(defun tpattern-get-relation (graph key-time-element related-time-element)
-  "Given a graph of tpattern relations, it locates the operand which
-relates key-time-element to related-time-element.  Remeber, the graphs
-are ordered, so it may be necessary to check for a relationship
-between two different time elements both in row order and in col.
-order -- so to speak.  Just swap the order of the time-element
-params."
-  (let ((value (assoc related-time-element
-		      (cdr (assoc key-time-element graph)))))
-    (when value
-      (second value)))
-  )
-
-(defun tpattern-set-relation  (graph key-time-element related-time-element
-				     operand)
-  (let* ((relations (assoc key-time-element graph))
-	 (value (assoc related-time-element
-		       (cdr relations))))
-    (unless relations
-      (error "something's corrupt in tpattern-set-relation"))
-    (if value
-	(rplacd value (list operand)) ; replace the existing operand
-      ;; there's no value for this time-element, create a list
-      (rplacd relations
-	    (append (list (list related-time-element operand))
-		    (cdr relations)))))
-  )
-
-(defun tpattern-reversable-operand-p (operand)
-  (member operand *tpattern-reversable-operands*)
-  )
-
-(defun tpattern-unify-operands (op1 op2)
-  (cond ((equal :given op1)
-	 (if (and op2
-		  (not (equal op2 :any))) op2 :fail))
-	((equal :given op2)
-	 (if (and op2
-		  (not (equal op1 :any))) op1 :fail))
-	((null op1) op2)         ; op1 is NIL
-	((null op2) op1)         ; op2 is NIL
-	((equal op1 op2) op1)    ; they're the same
-	((subsume op1 op2) op2)  ; op2 is more specific than op1
-	((subsume op2 op1) op1)  ; op1 "     "   "        "  op2
-	(t :fail))               ; unifcation fails
-  )
-
-(defun tpattern-unify-relation (graph key-time-element related-time-element
-				      operand)
-  (let* ((old-operand (tpattern-get-relation
-		       graph
-		       key-time-element
-		       related-time-element))
-	 (unified-operand (tpattern-unify-operands operand old-operand)))
-    ;;  (format t "~%; graph: ~a~%; key-time-element: ~A~%;~
-    ;;             related: ~A~%; operand: ~A"
-    ;;         graph key-time-element related-time-element operand)
-    ;;  (format t "~%; old-operand ~A old-inverse-operand ~A~
-    ;;             unified-operand: ~A"
-    ;;         old-operand old-inverse-operand unified-operand)
-    (unless (equal :fail unified-operand)
-      (tpattern-set-relation  ;set the relation
-       graph
-       key-time-element
-       related-time-element
-       unified-operand)
-      (when (and (tpattern-reversable-operand-p old-operand)
-		 (not (tpattern-reversable-operand-p unified-operand)))
-	;; if the old operand was reversable and the new one isn't
-	;; [e.g. old: :includes; new:  :meets], then we want to zap
-	;; the old operand in its inverse incarnation (so to speek).
-	(tpattern-set-relation
-	 graph
-	 related-time-element
-	 key-time-element
-	 NIL))
-      t))
-  )
-
-
-(defun tpattern-graph (tp)
-  "This function takes a list of tpattern relations and encodes
-them into a graph structure, performing certain tests.
-Basically, they are as follows, the number of reference
-times cannot be greater than *tpattern-max-refs*.  Then, each operand
-must be either :st -- speech-time, :et -- event-time, or :rti where
-i is 0 .. *tpattern-max-refs* -1.  Future versions may want to return
-better error messages.   Right now all failed parses return the
-same (NIL)."
-  (do ((cur-statement (car tp) (car tp))
-       (graph (tpattern-reset-graph))
-       (ok t))
-      ((or (null tp)
-	   (not  ok)) (if ok graph :fail))
-      (setf ok (and (listp cur-statement)
-		    (= (length cur-statement) 3)
-		    (tpattern-check-operand (first cur-statement))
-		    (tpattern-check-operand (third cur-statement))
-		    (tpattern-check-operator (second cur-statement))
-		    (tpattern-unify-relation graph
-					     (first cur-statement)
-					     (third cur-statement)
-					     (second cur-statement))
-                    ;; now, if the operand is reversable -- install
-                    ;; the inverse relation too
-		    (or (not
-			 (tpattern-reversable-operand-p
-			  (second cur-statement)))
-			(tpattern-unify-relation graph
-						 (third cur-statement)
-						 (first cur-statement)
-						 (second cur-statement)))))
-    (setf tp (cdr tp))))
-
-
-(defun tpattern-generate-new-mapping (mapping)
-  (declare (ignore mapping))
-  )
-
-
-;; Not used yet - should be used to clean up graphs into canonical form
-(defun tpattern-find-unused-refs (tp-graph)
-  (do ((not-found-refs (copy-tree *tpattern-ref-keywords*))
-       (cur-item (car tp-graph) (car tp-graph)))
-      ((null cur-item) not-found-refs)
-    (when (cdr cur-item)
-      (setf not-found-refs
-            (remove-if #'(lambda (x)
-                           (equal (car x) (car cur-item))) not-found-refs))
-      (mapcar #'(lambda (relation)
-                  (setf not-found-refs
-                        (remove-if #'(lambda (item)
-                                       (equal item (list (car relation))))
-                                not-found-refs)))
-              (cdr cur-item)))
-    (setf tp-graph (cdr tp-graph))))
-
-
-;; This is not done - nor used yet
-#+ignore(defun tpattern-fix-rts (tp-graph)
-  (if (equal tp-graph :fail)
-    :fail
-    (let ((unused-refs (reverse (tp-find-gaps tp-graph))))
-
-      ))
-  )
-
-
-;; Merge (unify) two graphs containing temporal relations as arcs.
-;; Return :fail if graphs are not compatible.
-(defun tpattern-merge (tp-graph1 tp-graph2 mapping)
-  (declare (ignore mapping))
-  (if (or (eq tp-graph1 :fail)
-          (eq tp-graph2 :fail))
-    :fail
-    (do ((cur-item (car tp-graph2) (car tp-graph2))
-         (ok t))
-        ((or (null tp-graph2)
-             (not ok)) (if ok tp-graph1
-                           :fail))
-      ;; we don't need to worry about reversable operators
-      ;; cause they're taking care of by tpattern-graph.
-      (setf ok (do* ((first-operand (car cur-item))
-                     (relations (cdr cur-item) (cdr relations))
-                     (cur-relation (car relations) (car relations)))
-                    ((or (null cur-relation)
-                         (not ok)) ok)
-                 ;; if there is an operator:
-                 (when (second cur-relation)
-                   (setf ok (tpattern-unify-relation tp-graph1
-                                                     first-operand
-                                                     (first cur-relation)
-                                                     (second cur-relation))))))
-      (setf tp-graph2 (cdr tp-graph2)))))
-
-
-;; Linearize a graph back into a canonical tpattern notation
-(defun tpattern-linearize (tp-graph)
-  (cond ((equal tp-graph :fail) :fail)
-        ((NULL tp-graph) NIL)
-        (t (do ((cur-item (car tp-graph) (car tp-graph))
-                (tp nil))
-               ((null tp-graph) tp)
-             (do* ((first-operand (car cur-item))
-                   (relations (cdr cur-item) (cdr relations))
-                   (cur-relation (car relations) (car relations)))
-                  ((null cur-relation) nil)
-               (when (second cur-relation)
-                 (setf tp
-                       (append tp
-                               `((,first-operand
-                                  ,(second cur-relation)
-                                  ,(car cur-relation)))))))
-             (setf tp-graph (cdr tp-graph))))))
-
+(defparameter *tpattern-times* '(:et :st :rt0 :rt1 :rt2 :rt3 :rt4))
 
 ;; ------------------------------------------------------------
-;; SYNTAX CHECKING
+;; RELATIONS BETWEEN INTERVALS
 ;; ------------------------------------------------------------
-(defun tpattern-check-each-member (tp)
-  (do ((cur-item (car tp) (car tp))
-       (ok t)) ; innocent until proven guilty
-      ((or (null tp)
-           (not ok)) ok)
-      (setf ok (and (listp cur-item)
-		    (= (length cur-item) 3)
-		    (tpattern-check-operand (first cur-item))
-		    (tpattern-check-operator (second cur-item))
-		    (tpattern-check-operand (third cur-item))))
-    (when *tpattern-debug*
-      (format t "~%; cur-item: ~A, ok: ~A" cur-item ok))
-    (setf tp (cdr tp))))
+;; A set of Allen's 13 relations is a number with 13 bits
 
+(defparameter *allen-relations* '(b m o s d f e bi mi oi si di fi)
+  "before, meets, overlaps, starts, during, finishes, equals, and the inverses of the first six")
 
-;; The syntax checker for tpatterns.  Is used by fd-p when registered with
-;; FUF.
-(defun tpattern-syntax (tp)
-  (reset-tpattern-types)
-  (when *tpattern-debug*
-    (format t"~%; checking syntax of ~A" tp))
-  (if (and (listp tp)
-           (or (null tp)
-               (tpattern-check-each-member tp)))
-    t
-    (values
-     nil
-     "tpattern ({(<tpattern-operand> <tpattern-operator> <tpattern-operand>)}*)"
-     )))
+(defun allen-set (&rest relations)
+  (reduce #'logior relations :key #'(lambda (r) (ash 1 (position r *allen-relations*))) :initial-value 0))
 
+(defparameter *all-relations* (1- (ash 1 13)))
+
+(defparameter *tpattern-operators*
+  (list (list :equals   (allen-set 'e))
+	(list :before   (allen-set 'b))
+	(list :meets    (allen-set 'm))
+	(list :overlaps (allen-set 'o))
+	(list :precedes (allen-set 'b 'm 'o))
+	(list :during   (allen-set 'd))
+	(list :in       (allen-set 's 'd 'f))
+	(list :includes (allen-set 'e 's 'd 'f 'si 'di 'fi))
+	(list :any      *all-relations*)))
+
+(defun interval-relation (a b)
+  "The relation, as a set of one, between two intervals (start . end)"
+  (destructuring-bind (a1 . a2) a
+    (destructuring-bind (b1 . b2) b
+      (allen-set (cond ((< a2 b1) 'b)
+		       ((= a2 b1) 'm)
+		       ((< b2 a1) 'bi)
+		       ((= b2 a1) 'mi)
+		       ((= a1 b1) (cond ((= a2 b2) 'e) ((< a2 b2) 's) (t 'si)))
+		       ((= a2 b2) (if (> a1 b1) 'f 'fi))
+		       ((< a1 b1) (if (< a2 b2) 'o 'di))
+		       ((< a2 b2) 'd)
+		       (t 'oi))))))
+
+(defun allen-table ()
+  "What A and C can be, if A is x to B and B is y to C.  Six points are enough for all the places of three intervals."
+  (let ((table (make-array '(13 13) :initial-element 0))
+	(intervals (loop for i from 0 to 5 append (loop for j from (1+ i) to 5 collect (cons i j)))))
+    (dolist (a intervals table)
+      (dolist (b intervals)
+	(dolist (c intervals)
+	  (let ((x (1- (integer-length (interval-relation a b))))
+		(y (1- (integer-length (interval-relation b c)))))
+	    (setf (aref table x y) (logior (aref table x y) (interval-relation a c)))))))))
+
+(defparameter *allen-table* (allen-table))
+
+(defun inverse-relations (set)
+  (let ((inverse 0))
+    (dotimes (i 13 inverse)
+      (when (logbitp i set)
+	(setf inverse (logior inverse (ash 1 (cond ((< i 6) (+ i 7)) ((= i 6) 6) (t (- i 7))))))))))
+
+(defun compose-relations (set1 set2)
+  (if (or (= set1 *all-relations*) (= set2 *all-relations*))
+      *all-relations*
+    (let ((composed 0))
+      (dotimes (x 13 composed)
+	(when (logbitp x set1)
+	  (dotimes (y 13)
+	    (when (logbitp y set2)
+	      (setf composed (logior composed (aref *allen-table* x y))))))))))
+
+;; ------------------------------------------------------------
+;; PATTERNS
+;; ------------------------------------------------------------
+;; A pattern is read into a graph, an array: for each two times nil (nothing is said), :none, :given, or a set of
+;; relations.  The other direction has the inverse.
+
+(defun time-number (time) (position time *tpattern-times*))
+
+(defun unify-relations (value1 value2)
+  "Of two values in graphs; :fail if they contradict each other"
+  (cond ((eql value1 value2) value1)
+	((eq value1 :given) (if (and (integerp value2) (/= value2 *all-relations*)) value2 :fail))
+	((eq value2 :given) (unify-relations value2 value1))
+	((null value1) value2)
+	((null value2) value1)
+	((or (eq value1 :none) (eq value2 :none)) :fail)
+	((zerop (logand value1 value2)) :fail)
+	(t (logand value1 value2))))
+
+(defun tpattern-graph (pattern)
+  "The graph of a pattern, or :fail if it contradicts itself or is not a pattern: ((:et :sooner :st)), (:et :before :st)"
+  (unless (tpattern-syntax pattern) (return-from tpattern-graph :fail))
+  (let ((graph (make-array '(7 7) :initial-element nil)))
+    (loop for (time1 operator time2) in pattern
+	  do (let* ((i (time-number time1))
+		    (j (time-number time2))
+		    (value (or (second (assoc operator *tpattern-operators*)) operator))
+		    (new (if (aref graph i j) (unify-relations (aref graph i j) value) value)))
+	       (when (eq new :fail) (return-from tpattern-graph :fail))
+	       (setf (aref graph i j) new
+		     (aref graph j i) (if (integerp new) (inverse-relations new) new))))
+    graph))
+
+(defun merge-graphs (graph1 graph2)
+  "The graph of what both say, or :fail"
+  (if (or (eq graph1 :fail) (eq graph2 :fail))
+      :fail
+    (let ((merged (make-array '(7 7))))
+      (dotimes (i 7 merged)
+	(dotimes (j 7)
+	  (let ((value (unify-relations (aref graph1 i j) (aref graph2 i j))))
+	    (when (eq value :fail) (return-from merge-graphs :fail))
+	    (setf (aref merged i j) value)))))))
+
+(defun missing-time (graph)
+  "The number of the first reference time that the pattern says there is not"
+  (loop for i from (time-number :rt0) to (time-number :rt4)
+	when (eq (aref graph (time-number :st) i) :none) return i))
+
+(defun tpattern-closure (graph)
+  "All that follows from a graph, or :fail if there are no intervals for it"
+  (let ((closure (make-array '(7 7)))
+	(missing (or (missing-time graph) 7))
+	(changed t))
+    (dotimes (i 7)
+      (dotimes (j 7)
+	(let ((value (aref graph i j)))
+	  (when (and (integerp value) (or (>= i missing) (>= j missing)))
+	    (return-from tpattern-closure :fail))
+	  (setf (aref closure i j) (cond ((= i j) (logand (allen-set 'e) (if (integerp value) value *all-relations*)))
+					 ((integerp value) value)
+					 (t *all-relations*))))))
+    (loop while changed
+	  do (setf changed nil)
+	     (dotimes (k missing)
+	       (dotimes (i missing)
+		 (dotimes (j missing)
+		   (let* ((old (aref closure i j))
+			  (new (logand old (compose-relations (aref closure i k) (aref closure k j)))))
+		     (when (zerop new) (return-from tpattern-closure :fail))
+		     (unless (= new old)
+		       (setf (aref closure i j) new
+			     changed t)))))))
+    closure))
+
+(defun graph-tpattern (graph)
+  "The pattern of a graph, always in the same order"
+  (let ((pattern nil))
+    (dotimes (i 7 (nreverse pattern))
+      (loop for j from i below 7
+	    for value = (aref graph i j)
+	    when value
+	    do (flet ((operator (set) (first (find set *tpattern-operators* :key #'second))))
+		 (let ((time1 (elt *tpattern-times* i)) (time2 (elt *tpattern-times* j)))
+		   (push (cond ((not (integerp value)) (list time1 value time2))
+			       ((operator value) (list time1 (operator value) time2))
+			       (t (list time2 (operator (inverse-relations value)) time1)))
+			 pattern)))))))
 
 ;; Top level function: unify two tpattern values.
-(defun tpattern-unify (tp1 tp2 &optional path)
+(defun tpattern-unify (pattern1 pattern2 &optional path)
   (declare (ignore path))
-  (reset-tpattern-types)
-  (tpattern-linearize (tpattern-merge (tpattern-graph tp1)
-				      (tpattern-graph tp2) NIL)))
+  (let ((graph (merge-graphs (tpattern-graph pattern1) (tpattern-graph pattern2))))
+    (if (or (eq graph :fail) (eq (tpattern-closure graph) :fail))
+	:fail
+      (graph-tpattern graph))))
 
-
+;; The syntax checker for tpatterns.  Is used by fd-p when registered with FUF.
+(defun tpattern-syntax (pattern)
+  (if (and (listp pattern)
+	   (every #'(lambda (relation)
+		      (and (listp relation)
+			   (= (length relation) 3)
+			   (time-number (first relation))
+			   (or (member (second relation) '(:none :given)) (assoc (second relation) *tpattern-operators*))
+			   (time-number (third relation))))
+		  pattern))
+      t
+    (values nil "tpattern ({(<time> <relation> <time>)}*), as in (tpattern ((:et :before :st)))")))
 
 ;; -----------------------------------------------------------------------
 ;; Register tpattern-unify as the procedural unification method for the
 ;; attribute tpattern with FUF.
 ;; -----------------------------------------------------------------------
 (define-procedural-type 'tpattern #'tpattern-unify :syntax #'tpattern-syntax)
+
+;; ------------------------------------------------------------
+;; THE TENSE OF A PATTERN
+;; ------------------------------------------------------------
+;; The patterns of the tenses are in tense-selection, and what aspect adds to them in aspect-choice (verb-group.lisp).
+
+(defun alt-branches (name) (car (last (gethash name *fuf-systems*))))
+
+(defun tense-tpattern (branch aspect)
+  "What a branch of tense-selection says of the times, for an event, a process or a stative; :fail if it cannot be one"
+  (let ((pattern (second (assoc 'tpattern branch))))
+    (cond ((find 'aspect-choice branch :key #'second)
+	   (append pattern
+		   (second (assoc 'tpattern (if (eq aspect 'event)
+						(first (alt-branches 'aspect-choice))
+					      (second (alt-branches 'aspect-choice)))))))
+	  ;; Progressive tenses:  *Ruth is knowing the letter
+	  ((eq aspect 'stative) :fail)
+	  (t pattern))))
+
+(defun tense-says (tense pattern &optional (aspect 'event))
+  "Can the tense with this name say the pattern?"
+  (let ((branch (find-if #'(lambda (branch) (subsume (second (assoc 'tense branch)) tense)) (alt-branches 'tense-selection))))
+    (or (null branch)
+	(let ((said (tense-tpattern branch aspect)))
+	  (not (or (eq said :fail) (eq (tpattern-unify pattern said) :fail)))))))
+
+(defun relations-added (pattern closure)
+  "How many relations of pattern do not follow from what the input says?"
+  (count-if #'(lambda (relation)
+		(let ((set (second (assoc (second relation) *tpattern-operators*))))
+		  (and set
+		       (/= 0 (logandc2 (aref closure (time-number (first relation)) (time-number (third relation))) set)))))
+	    pattern))
+
+(defun find-tense (pattern &optional (aspect 'event))
+  "The simplest tense that can say the pattern, or nil: the one with the fewest reference times, then the one that adds
+   the least to the pattern, then the present, then the first in tense-selection:
+   (:st :during :et)  Ruth is reading the letter, and not: was reading"
+  (let* ((graph (tpattern-graph pattern))
+	 (closure (if (eq graph :fail) :fail (tpattern-closure graph)))
+	 (best nil)
+	 (best-cost 0))
+    (unless (eq closure :fail)
+      (dolist (branch (alt-branches 'tense-selection) best)
+	(let ((said (tense-tpattern branch aspect)))
+	  (unless (or (eq said :fail) (eq (tpattern-unify pattern said) :fail))
+	    (let ((cost (+ (* 100 (missing-time (tpattern-graph said)))
+			   (* 10 (relations-added said closure))
+			   (if (eq (second (assoc 'time-frame branch)) 'present) 0 1))))
+	      (when (or (null best) (< cost best-cost))
+		(setf best (second (assoc 'tense branch))
+		      best-cost cost)))))))))
 
 
 (provide "tpat")

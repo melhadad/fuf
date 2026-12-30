@@ -24,6 +24,8 @@
 ;;;               20 Oct 92: Added level to trace-format
 ;;;               01 Jun 93: Added option == in cset functions.
 ;;;               30 May 94: Added relocate-fct to define-procedural-type
+;;;               30 Dec 26: special-unify: the undo of (p1 v1) with (p2 {y})
+;;;                          has the path of p1.  It had none, an error.
 ;;; Package:      FUG5
 ;;; Macros:       subtype, subtype-fctn
 ;;; -----------------------------------------------------------------------
@@ -296,7 +298,7 @@
 	   ((path-p (second pair2))
 	    ;; (p1 v1) (p2 {y}) (y v2)
 	    ;; -->  (p1 u(v1,v2))  (y {p1})
-	    (update-pair pointed-pair1 unified-value p-path1 frame)
+	    (update-pair pointed-pair1 unified-value new-path1 frame)
 	    (unless (eq pointed-pair1 pointed-pair2)
 	      (update-pair pointed-pair2 new-path1 p-path2 frame)))
 	   (t

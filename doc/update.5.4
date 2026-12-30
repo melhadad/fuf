@@ -39,6 +39,8 @@ Changes of December 2026, together with SURGE 2.4:
   When this was reached through a chain of paths, it could keep the value of a
   branch that had failed.  This concerns all grammars: an input can now take
   another branch, or unify where it failed before.
+- Backtracking over a special attribute, as tpattern, that the grammar gives as a
+  path stopped with an error if the input had a value for it (src/type.lisp).
 - MIT License.  Runs on recent versions of SBCL (tested with 2.6.11).
 
 

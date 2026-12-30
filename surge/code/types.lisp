@@ -60,6 +60,8 @@
 ;;;                            category-refused, clause-refused, list-refused,
 ;;;                            adverb-by-default, describer-by-default, how-refused,
 ;;;                            number-refused: nothing without a category or a word is lost
+;;;                            tense-by-tpattern, tense-refused: a tense from
+;;;                            (tpattern ((:et :before :st)))
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -210,6 +212,37 @@
 	    ((eq mood 'present-participle)
 	     (is 'present 'past 'present-perfect 'past-perfect 'past-progressive 'tense-16 'tense-17))
 	    (t t)))))
+
+(defun given-tpattern (constituent)
+  "Two values, for a clause or a verb group: the temporal pattern in the input, there or in its process, and its aspect"
+  (let ((pattern (below constituent 'tpattern)) (inner (below constituent 'process 'tpattern)))
+    (values (if (and pattern inner) (tpattern-unify pattern inner) (or pattern inner))
+	    (or (below constituent 'aspect) (below constituent 'process 'aspect)))))
+
+(defun tense-by-tpattern (path)
+  "The tense for a temporal pattern, if no tense is given:   (tpattern ((:et :before :st)))   Ruth read the letter.
+   For the feature (tense #(external tense-by-tpattern))"
+  (let ((constituent (leads-to (path-butlast path) nil)))
+    (multiple-value-bind (pattern aspect) (given-tpattern constituent)
+      (when (and (consp pattern)
+		 (null (below constituent 'tense))
+		 (null (below constituent 'process 'tense)))
+	(find-tense pattern (or aspect 'event))))))
+
+(defun tense-refused (path)
+  "Yes if no tense can say the temporal pattern and the aspect of a clause, or not the tense that is given.
+   *(tense past) (tpattern ((:st :precedes :et)))   *(tense present-progressive) (aspect stative)
+   For the feature (tense-refused #(external tense-refused))"
+  (let* ((clause (leads-to (path-butlast path) nil))
+	 (tense (or (below clause 'tense) (below clause 'process 'tense))))
+    (multiple-value-bind (pattern aspect) (given-tpattern clause)
+      (if (and (or pattern aspect)
+	       (or (eq pattern :fail)
+		   (if tense
+		       (not (tense-says tense pattern (or aspect 'event)))
+		     (and pattern (not (find-tense pattern (or aspect 'event)))))))
+	  'yes
+	'none))))
 
 (defun starts-with-displaced (mood)
   "Does a clause with this mood start with a displaced constituent?

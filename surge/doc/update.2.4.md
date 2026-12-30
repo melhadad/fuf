@@ -8,7 +8,8 @@ SURGE 2.4 is dated December 30, 2026. It starts from SURGE 2.2, and has
 - a better morphology and linearizer in FUF.
 
 Inputs for SURGE 2.2 can be used as they are, but see [Changed defaults](#changed-defaults). Examples of everything
-below are in [inputs/surge24.lisp](../inputs/surge24.lisp). `(test-words)` in
+below are in [inputs/surge24.lisp](../inputs/surge24.lisp), those of
+[temporal patterns](#temporal-patterns) in [inputs/tpattern.lisp](../inputs/tpattern.lisp). `(test-words)` in
 [inputs/words.lisp](../inputs/words.lisp) checks the morphology.
 
 The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `surge22-test`.
@@ -18,6 +19,7 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - [Changed defaults](#changed-defaults)
 - [Morphology and linearizer](#morphology-and-linearizer)
 - [Clauses](#clauses)
+- [Temporal patterns](#temporal-patterns)
 - [Questions and relative clauses](#questions-and-relative-clauses)
 - [Tag questions](#tag-questions)
 - [Clefts](#clefts)
@@ -71,6 +73,9 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - **The passive of a verb with only one participant** does not unify. In 2.2: "Ruth was slept."
 - **`focus` on the noun phrase in a prepositional phrase** makes the clause passive, "The letter was looked at by Ruth", or
   it does not unify. In 2.2 it was ignored. See [Prepositional passives](#prepositional-passives).
+- **`tpattern` and `aspect` in a clause** are no longer ignored. A pattern that contradicts itself or the `tense`, or that
+  no tense can say, does not unify. In 2.2, `(tense past) (tpattern ((:st :before :et)))` gave "Ruth read the letter."
+  See [Temporal patterns](#temporal-patterns).
 - **`position` in a relater** is no longer ignored, and an unknown one does not unify: `(position end)` gives "Ruth slept,
   however." In 2.2 it was always in front. The same for `(position middle)` in a role of `circum`. See
   [Parentheticals](#parentheticals).
@@ -199,6 +204,51 @@ In FUF: [src/lexicon.lisp](../../src/lexicon.lisp), [src/linearize3.lisp](../../
 - Negation without a finite verb: "Ruth tried not to open the letter". "Not opening the letter, Ruth slept". "Peter
   demanded that Ruth not open the letter".
 - A clause after "by": "Peter was surprised by Ruth's opening the letter". "Peter was surprised by what Ruth opened."
+
+
+## Temporal patterns
+
+`tpattern` says when something happens, and SURGE finds the tense. It is in the clause or in the process, in the place of
+`tense`:
+
+```lisp
+((cat clause)
+ (tpattern ((:et :before :st)))
+ (proc ((type material) (lex "read")))
+ (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+          (affected ((cat common) (lex "letter"))))))
+```
+
+"Ruth read the letter." In 2.2 a pattern in the clause was ignored, and most patterns in the process gave a wrong tense.
+
+The times are the speech time `:st`, the event time `:et`, and the reference times `:rt0` to `:rt4`:
+
+| `tpattern` | Sentence |
+|---|---|
+| `((:et :before :st))` | "Ruth read the letter." |
+| `((:et :equals :st))` | "Ruth reads the letter." |
+| `((:st :before :et))` | "Ruth will read the letter." |
+| `((:st :during :et))` | "Ruth is reading the letter." |
+| `((:et :before :rt1) (:rt1 :equals :st))` | "Ruth has read the letter." |
+| `((:et :before :rt1) (:rt1 :before :st))` | "Ruth had read the letter." |
+| `((:et :before :rt1) (:st :before :rt1))` | "Ruth will have read the letter." |
+| `((:st :equals :rt1) (:rt1 :precedes :rt0))` | "Ruth is going to read the letter." |
+| `((:rt0 :precedes :st) (:rt0 :during :et))` | "Ruth was reading the letter." |
+
+- **Relations:** `:equals`, `:before`, `:meets`, `:overlaps`, `:during`; `:in` (`:during`, also with a common start or end);
+  `:precedes` (`:before`, `:meets` or `:overlaps`); `:includes` (one is in the other, or they are equal); `:any`. They are
+  explained in [code/tpat.lisp](../code/tpat.lisp).
+- **All 36 tenses** have a pattern of their own. They are the first tests in
+  [inputs/tpattern.lisp](../inputs/tpattern.lisp).
+- **Several tenses can be right.** SURGE takes the one with the fewest reference times, then the one that adds the
+  least to the pattern, then the present.
+- **`aspect`** is `event` (the default), `process` or `stative`. A process or a state can go on around its time in a
+  simple tense. With `(aspect process)` the last pattern of the table gives "Ruth read the letter." With
+  `(aspect stative)`, `((:st :during :et))` gives "Ruth knows the letter", and a progressive tense does not unify.
+- **With `tense` as well**, the two must agree.
+- **What does not unify:** `((:et :before :st) (:st :before :et))`, also when a contradiction needs several steps; a
+  pattern that no tense can say, as the future in an infinitive; and one that is not well-formed: `((:et :sooner :st))`,
+  or `(:et :before :st)` with too few parentheses.
 
 
 ## Questions and relative clauses
@@ -948,6 +998,8 @@ A clause does not unify if an adverb cannot be said as the input asks:
 - "However, Ruth slept in the kitchen on Monday." In 2.2 a relater with two adverbials did not unify.
 - "Tomorrow, take the hammer and hit the nail." In 2.2 a conjunction of imperatives lost its adverbials without a word.
 - "The nurse who waited, in spite of the noise, opened the letter." In 2.2 the second comma was missing.
+- "Ruth read the letter", for `(tpattern ((:et :before :st)))`. In 2.2: "Ruth reads the letter." See
+  [Temporal patterns](#temporal-patterns).
 - FUF: after backtracking, a feature that is reached through a chain of paths could keep the value of the branch that
   failed.
 
