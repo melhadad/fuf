@@ -91,6 +91,9 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
   [Noun phrases](#noun-phrases). Words that contradict each other, "no few letters", do not unify either.
   `(determiner none)` still leaves out the whole determiner.
 - **A noun phrase with a quantifier**, and no number in the input, is plural: "Few letters." In 2.2: "Letter."
+- **A conjunction of noun phrases with a possessor, a describer, a classifier, a number or a feature of the determiner**
+  does not unify, and neither does a conjunction of prepositional phrases or adjectives with a modifier. In 2.2 these were
+  lost without a word. See [Modifiers of a conjunction](#modifiers-of-a-conjunction).
 - **Conjoined clauses:** ellipsis is done in more cases, and no longer where a tense, a polarity or a modal would be
   lost. See [Coordination and ellipsis](#coordination-and-ellipsis).
 
@@ -543,7 +546,8 @@ clause. It is in the middle by default, and the two others in front: "However, R
 - Qualifiers: also `np`, adverb, and clauses with "that", "when", "who": "five dollars a share", "the room upstairs",
   "the fact that Ruth slept".
 - Possessors: also date, measure and partitive; the "'s" is at the end of the phrase: "the king of England's car",
-  "three days' work".
+  "three days' work". Not after a comma, "Ruth, who's tired,'s sister", which does not unify: "the sister of Ruth, who's
+  tired".
 - Classifiers: also date, `cardinal` and `absolute-time`: "a 5 p.m. meeting".
 - `(status "other")` and a number: "the other two letters", but "two other letters" with `(definite no)`. An ordinal
   and a number: "the second two letters".
@@ -598,6 +602,38 @@ clause. It is in the middle by default, and the two others in front: "However, R
 - Questions: "Did Ruth open the letter and close the door?" "What did Ruth open and what did Peter close?" "Does Ruth
   have to open the letter and close the door?" Another verb in front is said: "Must Ruth open the letter and does she
   close the door?"
+
+### Modifiers of a conjunction
+
+A conjunction of noun phrases can have a `qualifier`, which is after the last member:
+
+```lisp
+((cat common)
+ (complex conjunction)
+ (distinct ~(((cat proper) (animate yes) (gender feminine) (lex "Ruth"))
+             ((cat proper) (animate yes) (gender masculine) (lex "Peter"))))
+ (qualifier ((cat clause)
+             (mood relative)
+             (scope {^ partic carrier})
+             (proc ((type ascriptive)))
+             (partic ((carrier ((cat common) (animate yes)))
+                      (attribute ((cat ap) (lex "tired"))))))))
+```
+
+"Ruth and Peter, who are tired."
+
+- It is the same as in a single noun phrase: "The king and the queen of England." "The king and the queen who opened the
+  letter." "The king and the queen, helped by Ruth." `restrictive` also does the same: after nouns there is no comma by
+  default, after a conjunction of only names a clause has commas.
+- "Who" if all members are persons: names of persons, `(animate yes)`, or a gender. Otherwise "which" or "that": "Ruth and
+  her letter, which were in the garden". `animate` in the conjunction overrides it.
+- The verb of the clause agrees as the main verb does: "Ruth and Peter, who are tired", "Ruth or Peter, who's tired", "Sam
+  and I, who are tired".
+- Also in an apposition: "Ruth, my sister, who's tired, slept."
+- A `qualifier` in the last member belongs to that one only: "Ruth and Peter, who's tired, slept."
+- All other modifiers belong in the members. For both at once, conjoin the nouns in the `head`: "my old king and queen", with
+  the possessor and the describer in the noun phrase. One of these nouns can have a `describer` or a `classifier` of its own:
+  "the king and old queen".
 
 ### Ellipsis in conjoined clauses
 
@@ -764,6 +800,8 @@ A clause does not unify if an adverb cannot be said as the input asks:
   letter?" "The letters the that Ruth opened."
 - "To whom do you think Ruth sent the letter?", also with `(dative-move no)`. In 2.2 the unification did not end.
 - "Ruth came by the two trains." "Ruth came by this train." In 2.2: "by trains", "by train".
+- "I, who am tired, slept." In 2.2 the unification did not end.
+- "The king and old queen slept." In 2.2 the describer was lost.
 - "However, Ruth slept in the kitchen on Monday." In 2.2 a relater with two adverbials did not unify.
 - "Tomorrow, take the hammer and hit the nail." In 2.2 a conjunction of imperatives lost its adverbials without a word.
 - "The nurse who waited, in spite of the noise, opened the letter." In 2.2 the second comma was missing.
@@ -780,8 +818,6 @@ A clause does not unify if an adverb cannot be said as the input asks:
 - "Had Ruth opened the letter, Peter would have slept."
 - "The more Ruth sleeps, the happier she is."
 - "There seems to be a problem."
-- A qualifier, describer or possessor of a whole conjunction: "Ruth and Peter, who are tired, slept."
-  Workaround: conjoined nouns in the head: "the king and queen who opened the letter".
 - The participant under scope must be in `partic`, if only as `((cat common))`.
 - A focusing adverb next to a date or an address.
   Workaround: put it in the `prep`, or in a place that is not adjacent.

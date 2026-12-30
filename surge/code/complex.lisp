@@ -40,6 +40,9 @@
 ;;;                            clauses: Alas, Ruth slept and Peter left.
 ;;;                            An adverb in the middle of a conjunction of clauses is
 ;;;                            refused; it was left out (nothing-inside)
+;;;                            Ruth and Peter, who are tired, slept: a qualifier of
+;;;                            the whole (modifiers-of-all); the other modifiers are
+;;;                            refused, they were left out
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -166,6 +169,7 @@
 	 ((common ((mood {^ generic-mood})))))))
      ((cat np)
       (:& index-agreement)
+      (:! modifiers-of-all)
       ;; Ruth's and Peter's cars, but with (joint yes): Ruth and Peter's car
       (alt joint-possessor
         (((joint #(under yes))
@@ -174,16 +178,21 @@
 	  (punctuation ((append-after "'s"))))
 	 ((common ((syntax ((case {^3 syntax case})))))))))
      ((cat verb-group))
-     ((cat adv))
-     ((cat ap))
+     ((cat adv)
+      (:! no-modifiers-of-all))
+     ((cat ap)
+      (:! no-modifiers-of-all))
      ((cat ordinal))
      ;; ten to 15 dollars
      ((cat cardinal)
       (number plural))
-     ((cat pp))
-     ((cat np-head))
+     ((cat pp)
+      (:! no-modifiers-of-all))
+     ((cat np-head)
+      (:! no-modifiers-of-all))
      ((cat partitive)
-      (:& index-agreement))
+      (:& index-agreement)
+      (:! modifiers-of-all))
      ((cat adj))))
 
   ;; Recurse through elements of list
@@ -209,6 +218,44 @@
       ;; 12 Aug 14 (ME) Share all clause pattern treatment with clause
       (:& clause-pattern))
      ((control (not (subsume 'clause #@{^ cat})))))))
+
+
+;; QUALIFIER of a conjunction or an apposition of noun phrases, as in one noun phrase (see qualifier in np.lisp):
+;; Ruth and Peter, who are tired, slept.     The king and the queen of England slept.
+;; Ruth or Peter, who is tired, slept.       Ruth, my sister, who is tired, slept.
+;; It is behind the last member.  The pronoun and the verb of a relative clause agree with the whole, as the verb of
+;; the clause does.  It is who if all members are persons.
+;; Other modifiers of the whole are refused (see words-lost in types.lisp): they would not be said.
+(def-alt modifiers-of-all
+  (((control (and (not (words-lost path)) (not #@{^ qualifier}))))
+   ((control (and (not (words-lost path)) #@{^ qualifier}))
+    ;; Ruth and Peter's sister, with (joint yes), but not: Ruth's and Peter's of England sister
+    (control (or (not (subsume 'possessive #@{^ syntax case})) (eq #@{^ joint} 'yes)))
+    (semantics ((qualifier {^2 qualifier})))
+    (alt persons
+      (((control (and (not #@{^ animate}) (only-persons (leads-to '{^} path))))
+	(animate yes))
+       ((control (or #@{^ animate} (not (only-persons (leads-to '{^} path))))))))
+    ;; After names a clause does not restrict, if nothing else is given: see basic-proper in np.lisp
+    (alt names
+      (((control (and (not #@{^ qualifier restrictive}) (subsume 'clause #@{^ qualifier cat})
+		      (only-names (leads-to '{^} path))))
+	(qualifier ((restrictive no))))
+       ((control (or #@{^ qualifier restrictive} (not (subsume 'clause #@{^ qualifier cat}))
+		     (not (only-names (leads-to '{^} path))))))))
+    (:! qualifier-before-s)
+    (semantics ((:& qualifier-itself))))
+   ;; Fail without trying more: see define-bk-class in gr-modular.lisp
+   ((control (words-lost path))
+    (modifier-refused yes)
+    (modifier-refused none))))
+
+;; For the other categories: very tired and happy is (modifier ((lex "very"))) in the first member.
+(def-alt no-modifiers-of-all
+  (((control (not (words-lost path))))
+   ((control (words-lost path))
+    (modifier-refused yes)
+    (modifier-refused none))))
 
 
 ;; The mood of a conjunction of clauses, and who has the binder:
@@ -260,8 +307,8 @@
     (constituent ((generic-cat {^ ^ common cat})))
     (constituent ((:! constituent-cat)))
     (constituent {^ distinct car})
-    (pattern (focusing-adverb constituent focusing-after))
-    (cset ((= constituent focusing-adverb focusing-after) (- common))))
+    (pattern (focusing-adverb constituent qualifier focusing-after))
+    (cset ((= constituent qualifier focusing-adverb focusing-after) (- common))))
 
    ((distinct ((cdr ((cdr ((car none))))))) ;; list has only 2 elts
     (opt ((conjunction ((cat conj) (lex "and"))))) ;; default
@@ -279,7 +326,7 @@
       (((complex conjunction)
 	(constituent1 ((punctuation ((after ((alt (given none))))))))
 	(pattern (dots start focusing-adverb pre-conj constituent1 conjunction constituent2
-                       focusing-after stop-kernel dots)))
+                       qualifier focusing-after stop-kernel dots)))
        ((complex apposition)
 	(alt apposition-restrictive
 	    (((restrictive no)
@@ -289,7 +336,7 @@
 	     ((restrictive yes)
 	      (constituent1 ((punctuation ((after none))))))
 	     ((constituent1 ((punctuation ((after given))))))))
-	(pattern (dots start focusing-adverb constituent1 constituent2 focusing-after stop-kernel dots)))))
+	(pattern (dots start focusing-adverb constituent1 constituent2 qualifier focusing-after stop-kernel dots)))))
     (cset ((+ constituent1 constituent2) (- common start stop-kernel)))
 
     ;; Add a special treatment for clauses
@@ -316,7 +363,7 @@
     (rest ((verbal-ellipsis {^ ^ verbal-ellipsis})
 	   (subject-ellipsis {^ ^ subject-ellipsis})))
     (:! clause-ellipsis)
-    (pattern (dots start focusing-adverb pre-conj constituent rest focusing-after stop-kernel dots))
+    (pattern (dots start focusing-adverb pre-conj constituent rest qualifier focusing-after stop-kernel dots))
     (cset ((+ constituent rest) (- common start stop-kernel))))))
 
 

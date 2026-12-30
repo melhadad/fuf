@@ -60,6 +60,12 @@
 ;;;                              counted (determiner-countable)
 ;;;                            - A focusing adverb before or after all the rest
 ;;;                              (see focusing.lisp)
+;;;               30 Dec 2026: - The king and old queen (described-noun)
+;;;                            - The qualifier is also for conjunctions
+;;;                              (qualifier-itself)
+;;;                            - I, who am tired, slept (noun-person)
+;;;                            - No 's after a comma: Ruth, who is tired,'s sister
+;;;                              (qualifier-before-s)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -237,6 +243,24 @@
      ((synt-funct #(under classifier))
       (unit ((number singular))))))
   )
+
+
+;; A noun in the head with a describer or a classifier of its own, for one of several nouns: the king and old queen
+(def-conj described-noun
+  (pattern (describer classifier noun))
+  (alt own-describer
+    (((control (not #@{^ describer})))
+     ((control #@{^ describer})
+      (describer ((cat ((alt (given adj))))
+		  (synt-funct describer))))))
+  (alt own-classifier
+    (((control (not #@{^ classifier})))
+     ((control #@{^ classifier})
+      (classifier ((cat ((alt (given noun))))
+		   (synt-funct classifier))))))
+  (noun ((cat noun)
+	 (lex {^2 lex})
+	 (number {^2 number}))))
 
 
 ;; Recursively embedded noun compounds
@@ -590,7 +614,7 @@
                      (number {^2 syntax number})
                      (common ((cat noun)))))))))))
        
-    (person third)
+    (:! noun-person)
     (alt definite (:wait definite)
       (((definite yes))
        ((definite #(under no)))))
@@ -662,7 +686,7 @@
     (cat proper)
     (np-type proper)
     ;; No is for names used like common nouns: every Monday, another Ruth  (after SURGE 2.3)
-    (syntax ((person third)))
+    (:! noun-person)
     (alt proper-definite
       (((syntax ((definite yes))))
        ((syntax ((definite #(under no))))
@@ -675,6 +699,15 @@
 	(cset ((- head))))
        ((:! proper-type)))))))
 
+
+
+;; The person of a noun phrase with a noun.  In a relative clause, what the pronoun stands for has the person
+;; of the phrase with the clause:   I, who am tired, slept.   Sam and I, who are tired, slept.
+(def-alt noun-person
+  (((control (not (person-of-pronoun (leads-to '{^} path))))
+    (person third))
+   ((control (person-of-pronoun (leads-to '{^} path)))
+    (animate yes))))
 
 
 (def-alt pronoun-type
@@ -967,7 +1000,10 @@
     ;; dots added 4/24/93 to allow split quantity constituent,
     ;; e.g., 2 games in a row at home
     ({^ pattern} (dots head dots qualifier focusing-after))
+    (:& qualifier-itself))))
 
+;; Also for the qualifier of a conjunction: see modifiers-of-all in complex.lisp
+(def-conj qualifier-itself
     (qualifier
      ((synt-funct qualifier)
       (alt qualifier-cat (:index cat)
@@ -1038,7 +1074,7 @@
 	    ((restrictive yes)
 	     (punctuation given))
 	    ((restrictive no)
-	     (punctuation given)))))))))
+	     (punctuation given)))))))
 
 
 (def-alt np-case (:index (syntax case))
@@ -1051,7 +1087,17 @@
 	   (head ((feature possessive))))
 	  ;; at the end of the phrase: the king of England's car  (after SURGE 2.3)
 	  ((semantics ((qualifier given)))
+	   (:! qualifier-before-s)
 	   (punctuation ((append-after "'s")))))))))
+
+
+;; The king of England's sister, but not: Ruth, who is tired,'s sister   (the sister of Ruth, who is tired)
+(def-alt qualifier-before-s
+  (((control (not (and (subsume 'possessive #@{^ syntax case}) (subsume 'no #@{^ semantics qualifier restrictive})))))
+   ;; Fail without trying more: see define-bk-class in gr-modular.lisp
+   ((control (and (subsume 'possessive #@{^ syntax case}) (subsume 'no #@{^ semantics qualifier restrictive})))
+    (modifier-refused yes)
+    (modifier-refused none))))
 
 
 

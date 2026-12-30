@@ -33,8 +33,8 @@
 ;;;                           the bk-class focusing-refused
 ;;;                         - the bk-classes ellipsis-refused, tag-refused,
 ;;;                           cleft-refused, topic-refused,
-;;;                           inversion-refused, passive-refused and
-;;;                           parenthetical-refused;
+;;;                           inversion-refused, passive-refused,
+;;;                           parenthetical-refused and modifier-refused;
 ;;;                           cat tag-question
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
@@ -256,6 +256,7 @@
   (define-bk-class 'inversion-refused 'inversion-refused) ; see inversion.lisp
   (define-bk-class 'passive-refused 'passive-refused)	; see passive.lisp
   (define-bk-class 'parenthetical-refused 'parenthetical-refused) ; see parenthetical.lisp
+  (define-bk-class 'modifier-refused 'modifier-refused)	; see complex.lisp
 
   (setf *any-at-unification* nil)
 
@@ -405,7 +406,11 @@
        ;; Filler for the head of an NP
        ((cat np-head)
         (complex none)
-        (alt np-head (((cat noun) (generic-cat noun))
+        (alt np-head (((cat noun) (generic-cat noun)
+		       (control (not (or #@{^ describer} #@{^ classifier}))))
+		      ;; the king and old queen: a noun with its own describer
+		      ((cat noun) (generic-cat noun)
+		       (:& described-noun))
                       ((:& noun-compound))
                       ((:& measure))
                       ((:& partitive))

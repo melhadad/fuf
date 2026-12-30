@@ -50,6 +50,7 @@
 ;;;                            same-subject compares the verb in front: Must Ruth open the
 ;;;                            letter and does she close the door?
 ;;;                            bare-verb: not with a parenthetical in the verb group
+;;;                            Added only-persons, words-lost: Ruth and Peter, who are tired
 ;;;                            Added place-or-passive: This bed was slept in
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
@@ -185,6 +186,11 @@
 	  ((member conjunction '("as well as" "rather than" "but not") :test #'equal) 'first)
 	  (t 'last))))
 
+(defun person-of-pronoun (np)
+  "Is the noun phrase at this absolute path the gap of I or you?   I, who am tired, slept
+   (control (person-of-pronoun (leads-to '{^} path)))"
+  (and (below np 'gap) (or (subsume 'first (below np 'person)) (subsume 'second (below np 'person)))))
+
 (defun joint-person (complex path)
   "The person of noun phrases joined by and.  first: Ruth and I (we); second: Ruth and you (you);
    nil: all are third, or the person of the complex is given.
@@ -221,6 +227,60 @@
     (let ((np (absolute-path np path)))
       (and (not (below np 'animate)) (inside np)))))
 
+
+(defun members (complex)
+  "The absolute paths of the members of a conjunction or an apposition"
+  (do ((list (path-extend complex 'distinct) (path-extend list 'cdr))
+       (members nil))
+      ((not (consp (below list 'car))) (nreverse members))
+    (push (path-extend list 'car) members)))
+
+(defun only-persons (np)
+  "Is what is at this absolute path a person, or are they all persons?   Ruth and Peter, who are tired
+   Not: Ruth and her letter, which were in the garden   An apposition is what its first member is."
+  (flet ((is (value feature) (subsume value (below np feature))))
+    (let ((members (members np)))
+      (cond ((below np 'animate) (is 'yes 'animate))
+	    ((eq (below np 'complex) 'apposition) (and members (only-persons (first members))))
+	    ((below np 'complex) (and members (every #'only-persons members)))
+	    ((is 'partitive 'cat) (only-persons (path-extend np 'part-of)))
+	    (t (or (is 'masculine 'gender) (is 'feminine 'gender) (is 'first 'person) (is 'second 'person)
+		   (is 'compound-proper 'cat)))))))
+
+(defun only-names (np)
+  "Ruth and Peter"
+  (let ((members (members np)))
+    (if members
+	(every #'only-names members)
+      (subsume 'proper (or (below np 'cat) 'common)))))
+
+(defvar *words-of-one*
+  '((np determiner possessor possessive describer classifier cardinal ordinal fraction multiplier adverb definite distance
+	total selective interrogative partitive quantitative exact orientation evaluative status degree comparative
+	superlative evaluation reference-polarity reference lex (head lex) (head complex))
+    (np-head determiner possessor describer classifier cardinal ordinal adverb qualifier)
+    (pp adverb describer classifier modifier qualifier)
+    (ap adverb describer classifier modifier intensifier qualifier comparative superlative inflected polarity)
+    (adv describer classifier modifier intensifier qualifier comparative superlative))
+  "What a noun phrase and other phrases can have, but not a conjunction of them.  Not head: the grammar adds an empty
+   one in one of Ruth and Peter")
+
+(defun words-lost (path)
+  "Does the input give a conjunction or an apposition something that belongs in its members?   my king and my queen,
+   not (possessor ...) in the conjunction.  For the whole there are conjoined nouns in the head: my king and queen
+   (control (words-lost path))"
+  (let* ((complex (leads-to '{^} path)) (cat (below complex 'cat))
+	 (features (cdr (find-if #'(lambda (words) (or (subsume (car words) cat)
+						       (and (eq (car words) 'np) (subsume 'partitive cat))))
+				 *words-of-one*))))
+    (flet ((given (place features) (some #'(lambda (feature) (apply #'below place (if (consp feature) feature (list feature)))) features)))
+      (or (given complex features)
+	  ;; king and queen: (determiner none) belongs in the members too
+	  (and (subsume 'np cat) (eq (gdp *input* (path-extend complex 'determiner)) 'none))
+	  ;; the king of England and queen
+	  (and (subsume 'np-head cat)
+	       (some #'(lambda (member) (given member (set-difference features '(describer classifier))))
+		     (members complex)))))))
 
 (defun question-word (np)
   "Which part of the noun phrase at this absolute path asks, if it has (interrogative yes)?
