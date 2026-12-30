@@ -12091,8 +12091,8 @@
    (topic ((on {^2 partic affected})))
    (focusing-1 ((lex "especially") (on {^2 partic affected})))))
 
-(def-test topic-refused-only
-  "<fail>"
+(def-test topic-only
+  "Only this letter did Ruth open."
   ((cat clause)
    (tense past)
    (proc ((type material) (lex "open")))
@@ -12101,8 +12101,8 @@
    (topic ((on {^2 partic affected})))
    (focusing-1 ((lex "only") (on {^2 partic affected})))))
 
-(def-test topic-refused-only-adjacent
-  "<fail>"
+(def-test topic-only-adjacent
+  "Only this letter did Ruth open."
   ((cat clause)
    (tense past)
    (proc ((type material) (lex "open")))
@@ -12121,8 +12121,8 @@
    (topic ((on {^2 partic affected})))
    (focusing-1 ((lex "just") (on {^2 partic affected})))))
 
-(def-test topic-refused-adverb-only
-  "<fail>"
+(def-test topic-adverb-only
+  "Only this letter did Ruth open."
   ((cat clause)
    (tense past)
    (proc ((type material) (lex "open")))
@@ -12802,8 +12802,8 @@
             (affected ((cat common) (distance near) (lex "letter")))))
    (topic ((on {^2 partic affected})))))
 
-(def-test topic-refused-nothing
-  "<fail>"
+(def-test topic-nothing
+  "Nothing did Ruth open."
   ((cat clause)
    (tense past)
    (proc ((type material) (lex "open")))
@@ -12811,8 +12811,8 @@
             (affected ((cat quantified-pronoun) (lex "nothing")))))
    (topic ((on {^2 partic affected})))))
 
-(def-test topic-refused-no-letter
-  "<fail>"
+(def-test topic-no-letter
+  "No letter did Ruth open."
   ((cat clause)
    (tense past)
    (proc ((type material) (lex "open")))
@@ -13641,8 +13641,8 @@
                                           (lex "Ruth")))
                                   (affected ((cat common) (distance near) (lex "letter")))))))))))
 
-(def-test topic-refused-few
-  "<fail>"
+(def-test topic-few
+  "Few of the letters did Ruth open."
   ((cat clause)
    (tense past)
    (proc ((type material) (lex "open")))
@@ -13766,6 +13766,2357 @@
             (possessor {^ affected})
             (possessed ((cat pronoun)))))
    (topic ((on {^2 partic possessed})))))
+
+;; ============================================================
+;; INVERSION
+;; ============================================================
+;; (inversion yes) with a place in front puts the verb before the subject: On the table was a letter.  After a negative
+;; phrase or one with only in front, the auxiliary is before the subject: Only on Monday did Ruth sleep.  With the
+;; focusing adverb so and (verb-phrase-ellipsis yes): So did Peter, Neither did Peter.  See code/inversion.lisp.  In
+;; "<fail>" the clause cannot be inverted.
+
+(def-test inversion-on-the-table-was-a-letter
+  "On the table was a letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-were-letters
+  "On the table were letters."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (number plural) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-is-a-letter
+  "On the table is a letter."
+  ((cat clause)
+   (tense present)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-was-the-letter
+  "On the table was the letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-was-ruth
+  "On the table was Ruth."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-has-been-a-letter
+  "On the table has been a letter."
+  ((cat clause)
+   (tense present-perfect)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-must-be-a-letter
+  "On the table must be a letter."
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "must")
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-was-no-letter
+  "On the table was no letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (total -) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-were-the-letter-and-the-key
+  "On the table were the letter and the key."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common)
+                      (complex conjunction)
+                      (distinct ~(((cat common) (lex "letter"))
+                                  ((cat common) (lex "key"))))))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-was-a-letter-on-monday
+  "On the table was a letter on Monday."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-monday-on-the-table-was-a-letter
+  "On Monday, on the table was a letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (front-adverbial-1 {^ circum time})
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-however-on-the-table-was-a-letter
+  "However, on the table was a letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (relaters ((time ((cat adv) (lex "however")))))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-yes-on-the-table-was-a-letter
+  "Yes, on the table was a letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (response ((lex "yes")))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-in-the-garden-stood-a-nurse
+  "In the garden stood a nurse."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})
+   (proc ((type material) (effective no) (lex "stand")))
+   (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test inversion-in-the-garden-stood-a-nurse-position
+  "In the garden stood a nurse."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (lex "garden")))
+                       (position front)))))
+   (proc ((type material) (effective no) (lex "stand")))
+   (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test inversion-in-the-garden-stood-a-nurse-on-monday
+  "In the garden stood a nurse on Monday."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})
+   (proc ((type material) (effective no) (lex "stand")))
+   (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test inversion-on-monday-in-the-garden-stood-a-nurse
+  "On Monday, in the garden stood a nurse."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum time})
+   (front-adverbial-2 {^ circum location})
+   (proc ((type material) (effective no) (lex "stand")))
+   (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test inversion-here-comes-the-nurse
+  "Here comes the nurse."
+  ((cat clause)
+   (tense present)
+   (inversion yes)
+   (circum ((location ((cat adv) (lex "here")))))
+   (front-adverbial-1 {^ circum location})
+   (proc ((type material) (effective no) (lex "come")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))))))
+
+(def-test inversion-here-comes-the-nurse-own
+  "Here comes the nurse."
+  ((cat clause)
+   (tense present)
+   (inversion yes)
+   (front-adverbial-1 ((cat adv) (lex "here")))
+   (proc ((type material) (effective no) (lex "come")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))))))
+
+(def-test inversion-here-is-the-letter
+  "Here is the letter."
+  ((cat clause)
+   (tense present)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (lex "letter"))) (location ((cat adv) (lex "here")))))))
+
+(def-test inversion-then-came-the-nurse
+  "Then came the nurse."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (front-adverbial-1 ((cat adv) (lex "then")))
+   (proc ((type material) (effective no) (lex "come")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))))))
+
+(def-test inversion-into-the-garden-came-a-nurse
+  "Into the garden came a nurse."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (pred-modif ((destination ((cat pp)
+                              (prep ((lex "into")))
+                              (np ((cat common) (lex "garden")))))))
+   (topic ((on {^2 pred-modif destination})))
+   (proc ((type material) (effective no) (lex "come")))
+   (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test inversion-in-the-garden-also-stood-a-nurse
+  "In the garden also stood a nurse."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})
+   (focusing-1 ((lex "also") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "stand")))
+   (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test inversion-on-the-table-was-only-a-letter
+  "On the table was only a letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (focusing-1 ((lex "only") (on {^2 partic located})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-only-on-the-table-was-a-letter
+  "Only on the table was a letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (focusing-1 ((lex "only") (on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-even-on-the-table-was-a-letter
+  "Even on the table was a letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (focusing-1 ((lex "even") (on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-only-in-the-garden-stood-a-nurse
+  "Only in the garden stood a nurse."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})
+   (focusing-1 ((lex "only") (on {^2 circum location})))
+   (proc ((type material) (effective no) (lex "stand")))
+   (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test inversion-peter-knows-that-on-the-table-was-a-letter
+  "Peter knows that on the table was a letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (inversion yes)
+                         (topic ((on {^2 partic location})))
+                         (proc ((type spatial)))
+                         (partic ((located ((cat common) (definite no) (lex "letter")))
+                                  (location ((cat pp)
+                                             (prep ((lex "on")))
+                                             (np ((cat common) (lex "table")))))))))))))
+
+(def-test inversion-on-the-table-was-a-letter-and-in-the-garden-stood-a-nurse
+  "On the table was a letter and in the garden stood a nurse."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (inversion yes)
+                (topic ((on {^2 partic location})))
+                (proc ((type spatial)))
+                (partic ((located ((cat common) (definite no) (lex "letter")))
+                         (location ((cat pp)
+                                    (prep ((lex "on")))
+                                    (np ((cat common) (lex "table"))))))))
+               ((cat clause)
+                (tense past)
+                (inversion yes)
+                (circum ((location ((cat pp)
+                                    (prep ((lex "in")))
+                                    (np ((cat common) (lex "garden")))))))
+                (front-adverbial-1 {^ circum location})
+                (proc ((type material) (effective no) (lex "stand")))
+                (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse"))))))))))
+
+(def-test inversion-in-the-garden-was-seen-a-nurse
+  "In the garden was seen a nurse."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (agentless yes)
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (definite no) (animate yes) (lex "nurse")))))
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})))
+
+(def-test inversion-in-the-garden-stood-a-nurse-who-was-tired
+  "In the garden stood a nurse who was tired."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})
+   (proc ((type material) (effective no) (lex "stand")))
+   (partic ((agent ((cat common)
+                    (definite no)
+                    (animate yes)
+                    (lex "nurse")
+                    (qualifier ((cat clause)
+                                (mood relative)
+                                (restrictive yes)
+                                (tense past)
+                                (scope {^ partic carrier})
+                                (proc ((type ascriptive)))
+                                (partic ((carrier ((cat common)))
+                                         (attribute ((cat ap) (lex "tired")))))))))))))
+
+(def-test inversion-saturday-on-the-table-was-the-letter
+  "Saturday -- On the table was the letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (circum ((time ((cat date) (day-name ((lex "Saturday"))) (position header)))))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-a-letter-was
+  "On the table, a letter was."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-on-the-table-a-letter-was-no
+  "On the table, a letter was."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic location})))
+   (inversion no)
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-a-letter-was-on-the-table
+  "A letter was on the table."
+  ((cat clause)
+   (tense past)
+   (inversion no)
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-a-letter-was-on-the-table-none
+  "A letter was on the table."
+  ((cat clause)
+   (tense past)
+   (inversion none)
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-no-front
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-pronoun
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat personal-pronoun) (gender neuter)))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-she
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat personal-pronoun) (gender feminine)))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-negative
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-tag
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (tag yes)
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-object
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})))
+
+(def-test inversion-refused-place-never
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (adverb ((lex "never")))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-question
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (mood yes-no)
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-ellipsis
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (verb-phrase-ellipsis yes)
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-cleft
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (cleft ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-maybe
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion maybe)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-time
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (front-adverbial-1 {^ circum time})
+   (proc ((type material) (effective no) (lex "stand")))
+   (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test inversion-refused-place-affected
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (inversion yes)
+   (topic ((on {^2 partic affected})))))
+
+(def-test inversion-refused-place-attribute
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (inversion yes)
+   (topic ((on {^2 partic attribute})))))
+
+(def-test inversion-refused-place-tired-in-garden
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})))
+
+(def-test inversion-refused-place-relater
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (relaters ((time ((cat adv) (lex "however")))))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-place-there
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))))))
+
+(def-test inversion-refused-place-long-distance
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (inversion yes)
+   (topic ((on {^2 partic phenomenon partic location})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type spatial)))
+                         (partic ((located ((cat common) (definite no) (lex "letter")))
+                                  (location ((cat pp)
+                                             (prep ((lex "on")))
+                                             (np ((cat common) (lex "table")))))))))))))
+
+(def-test inversion-refused-place-below
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic location})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (inversion yes)
+                         (proc ((type spatial)))
+                         (partic ((located ((cat common) (definite no) (lex "letter")))
+                                  (location ((cat pp)
+                                             (prep ((lex "on")))
+                                             (np ((cat common) (lex "table")))))))))))))
+
+(def-test inversion-refused-place-whether
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "whether")))
+                         (tense past)
+                         (inversion yes)
+                         (topic ((on {^2 partic location})))
+                         (proc ((type spatial)))
+                         (partic ((located ((cat common) (definite no) (lex "letter")))
+                                  (location ((cat pp)
+                                             (prep ((lex "on")))
+                                             (np ((cat common) (lex "table")))))))))))))
+
+(def-test inversion-refused-place-conjunction
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (inversion yes)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type spatial)))
+                (partic ((located ((cat common) (definite no) (lex "letter")))
+                         (location ((cat pp)
+                                    (prep ((lex "on")))
+                                    (np ((cat common) (lex "table"))))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type spatial)))
+                (partic ((located ((cat common) (definite no) (lex "letter")))
+                         (location ((cat pp)
+                                    (prep ((lex "on")))
+                                    (np ((cat common) (lex "table"))))))))))))
+
+(def-test inversion-refused-place-asked-below
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic phenomenon partic located})
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (inversion yes)
+                         (topic ((on {^2 partic location})))
+                         (proc ((type spatial)))
+                         (partic ((located ((cat common) (definite no) (lex "letter")))
+                                  (location ((cat pp)
+                                             (prep ((lex "on")))
+                                             (np ((cat common) (lex "table")))))))))))))
+
+(def-test inversion-only-this-letter-did-ruth-open
+  "Only this letter did Ruth open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-did-ruth-open-adjacent
+  "Only this letter did Ruth open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (place adjacent)))))
+
+(def-test inversion-only-this-letter-did-ruth-open-adverb
+  "Only this letter did Ruth open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (distance near)
+                       (adverb ((lex "only")))
+                       (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-did-ruth-not-open
+  "Only this letter did Ruth not open."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-did-she-not-open
+  "Only this letter did she not open."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-has-ruth-opened
+  "Only this letter has Ruth opened."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-has-she-not-opened
+  "Only this letter has she not opened."
+  ((cat clause)
+   (tense present-perfect)
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-will-ruth-open
+  "Only this letter will Ruth open."
+  ((cat clause)
+   (tense future)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-could-ruth-have-opened
+  "Only this letter could Ruth have opened."
+  ((cat clause)
+   (tense past)
+   (epistemic-modality "could")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-is-ruth-opening
+  "Only this letter is Ruth opening."
+  ((cat clause)
+   (tense present-progressive)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-does-ruth-open
+  "Only this letter does Ruth open."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-do-i-open
+  "Only this letter do I open."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-only-this-letter-did-ruth-open-didnt-she
+  "Only this letter did Ruth open, didn't she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-nothing-did-ruth-open
+  "Nothing did Ruth open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat quantified-pronoun) (lex "nothing")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test inversion-no-letter-did-ruth-open
+  "No letter did Ruth open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (total -) (lex "letter")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test inversion-few-of-the-letters-did-ruth-open
+  "Few of the letters did Ruth open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (number plural)
+                       (orientation -)
+                       (exact no)))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test inversion-nothing-did-ruth-open-did-she
+  "Nothing did Ruth open, did she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat quantified-pronoun) (lex "nothing")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test inversion-nobody-did-ruth-see
+  "Nobody did Ruth see."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat quantified-pronoun) (lex "nobody")))))
+   (topic ((on {^2 partic affected})))))
+
+(def-test inversion-to-nobody-did-ruth-give-the-letter
+  "To nobody did Ruth give the letter."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic affected})))
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat quantified-pronoun) (lex "nobody")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test inversion-only-to-sam-did-ruth-give-the-letter
+  "Only to Sam did Ruth give the letter."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test inversion-only-sam-did-ruth-give-the-letter
+  "Only Sam did Ruth give the letter."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))
+   (dative-move yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test inversion-only-with-this-key-did-ruth-open-this-letter
+  "Only with this key did Ruth open this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 pred-modif instrument})))
+   (pred-modif ((instrument ((cat pp)
+                             (prep ((lex "with")))
+                             (np ((cat common) (distance near) (lex "key")))))))
+   (focusing-1 ((lex "only") (on {^2 pred-modif instrument})))))
+
+(def-test inversion-only-this-letter-does-peter-know-that-ruth-opened
+  "Only this letter does Peter know that Ruth opened."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic phenomenon partic affected})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test inversion-only-this-letter-was-sam-given-by-ruth
+  "Only this letter was Sam given by Ruth."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 partic possessed})))
+   (focus {^ partic affected})
+   (focusing-1 ((lex "only") (on {^2 partic possessed})))
+   (dative-move yes)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (lex "Sam")))
+            (possessor {^ affected})
+            (possessed ((cat common) (distance near) (lex "letter")))))))
+
+(def-test inversion-only-on-monday-did-ruth-sleep
+  "Only on Monday did Ruth sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-only-on-monday-did-ruth-sleep-position
+  "Only on Monday did Ruth sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp)
+                   (position front)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))))
+
+(def-test inversion-only-on-monday-did-ruth-sleep-np
+  "Only on Monday did Ruth sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time np})))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-only-on-monday-did-ruth-sleep-in-the-garden
+  "Only on Monday did Ruth sleep in the garden."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-only-on-monday-was-ruth-tired
+  "Only on Monday was Ruth tired."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-only-then-did-ruth-sleep
+  "Only then did Ruth sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat adv) (lex "then")))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-only-because-the-letter-was-open-did-ruth-sleep
+  "Only because the letter was open did Ruth sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (tense past)
+                     (binder ((lex "because")))
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat common) (lex "letter")))
+                              (attribute ((cat ap) (lex "open")))))))))
+   (focusing-1 ((lex "only") (on {^2 circum reason})))
+   (front-adverbial-1 {^ circum reason})))
+
+(def-test inversion-only-on-monday-did-she-sleep
+  "Only on Monday did she sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-only-on-monday-was-the-letter-opened-by-ruth
+  "Only on Monday was the letter opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-only-on-monday-did-ruth-also-open-this-letter
+  "Only on Monday did Ruth also open this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-1 {^ circum time})
+   (focusing-2 ((lex "also") (on {^2 partic affected})))))
+
+(def-test inversion-in-the-garden-only-on-monday-did-ruth-sleep
+  "In the garden, only on Monday did Ruth sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-1 {^ circum location})
+   (front-adverbial-2 {^ circum time})))
+
+(def-test inversion-however-only-on-monday-did-ruth-sleep
+  "However, only on Monday did Ruth sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (relaters ((time ((cat adv) (lex "however")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-2 {^ circum time})))
+
+(def-test inversion-on-monday-only-this-letter-did-ruth-open
+  "On Monday, only this letter did Ruth open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (front-adverbial-1 {^ circum time})
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-at-no-time-did-ruth-open-this-letter
+  "At no time did Ruth open this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "at")))
+                   (np ((cat common) (total -) (lex "time")))))))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-at-no-time-did-ruth-open-this-letter-did-she
+  "At no time did Ruth open this letter, did she?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "at")))
+                   (np ((cat common) (total -) (lex "time")))))))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-at-no-time-did-ruth-open-this-letter-in-the-garden
+  "At no time did Ruth open this letter in the garden."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (time ((cat pp)
+                   (prep ((lex "at")))
+                   (np ((cat common) (total -) (lex "time")))))))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-ruth-opened-this-letter-in-the-garden-at-no-time
+  "Ruth opened this letter in the garden at no time."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (time ((cat pp)
+                   (prep ((lex "at")))
+                   (np ((cat common) (total -) (lex "time")))))))))
+
+(def-test inversion-never-has-ruth-opened-this-letter
+  "Never has Ruth opened this letter."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))))
+
+(def-test inversion-never-has-she-opened-this-letter
+  "Never has she opened this letter."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))))
+
+(def-test inversion-never-has-ruth-opened-this-letter-has-she
+  "Never has Ruth opened this letter, has she?"
+  ((cat clause)
+   (tense present-perfect)
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))))
+
+(def-test inversion-never-is-ruth-tired
+  "Never is Ruth tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))))
+
+(def-test inversion-never-does-ruth-have-a-letter
+  "Never does Ruth have a letter."
+  ((cat clause)
+   (tense present)
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (proc ((type possessive)))
+   (partic ((possessor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (possessed ((cat common) (definite no) (lex "letter")))))))
+
+(def-test inversion-rarely-does-ruth-sleep
+  "Rarely does Ruth sleep."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((frequency ((cat adv) (lex "rarely") (position front)))))))
+
+(def-test inversion-rarely-does-ruth-sleep-in-the-garden
+  "Rarely does Ruth sleep in the garden."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (frequency ((cat adv) (lex "rarely") (position front)))))))
+
+(def-test inversion-ruth-sleeps-in-the-garden-rarely
+  "Ruth sleeps in the garden rarely."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (frequency ((cat adv) (lex "rarely")))))))
+
+(def-test inversion-in-the-garden-ruth-sleeps-rarely
+  "In the garden, Ruth sleeps rarely."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (frequency ((cat adv) (lex "rarely")))))
+   (front-adverbial-1 {^ circum location})))
+
+(def-test inversion-ruth-sleeps-rarely
+  "Ruth sleeps rarely."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((frequency ((cat adv) (lex "rarely")))))))
+
+(def-test inversion-often-ruth-sleeps
+  "Often, Ruth sleeps."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((frequency ((cat adv) (lex "often") (position front)))))))
+
+(def-test inversion-in-no-garden-did-ruth-sleep
+  "In no garden did Ruth sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (total -) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})))
+
+(def-test inversion-only-in-the-garden-did-ruth-open-this-letter
+  "Only in the garden did Ruth open this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})
+   (focusing-1 ((lex "only") (on {^2 circum location})))))
+
+(def-test inversion-only-in-the-garden-did-ruth-open-this-letter-yes
+  "Only in the garden did Ruth open this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})
+   (focusing-1 ((lex "only") (on {^2 circum location})))))
+
+(def-test inversion-peter-knows-that-only-this-letter-did-ruth-open
+  "Peter knows that only this letter did Ruth open."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (topic ((on {^2 partic affected})))
+                         (focusing-1 ((lex "only") (on {^2 partic affected})))))))))
+
+(def-test inversion-peter-knows-that-never-has-ruth-opened-this-letter
+  "Peter knows that never has Ruth opened this letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense present-perfect)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (front-adverbial-1 ((cat adv) (lex "never")))))))))
+
+(def-test inversion-ruth-slept-but-only-on-monday-did-peter-sleep
+  "Ruth slept but only on Monday did Peter sleep."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "but")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))))
+                (circum ((time ((cat pp)
+                                (prep ((lex "on")))
+                                (np ((cat proper) (lex "Monday")))))))
+                (focusing-1 ((lex "only") (on {^2 circum time})))
+                (front-adverbial-1 {^ circum time}))))))
+
+(def-test inversion-only-this-letter-did-ruth-pick-up
+  "Only this letter did Ruth pick up."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "pick") (particle "up")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-never-has-ruth-opened-this-letter-and-never-has-peter-closed-the-door
+  "Never has Ruth opened this letter and never has Peter closed the door."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense present-perfect)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (distance near) (lex "letter")))))
+                (front-adverbial-1 ((cat adv) (lex "never"))))
+               ((cat clause)
+                (tense present-perfect)
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "door")))))
+                (front-adverbial-1 ((cat adv) (lex "never"))))))))
+
+(def-test inversion-only-this-letter-did-ruth
+  "Only this letter did Ruth."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-saturday-only-this-letter-did-the-nurse-open
+  "Saturday -- Only this letter did the nurse open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (circum ((time ((cat date) (day-name ((lex "Saturday"))) (position header)))))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test inversion-with-no-key-ruth-slept
+  "With no key, Ruth slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((accompaniment ((cat pp)
+                            (position front)
+                            (prep ((lex "with")))
+                            (np ((cat common) (total -) (lex "key")))))))))
+
+(def-test inversion-in-no-time-ruth-opened-this-letter
+  "In no time, Ruth opened this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "in")))
+                   (np ((cat common) (total -) (lex "time")))))))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-at-no-time-ruth-opened-this-letter-no
+  "At no time, Ruth opened this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (inversion no)
+   (circum ((time ((cat pp)
+                   (prep ((lex "at")))
+                   (np ((cat common) (total -) (lex "time")))))))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-never-open-the-letter
+  "Never open the letter."
+  ((cat clause)
+   (mood imperative)
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (proc ((type material) (lex "open")))
+   (partic ((affected ((cat common) (lex "letter")))))))
+
+(def-test inversion-refused-topic-no
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat quantified-pronoun) (lex "nothing")))))
+   (topic ((on {^2 partic affected})))
+   (inversion no)))
+
+(def-test inversion-refused-just
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "just") (on {^2 partic affected})))))
+
+(def-test inversion-refused-question
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-refused-never-question
+  "<fail>"
+  ((cat clause)
+   (tense present-perfect)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))))
+
+(def-test inversion-refused-because
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (circum ((reason ((cat clause)
+                     (tense present-perfect)
+                     (mood bound-adverbial)
+                     (binder ((lex "because")))
+                     (proc ((type material) (lex "open")))
+                     (partic ((agent ((cat proper)
+                                      (animate yes)
+                                      (gender feminine)
+                                      (lex "Ruth")))
+                              (affected ((cat common) (lex "letter")))))
+                     (front-adverbial-1 ((cat adv) (lex "never")))))))))
+
+(def-test inversion-refused-two
+  "<fail>"
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (front-adverbial-2 ((cat adv) (lex "rarely")))))
+
+(def-test inversion-refused-not-last
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))
+   (front-adverbial-1 {^ circum time})
+   (front-adverbial-2 {^ circum location})))
+
+(def-test inversion-refused-negative-before-topic
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (front-adverbial-1 ((cat adv) (lex "never")))))
+
+(def-test inversion-refused-conjunction
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test inversion-refused-asked-below
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (tense present)
+   (scope {^ partic phenomenon partic affected})
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense present-perfect)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))
+                         (front-adverbial-1 ((cat adv) (lex "never")))))))))
+
+(def-test inversion-so-did-peter
+  "So did Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-neither-did-peter
+  "Neither did Peter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-neither-did-peter-neither
+  "Neither did Peter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "neither") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-nor-did-peter
+  "Nor did Peter."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "nor") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-so-does-peter
+  "So does Peter."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-so-do-i
+  "So do I."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-so-has-she
+  "So has she."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-neither-has-she
+  "Neither has she."
+  ((cat clause)
+   (tense present-perfect)
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun) (gender feminine)))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-so-will-peter
+  "So will Peter."
+  ((cat clause)
+   (tense future)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-neither-will-peter
+  "Neither will Peter."
+  ((cat clause)
+   (tense future)
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-so-can-peter
+  "So can Peter."
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "can")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-neither-can-peter
+  "Neither can Peter."
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "can")
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-neither-could-peter-have
+  "Neither could Peter have."
+  ((cat clause)
+   (tense past)
+   (epistemic-modality "could")
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-so-is-peter
+  "So is Peter."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (attribute ((cat ap) (lex "tired")))))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic carrier})))))
+
+(def-test inversion-so-am-i
+  "So am I."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (person first) (number singular)))
+            (attribute ((cat ap) (lex "tired")))))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic carrier})))))
+
+(def-test inversion-neither-are-they
+  "Neither are they."
+  ((cat clause)
+   (tense present)
+   (polarity negative)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat personal-pronoun) (number plural)))
+            (attribute ((cat ap) (lex "tired")))))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic carrier})))))
+
+(def-test inversion-so-was-the-letter
+  "So was the letter."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic affected})))))
+
+(def-test inversion-ruth-slept-and-so-did-peter
+  "Ruth slept and so did Peter."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))))
+                (focusing-1 ((lex "so") (on {^2 partic agent})))
+                (verb-phrase-ellipsis yes))))))
+
+(def-test inversion-ruth-didnt-sleep-and-neither-did-peter
+  "Ruth didn't sleep and neither did Peter."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (polarity negative)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (polarity negative)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))))
+                (focusing-1 ((lex "so") (on {^2 partic agent})))
+                (verb-phrase-ellipsis yes))))))
+
+(def-test inversion-ruth-is-tired-and-so-is-peter
+  "Ruth is tired and so is Peter."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense present)
+                (proc ((type ascriptive)))
+                (partic ((carrier ((cat proper)
+                                   (animate yes)
+                                   (gender feminine)
+                                   (lex "Ruth")))
+                         (attribute ((cat ap) (lex "tired"))))))
+               ((cat clause)
+                (tense present)
+                (proc ((type ascriptive)))
+                (partic ((carrier ((cat proper)
+                                   (animate yes)
+                                   (gender masculine)
+                                   (lex "Peter")))
+                         (attribute ((cat ap) (lex "tired")))))
+                (verb-phrase-ellipsis yes)
+                (focusing-1 ((lex "so") (on {^2 partic carrier}))))))))
+
+(def-test inversion-ruth-opened-the-letter-and-so-did-peter
+  "Ruth opened the letter and so did Peter."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter")))))
+                (verb-phrase-ellipsis yes)
+                (focusing-1 ((lex "so") (on {^2 partic agent}))))))))
+
+(def-test inversion-so-did-peter-on-monday
+  "So did Peter on Monday."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test inversion-so-did-ruth-and-peter
+  "So did Ruth and Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper)
+                    (complex conjunction)
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-peter-knows-that-so-did-ruth
+  "Peter knows that so did Ruth."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))
+                         (focusing-1 ((lex "so") (on {^2 partic agent})))
+                         (verb-phrase-ellipsis yes)))))))
+
+(def-test inversion-so-did-peter-didnt-he
+  "So did Peter, didn't he?"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)
+   (tag yes)))
+
+(def-test inversion-neither-did-peter-did-he
+  "Neither did Peter, did he?"
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-however-so-did-peter
+  "However, so did Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)
+   (relaters ((time ((cat adv) (lex "however")))))))
+
+(def-test inversion-saturday-so-did-the-nurse
+  "Saturday -- So did the nurse."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common) (animate yes) (gender feminine) (lex "nurse")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)
+   (circum ((time ((cat date) (day-name ((lex "Saturday"))) (position header)))))))
+
+(def-test inversion-refused-so-no-ellipsis
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))))
+
+(def-test inversion-refused-so-object
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (lex "letter")))))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic affected})))))
+
+(def-test inversion-refused-neither-positive
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "neither") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-refused-nor-positive
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "nor") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-refused-so-question
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-refused-so-topic
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic agent})))))
+
+(def-test inversion-refused-so-place
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic agent}) (place medial)))))
+
+(def-test inversion-refused-so-infinitive
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (verb-phrase-ellipsis yes)
+                         (focusing-1 ((lex "so") (on {^2 partic agent})))
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test inversion-refused-so-no
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)
+   (inversion no)))
+
+(def-test inversion-refused-so-whether
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "whether")))
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))))
+                         (focusing-1 ((lex "so") (on {^2 partic agent})))
+                         (verb-phrase-ellipsis yes)))))))
+
+(def-test inversion-refused-so-twice
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)
+   (focusing-2 ((lex "so") (on {^2 partic agent})))))
+
+(def-test inversion-refused-so-too
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)
+   (focusing-2 ((lex "too") (on {^2 partic agent})))))
+
+(def-test inversion-refused-so-also
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)
+   (circum ((addition ((cat adv) (lex "too")))))))
+
+(def-test inversion-in-the-garden-stood-up-a-nurse
+  "In the garden stood up a nurse."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})
+   (proc ((type material) (effective no) (lex "stand") (particle "up")))
+   (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test inversion-on-the-table-was-still-a-letter
+  "On the table was still a letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (adverb ((lex "still")))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-in-the-garden-stood-quietly-a-nurse
+  "In the garden stood quietly a nurse."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})
+   (post-adverb ((lex "quietly")))
+   (proc ((type material) (effective no) (lex "stand")))
+   (partic ((agent ((cat common) (definite no) (animate yes) (lex "nurse")))))))
+
+(def-test inversion-on-the-table-has-to-be-a-letter
+  "On the table has to be a letter."
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "has to")
+   (inversion yes)
+   (topic ((on {^2 partic location})))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
+
+(def-test inversion-refused-never-has-to
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))))
+
+(def-test inversion-refused-so-has-to
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test inversion-refused-never-cleft
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (cleft ((on {^2 partic agent})))))
+
+(def-test inversion-never-was-there-a-letter
+  "Never was there a letter."
+  ((cat clause)
+   (tense past)
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))))))
+
+(def-test inversion-not-until-monday-did-ruth-sleep
+  "Not until Monday did Ruth sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "until") (adverb ((lex "not")))))
+                   (np ((cat proper) (lex "Monday")))))))
+   (front-adverbial-1 {^ circum time})))
+
+(def-test inversion-hardly-ever-has-ruth-opened-this-letter
+  "Hardly ever has Ruth opened this letter."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "hardly ever")))))
+
+(def-test inversion-no-doubt-ruth-opened-this-letter
+  "No doubt Ruth opened this letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "no doubt")))))
+
+(def-test inversion-only-that-ruth-opened-this-letter-does-peter-know
+  "Only that Ruth opened this letter does Peter know."
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon})))
+   (focusing-1 ((lex "only") (on {^2 partic phenomenon})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test inversion-refused-only-no-that
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (topic ((on {^2 partic phenomenon})))
+   (focusing-1 ((lex "only") (on {^2 partic phenomenon})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (distance near) (lex "letter")))))))))))
+
+(def-test inversion-never-does-ruth-want-to-open-the-letter
+  "Never does Ruth want to open the letter."
+  ((cat clause)
+   (tense present)
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test inversion-ruth-wants-never-to-open-the-letter
+  "Ruth wants never to open the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (front-adverbial-1 ((cat adv) (lex "never")))
+                         (mood to-infinitive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test inversion-only-this-letter-did-ruth-even-open
+  "Only this letter did Ruth even open."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))
+   (focusing-2 ((lex "even") (on {^2 proc})))))
+
+(def-test inversion-peter-said-so-did-ruth
+  "Peter said, ``So did Ruth.''"
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "say")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood declarative)
+                         (quoted yes)
+                         (tense past)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))
+                         (focusing-1 ((lex "so") (on {^2 partic agent})))
+                         (verb-phrase-ellipsis yes)))))))
+
+(def-test inversion-did-ruth-open-the-letter-in-the-garden-at-no-time
+  "Did Ruth open the letter in the garden at no time?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))
+            (time ((cat pp)
+                   (prep ((lex "at")))
+                   (np ((cat common) (total -) (lex "time")))))))))
+
+(def-test inversion-peter-knows-whether-ruth-opened-the-letter-in-the-garden-at-no-time
+  "Peter knows whether Ruth opened the letter in the garden at no time."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "whether")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))
+                         (circum ((location ((cat pp)
+                                             (prep ((lex "in")))
+                                             (np ((cat common) (lex "garden")))))
+                                  (time ((cat pp)
+                                         (prep ((lex "at")))
+                                         (np ((cat common) (total -) (lex "time")))))))))))))
+
+(def-test inversion-refused-relater-after
+  "<fail>"
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (relaters ((time ((cat adv) (lex "however")))))))
+
+(def-test inversion-refused-place-by
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "see")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (affected ((cat common) (definite no) (animate yes) (lex "nurse")))))
+   (inversion yes)
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))
+   (front-adverbial-1 {^ circum location})))
+
+(def-test inversion-ruth-slept-so-did-peter-and-so-did-i
+  "Ruth slept, so did Peter and so did I."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))))
+                (focusing-1 ((lex "so") (on {^2 partic agent})))
+                (verb-phrase-ellipsis yes))
+               ((cat clause)
+                (tense past)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat personal-pronoun) (person first) (number singular)))))
+                (focusing-1 ((lex "so") (on {^2 partic agent})))
+                (verb-phrase-ellipsis yes))))))
+
+(def-test inversion-refused-so-missing
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic nosuch})))
+   (verb-phrase-ellipsis yes)))
 
 ;; ============================================================
 ;; ADVERBIALS
@@ -15684,6 +18035,19 @@
                          (affected ((cat common) (lex "door")))))
                 (focusing-1 ((lex "only") (on {^2 partic agent}))))))))
 
+(def-test focusing-only-in-front
+  "Only on Monday did Ruth open the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp)
+                   (position front)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (lex "Monday")))))))
+   (focusing-1 ((lex "only") (on {^2 circum time})))))
+
 (def-test focusing-refused-question
   "<fail>"
   ((cat clause)
@@ -15851,19 +18215,6 @@
    (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
             (affected ((cat common) (lex "letter")))))
    (focusing-1 ((lex "only") (on {^2 partic affected}) (under-negation yes)))))
-
-(def-test focusing-refused-in-front
-  "<fail>"
-  ((cat clause)
-   (tense past)
-   (proc ((type material) (lex "open")))
-   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
-            (affected ((cat common) (lex "letter")))))
-   (circum ((time ((cat pp)
-                   (position front)
-                   (prep ((lex "on")))
-                   (np ((cat proper) (lex "Monday")))))))
-   (focusing-1 ((lex "only") (on {^2 circum time})))))
 
 (def-test focusing-refused-question-not
   "<fail>"

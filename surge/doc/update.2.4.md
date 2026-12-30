@@ -22,6 +22,7 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - [Tag questions](#tag-questions)
 - [Clefts](#clefts)
 - [Topicalization](#topicalization)
+- [Inversion](#inversion)
 - [Phrases](#phrases)
 - [Noun phrases](#noun-phrases)
 - [Coordination and ellipsis](#coordination-and-ellipsis)
@@ -51,6 +52,10 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - **Adverbials in a wh-question or a relative clause** stay at the end if they have no position: "Where did Ruth
   sleep on Monday?" In 2.2 the second one went to the front: "On Monday, where did Ruth sleep?"
   In statements and yes-no questions it still does.
+- **After a negative adverbial in front** the auxiliary is before the subject: "At no time did Ruth open the letter."
+  "Rarely does Ruth sleep." In 2.2: "At no time, Ruth opened the letter." See [Inversion](#inversion).
+  Without a position it is at the end, also as the second one: "Ruth sleeps in the garden rarely." In 2.2: "Rarely, Ruth
+  sleeps in the garden."
 - **A question about a prepositional phrase** has its preposition in front: "On whom did Ruth depend?" "In spite of
   what did Ruth sleep?" In 2.2, the `prep` was lost in most roles: "What did Ruth depend?"
 - **"With whom", "for whom" and "against whom" in a relative clause** only if the noun is a person, with
@@ -326,7 +331,7 @@ opened.":
 
 - `on` leads to a participant or to a role of `pred-modif`, also in a clause inside this one. For a role of `circum`
   there is `front-adverbial-1`: see [Adverbials](#adverbials).
-- There is always a comma after the topic. It stands next to the subject, after all else that is in front: "However,
+- There is a comma after the topic, but not with [inversion](#inversion): "Only this letter did Ruth open." It stands next to the subject, after all else that is in front: "However,
   this letter, Ruth opened." The adverbials go to the end if the input does not put them in front: "This letter, Ruth
   opened in the garden on Monday."
 - The clause is a statement, a conjunct, or a clause with "that": "Peter knows that this letter, Ruth opened."
@@ -340,10 +345,66 @@ opened.":
   - if the phrase cannot be moved: the subject, of this clause or of the one it is in; a part of the subject; the
     pronoun "it"; a part of a noun phrase or of a conjunction; a part of words in quotes; the noun phrase after "there
     is";
-  - if the phrase needs the order "Only this letter did Ruth open.": with "only", "no", "nothing", "few" ...;
   - in a question, a command, an infinitive, and all other subordinate clauses;
   - together with `cleft`, or if a clause above moves something out of this one: "What does Peter think that to Sam,
     Ruth gave?"
+
+
+## Inversion
+
+The verb before the subject in a statement ([code/inversion.lisp](../code/inversion.lisp)).
+
+**After a place**, if the input asks for it with `(inversion yes)` and puts the place in front, with `topic` or with
+`front-adverbial-1`. "On the table was a letter.":
+
+```lisp
+(inversion yes)
+(proc ((type spatial)))
+(partic ((located ((cat common) (definite no) (lex "letter")))
+         (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))
+(topic ((on {^2 partic location})))
+```
+
+- Also: "In the garden stood a nurse.", with `(front-adverbial-1 {^ circum location})`. "Here comes the nurse." "On the
+  table were letters." "On the table must be a letter."
+- Only with "be" and with verbs without an object. The clause does not unify with a personal pronoun or a clause as
+  subject, in the negative, with `tag` or `verb-phrase-ellipsis`, or without a place in front.
+
+**After a negative phrase or one with "only"** in front, always and without a feature. The auxiliary is before the
+subject, "do" if there is none:
+
+| In front | Sentence |
+|---|---|
+| `topic`, with "only" in `focusing-1` | "Only this letter did Ruth open." |
+| `topic` | "Nothing did Ruth open." "To nobody did Ruth give the letter." |
+| `(front-adverbial-1 {^ circum time})`, with "only" in `focusing-1` | "Only on Monday did Ruth sleep." |
+| `(front-adverbial-1 ((cat adv) (lex "never")))` | "Never has Ruth opened this letter." |
+| a role of `circum` with `(position front)` | "At no time did Ruth open the letter." "Rarely does Ruth sleep." |
+
+- A negative adverbial that the input does not put in front goes to the end: "Ruth opened the letter at no time."
+- "not" stays after the subject: "Only this letter did Ruth not open."
+- `(inversion no)` prevents it after an adverbial: "At no time, Ruth opened the letter." There is none in "With no key,
+  Ruth slept.", "For no reason, Ruth slept." and "In no time, Ruth opened the letter.", nor in a command: "Never open
+  the letter."
+- After such a phrase, and with "so", the clause does not unify with a modal of several words: "has to", "is going to".
+
+**"So" and "neither"**, as a focusing adverb on the subject, with `(verb-phrase-ellipsis yes)`:
+
+```lisp
+(verb-phrase-ellipsis yes)
+(focusing-1 ((lex "so") (on {^2 partic agent})))
+```
+
+- "Ruth slept and so did Peter." "So is Peter." "So do I." With `(polarity negative)`: "Neither did Peter.", and with
+  `(lex "nor")` "Nor did Peter."
+
+For all three:
+
+- The clause is a statement, a conjunct, or a clause with "that": "Peter knows that only this letter did Ruth open."
+- There is no comma after the phrase, and it is the last one in front: "However, on the table was a letter." "On Monday,
+  only this letter did Ruth open." The other adverbials go to the end if the input does not put them in front.
+- A clause that needs inversion and cannot have it does not unify: a question, a clause with "because" or "whether", a
+  cleft, a conjunction of clauses as a whole, or a clause out of which something is moved.
 
 
 ## Phrases
@@ -556,7 +617,7 @@ A clause does not unify if an adverb cannot be said as the input asks:
 - an adverb with `(under-negation no)` comes after one with `yes`
 - `under-negation` cannot be said as it is given: with `(under-negation no)`, "just" cannot be in "Didn't Ruth open the
   letter?"
-- "only" is on an adverbial in front, which needs the order "Only on Monday did Ruth sleep"
+- "only" is on an adverbial in front of a clause that cannot have [inversion](#inversion), such as a question
 - the clause is a conjunction: put the adverb in the conjuncts.
 
 
@@ -598,7 +659,8 @@ A clause does not unify if an adverb cannot be said as the input asks:
   Workaround: constituents in the places themselves, as in `place-c5` in
   [inputs/surge24.lisp](../inputs/surge24.lisp): "Bo often runs home this way now."
 - "This letter, Ruth opened it."
-- "On the table was a letter."
+- "Had Ruth opened the letter, Peter would have slept."
+- A question with a modal of several words: "Has to Ruth open the letter?"
 - "The letter was looked at."
 - "Ruth, however, slept."
 - "The more Ruth sleeps, the happier she is."

@@ -52,6 +52,19 @@
 
 (in-package "FUG5")
 
+;; The tensed verb before the subject: in questions, and with inversion in statements (see inversion.lisp)
+(def-conj auxiliary-in-front
+  (cset ((- fronted-aux)))
+  (alt aux (:wait {^ verb tensed-feature})
+    (((fronted-aux
+       ((person {^2 verb tensed-feature person})
+	(number {^2 verb tensed-feature number})
+	(ending {^2 verb tensed-feature ending})
+	(tense  {^2 verb tensed-feature tense })
+	(auxiliary {^2 verb tensed-feature auxiliary})
+	(cat    {^2 verb tensed-feature cat})
+	(lex    {^2 verb tensed-feature lex})))))))
+
 (def-alt mood
   ;; MOOD SYSTEM
   ;; For relative and interrogative, the mapping scope to role is
@@ -88,16 +101,7 @@
 	  (((mood wh))
 	   ((mood yes-no))))
 	(process ((interrogative {^2 mood})))
-	(cset ((- fronted-aux)))
-	(alt aux (:wait {^ verb tensed-feature})
-	  (((fronted-aux
-	     ((person {^2 verb tensed-feature person})
-	      (number {^2 verb tensed-feature number})
-	      (ending {^2 verb tensed-feature ending})
-	      (tense  {^2 verb tensed-feature tense })
-	      (auxiliary {^2 verb tensed-feature auxiliary})
-	      (cat    {^2 verb tensed-feature cat})
-	      (lex    {^2 verb tensed-feature lex})))))))
+	(:& auxiliary-in-front))
 
        ;; wh-nominal: an embedded question.  Like wh, it has a scope and a question in front, but there is
        ;; no inversion.  It can be used where any bound-nominal can.

@@ -45,7 +45,8 @@
 ;;;                         - focusing-1, focusing-2, focusing-3 (focusing.lisp)
 ;;;                         - Verb phrase ellipsis: Peter did too
 ;;;                         - Tag questions (tag in mood.lisp)
-;;;                         - Clefts (cleft.lisp), topicalization (topic.lisp)
+;;;                         - Clefts (cleft.lisp), topicalization (topic.lisp),
+;;;                           inversion (inversion.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -369,11 +370,12 @@
   (:! verb-phrase-ellipsis)
 
   ;; One alt for all: another one for a clause without them would lengthen the search
-  (alt cleft-topic-and-tag
-    (((control (not (or (needs-cleft path) (has-topic path) (has-tag path)))))
-     ((control (or (needs-cleft path) (has-topic path) (has-tag path)))
+  (alt cleft-topic-inversion-and-tag
+    (((control (not (or (needs-cleft path) (has-topic path) (inversion-kind path) (has-tag path)))))
+     ((control (or (needs-cleft path) (has-topic path) (inversion-kind path) (has-tag path)))
       (:! cleft)
       (:! topic)
+      (:! inversion)
       (:! tag))))
 
   ;; Last: it fails for good if a focusing adverb cannot be said as the input asks

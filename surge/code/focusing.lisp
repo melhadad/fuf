@@ -51,6 +51,7 @@
 ;;                      focusing-over-adverb  Ruth has just never opened the letter.
 ;;                      focusing-adverb       Ruth didn't just open the letter.  Ruth has never even opened it.
 ;; At the end:          focusing-before-adverbials, focusing-final
+;; In front:            focusing-in-front     So did Peter.  Neither did Peter.  (with inversion: inversion.lisp)
 
 (in-package "FUG5")
 
@@ -66,11 +67,12 @@
 	  ((in "too" "as well" "either" "above all" "most of all") 'final)
 	  ((in "alone" "in particular" "for example" "for instance") 'after)
 	  ((in "especially") 'particular)
+	  ((in "so" "neither" "nor") 'so)	; So did Peter: see inversion.lisp
 	  (t 'restrictive))))
 
 (defun same-focusing-word (word1 word2)
-  "Too and either are one word"
-  (flet ((word (word) (if (string-equal word "either") "too" word)))
+  "Too and either are one word, and so are so and neither: *So did Peter too."
+  (flet ((word (word) (if (member word '("either" "so" "neither" "nor") :test #'string-equal) "too" word)))
     (and (stringp word1) (stringp word2) (string-equal (word word1) (word word2)))))
 
 (defun words-in (place)
@@ -200,7 +202,10 @@
    never    Ruth has never opened the letter.   (the name of its slot)"
   (flet ((negative (&rest features) (subsume 'negative (apply #'below clause features))))
     (if (or (negative 'polarity) (negative 'process 'polarity))
-	(if (and (subsume 'interrogative (below clause 'mood)) (not (is-cleft clause))) 'fronted 'not)
+	(if (or (and (subsume 'interrogative (below clause 'mood)) (not (is-cleft clause)))
+		(member (clause-inversion clause) '(auxiliary so)))	; Only this letter did Ruth not open.
+	    'fronted
+	  'not)
       (find-if #'(lambda (slot) (member "never" (words-in (place-below clause slot)) :test #'string-equal))
 	       '(adverb pre-adverb internal-adverb)))))
 
@@ -277,7 +282,9 @@
 	       (negation (negation-of clause))
 	       ;; Especially this letter, Ruth didn't open: the topic is not under not
 	       (under (under-negation type (below adverb 'under-negation) negation
-				      (or subject (and topic (not (member type '(additive final))))) given))
+				      (or subject (and topic (not (member type '(additive final))))
+					  (and front (string-equal word "only")))
+				      given))
 	       (phrase (and (not verb) (focusing-phrase focus clause)))
 	       (again (find word others :key #'(lambda (other) (getf other 'word)) :test #'same-focusing-word)))
 	  (labels ((used (place) (find place others :key #'(lambda (other) (getf other 'place))))
@@ -318,10 +325,15 @@
 				 'focusing-after))
 			   ;; Ruth didn't open just the letter: just is under not there
 			   ((and negation (eq under 'no) (not (eq type 'scalar)) (not (or subject front))) nil)
-			   ;; *Only on Monday Ruth slept.   Even on Monday, Ruth slept.
-			   ((and front (eq type 'restrictive)) nil)
+			   ;; Only on Monday did Ruth sleep.   *Just on Monday, Ruth slept.   Even on Monday, Ruth slept.
+			   ((and front
+				 (eq type 'restrictive)
+				 (not (and (string-equal word "only")
+					   (member (clause-inversion clause) '(auxiliary place)))))
+			    nil)
 			   (t 'focusing-adverb-of-phrase))))
-	    (let ((place (case given
+	    (let ((place (case (if (eq type 'so) 'so given)
+			   (so (and (null given) (null again) (eq (clause-inversion clause) 'so) 'focusing-in-front))
 			   (medial (medial))
 			   (adjacent (adjacent))
 			   (final (final))
@@ -379,6 +391,12 @@
 	 (member (getf place 'place) '(focusing-final focusing-before-adverbials))
 	 (eq (getf place 'under) 'no))))
 
+(defun becomes-neither (name path)
+  "Neither did Peter, for so in a negative clause.   (control (becomes-neither 'focusing-1 path))"
+  (let ((place (find name (focusing-places path) :key #'(lambda (place) (getf place 'name)))))
+    (and (string-equal (or (getf place 'word) "") "so")
+	 (getf place 'negative))))
+
 ;; ------------------------------------------------------------
 ;; The grammar
 ;; ------------------------------------------------------------
@@ -397,7 +415,9 @@
 	 (alt focusing-word
 	   (((control (becomes-either ',name path))
 	     (,name ((adverb ((lex "either"))))))
-	    ((control (not (becomes-either ',name path)))
+	    ((control (becomes-neither ',name path))
+	     (,name ((adverb ((lex "neither"))))))
+	    ((control (not (or (becomes-either ',name path) (becomes-neither ',name path))))
 	     (,name ((adverb ((lex ,(path '^ '^ 'lex)))))))))
 	 (alt focusing-slot
 	   (,@(mapcar #'(lambda (slot)
@@ -405,7 +425,7 @@
 		      '(focusing-adverb focusing-over-not focusing-over-adverb))
 	    ,@(mapcar #'(lambda (slot)
 			  `(,(in slot) (,slot ,(path '^ name 'adverb))))
-		      '(focusing-final focusing-before-adverbials))
+		      '(focusing-final focusing-before-adverbials focusing-in-front))
 	    ,@(mapcar #'(lambda (slot feature)
 			  `(,(in slot)
 			    (,name ((phrase #(external phrase-in-focus))
@@ -436,7 +456,8 @@
 	(:! focusing-second)
 	(:! focusing-third)
 	(focusing-final ((alt (given none))))
-	(focusing-before-adverbials ((alt (given none)))))
+	(focusing-before-adverbials ((alt (given none))))
+	(focusing-in-front ((alt (given none)))))
        ;; Fail without trying another voice, or another place for the adverbial: see define-bk-class in gr-modular.lisp
        ((control (not (focusing-places path)))
 	(focusing-refused yes)
@@ -449,7 +470,8 @@
   (focusing-3 none)
   (focusing-4 none)
   (focusing-final none)
-  (focusing-before-adverbials none))
+  (focusing-before-adverbials none)
+  (focusing-in-front none))
 
 ;; An adverb before a clause: only to open the letter, only because she slept, only that Ruth slept
 (def-alt focusing-before-clause (:index focusing-adverb)

@@ -260,7 +260,7 @@
   (let* ((path (make-path :l (list '^ 'circum sem-role)))
 	 (place `(place-in-clause ',path path)))
     (flet ((role (&rest features) `(circum ((,sem-role ,features)))))
-      (let ((fronted '(opt ((punctuation ((after ","))))))
+      (let ((fronted '(opt ((control (comma-in-front path)) (punctuation ((after ","))))))
 	    ;; Ruth slept, in contrast to Peter, in the garden.
 	    ;; (At the end of the sentence the linearizer drops the second comma.)
 	    (aside '(opt ((synt-funct #(under disjunct)) (punctuation ((before ",") (after ",")))))))
@@ -407,12 +407,15 @@
        ;; Saturday -- This letter, the nurse opened.
        ((control (has-topic path))
 	(topic-focus ((punctuation ((capitalize yes))))))
+       ;; Saturday -- So did the nurse.
+       ((control (and (not (has-topic path)) (eq (inversion-kind path) 'so)))
+	(focusing-in-front ((punctuation ((capitalize yes))))))
        ;; Saturday -- It was the letter that the nurse opened.   What the nurse opened was the letter.
        ((control (and (has-cleft path) (wh-cleft (leads-to '{^} path))))
 	(cleft-question ((punctuation ((capitalize yes))))))
        ((control (and (has-cleft path) (not (wh-cleft (leads-to '{^} path)))))
 	(cleft-clause ((punctuation ((capitalize yes))))))
-       ((control (not (or (has-topic path) (has-cleft path))))
+       ((control (not (or (has-topic path) (has-cleft path) (eq (inversion-kind path) 'so))))
 	(complex none)
 	(synt-roles ((subject given)
 		     (subject ((punctuation ((capitalize yes))))))))

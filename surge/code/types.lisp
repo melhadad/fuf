@@ -466,7 +466,7 @@
 (defun usual-place (path role)
   "Where does an adverbial of circum go if the input does not say it?  The first one goes to the end, the
    second to the front, the others to the end.  But if the clause starts with a question or a relative
-   pronoun, or has a cleft or a topic, all go to the end:
+   pronoun, or has a cleft, a topic or inversion, all go to the end:
    In the garden, Ruth slept on Monday.   When did Ruth sleep with Peter in the garden?
    One that a focusing adverb is on goes to the end: Ruth only slept in the garden on Monday.
    (control (eq (usual-place path '{^ circum time}) 'end-adverbial-1))"
@@ -477,7 +477,7 @@
 	  ((eq end 'end-adverbial-1) end)
 	  ((in-focus role path) end)
 	  ((starts-with-displaced (gdp *input* (absolute-path '{^ mood} path))) end)
-	  ((or (has-cleft path) (has-topic path)) end)
+	  ((or (has-cleft path) (has-topic path) (inversion-in-front path role)) end)
 	  ((eq front 'front-adverbial-1) front)
 	  (t end))))
 
@@ -512,10 +512,12 @@
 
 (defun fronted-constituent (clause)
   "Does clause start with a constituent of its own?
-   Who opened the letter, what Ruth opened, that Ruth opened the letter; this letter, Ruth opened"
+   Who opened the letter, what Ruth opened, that Ruth opened the letter; this letter, Ruth opened;
+   so did Peter"
   (or (and (below clause 'scope) (not (eq (below clause 'mood) 'yes-no)))
       (is-cleft clause)
       (is-topicalized clause)
+      (clause-inversion clause)
       (subsume 'bound (below clause 'mood))))
 
 (defun bare-verb (clause)
@@ -571,6 +573,7 @@
 
 (defun negative-clause (clause)
   (or (negation-of clause)
+      (negative-in-front clause)
       (some #'(lambda (place)
 		(intersection '("never" "hardly" "hardly ever" "scarcely" "barely" "rarely" "seldom" "no longer")
 			      (words-in place) :test #'equalp))

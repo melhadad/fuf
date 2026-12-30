@@ -27,6 +27,7 @@
 ;; The phrase that is moved (topic-phrase) has (moved yes), as in cleft.lisp: the linearizer says it only where
 ;; moved-here leads to it (topic-focus), before the subject and after all else that is in front:
 ;;      However, on Monday, this letter, Ruth opened.
+;; With inversion there is no comma: Only this letter did Ruth open (see inversion.lisp).
 ;; An input that cannot be said as it is given fails (see topic-of).
 
 (in-package "FUG5")
@@ -58,19 +59,6 @@
 	  collect up
 	until (or (path-null up) (path-equal up top))))
 
-(defun needs-inversion (np)
-  "Must the subject and the verb be inverted after this phrase?   *Nothing, Ruth opened.   *Only this letter, Ruth
-   opened.   With only in focusing-1 see focusing-place."
-  (or (negative-np np t)
-      (intersection '("only" "not" "hardly" "hardly any" "scarcely" "never")
-		    (append (words-in (place-below np 'adverb))
-			    (words-in (place-below np 'determiner 'adverb))
-			    (words-in (place-below np 'np 'adverb))
-			    (words-in (place-below np 'np 'determiner 'adverb))
-			    (words-in (place-below np 'prep 'adverb))
-			    (words-in np))
-		    :test #'equalp)))
-
 (defun topic-of (clause)
   "The absolute path of the phrase that is the topic, with its preposition, or nil if it cannot be said"
   (let* ((on (place-below clause 'topic 'on))
@@ -80,16 +68,10 @@
 		    (cleft-role on clause)))
 	 (up (path-butlast on))
 	 (phrase (cond ((and (eq (car (path-last on)) 'np) (below up 'prep)) up)
-		       (t (or (prepositional-phrase-of on clause) on))))
-	 (mood (below clause 'mood)))
+		       (t (or (prepositional-phrase-of on clause) on)))))
     (and role
 	 (not (inside on (place-below clause 'circumstances)))
-	 ;; In a statement, or in a clause with that
-	 (null (below clause 'scope))
-	 (or (eq mood 'declarative)
-	     (and (eq mood 'bound-nominal-declarative)
-		  (equal (below clause 'binder 'lex) "that")
-		  (not (eq (below clause 'binder 'gap) 'yes))))
+	 (statement-or-that clause)
 	 (not (is-cleft clause))
 	 (not (eq (below clause 'verb-fronted) 'yes))
 	 (not (eq (below clause 'synt-roles 'object 'fronted) 'yes))
@@ -103,7 +85,8 @@
 		(clauses-around on clause))
 	 (not (eq (below on 'quoted) 'yes))
 	 (not (is-it on))
-	 (not (needs-inversion phrase))
+	 ;; Nothing did Ruth open.   *Nothing, Ruth opened.
+	 (not (and (eq (below clause 'inversion) 'no) (inverts phrase clause t)))
 	 ;; *What does Peter know that to Sam, Ruth gave?
 	 (null (taken-from clause 'scope 'cleft 'topic))
 	 phrase)))
@@ -130,8 +113,12 @@
 	(topic-phrase #(external topic-phrase-of))
 	(topic-phrase ((moved yes)))
 	(topic-focus ((pattern (moved-here))
-		      (moved-here {^2 topic-phrase})
-		      (punctuation ((after ",")))))
+		      (moved-here {^2 topic-phrase})))
+	(alt topic-comma
+	  (((control (not (inversion-kind path)))
+	    (topic-focus ((punctuation ((after ","))))))
+	   ;; Only this letter did Ruth open.   On the table was a letter.
+	   ((control (inversion-kind path)))))
 	(pattern (dots front-adverbial-2 dots topic-focus dots start dots)))
        ;; Fail without trying another voice: see define-bk-class in gr-modular.lisp
        ((control (not (topic-possible path)))

@@ -11,6 +11,7 @@
 	       (:file "focusing")
 	       (:file "cleft")
 	       (:file "topic")
+	       (:file "inversion")
 	       (:file "transitivity")
 	       (:file "voice")
 	       (:file "adverbial")
