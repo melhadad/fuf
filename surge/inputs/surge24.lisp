@@ -26699,6 +26699,2126 @@
   ((cat common) (lex "letter") (cardinal ((value 2))) (orientation -)))
 
 ;; ============================================================
+;; RAISING VERBS
+;; ============================================================
+;; (raising ((lex "seem"))) in a clause: Ruth seems to sleep.  See code/raising.lisp.  The features of the clause describe
+;; the finite verb, those of complement in raising the second one: (tense past) is to have slept.  In "<fail>" something
+;; cannot be said as it is given.
+
+(def-test raise-there-seemed-to-be-a-problem
+  "There seemed to be a problem."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "seem")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-seems-to-be-a-problem
+  "There seems to be a problem."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-seem-to-be-problems
+  "There seem to be problems."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem") (number plural)))))))
+
+(def-test raise-there-doesnt-seem-to-be-a-problem
+  "There doesn't seem to be a problem."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (polarity negative)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-does-not-seem-to-be-a-problem
+  "There does not seem to be a problem."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (polarity negative)
+   (formality formal)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-may-seem-to-be-a-problem
+  "There may seem to be a problem."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (epistemic-modality "may")
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-the-letter-seems-to-have-been-opened-by-ruth
+  "The letter seems to have been opened by Ruth."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past)))))
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-ruth-seems-to-be-sleeping
+  "Ruth seems to be sleeping."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense present-progressive)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-not-to-sleep
+  "Ruth seems not to sleep."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((polarity negative)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-theres-likely-to-be-a-problem
+  "There's likely to be a problem."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-is-likely-to-be-a-problem
+  "There is likely to be a problem."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (formality formal)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-is-said-to-be-a-problem-f
+  "There is said to be a problem."
+  ((cat clause)
+   (raising ((lex "say") (voice passive)))
+   (formality formal)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-theres-said-to-be-a-problem
+  "There's said to be a problem."
+  ((cat clause)
+   (raising ((lex "say") (voice passive)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-it-stopped-raining
+  "It stopped raining."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (proc ((type natural-phenom) (lex "rain")))))
+
+(def-test raise-there-always-seems-to-be-a-problem
+  "There always seems to be a problem."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (adverb ((lex "always")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-peter-seems-to
+  "Peter seems to."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-i-seem-to-sleep
+  "I seem to sleep."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))))))
+
+(def-test raise-ruth-had-seemed-to-sleep
+  "Ruth had seemed to sleep."
+  ((cat clause)
+   (tense past-perfect)
+   (raising ((lex "seem")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-has-seemed-to-sleep
+  "Ruth has seemed to sleep."
+  ((cat clause)
+   (tense present-perfect)
+   (raising ((lex "seem")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-will-seem-to-sleep
+  "Ruth will seem to sleep."
+  ((cat clause)
+   (tense future)
+   (raising ((lex "seem")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-its-starting-to-rain
+  "It's starting to rain."
+  ((cat clause)
+   (tense present-progressive)
+   (raising ((lex "start")))
+   (proc ((type natural-phenom) (lex "rain")))))
+
+(def-test raise-it-was-starting-to-rain
+  "It was starting to rain."
+  ((cat clause)
+   (tense past-progressive)
+   (raising ((lex "start")))
+   (proc ((type natural-phenom) (lex "rain")))))
+
+(def-test raise-there-seem-to-be-a-nurse-and-a-king
+  "There seem to be a nurse and a king."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (proc ((type existential)))
+   (partic ((located ((cat common)
+                      (complex conjunction)
+                      (distinct ~(((cat common) (definite no) (lex "nurse"))
+                                  ((cat common) (definite no) (lex "king"))))))))))
+
+(def-test raise-there-are-likely-to-be-problems
+  "There are likely to be problems."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem") (number plural)))))))
+
+(def-test raise-there-were-said-to-be-problems
+  "There were said to be problems."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "say") (voice passive)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem") (number plural)))))))
+
+(def-test raise-im-likely-to-sleep
+  "I'm likely to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat personal-pronoun) (person first) (number singular)))))))
+
+(def-test raise-ruth-was-likely-to-sleep
+  "Ruth was likely to sleep."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "likely") (cat adj)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-has-been-said-to-sleep
+  "Ruth has been said to sleep."
+  ((cat clause)
+   (tense present-perfect)
+   (raising ((lex "say") (voice passive)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-must-have-seemed-to-sleep
+  "Ruth must have seemed to sleep."
+  ((cat clause)
+   (tense past)
+   (epistemic-modality "must")
+   (raising ((lex "seem")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-there-must-seem-to-be-a-problem
+  "There must seem to be a problem."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (epistemic-modality "must")
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-may-be-likely-to-be-a-problem
+  "There may be likely to be a problem."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (epistemic-modality "may")
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-does-seem-to-be-a-problem
+  "There does seem to be a problem."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (insistence yes)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-ruth-seems-to-have-slept
+  "Ruth seems to have slept."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seemed-to-have-slept
+  "Ruth seemed to have slept."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "seem") (complement ((tense past)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-have-slept-pp
+  "Ruth seems to have slept."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense present-perfect)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-have-slept-ppf
+  "Ruth seems to have slept."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past-perfect)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-have-been-sleeping
+  "Ruth seems to have been sleeping."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past-progressive)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-be-going-to-sleep
+  "Ruth seems to be going to sleep."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense tense-11)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-not-to-have-slept
+  "Ruth seems not to have slept."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past) (polarity negative)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-doesnt-seem-not-to-sleep
+  "Ruth doesn't seem not to sleep."
+  ((cat clause)
+   (polarity negative)
+   (raising ((lex "seem") (complement ((polarity negative)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-sleep-to
+  "Ruth seems to sleep."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((mood to-infinitive)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-sleep-inf
+  "Ruth seems to sleep."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((mood infinitive)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-sleep-pres
+  "Ruth seems to sleep."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense present)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-the-letter-seems-to-be-being-opened-by-ruth
+  "The letter seems to be being opened by Ruth."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense present-progressive)))))
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-ruth-isnt-likely-to-have-slept
+  "Ruth isn't likely to have slept."
+  ((cat clause)
+   (polarity negative)
+   (raising ((lex "likely") (cat adj) (complement ((tense past)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-likely-not-to-sleep
+  "Ruth is likely not to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj) (complement ((polarity negative)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-there-seemed-not-to-be-a-problem
+  "There seemed not to be a problem."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "seem") (complement ((polarity negative)))))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-ruth-stopped-opening-the-letter
+  "Ruth stopped opening the letter."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-ruth-kept-sleeping
+  "Ruth kept sleeping."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "keep") (complement ((mood present-participle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-didnt-stop-sleeping
+  "Ruth didn't stop sleeping."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-did-it-stop-raining
+  "Did it stop raining?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (proc ((type natural-phenom) (lex "rain")))))
+
+(def-test raise-the-letter-stopped-being-opened-by-ruth
+  "The letter stopped being opened by Ruth."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-there-stopped-being-a-problem
+  "There stopped being a problem."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-ruth-stopped-not-sleeping
+  "Ruth stopped not sleeping."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "stop") (complement ((mood present-participle) (polarity negative)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-stop-opening-the-letter
+  "Stop opening the letter."
+  ((cat clause)
+   (mood imperative)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-dont-stop-opening-the-letter
+  "Don't stop opening the letter."
+  ((cat clause)
+   (mood imperative)
+   (polarity negative)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-ruth-began-to-be-tired
+  "Ruth began to be tired."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "begin")))
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test raise-ruth-was-seen-opening-the-letter
+  "Ruth was seen opening the letter."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "see") (voice passive) (complement ((mood present-participle)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-ruth-tends-to-sleep
+  "Ruth tends to sleep."
+  ((cat clause)
+   (raising ((lex "tend")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-there-happened-to-be-a-problem
+  "There happened to be a problem."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "happen")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-turned-out-to-be-a-problem
+  "There turned out to be a problem."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "turn") (particle "out")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-did-there-turn-out-to-be-a-problem
+  "Did there turn out to be a problem?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (raising ((lex "turn") (particle "out")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-ruth-went-on-sleeping
+  "Ruth went on sleeping."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "go") (particle "on") (complement ((mood present-participle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-about-to-sleep
+  "Ruth is about to sleep."
+  ((cat clause)
+   (raising ((lex "about") (cat adj)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-certain-to-sleep
+  "Ruth is certain to sleep."
+  ((cat clause)
+   (raising ((lex "certain") (cat adj)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-expected-to-sleep
+  "Ruth is expected to sleep."
+  ((cat clause)
+   (raising ((lex "expect") (voice passive)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-was-believed-to-have-slept
+  "Ruth was believed to have slept."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "believe") (voice passive) (complement ((tense past)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-more-likely-to-sleep
+  "Ruth is more likely to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat ap) (comparative yes)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-very-likely-to-sleep
+  "Ruth is very likely to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat ap) (modifier ((lex "very")))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-is-ruth-more-likely-to-sleep
+  "Is Ruth more likely to sleep?"
+  ((cat clause)
+   (mood yes-no)
+   (raising ((lex "likely") (cat ap) (comparative yes)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-less-likely-to-sleep
+  "Ruth is less likely to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat ap) (comparative yes) (polarity negative)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-does-there-seem-to-be-a-problem
+  "Does there seem to be a problem?"
+  ((cat clause)
+   (mood yes-no)
+   (raising ((lex "seem")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-did-there-seem-to-be-a-problem
+  "Did there seem to be a problem?"
+  ((cat clause)
+   (mood yes-no)
+   (tense past)
+   (raising ((lex "seem")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-doesnt-there-seem-to-be-a-problem
+  "Doesn't there seem to be a problem?"
+  ((cat clause)
+   (mood yes-no)
+   (polarity negative)
+   (raising ((lex "seem")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-is-there-likely-to-be-a-problem
+  "Is there likely to be a problem?"
+  ((cat clause)
+   (mood yes-no)
+   (raising ((lex "likely") (cat adj)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-is-there-said-to-be-a-problem
+  "Is there said to be a problem?"
+  ((cat clause)
+   (mood yes-no)
+   (raising ((lex "say") (voice passive)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-isnt-there-likely-to-be-a-problem
+  "Isn't there likely to be a problem?"
+  ((cat clause)
+   (mood yes-no)
+   (polarity negative)
+   (raising ((lex "likely") (cat adj)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-may-there-seem-to-be-a-problem
+  "May there seem to be a problem?"
+  ((cat clause)
+   (mood yes-no)
+   (raising ((lex "seem")))
+   (epistemic-modality "may")
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-who-seems-to-sleep
+  "Who seems to sleep?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic agent})
+   (raising ((lex "seem")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-whos-likely-to-sleep
+  "Who's likely to sleep?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic agent})
+   (raising ((lex "likely") (cat adj)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-what-does-ruth-seem-to-open
+  "What does Ruth seem to open?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (raising ((lex "seem")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-what-does-ruth-seem-to-have-opened
+  "What does Ruth seem to have opened?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (raising ((lex "seem") (complement ((tense past)))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-whats-ruth-likely-to-open
+  "What's Ruth likely to open?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (raising ((lex "likely") (cat adj)))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-what-seems-to-have-been-opened-by-ruth
+  "What seems to have been opened by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (raising ((lex "seem") (complement ((tense past)))))
+   (proc ((type material) (lex "open") (voice passive)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-how-many-problems-do-there-seem-to-be
+  "How many problems do there seem to be?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic located})
+   (raising ((lex "seem")))
+   (proc ((type existential)))
+   (partic ((located ((cat common)
+                      (lex "problem")
+                      (number plural)
+                      (interrogative yes)
+                      (quantitative yes)))))))
+
+(def-test raise-how-many-problems-are-there-likely-to-be
+  "How many problems are there likely to be?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic located})
+   (raising ((lex "likely") (cat adj)))
+   (proc ((type existential)))
+   (partic ((located ((cat common)
+                      (lex "problem")
+                      (number plural)
+                      (interrogative yes)
+                      (quantitative yes)))))))
+
+(def-test raise-peter-knows-that-there-seems-to-be-a-problem
+  "Peter knows that there seems to be a problem."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (raising ((lex "seem")))
+                         (proc ((type existential)))
+                         (partic ((located ((cat common) (definite no) (lex "problem")))))))))))
+
+(def-test raise-the-nurse-who-seems-to-open-the-letter-slept
+  "The nurse who seems to open the letter slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common)
+                    (animate yes)
+                    (lex "nurse")
+                    (qualifier ((cat clause)
+                                (mood relative)
+                                (restrictive yes)
+                                (scope {^ partic agent})
+                                (raising ((lex "seem")))
+                                (proc ((type material) (lex "open")))
+                                (partic ((affected ((cat common) (lex "letter")))))))))))))
+
+(def-test raise-the-nurses-who-seem-to-open-the-letter-slept
+  "The nurses who seem to open the letter slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common)
+                    (animate yes)
+                    (number plural)
+                    (lex "nurse")
+                    (qualifier ((cat clause)
+                                (mood relative)
+                                (restrictive yes)
+                                (scope {^ partic agent})
+                                (raising ((lex "seem")))
+                                (proc ((type material) (lex "open")))
+                                (partic ((affected ((cat common) (lex "letter")))))))))))))
+
+(def-test raise-the-nurse-who-is-likely-to-open-the-letter-slept-f
+  "The nurse who is likely to open the letter slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common)
+                    (animate yes)
+                    (lex "nurse")
+                    (qualifier ((cat clause)
+                                (mood relative)
+                                (restrictive yes)
+                                (scope {^ partic agent})
+                                (raising ((lex "likely") (cat adj)))
+                                (formality formal)
+                                (proc ((type material) (lex "open")))
+                                (partic ((affected ((cat common) (lex "letter")))))))))))))
+
+(def-test raise-the-nurse-who-isnt-likely-to-open-the-letter-slept
+  "The nurse who isn't likely to open the letter slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common)
+                    (animate yes)
+                    (lex "nurse")
+                    (qualifier ((cat clause)
+                                (mood relative)
+                                (restrictive yes)
+                                (scope {^ partic agent})
+                                (raising ((lex "likely") (cat adj)))
+                                (polarity negative)
+                                (proc ((type material) (lex "open")))
+                                (partic ((affected ((cat common) (lex "letter")))))))))))))
+
+(def-test raise-ruth-wanted-to-seem-to-sleep
+  "Ruth wanted to seem to sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (raising ((lex "seem")))
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test raise-ruth-wanted-to-be-likely-to-sleep
+  "Ruth wanted to be likely to sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (raising ((lex "likely") (cat adj)))
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test raise-ruth-wanted-not-to-seem-to-sleep
+  "Ruth wanted not to seem to sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (raising ((lex "seem")))
+                         (polarity negative)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test raise-ruth-wanted-to-stop-sleeping
+  "Ruth wanted to stop sleeping."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (raising ((lex "stop") (complement ((mood present-participle)))))
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test raise-there-seems-to-be-a-problem-doesnt-there
+  "There seems to be a problem, doesn't there?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (tag yes)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-theres-likely-to-be-a-problem-isnt-there
+  "There's likely to be a problem, isn't there?"
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (tag yes)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-doesnt-seem-to-be-a-problem-does-there
+  "There doesn't seem to be a problem, does there?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (polarity negative)
+   (tag yes)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-ruth-is-said-to-sleep-isnt-she
+  "Ruth is said to sleep, isn't she?"
+  ((cat clause)
+   (raising ((lex "say") (voice passive)))
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-stopped-sleeping-didnt-she
+  "Ruth stopped sleeping, didn't she?"
+  ((cat clause)
+   (tense past)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-it-seems-to-rain-doesnt-it
+  "It seems to rain, doesn't it?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (tag yes)
+   (proc ((type natural-phenom) (lex "rain")))))
+
+(def-test raise-peter-doesnt-seem-to
+  "Peter doesn't seem to."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-does-peter-seem-to
+  "Does Peter seem to?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (mood yes-no)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-who-seems-to
+  "Who seems to?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (mood wh)
+   (scope {^ partic agent})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-peter-is-likely-to
+  "Peter is likely to."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-peter-is-said-to
+  "Peter is said to."
+  ((cat clause)
+   (raising ((lex "say") (voice passive)))
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-is-peter-likely-to
+  "Is Peter likely to?"
+  ((cat clause)
+   (mood yes-no)
+   (raising ((lex "likely") (cat adj)))
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-peter-seems-to-have
+  "Peter seems to have."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past)))))
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-peter-seems-to-be
+  "Peter seems to be."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test raise-peter-seems-not-to
+  "Peter seems not to."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((polarity negative)))))
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-the-letter-seems-to-be
+  "The letter seems to be."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-so-does-peter
+  "So does Peter."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-so-is-peter
+  "So is Peter."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-so-is-peter-said
+  "So is Peter."
+  ((cat clause)
+   (raising ((lex "say") (voice passive)))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-neither-does-peter
+  "Neither does Peter."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (polarity negative)
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-so-did-peter
+  "So did Peter."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-peter-seems-to-too
+  "Peter seems to too."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "too") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-peter-always-seems-to
+  "Peter always seems to."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (adverb ((lex "always")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-ruth-wanted-to-seem-to
+  "Ruth wanted to seem to."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (raising ((lex "seem")))
+                         (verb-phrase-ellipsis yes)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test raise-refused-stop-ellipsis
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (raising ((lex "stop") (complement ((mood present-participle)))))
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-peter-may-seem-to
+  "Peter may seem to."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-phrase-ellipsis yes)
+   (epistemic-modality "may")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-its-ruth-who-seems-to-open-the-letter
+  "It's Ruth who seems to open the letter."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (cleft ((on {^2 partic agent})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-what-ruth-seems-to-open-is-the-letter
+  "What Ruth seems to open is the letter."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (cleft ((on {^2 partic affected}) (type wh)))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-the-letter-ruth-seems-to-open
+  "The letter, Ruth seems to open."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (topic ((on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-only-the-letter-does-ruth-seem-to-open
+  "Only the letter does Ruth seem to open."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-on-the-table-seemed-to-be-a-letter
+  "On the table seemed to be a letter."
+  ((cat clause)
+   (tense past)
+   (inversion yes)
+   (raising ((lex "seem")))
+   (proc ((type spatial)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))
+            (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))
+   (topic ((on {^2 partic location})))))
+
+(def-test raise-the-more-ruth-sleeps-the-happier-she-seems-to-be
+  "The more Ruth sleeps, the happier she seems to be."
+  ((cat clause)
+   (complex comparative-correlation)
+   (distinct ~(((cat clause)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (raising ((lex "seem")))
+                (proc ((type ascriptive)))
+                (partic ((carrier ((cat personal-pronoun) (gender feminine) (animate yes)))
+                         (attribute ((cat ap) (lex "happy") (comparative yes))))))))))
+
+(def-test raise-ruth-however-seems-to-sleep
+  "Ruth, however, seems to sleep."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (relaters ((time ((cat adv) (lex "however") (position middle)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-however-likely-to-sleep
+  "Ruth is, however, likely to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-doesnt-however-seem-to-sleep
+  "Ruth doesn't, however, seem to sleep."
+  ((cat clause)
+   (polarity negative)
+   (raising ((lex "seem")))
+   (relaters ((time ((cat adv) (lex "however") (position after-auxiliary)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-there-seems-to-be-a-problem-on-monday
+  "There seems to be a problem on Monday."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat common) (lex "Monday") (determiner none)))))))))
+
+(def-test raise-ruth-only-seems-to-sleep
+  "Ruth only seems to sleep."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (focusing-1 ((lex "only") (on {^2 proc})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-only-seems-to-sleep-r
+  "Ruth only seems to sleep."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (focusing-1 ((lex "only") (on {^2 raising})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-only-likely-to-sleep
+  "Ruth is only likely to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (focusing-1 ((lex "only") (on {^2 raising})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-open-only-the-letter
+  "Ruth seems to open only the letter."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (focusing-1 ((lex "only") (on {^2 partic affected}) (place adjacent)))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-even-ruth-seems-to-sleep
+  "Even Ruth seems to sleep."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (focusing-1 ((lex "even") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-always-likely-to-sleep
+  "Ruth is always likely to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (adverb ((lex "always")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-never-likely-to-sleep
+  "Ruth is never likely to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (adverb ((lex "never")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-the-letter-seems-to-have-been-carefully-opened
+  "The letter seems to have been carefully opened."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past)))))
+   (focus {^ partic affected})
+   (agentless yes)
+   (internal-adverb ((lex "carefully")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-ruth-has-always-seemed-to-sleep
+  "Ruth has always seemed to sleep."
+  ((cat clause)
+   (tense present-perfect)
+   (raising ((lex "seem")))
+   (adverb ((lex "always")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-pick-up-the-letter
+  "Ruth seems to pick up the letter."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (proc ((type material) (lex "pick") (particle "up") (particle-position front)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-the-letter-seems-to-have-been-looked-at-by-ruth
+  "The letter seems to have been looked at by Ruth."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past)))))
+   (proc ((type material) (lex "look") (voice passive)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test raise-ruth-seems-to-be-the-nurse
+  "Ruth seems to be the nurse."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (identifier ((cat common) (lex "nurse")))))))
+
+(def-test raise-ruth-has-to-seem-to-sleep
+  "Ruth has to seem to sleep."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (deontic-modality "has to")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-does-ruth-have-to-seem-to-sleep
+  "Does Ruth have to seem to sleep?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (mood yes-no)
+   (deontic-modality "has to")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-doesnt-have-to-seem-to-sleep
+  "Ruth doesn't have to seem to sleep."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (polarity negative)
+   (deontic-modality "has to")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-open-the-letter-and-peter-the-parcel
+  "Ruth seems to open the letter and Peter the parcel."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (raising ((lex "seem")))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (raising ((lex "seem")))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-ruth-seems-to-open-the-letter-and-peter-tends-to-open-the-parcel
+  "Ruth seems to open the letter and Peter tends to open the parcel."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (raising ((lex "seem")))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (raising ((lex "tend")))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-ruth-seems-to-open-the-letter-and-peter-opens-the-parcel
+  "Ruth seems to open the letter and Peter opens the parcel."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (raising ((lex "seem")))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-refused-future
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense future)))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-refused-ing-past
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "stop") (complement ((mood present-participle) (tense past)))))
+   (proc ((type natural-phenom) (lex "rain")))))
+
+(def-test raise-refused-to-whom
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "seem") (experiencer ((cat personal-pronoun)))))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-refused-two
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "seem") (complement ((raising ((lex "tend")))))))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-refused-modality
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "seem") (complement ((epistemic-modality "may")))))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-refused-string
+  "<fail>"
+  ((cat clause)
+   (raising "seem")
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-refused-no-lex
+  "<fail>"
+  ((cat clause)
+   (raising ((cat adj)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-refused-noun
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "seem") (cat common)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-refused-adj-passive
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "likely") (cat adj) (voice passive)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-refused-conjunction
+  "<fail>"
+  ((cat clause)
+   (complex conjunction)
+   (raising ((lex "seem")))
+   (distinct ~(((cat clause)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test raise-refused-verb-fronted
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (verb-fronted yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-refused-mood
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "seem") (complement ((mood finite)))))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-there-was-a-problem-none
+  "There was a problem."
+  ((cat clause)
+   (tense past)
+   (raising none)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-ruth-seems-to-have-given-peter-the-letter
+  "Ruth seems to have given Peter the letter."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past)))))
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test raise-peter-seems-to-have-been-given-the-letter-by-ruth
+  "Peter seems to have been given the letter by Ruth."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past)))))
+   (focus {^ partic affected})
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (possessor {^ affected})
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test raise-the-letter-that-ruth-seems-to-have-opened-was-old
+  "The letter that Ruth seems to have opened was old."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ partic affected})
+                                  (raising ((lex "seem") (complement ((tense past)))))
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((agent ((cat proper)
+                                                   (animate yes)
+                                                   (gender feminine)
+                                                   (lex "Ruth")))
+                                           (affected ((cat common)))))))))
+            (attribute ((cat ap) (lex "old")))))))
+
+(def-test raise-the-letter-that-ruth-is-likely-to-open-was-old
+  "The letter that Ruth is likely to open was old."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ partic affected})
+                                  (raising ((lex "likely") (cat adj)))
+                                  (proc ((type material) (lex "open")))
+                                  (partic ((agent ((cat proper)
+                                                   (animate yes)
+                                                   (gender feminine)
+                                                   (lex "Ruth")))
+                                           (affected ((cat common)))))))))
+            (attribute ((cat ap) (lex "old")))))))
+
+(def-test raise-ruth-liked-seeming-to-sleep
+  "Ruth liked seeming to sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "like")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood present-participle)
+                         (controlled {^ partic agent})
+                         (raising ((lex "seem")))
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test raise-ruth-liked-being-likely-to-sleep
+  "Ruth liked being likely to sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "like")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood present-participle)
+                         (controlled {^ partic agent})
+                         (raising ((lex "likely") (cat adj)))
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test raise-ruth-liked-not-seeming-to-sleep
+  "Ruth liked not seeming to sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "like")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood present-participle)
+                         (controlled {^ partic agent})
+                         (raising ((lex "seem")))
+                         (polarity negative)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test raise-peter-slept-because-ruth-seemed-to-sleep
+  "Peter slept because Ruth seemed to sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (binder ((lex "because")))
+                     (tense past)
+                     (raising ((lex "seem")))
+                     (proc ((type material) (effective no) (lex "sleep")))
+                     (partic ((agent ((cat proper)
+                                      (animate yes)
+                                      (gender feminine)
+                                      (lex "Ruth")))))))))))
+
+(def-test raise-peter-slept-because-ruth-was-likely-to-sleep
+  "Peter slept because Ruth was likely to sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (binder ((lex "because")))
+                     (tense past)
+                     (raising ((lex "likely") (cat adj)))
+                     (proc ((type material) (effective no) (lex "sleep")))
+                     (partic ((agent ((cat proper)
+                                      (animate yes)
+                                      (gender feminine)
+                                      (lex "Ruth")))))))))))
+
+(def-test raise-ruth-is-more-likely-than-peter-to-sleep
+  "Ruth is more likely than Peter to sleep."
+  ((cat clause)
+   (raising ((lex "likely")
+             (cat ap)
+             (comparative yes)
+             (comparison ((cat pp)
+                          (np ((cat proper)
+                               (animate yes)
+                               (gender masculine)
+                               (lex "Peter")))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-is-likely-and-certain-to-sleep
+  "Ruth is likely and certain to sleep."
+  ((cat clause)
+   (raising ((cat ap)
+             (complex conjunction)
+             (distinct ~(((cat ap) (lex "likely")) ((cat ap) (lex "certain"))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-does-ruth-seem-to-open-the-letter-and-does-peter-tend-to-close-the-parcel
+  "Does Ruth seem to open the letter and does Peter tend to close the parcel?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (raising ((lex "seem")))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (raising ((lex "tend")))
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-is-ruth-likely-to-open-the-letter-and-is-peter-certain-to-close-the-parcel
+  "Is Ruth likely to open the letter and is Peter certain to close the parcel?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (raising ((lex "likely") (cat adj)))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (raising ((lex "certain") (cat adj)))
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-ruth-seems-to-open-the-letter-and-tends-to-close-the-parcel
+  "Ruth seems to open the letter and tends to close the parcel."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (raising ((lex "seem")))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (index ((concept ruth)))
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (raising ((lex "tend")))
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (index ((concept ruth)))
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-does-ruth-seem-to-open-the-letter-and-tend-to-close-the-parcel
+  "Does Ruth seem to open the letter and tend to close the parcel?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (raising ((lex "seem")))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (index ((concept ruth)))
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (raising ((lex "tend")))
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (index ((concept ruth)))
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-is-ruth-likely-to-open-the-letter-and-certain-to-close-the-parcel-read
+  "Is Ruth likely to open the letter and certain to close the parcel?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (raising ((lex "likely") (cat adj)))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (index ((concept ruth)))
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (raising ((lex "certain") (cat adj)))
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (index ((concept ruth)))
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-is-ruth-likely-to-open-the-letter-and-does-ruth-tend-to-close-the-parcel-read
+  "Is Ruth likely to open the letter and does Ruth tend to close the parcel?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (raising ((lex "likely") (cat adj)))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (index ((concept ruth)))
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (raising ((lex "tend")))
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (index ((concept ruth)))
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-ruth-is-likely-to-open-the-letter-and-peter-the-parcel
+  "Ruth is likely to open the letter and Peter the parcel."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (raising ((lex "likely") (cat adj)))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (raising ((lex "likely") (cat adj)))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-ruth-is-likely-to-open-the-letter-and-peter-is-certain-to-open-the-parcel
+  "Ruth is likely to open the letter and Peter is certain to open the parcel."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (raising ((lex "likely") (cat adj)))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (raising ((lex "certain") (cat adj)))
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "parcel"))))))))))
+
+(def-test raise-there-seems-to-be-a-nurse-in-the-garden-and-a-letter-in-the-kitchen-read
+  "There seems to be a nurse in the garden and a letter in the kitchen."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (raising ((lex "seem")))
+                (proc ((type existential)))
+                (partic ((located ((cat common) (definite no) (lex "nurse")))))
+                (circum ((location ((cat pp)
+                                    (prep ((lex "in")))
+                                    (np ((cat common) (lex "garden"))))))))
+               ((cat clause)
+                (raising ((lex "seem")))
+                (proc ((type existential)))
+                (partic ((located ((cat common) (definite no) (lex "letter")))))
+                (circum ((location ((cat pp)
+                                    (prep ((lex "in")))
+                                    (np ((cat common) (lex "kitchen"))))))))))))
+
+(def-test raise-ruth-it-seems-is-likely-to-sleep
+  "Ruth, it seems, is likely to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (relaters ((comment ((cat clause)
+                        (tense present)
+                        (proc ((type lexical)
+                               (lex "seem")
+                               (subcat ((1 {^3 lex-roles a})))))
+                        (lex-roles ((a ((cat personal-pronoun) (gender neuter)))))))))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-never-does-ruth-seem-to-sleep
+  "Never does Ruth seem to sleep."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-never-is-ruth-likely-to-sleep
+  "Never is Ruth likely to sleep."
+  ((cat clause)
+   (raising ((lex "likely") (cat adj)))
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-on-monday-ruth-seemed-to-sleep-in-the-garden
+  "On Monday, Ruth seemed to sleep in the garden."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "seem")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat common) (lex "Monday") (determiner none)))
+                   (position front)))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test raise-ruth-seems-to-look-carefully-at-the-letter
+  "Ruth seems to look carefully at the letter."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (post-adverb ((lex "carefully")))
+   (proc ((type material) (lex "look")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test raise-ruth-probably-seems-to-sleep
+  "Ruth probably seems to sleep."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (pre-adverb ((lex "probably")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-doesnt-just-seem-to-sleep
+  "Ruth doesn't just seem to sleep."
+  ((cat clause)
+   (polarity negative)
+   (raising ((lex "seem")))
+   (focusing-1 ((lex "just") (on {^2 proc})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seems-to-sleep-too
+  "Ruth seems to sleep too."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (focusing-1 ((lex "too") (on {^2 partic agent})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-was-it-ruth-who-seemed-to-open-the-letter
+  "Was it Ruth who seemed to open the letter?"
+  ((cat clause)
+   (tense past)
+   (mood yes-no)
+   (raising ((lex "seem")))
+   (cleft ((on {^2 partic agent})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-that-ruth-slept-seems-to-surprise-peter
+  "That Ruth slept seems to surprise Peter."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (proc ((type mental) (lex "surprise")))
+   (partic ((processor ((cat clause)
+                        (mood bound-nominal)
+                        (tense past)
+                        (proc ((type material) (effective no) (lex "sleep")))
+                        (partic ((agent ((cat proper)
+                                         (animate yes)
+                                         (gender feminine)
+                                         (lex "Ruth")))))))
+            (phenomenon ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test raise-ruth-seems-to-have-hurt-herself
+  "Ruth seems to have hurt herself."
+  ((cat clause)
+   (raising ((lex "seem") (complement ((tense past)))))
+   (proc ((type material) (lex "hurt") (reflexive yes)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-seemed-to-be-in-the-garden
+  "Ruth seemed to be in the garden."
+  ((cat clause)
+   (tense past)
+   (raising ((lex "seem")))
+   (proc ((type locative)))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test raise-where-does-ruth-seem-to-be
+  "Where does Ruth seem to be?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (mood wh)
+   (scope {^ partic location})
+   (proc ((type locative)))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test raise-ruth-seems-to-have-a-letter
+  "Ruth seems to have a letter."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (proc ((type possessive)))
+   (partic ((possessor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (possessed ((cat common) (definite no) (lex "letter")))))))
+
+(def-test raise-how-tired-does-ruth-seem-to-be
+  "How tired does Ruth seem to be?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (mood wh)
+   (scope {^ partic attribute})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired") (interrogative yes)))))))
+
+(def-test raise-who-does-peter-think-seems-to-sleep
+  "Who does Peter think seems to sleep?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic phenomenon partic agent})
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal)
+                         (raising ((lex "seem")))
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))))))))))
+
+(def-test raise-ruth-is-going-to-seem-to-sleep
+  "Ruth is going to seem to sleep."
+  ((cat clause)
+   (tense tense-11)
+   (raising ((lex "seem")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-ruth-would-rather-not-seem-to-sleep
+  "Ruth would rather not seem to sleep."
+  ((cat clause)
+   (raising ((lex "seem")))
+   (polarity negative)
+   (epistemic-modality "would rather")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-is-there-about-to-be-a-problem
+  "Is there about to be a problem?"
+  ((cat clause)
+   (mood yes-no)
+   (raising ((lex "about") (cat adj)))
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "problem")))))))
+
+(def-test raise-ruth-hasnt-been-said-to-sleep
+  "Ruth hasn't been said to sleep."
+  ((cat clause)
+   (tense present-perfect)
+   (raising ((lex "say") (voice passive)))
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-nobody-seems-to-sleep-do-they
+  "Nobody seems to sleep, do they?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (tag yes)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common) (lex "nobody") (determiner none) (animate yes)))))))
+
+(def-test raise-what-seems-to-be-expensive
+  "What seems to be expensive?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (mood wh)
+   (scope {^ partic carrier})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common) (animate no)))
+            (attribute ((cat ap) (lex "expensive")))))))
+
+(def-test raise-who-seemed-to-be-tired
+  "Who seemed to be tired?"
+  ((cat clause)
+   (tense past)
+   (raising ((lex "seem")))
+   (mood wh)
+   (scope {^ partic carrier})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test raise-who-always-seems-to-sleep
+  "Who always seems to sleep?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (mood wh)
+   (scope {^ partic agent})
+   (adverb ((lex "always")))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-who-doesnt-seem-to-sleep
+  "Who doesn't seem to sleep?"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (polarity negative)
+   (mood wh)
+   (scope {^ partic agent})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test raise-refused-process-conj
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (proc ((type material)
+          (complex conjunction)
+          (distinct ~(((lex "open")) ((lex "close"))))))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test raise-refused-correlated
+  "<fail>"
+  ((cat clause)
+   (complex comparative-correlation)
+   (distinct ~(((cat clause)
+                (raising ((lex "likely") (cat ap) (comparative yes)))
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (proc ((type ascriptive)))
+                (partic ((carrier ((cat personal-pronoun) (gender feminine) (animate yes)))
+                         (attribute ((cat ap) (lex "happy") (comparative yes))))))))))
+
+(def-test raise-refused-past-participle
+  "<fail>"
+  ((cat common)
+   (lex "letter")
+   (qualifier ((cat clause)
+               (mood past-participle)
+               (controlled {^ partic affected})
+               (raising ((lex "say") (voice passive)))
+               (proc ((type material) (lex "open")))
+               (partic ((affected ((cat common)))))))))
+
+(def-test raise-refused-cleft-on-raising
+  "<fail>"
+  ((cat clause)
+   (raising ((lex "seem")))
+   (cleft ((on {^2 raising})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+;; ============================================================
 ;; ADVERBIALS
 ;; ============================================================
 ;; time2 and location2: a second time or place.

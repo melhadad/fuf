@@ -29,6 +29,9 @@
 ;;;                             (modal-around-subject)
 ;;;                           - Ruth doesn't have to open the letter
 ;;;                           - parenthetical: Ruth has, however, slept.
+;;;                           - Ruth seems to sleep (raising.lisp): event can be another
+;;;                             verb than that of the process, with a voice of its own
+;;;                             (event-voice)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -74,8 +77,11 @@
 		   (number { ^ ^ number})
 		   (ending { ^ ^ ending})))
   ;; there is always an event verb -- its also called the main verb.
+  ;; It is the verb of the process, or a raising verb: Ruth seems to sleep.
   (event ((cat verb)
-	  (lex { ^ ^ lex})))
+	  (lex #(external event-lex))))
+  (event-voice #(external event-voice))
+  (event-copula #(external event-copula))
   ;; deal with modality: allow only one type or no modality at all
   ;; default is no modality
   (alt only-one-modal
@@ -151,7 +157,11 @@
   (alt internal-adverb (:index internal-adverb)
     (((internal-adverb none))
      ((internal-adverb given)
-      (pattern (dots internal-adverb event dots)))))
+      (alt internal-adverb-place
+	(((control (not (has-raised-verb path)))
+	  (pattern (dots internal-adverb event dots)))
+	 ;; The letter seems to have been carefully opened: it is in raised-verb.
+	 ((control (has-raised-verb path))))))))
 
   ;; Put everything together. Notf and adverb have already been placed.
   ;; For interrogative, the tensed-feature has been fronted, so
@@ -181,8 +191,6 @@
 	    (tensed-feature ((gap yes))))))
       (pattern (focusing-over-not front-not dots ellipsis-to aux dots have-1 dots beg dots going-to dots
 		    have-2 dots be-1 dots be-2 dots event dots))))))
-
-
 
 
 (def-alt tense-selection (:index tense)
@@ -875,7 +883,7 @@
 
 
 
-(def-alt voice-verb-group (:index voice)
+(def-alt voice-verb-group (:index event-voice)
   (:wait {^ event lex})
   (
    ;; First: very special case of "to be"
@@ -900,8 +908,8 @@
 	(event ((ending {^ ^ verb-aspect})))))))
    ;; then special case of all copulae: passive is themselves
    ;; and all other verbs at active
-   ((alt (((voice active))
-	  ((copula #(under yes)))))
+   ((alt (((event-voice active))
+	  ((event-copula #(under yes)))))
     (alt simple-do (:index simple)
       (
        ;; For simple tenses, the auxillary "do" must be added
@@ -964,8 +972,8 @@
 	;; set event ending???
         (aux-specified yes)
 	(event ((ending {^ ^ verb-aspect})))))))
-   ((voice passive)
-    (copula no)
+   ((event-voice passive)
+    (event-copula no)
     (aux-specified yes)
     (alt passive-simple (:index simple)
       (;; no auxilliary necessarily
@@ -985,10 +993,10 @@
    ((verb-phrase-ellipsis #(under yes))
     (alt ellipsis-infinitive
       (;; Peter wants to.   But: Peter wants to be.  Peter wants to have.
-       ((control (and (subsume 'infinitive #@{^ ending}) (eq #@{^ simple} 'yes) (eq #@{^ voice} 'active)
+       ((control (and (subsume 'infinitive #@{^ ending}) (eq #@{^ simple} 'yes) (eq #@{^ event-voice} 'active)
 		      (not (equal #@{^ lex} "be"))))
 	(ellipsis-to ((cat phrase) (lex "to"))))
-       ((control (not (and (subsume 'infinitive #@{^ ending}) (eq #@{^ simple} 'yes) (eq #@{^ voice} 'active)
+       ((control (not (and (subsume 'infinitive #@{^ ending}) (eq #@{^ simple} 'yes) (eq #@{^ event-voice} 'active)
 			   (not (equal #@{^ lex} "be")))))
 	(ellipsis-to none))))
     (alt event-left-out (:wait {^ event lex})

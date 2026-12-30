@@ -55,6 +55,7 @@
 ;;;                            The adverbials of the more Ruth sleeps go to the end
 ;;;                            Added has-location, role-missing and word-missing:
 ;;;                            they refuse Ruth is (what?) and the nil letter
+;;;                            same-verb and tag-takes-do: Ruth seems to sleep
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -762,7 +763,7 @@
     (and (not (stringp (below verb 'aux 'lex)))
 	 (eq (below verb 'simple) 'yes)
 	 (not (equal (below verb 'event 'lex) "be"))
-	 (or (not (eq (below verb 'voice) 'passive)) (eq (below verb 'copula) 'yes)))))
+	 (or (not (eq (below verb 'event-voice) 'passive)) (eq (below verb 'event-copula) 'yes)))))
 
 (defun several-words (word)
   (and (stringp word) (find #\space word)))
@@ -888,6 +889,7 @@
        (every #'(lambda (feature)
 		  (equal (below clause1 'process feature) (below clause2 'process feature)))
 	      '(lex particle voice tense epistemic-modality deontic-modality))
+       (same-raising clause1 clause2)
        ;; *The letter was looked at by Ruth and for by Peter.
        (equal (below clause1 'preposition-after-verb 'lex) (below clause2 'preposition-after-verb 'lex))
        (bare-verb clause1)

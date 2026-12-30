@@ -5,6 +5,7 @@
 ;;; Author:       Michael Elhadad
 ;;; Created:      29 Dec 2026  SURGE 2.4 VERSION
 ;;; Modified:     30 Dec 2026: The subject of a passive with a preposition (said-part)
+;;;                            The raising verb: Ruth only seems to sleep
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -129,7 +130,8 @@
   (inside constituent (place-below clause 'synt-roles 'subject)))
 
 (defun in-verb (constituent clause)
-  (inside constituent (place-below clause 'process)))
+  (or (inside constituent (place-below clause 'process))
+      (and (below clause 'raising) (inside constituent (place-below clause 'raising)))))	; Ruth only seems to sleep.
 
 (defun before-the-verb (constituent clause)
   "Is it in an adverbial in front of the clause, or in words before their speaker?   ``I know,'' said Ruth."

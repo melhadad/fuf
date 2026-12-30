@@ -10,6 +10,7 @@
 ;;;                5 Jul 95: SURGE 2.2 VERSION
 ;;;               29 Dec 26: SURGE 2.4 VERSION: added focusing, cleft, topic,
 ;;;                          inversion, passive, parenthetical
+;;;               30 Dec 26: added correlation, raising
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -37,6 +38,8 @@
     (load "cleft.l")
     (load "topic.l")
     (load "inversion.l")
+    (load "correlation.l")
+    (load "raising.l")
     (load "passive.l")
     (load "parenthetical.l")
     (load "transitivity.l")
@@ -64,6 +67,8 @@
     (require "cleft" "cleft.lisp")
     (require "topic" "topic.lisp")
     (require "inversion" "inversion.lisp")
+    (require "correlation" "correlation.lisp")
+    (require "raising" "raising.lisp")
     (require "passive" "passive.lisp")
     (require "parenthetical" "parenthetical.lisp")
     (require "clause" "clause.lisp")

@@ -45,6 +45,7 @@
 ;;;                            refused, they were left out
 ;;;                            The more Ruth sleeps, the happier she is: two members,
 ;;;                            see correlation.lisp
+;;;                            raising is in the members, not in the whole
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -164,6 +165,7 @@
       ;; A tag is in the last conjunct, a cleft or a topic in any of them
       (cleft none)
       (topic none)
+      (raising none)
       (control (member #@{^ inversion} '(nil none no)))
       (control (not (conjunction-inverts path)))
       (tag ((alt (none no))))

@@ -13,6 +13,7 @@
 	       (:file "topic")
 	       (:file "inversion")
 	       (:file "correlation")
+	       (:file "raising")
 	       (:file "passive")
 	       (:file "parenthetical")
 	       (:file "transitivity")

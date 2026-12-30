@@ -26,6 +26,7 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - [Prepositional passives](#prepositional-passives)
 - [Parentheticals](#parentheticals)
 - [Comparative correlation](#comparative-correlation)
+- [Raising verbs](#raising-verbs)
 - [Phrases](#phrases)
 - [Noun phrases](#noun-phrases)
 - [Coordination and ellipsis](#coordination-and-ellipsis)
@@ -586,6 +587,56 @@ In each member the phrase with `(comparative yes)` goes to the front, after "the
   - a focusing adverb on the comparative, and a conjunction word between the members.
 
 
+## Raising verbs
+
+`raising` in a clause adds a verb like "seem" ([code/raising.lisp](../code/raising.lisp)). The clause keeps its process
+and its participants. "There seemed to be a problem.":
+
+```lisp
+((cat clause)
+ (tense past)
+ (raising ((lex "seem")))
+ (proc ((type existential)))
+ (partic ((located ((cat common) (definite no) (lex "problem"))))))
+```
+
+| `raising` | Sentence |
+|---|---|
+| `(lex "seem")` | "Ruth seems to sleep." "There seem to be problems." |
+| `(lex "turn") (particle "out")` | "There turned out to be a problem." |
+| `(lex "say") (voice passive)` | "Ruth is said to sleep." |
+| `(cat adj) (lex "likely")` | "There's likely to be a problem." |
+| `(cat ap) (lex "likely") (comparative yes)` | "Ruth is more likely to sleep." |
+
+The other features of the clause describe the finite verb, which is the raising verb: "There doesn't seem to be a
+problem." "There may seem to be a problem." "Does there seem to be a problem?" "What does Ruth seem to open?" "There
+always seems to be a problem." "There seems to be a problem, doesn't there?" What belongs to the second verb is in
+`complement`, inside `raising`:
+
+| `complement` | Sentence |
+|---|---|
+| `(tense past)` | "Ruth seems to have slept." |
+| `(tense present-progressive)` | "Ruth seems to be sleeping." |
+| `(tense past-progressive)` | "Ruth seems to have been sleeping." |
+| `(polarity negative)` | "Ruth seems not to sleep." |
+| `(mood present-participle)` | "It stopped raining." "Ruth kept opening the letter." |
+
+- The default `mood` is `to-infinitive`. The input chooses: SURGE does not know that "keep" needs "opening" and not "to
+  open".
+- `(voice passive)` in the process, and `focus`, are about the second verb: "The letter seems to have been opened by
+  Ruth."
+- With `(verb-phrase-ellipsis yes)`: "Peter seems to." "Peter is likely to." "So does Peter."
+- Focusing adverbs go with the finite verb: "Ruth only seems to sleep.", with `on` leading to `proc` or to `raising`.
+- `(epistemic-modality "seems to")` can still be used. It does not agree with the subject, and with `(tense past)` it
+  gives "seems to have been".
+- The clause does not unify
+  - with another feature in `complement`, or another one of `raising`: a modality, a second raising verb, "to me";
+  - with a future tense in `complement`, or with a tense next to `present-participle`;
+  - with `(verb-phrase-ellipsis yes)` and `present-participle`, except after "so" and "neither";
+  - with `verb-fronted`, in a `past-participle` or `verbless` clause, or with a conjunction of verbs in the process;
+  - if `raising` is on a conjunction of clauses, and not in its members.
+
+
 ## Phrases
 
 - Adverbs have the same modifiers, comparative, superlative and qualifiers as adjectives: "Ruth ran much faster than
@@ -882,7 +933,7 @@ A clause does not unify if an adverb cannot be said as the input asks:
 - "Had Ruth opened the letter, Peter would have slept."
 - "Ruth is happier the more she sleeps." Workaround: "She's happier as Ruth sleeps more."
 - "The stronger the wind, the higher the waves.", without "be".
-- "There seems to be a problem."
+- "There seems to me to be a problem." "There seems to be likely to be a problem."
 - The participant under scope must be in `partic`, if only as `((cat common))`.
 - A focusing adverb next to a date or an address.
   Workaround: put it in the `prep`, or in a place that is not adjacent.

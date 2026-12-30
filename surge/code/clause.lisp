@@ -52,7 +52,8 @@
 ;;;                         - Ruth put up with the letter (particle-position)
 ;;;                         - Ruth, however, slept (parenthetical.lisp); position in
 ;;;                           interjection, and middle in addressee
-;;;                            - The more Ruth sleeps (correlation.lisp)
+;;;                         - The more Ruth sleeps (correlation.lisp)
+;;;                         - Ruth seems to sleep, Peter seems to (raising.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -289,7 +290,8 @@
 	 (deontic-modality {^ ^ deontic-modality})
 	 (tense  {^ ^ tense})
 	 (polarity {^ ^ polarity})
-	 (insistence {^ ^ insistence})))
+	 (insistence {^ ^ insistence})
+	 (raising {^ ^ raising})))
   (alt subject-verb-agreement (:index (synt-roles subject displaced))
     (;; It's me who is tired.  What is open is the letters.
      ((control (cleft-third-person path))
@@ -383,9 +385,10 @@
   ;; One alt for all: another one for a clause without them would lengthen the search
   (alt cleft-topic-inversion-parenthetical-and-tag
     (((control (not (or (needs-cleft path) (has-topic path) (inversion-kind path) (has-tag path)
-			(has-parenthetical path) (has-correlation path)))))
+			(has-parenthetical path) (has-correlation path) (has-raising path)))))
      ((control (or (needs-cleft path) (has-topic path) (inversion-kind path) (has-tag path)
-		   (has-parenthetical path) (has-correlation path)))
+		   (has-parenthetical path) (has-correlation path) (has-raising path)))
+      (:! raising)
       (:! cleft)
       (:! topic)
       (:! correlation)
@@ -561,10 +564,14 @@
   (((verb-phrase-ellipsis no)
     (process ((verb-phrase-ellipsis no))))
    ((verb-phrase-ellipsis #(under yes))
-    (process ((verb-phrase-ellipsis yes)))
     (alt ellipsis-mood
-      (;; Peter did.  Who did?
-       ((control (eq (ellipsis-verb path) 'finite))
+      (;; Peter seems to.   Peter is likely to.   See raising.lisp
+       ((control (keeps-raising path))
+	(process ((verb-phrase-ellipsis no)
+		  (raised-verb ((verb-phrase-ellipsis yes))))))
+       ;; Peter did.  Who did?
+       ((control (and (not (keeps-raising path)) (eq (ellipsis-verb path) 'finite)))
+	(process ((verb-phrase-ellipsis yes)))
 	(process ((insistence yes)))
 	(alt ellipsis-in-question
 	  (((mood #(under interrogative))
@@ -573,9 +580,10 @@
 	    (fronted-aux ((formality formal))))
 	   ((control (or (has-cleft path) (not (subsume 'interrogative #@{^ mood}))))))))
        ;; to
-       ((control (eq (ellipsis-verb path) 'infinitive)))
+       ((control (and (not (keeps-raising path)) (eq (ellipsis-verb path) 'infinitive)))
+	(process ((verb-phrase-ellipsis yes))))
        ;; Nothing stands for the verb in: opening the letter, open the letter (bare-infinitive).  See gr-modular.lisp
-       ((control (null (ellipsis-verb path)))
+       ((control (and (not (keeps-raising path)) (null (ellipsis-verb path))))
 	(ellipsis-refused yes)
 	(ellipsis-refused none))))
     (:& verb-phrase-left-out))))

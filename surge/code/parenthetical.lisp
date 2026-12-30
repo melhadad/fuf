@@ -4,7 +4,7 @@
 ;;; Description:  Words between commas inside the clause: Ruth, however, slept.
 ;;; Author:       Michael Elhadad
 ;;; Created:      30 Dec 2026  SURGE 2.4 VERSION
-;;; Modified:
+;;; Modified:     30 Dec 2026: Ruth is, however, likely to sleep (raising.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -127,7 +127,7 @@
       (cond ((several-words (modal-of verb)) nil)
 	    ;; Peter didn't, however.   But: Peter, however, did.
 	    ((eq (given 'verb-phrase-ellipsis) 'yes) (negative))
-	    ((equal (below verb 'lex) "be")
+	    ((equal (finite-verb-word clause) "be")
 	     (or (not (or (eq (below clause 'generic-mood) 'relative) (subsume 'wh-nominal mood)))
 		 (asks-subject clause)))
 	    ((subsume 'non-finite mood)
@@ -135,7 +135,7 @@
 		 (and (not (eq mood 'imperative)) (not (member (given 'tense) '(nil present past))))))
 	    (t (or (negative)
 		   (eq (given 'insistence) 'yes)
-		   (eq (below verb 'voice) 'passive)
+		   (eq (finite-verb-voice clause) 'passive)
 		   (not (member (given 'tense) '(nil present past)))
 		   (not (member (given 'epistemic-modality) '(nil no)))
 		   (not (member (given 'deontic-modality) '(nil no)))))))))

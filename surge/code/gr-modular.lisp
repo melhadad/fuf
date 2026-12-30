@@ -34,8 +34,8 @@
 ;;;                         - the bk-classes ellipsis-refused, tag-refused,
 ;;;                           cleft-refused, topic-refused,
 ;;;                           inversion-refused, passive-refused,
-;;;                           parenthetical-refused, modifier-refused and
-;;;                           correlation-refused;
+;;;                           parenthetical-refused, modifier-refused,
+;;;                           correlation-refused and raising-refused;
 ;;;                           cat tag-question
 ;;;                         - an adjective, adverb or noun without a word does
 ;;;                           not unify (word-missing)
@@ -261,6 +261,7 @@
   (define-bk-class 'parenthetical-refused 'parenthetical-refused) ; see parenthetical.lisp
   (define-bk-class 'modifier-refused 'modifier-refused)	; see complex.lisp
   (define-bk-class 'correlation-refused 'correlation-refused) ; see correlation.lisp
+  (define-bk-class 'raising-refused 'raising-refused)	; see raising.lisp
 
   (setf *any-at-unification* nil)
 
