@@ -52,6 +52,7 @@
 ;;;                            bare-verb: not with a parenthetical in the verb group
 ;;;                            Added only-persons, words-lost: Ruth and Peter, who are tired
 ;;;                            Added place-or-passive: This bed was slept in
+;;;                            The adverbials of the more Ruth sleeps go to the end
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -547,7 +548,7 @@
 	  ((eq end 'end-adverbial-1) end)
 	  ((in-focus role path) end)
 	  ((starts-with-displaced (gdp *input* (absolute-path '{^ mood} path))) end)
-	  ((or (has-cleft path) (has-topic path) (inversion-in-front path role)) end)
+	  ((or (has-cleft path) (has-topic path) (has-correlation path) (inversion-in-front path role)) end)
 	  ((eq front 'front-adverbial-1) front)
 	  (t end))))
 
@@ -587,6 +588,7 @@
   (or (and (below clause 'scope) (not (eq (below clause 'mood) 'yes-no)))
       (is-cleft clause)
       (is-topicalized clause)
+      (is-correlated clause)
       (clause-inversion clause)
       (subsume 'bound (below clause 'mood))))
 

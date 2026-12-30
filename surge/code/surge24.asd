@@ -12,6 +12,7 @@
 	       (:file "cleft")
 	       (:file "topic")
 	       (:file "inversion")
+	       (:file "correlation")
 	       (:file "passive")
 	       (:file "parenthetical")
 	       (:file "transitivity")

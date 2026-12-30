@@ -34,7 +34,8 @@
 ;;;                         - the bk-classes ellipsis-refused, tag-refused,
 ;;;                           cleft-refused, topic-refused,
 ;;;                           inversion-refused, passive-refused,
-;;;                           parenthetical-refused and modifier-refused;
+;;;                           parenthetical-refused, modifier-refused and
+;;;                           correlation-refused;
 ;;;                           cat tag-question
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
@@ -257,6 +258,7 @@
   (define-bk-class 'passive-refused 'passive-refused)	; see passive.lisp
   (define-bk-class 'parenthetical-refused 'parenthetical-refused) ; see parenthetical.lisp
   (define-bk-class 'modifier-refused 'modifier-refused)	; see complex.lisp
+  (define-bk-class 'correlation-refused 'correlation-refused) ; see correlation.lisp
 
   (setf *any-at-unification* nil)
 

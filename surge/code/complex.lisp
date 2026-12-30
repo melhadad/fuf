@@ -43,6 +43,8 @@
 ;;;                            Ruth and Peter, who are tired, slept: a qualifier of
 ;;;                            the whole (modifiers-of-all); the other modifiers are
 ;;;                            refused, they were left out
+;;;                            The more Ruth sleeps, the happier she is: two members,
+;;;                            see correlation.lisp
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -137,7 +139,16 @@
 	   ((pre-conj given)
 	    (pre-conj ((cat conj)))))))
        ((complex apposition)
-	(restrictive ((alt (no yes)))))))
+	(restrictive ((alt (no yes)))))
+       ;; The more Ruth sleeps, the happier she is.   See correlation.lisp
+       ((complex comparative-correlation)
+	(alt members-can-correlate
+	  (((control (members-can-correlate path))
+	    (conjunction none))
+	   ;; Fail without trying more: see define-bk-class in gr-modular.lisp
+	   ((control (not (members-can-correlate path)))
+	    (correlation-refused yes)
+	    (correlation-refused none)))))))
 
   ;; Note: we assume this cat is instantiated (use #(under complex)).
   (common ((cat {^ ^ cat})))
@@ -160,6 +171,15 @@
       (common ((generic-mood {^2 generic-mood})
 	       (scope {^2 scope})
 	       (restrictive {^2 restrictive})))
+      ;; The more Ruth sleeps and the less she eats, the happier she is.
+      (alt common-correlated
+	(((control (eq #@{^ complex} 'comparative-correlation))
+	  (common ((correlated yes))))
+	 ((control (and (not (eq #@{^ complex} 'comparative-correlation)) (has-correlation path)))
+	  (verbal-ellipsis no)
+	  (subject-ellipsis no)
+	  (common ((correlated yes))))
+	 ((control (not (or (eq #@{^ complex} 'comparative-correlation) (has-correlation path)))))))
       (alt common-mood
         (;; Peter tried to open the letter and to read it.
 	 ;; Did Ruth open the letter and did Peter close the door?
@@ -317,8 +337,12 @@
     ;; hack to avoid the common/proper problem
     (constituent1 ((cat ((alt (given {^ ^ common cat}))))))
     (constituent2 ((cat ((alt (given {^ ^ common cat}))))))
-    (constituent1 ((generic-cat {^ ^ common cat})))
-    (constituent2 ((generic-cat {^ ^ common cat})))
+    (alt generic-cats
+      (((control (not (eq #@{^ complex} 'comparative-correlation)))
+	(constituent1 ((generic-cat {^ ^ common cat})))
+	(constituent2 ((generic-cat {^ ^ common cat}))))
+       ;; The sooner Ruth leaves, the better.
+       ((control (eq #@{^ complex} 'comparative-correlation)))))
     (constituent1 ((:! constituent-cat)))
     (constituent2 ((:! constituent-cat)))
     (:! complex-number)
@@ -336,7 +360,19 @@
 	     ((restrictive yes)
 	      (constituent1 ((punctuation ((after none))))))
 	     ((constituent1 ((punctuation ((after given))))))))
-	(pattern (dots start focusing-adverb constituent1 constituent2 qualifier focusing-after stop-kernel dots)))))
+	(pattern (dots start focusing-adverb constituent1 constituent2 qualifier focusing-after stop-kernel dots)))
+       ((complex comparative-correlation)
+	(constituent1 ((punctuation ((after ((alt (given ","))))))))
+	;; The of a member that is not a clause: The more, the better.
+	(alt the-of-the-first
+	  (((control (short-member (leads-to '{^ constituent1} path)))
+	    (first-the ((cat phrase) (lex "the"))))
+	   ((control (not (short-member (leads-to '{^ constituent1} path)))))))
+	(alt the-of-the-second
+	  (((control (short-member (leads-to '{^ constituent2} path)))
+	    (second-the ((cat phrase) (lex "the"))))
+	   ((control (not (short-member (leads-to '{^ constituent2} path)))))))
+	(pattern (dots start first-the constituent1 second-the constituent2 stop-kernel dots)))))
     (cset ((+ constituent1 constituent2) (- common start stop-kernel)))
 
     ;; Add a special treatment for clauses
@@ -448,7 +484,12 @@
          (:demo "Is constituent mood specified or inherited from complex?")
          (((mood #(under mood)))
           ((mood {^2 common mood}))))
-    (restrictive {^2 common restrictive}))
+    (restrictive {^2 common restrictive})
+    ;; The more Ruth sleeps, the happier she is: see correlation.lisp
+    (alt constituent-correlated
+      (((control (eq #@{^2 common correlated} 'yes))
+	(correlated yes))
+       ((control (not (eq #@{^2 common correlated} 'yes)))))))
    ((cat np)
     (syntax ((case {^3 common syntax case}))))
    ;; CANNOT HAVE JUST ((cat complex)) to catch all other cats, because

@@ -25,6 +25,7 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - [Inversion](#inversion)
 - [Prepositional passives](#prepositional-passives)
 - [Parentheticals](#parentheticals)
+- [Comparative correlation](#comparative-correlation)
 - [Phrases](#phrases)
 - [Noun phrases](#noun-phrases)
 - [Coordination and ellipsis](#coordination-and-ellipsis)
@@ -527,6 +528,54 @@ clause. It is in the middle by default, and the two others in front: "However, R
   Peter, however, didn't sleep."
 
 
+## Comparative correlation
+
+"The more Ruth sleeps, the happier she is." It is a complex clause with two members, the condition first
+([code/correlation.lisp](../code/correlation.lisp)):
+
+```lisp
+((cat clause)
+ (complex comparative-correlation)
+ (distinct ~(((cat clause)
+              (proc ((type material) (effective no) (lex "sleep")))
+              (partic ((agent ((cat proper) (gender feminine) (lex "Ruth"))))))
+             ((cat clause)
+              (proc ((type ascriptive)))
+              (partic ((carrier ((cat personal-pronoun) (gender feminine)))
+                       (attribute ((cat ap) (lex "happy") (comparative yes)))))))))
+```
+
+In each member the phrase with `(comparative yes)` goes to the front, after "the":
+
+| Phrase | Sentence |
+| --- | --- |
+| none | "**The more** Ruth sleeps, the happier she is." |
+| adjective | "**The more beautiful** the garden is, the happier Ruth is." |
+| with `(polarity negative)` | "The more Ruth sleeps, **the less tired** she is." |
+| adverb | "**The more quickly** Ruth opens the letter, the happier Peter is." |
+| "little", `(comparative yes)` | "**The less** Ruth sleeps, the more tired she is." |
+| noun phrase | "**The more letters** Ruth opens, **the less butter** she eats." |
+| in an infinitive | "**The more letters** Ruth wants to open, the happier she is." |
+
+- If there are several, `scope` in the member says which: `(scope {^ partic affected})` gives "The more letters Ruth opens
+  more quickly, the happier she is." The phrase can then also be in a clause with "that".
+- The noun phrase can have `(definite no)`, `(definite yes)` or neither. With `(partitive yes)`: "The more of the letters Ruth
+  opens, the happier she is."
+- Each member has its own tense, polarity and modality: "The more Ruth sleeps, the happier she'll be."
+- A member can be an adjective or adverb phrase with `(comparative yes)`: "The more, the better." "The sooner Ruth leaves, the
+  better."
+- A member can be a conjunction: "The more Ruth sleeps and the less she eats, the happier she is."
+- The whole is a statement, a conjunct, or a clause with "that": "Peter knows that the more Ruth sleeps, the happier she is."
+  What is around it belongs to the whole, not to a member: "However, the more Ruth sleeps, the happier she is."
+- The adverbials of a member go to the end: "The more Ruth sleeps on Monday, the happier she is."
+- Not unified are:
+  - a question, a command, `cleft`, `topic`, `tag`, `inversion` or an adverbial in front in a member;
+  - several comparatives without `scope`;
+  - a comparative that cannot be in front with "the": with "than", "as happy", "much happier", "two more letters", "a bigger
+    garden", "with more letters";
+  - a focusing adverb on the comparative, and a conjunction word between the members.
+
+
 ## Phrases
 
 - Adverbs have the same modifiers, comparative, superlative and qualifiers as adjectives: "Ruth ran much faster than
@@ -819,7 +868,8 @@ A clause does not unify if an adverb cannot be said as the input asks:
   [inputs/surge24.lisp](../inputs/surge24.lisp): "Bo often runs home this way now."
 - "This letter, Ruth opened it."
 - "Had Ruth opened the letter, Peter would have slept."
-- "The more Ruth sleeps, the happier she is."
+- "Ruth is happier the more she sleeps." Workaround: "She's happier as Ruth sleeps more."
+- "The stronger the wind, the higher the waves.", without "be".
 - "There seems to be a problem."
 - The participant under scope must be in `partic`, if only as `((cat common))`.
 - A focusing adverb next to a date or an address.

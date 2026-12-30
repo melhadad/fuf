@@ -52,6 +52,7 @@
 ;;;                         - Ruth put up with the letter (particle-position)
 ;;;                         - Ruth, however, slept (parenthetical.lisp); position in
 ;;;                           interjection, and middle in addressee
+;;;                            - The more Ruth sleeps (correlation.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -382,11 +383,12 @@
   ;; One alt for all: another one for a clause without them would lengthen the search
   (alt cleft-topic-inversion-parenthetical-and-tag
     (((control (not (or (needs-cleft path) (has-topic path) (inversion-kind path) (has-tag path)
-			(has-parenthetical path)))))
+			(has-parenthetical path) (has-correlation path)))))
      ((control (or (needs-cleft path) (has-topic path) (inversion-kind path) (has-tag path)
-		   (has-parenthetical path)))
+		   (has-parenthetical path) (has-correlation path)))
       (:! cleft)
       (:! topic)
+      (:! correlation)
       (:! inversion)
       (:! parentheticals)
       (:! tag))))

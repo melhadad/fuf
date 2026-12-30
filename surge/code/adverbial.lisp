@@ -47,6 +47,7 @@
 ;;;                              in front: Peter knows that, however, Ruth slept.
 ;;;                            - (position middle) in a role of circum
 ;;;                              (parenthetical.lisp)
+;;;                            - A capital after a header: Saturday -- The more ...
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -510,6 +511,9 @@
 	(synt-roles ((subject given)
 		     (subject ((punctuation ((capitalize yes))))))))
        ;; The same in the first conjunct
+       ;; Saturday -- The more the nurse slept, the happier Ruth was.
+       ((control (is-correlated (place-below (leads-to '{^} path) 'distinct 'car)))
+	(distinct ((car ((correlation-focus ((punctuation ((capitalize yes))))))))))
        ((control (is-topicalized (place-below (leads-to '{^} path) 'distinct 'car)))
 	(distinct ((car ((topic-focus ((punctuation ((capitalize yes))))))))))
        ((control (let ((conjunct (place-below (leads-to '{^} path) 'distinct 'car)))
@@ -519,7 +523,7 @@
 		   (and (is-cleft conjunct) (not (wh-cleft conjunct)))))
 	(distinct ((car ((cleft-clause ((punctuation ((capitalize yes))))))))))
        ((control (let ((conjunct (place-below (leads-to '{^} path) 'distinct 'car)))
-		   (not (or (is-topicalized conjunct) (is-cleft conjunct)))))
+		   (not (or (is-topicalized conjunct) (is-cleft conjunct) (is-correlated conjunct)))))
 	(complex given)
 	(alt complex-next-to-header (:wait {^ distinct car synt-roles})
 	  (((distinct
