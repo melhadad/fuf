@@ -32,7 +32,7 @@ To use the notebook instead, install Python 3.9 or later and run:
   $PY start-notebook.py
 
 Instructions and source code: https://bgunlp.github.io/fuf/
-What is new in SURGE 2.4: https://github.com/melhadad/fuf/blob/master/surge/doc/update.2.4.md
+What is new in SURGE 2.4: https://github.com/melhadad/fuf/blob/main/surge/doc/update.2.4.md
 
 This program includes SBCL (https://www.sbcl.org). See LICENSE-SBCL.txt.
 R

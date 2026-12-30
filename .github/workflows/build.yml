@@ -4,7 +4,7 @@ name: Build downloads
 on:
   workflow_dispatch:
   push:
-    branches: [master]
+    branches: [main]
     paths: [.github/workflows/build.yml]
 permissions:
   contents: read
@@ -80,6 +80,22 @@ jobs:
           bash fuf/tools/package.sh windows COPYING "$R/out"
       - uses: actions/upload-artifact@v7
         with: {name: windows, path: out/*.zip, if-no-files-found: error}
+  # The Docker image: the program and the notebook in it
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t fuf .
+      - name: Program
+        run: |
+          docker run --rm -i fuf surge < tools/smoke.lisp > out.txt 2>&1 || { tail -40 out.txt; exit 1; }
+          grep -E "tests? run|car was" out.txt
+          grep -q '"This car was expensive."' out.txt && grep -q "3172 tests run - 3172 correct" out.txt
+      - name: Notebook
+        run: |
+          docker run --rm fuf sh -c "jupyter nbconvert --to notebook --execute --output done.ipynb SURGE-2.4.ipynb >&2 && cat done.ipynb" > done.ipynb
+          grep -o "3172 tests run - 3172 correct" done.ipynb
   # Test each download, and its notebook, on a fresh machine without Lisp
   test:
     needs: [unix, windows]

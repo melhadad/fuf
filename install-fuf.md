@@ -104,7 +104,7 @@ The first load compiles the system and prints many warnings, which you can ignor
 
 To avoid retyping the first two commands, put them in a file called `.sbclrc` in your home folder.
 
-These steps were tested with SBCL 2.4.0 and 2.6.11 on macOS.
+These steps were tested with SBCL 2.6.11 on macOS.
 
 ## Generate a sentence
 
@@ -122,7 +122,7 @@ Use `uni-string` to turn an input into a sentence:
 
 The easiest way to write a new input is to start from a similar one in `fuf/surge/inputs`.
 
-Inputs written for SURGE 2.2 can still be used, but some defaults have changed. See [what is new in SURGE 2.4](https://github.com/melhadad/fuf/blob/master/surge/doc/update.2.4.md).
+Inputs written for SURGE 2.2 can still be used, but some defaults have changed. See [what is new in SURGE 2.4](https://github.com/melhadad/fuf/blob/main/surge/doc/update.2.4.md).
 
 ## Test your inputs
 
@@ -184,4 +184,4 @@ All 3,172 SURGE tests and 551 word forms are correct with SBCL 2.6.11. A few tes
 
 For a more comfortable environment, use Emacs with [SLIME](https://slime.common-lisp.dev/), which you can install through [Quicklisp](https://www.quicklisp.org/beta/). Start Lisp with `M-x slime`, then enter the same commands as above.
 
-Last modified December 29, 2026 - Michael Elhadad
+Last modified December 30, 2026 - Michael Elhadad

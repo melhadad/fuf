@@ -1,6 +1,6 @@
 # New features in SURGE 2.4
 
-SURGE 2.4 is dated December 29, 2026. It starts from SURGE 2.2, and has
+SURGE 2.4 is dated December 30, 2026. It starts from SURGE 2.2, and has
 
 - corrections of errors of 2.2,
 - most of the improvements of SURGE 2.3, the version of Charles Callaway (May 2005, with changes by Yael Netzer).
