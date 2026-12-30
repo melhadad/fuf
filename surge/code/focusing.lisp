@@ -6,6 +6,7 @@
 ;;; Created:      29 Dec 2026  SURGE 2.4 VERSION
 ;;; Modified:     30 Dec 2026: The subject of a passive with a preposition (said-part)
 ;;;                            The raising verb: Ruth only seems to sleep
+;;;                            focusing-adverb without a category
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -484,6 +485,7 @@
 (def-alt focusing-before-clause (:index focusing-adverb)
   (((focusing-adverb none))
    ((focusing-adverb given)
+    (focusing-adverb #(external adverb-by-default))
     (pattern (dots stop-header focusing-adverb dots start dots)))))
 
 ;; The adverbs of a slot in the verb group

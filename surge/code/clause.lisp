@@ -54,6 +54,8 @@
 ;;;                           interjection, and middle in addressee
 ;;;                         - The more Ruth sleeps (correlation.lisp)
 ;;;                         - Ruth seems to sleep, Peter seems to (raising.lisp)
+;;;                         - A constituent without a category is not It is; no future
+;;;                           in an infinitive (category-refused, tense-possible)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -79,6 +81,10 @@
 
 ;;; BRANCH FOR SIMPLE-CLAUSE
 (def-conj simple-clause
+  ;; Not a constituent without a category, or a clause without anything in it: It is.
+  ;; Fail without trying more: see define-bk-class in gr-modular.lisp
+  (category-refused #(external category-refused))
+  (category-refused none)
   (cat simple-clause)
   (generic-cat clause)
   (complex none)
@@ -104,6 +110,8 @@
   (alt non-finite-modality
     (((control (not (subsume 'non-finite #@{^ mood}))))
      ((control (subsume 'non-finite #@{^ mood}))
+      ;; *Ruth wants will sleep, for (tense future)
+      (control (tense-possible path))
       (modality none)
       (epistemic-modality none)
       (deontic-modality none))))

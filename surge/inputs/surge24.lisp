@@ -28819,6 +28819,873 @@
    (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
 
 ;; ============================================================
+;; INFINITIVES IN THE PAST, ADVERBS OF ADJECTIVES, AND MISSING CATEGORIES
+;; ============================================================
+;; Without a finite verb, (tense past) is to have slept or having slept, but not in a clause that is past: Ruth wanted to sleep.
+;; adverb in an adjective phrase, an adverb phrase or a pp: very tired, right in the garden.
+;; A constituent without a category was It is.  Now focusing-adverb is an adverb by default, and what would lose words, or
+;; has none, does not unify.
+
+(def-test past-ruth-wants-to-have-slept
+  "Ruth wants to have slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-wanted-to-sleep
+  "Ruth wanted to sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-wanted-to-have-slept
+  "Ruth wanted to have slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past-perfect)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-has-wanted-to-sleep
+  "Ruth has wanted to sleep."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-will-want-to-have-slept
+  "Ruth will want to have slept."
+  ((cat clause)
+   (tense future)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-must-have-wanted-to-sleep
+  "Ruth must have wanted to sleep."
+  ((cat clause)
+   (epistemic-modality "must")
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-wants-not-to-have-slept
+  "Ruth wants not to have slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past)
+                         (polarity negative)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-wants-to-have-never-slept
+  "Ruth wants to have never slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past)
+                         (adverb ((cat adv) (lex "never")))
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-wants-to-have-ellipsis
+  "Ruth wants to have."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past)
+                         (verb-phrase-ellipsis yes)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-wants-to-have-been-sleeping
+  "Ruth wants to have been sleeping."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past-progressive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-wanted-to-be-sleeping
+  "Ruth wanted to be sleeping."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past-progressive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-wants-to-have-been-going-to-sleep
+  "Ruth wants to have been going to sleep."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense tense-10)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-wants-to-try-to-have-slept
+  "Ruth wants to try to have slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic processor})
+                         (proc ((type mental) (lex "try")))
+                         (partic ((processor ((index {^4 processor index})))
+                                  (phenomenon ((cat clause)
+                                               (mood to-infinitive)
+                                               (tense past)
+                                               (controlled {^ partic agent})
+                                               (proc ((type material)
+                                                      (effective no)
+                                                      (lex "sleep")))
+                                               (partic ((agent ((index {^4 processor index})))))))))))))))
+
+(def-test past-ruth-wanted-to-try-to-sleep
+  "Ruth wanted to try to sleep."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (controlled {^ partic processor})
+                         (proc ((type mental) (lex "try")))
+                         (partic ((processor ((index {^4 processor index})))
+                                  (phenomenon ((cat clause)
+                                               (mood to-infinitive)
+                                               (tense past)
+                                               (controlled {^ partic agent})
+                                               (proc ((type material)
+                                                      (effective no)
+                                                      (lex "sleep")))
+                                               (partic ((agent ((index {^4 processor index})))))))))))))))
+
+(def-test past-ruth-wants-to-have-tried-to-sleep
+  "Ruth wants to have tried to sleep."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense past)
+                         (controlled {^ partic processor})
+                         (proc ((type mental) (lex "try")))
+                         (partic ((processor ((index {^4 processor index})))
+                                  (phenomenon ((cat clause)
+                                               (mood to-infinitive)
+                                               (tense past)
+                                               (controlled {^ partic agent})
+                                               (proc ((type material)
+                                                      (effective no)
+                                                      (lex "sleep")))
+                                               (partic ((agent ((index {^4 processor index})))))))))))))))
+
+(def-test past-to-have-been-opened
+  "To have been opened."
+  ((cat clause)
+   (mood to-infinitive)
+   (tense past)
+   (proc ((type material) (lex "open") (voice passive)))
+   (partic ((agent none) (affected ((cat common) (lex "letter")))))))
+
+(def-test past-to-have-been-tired
+  "To have been tired."
+  ((cat clause)
+   (mood to-infinitive)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier none) (attribute ((cat ap) (lex "tired")))))))
+
+(def-test past-ruth-knows-what-to-have-opened
+  "Ruth knows what to have opened."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood wh-infinitive)
+                         (tense past)
+                         (scope {^ partic affected})
+                         (controlled {^ partic agent})
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((index {^4 processor index})))
+                                  (affected ((cat common) (animate no)))))))))))
+
+(def-test past-ruth-likes-having-slept
+  "Ruth likes having slept."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "like")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood present-participle)
+                         (tense past)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-likes-having-been-sleeping
+  "Ruth likes having been sleeping."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "like")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood present-participle)
+                         (tense past-progressive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-ruth-liked-sleeping
+  "Ruth liked sleeping."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "like")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood present-participle)
+                         (tense past)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-remember-having-slept
+  "Remember having slept."
+  ((cat clause)
+   (mood imperative)
+   (proc ((type mental) (lex "remember")))
+   (partic ((processor ((cat personal-pronoun) (person second)))
+            (phenomenon ((cat clause)
+                         (mood present-participle)
+                         (tense past)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-having-opened-the-letter-is-easy
+  "Having opened the letter is easy."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat clause)
+                      (mood present-participle)
+                      (tense past)
+                      (proc ((type material) (lex "open")))
+                      (partic ((agent none) (affected ((cat common) (lex "letter")))))))
+            (attribute ((cat ap) (lex "easy")))))))
+
+(def-test past-ruth-sleeps-after-having-opened-the-letter
+  "Ruth sleeps after having opened the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat clause)
+                   (mood present-participle)
+                   (tense past)
+                   (binder ((lex "after")))
+                   (proc ((type material) (lex "open")))
+                   (partic ((agent none) (affected ((cat common) (lex "letter")))))))))))
+
+(def-test past-ruth-slept-after-opening-the-letter
+  "Ruth slept after opening the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((time ((cat clause)
+                   (mood present-participle)
+                   (tense past)
+                   (binder ((lex "after")))
+                   (proc ((type material) (lex "open")))
+                   (partic ((agent none) (affected ((cat common) (lex "letter")))))))))))
+
+(def-test past-ruth-slept-in-order-to-open-the-letter
+  "Ruth slept in order to open the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((purpose ((cat clause)
+                      (mood to-infinitive)
+                      (tense past)
+                      (proc ((type material) (lex "open")))
+                      (partic ((agent none) (affected ((cat common) (lex "letter")))))))))))
+
+(def-test past-have-slept
+  "Have slept."
+  ((cat clause)
+   (mood imperative)
+   (tense present-perfect)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test past-refused-future-in-an-infinitive
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense future)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-refused-future-perfect-in-an-infinitive
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood to-infinitive)
+                         (tense future-perfect)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-refused-future-in-an-ing-clause
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "like")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood present-participle)
+                         (tense future)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-refused-being-sleeping
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "like")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (mood present-participle)
+                         (tense present-progressive)
+                         (controlled {^ partic agent})
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((index {^4 processor index})))))))))))
+
+(def-test past-refused-past-in-an-imperative
+  "<fail>"
+  ((cat clause)
+   (mood imperative)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test past-refused-future-in-an-imperative
+  "<fail>"
+  ((cat clause)
+   (mood imperative)
+   (tense future)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test past-refused-future-in-a-past-participle
+  "<fail>"
+  ((cat common)
+   (lex "letter")
+   (qualifier ((cat clause)
+               (mood past-participle)
+               (tense future)
+               (controlled {^ partic affected})
+               (agentless yes)
+               (proc ((type material) (lex "open")))
+               (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+                        (affected ((cat common)))))))))
+
+(def-test adverb-ruth-is-very-tired
+  "Ruth is very tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired") (adverb ((lex "very")))))))))
+
+(def-test adverb-ruth-is-also-very-tired
+  "Ruth is also very tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap)
+                        (lex "tired")
+                        (adverb ((lex "also")))
+                        (modifier ((cat adv) (lex "very")))))))))
+
+(def-test adverb-ruth-is-much-more-tired
+  "Ruth is much more tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired") (adverb ((lex "much"))) (comparative yes)))))))
+
+(def-test adverb-ruth-is-easily-the-tallest
+  "Ruth is easily the tallest."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tall") (adverb ((lex "easily"))) (superlative yes)))))))
+
+(def-test adverb-ruth-is-only-very-tired
+  "Ruth is only very tired."
+  ((cat clause)
+   (focusing-1 ((lex "only") (on {^2 partic attribute})))
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired") (adverb ((lex "very")))))))))
+
+(def-test adverb-ruth-is-very-tired-and-happy
+  "Ruth is very tired and happy."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap)
+                        (complex conjunction)
+                        (distinct ~(((cat ap) (lex "tired") (adverb ((lex "very"))))
+                                    ((cat ap) (lex "happy"))))))))))
+
+(def-test adverb-ruth-opened-the-letter-very-quickly
+  "Ruth opened the letter very quickly."
+  ((cat clause)
+   (tense past)
+   (circum ((manner ((cat adv) (lex "quickly") (adverb ((lex "very")))))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test adverb-ruth-opened-the-letter-right-in-the-garden
+  "Ruth opened the letter right in the garden."
+  ((cat clause)
+   (tense past)
+   (circum ((location ((cat pp)
+                       (adverb ((lex "right")))
+                       (prep ((lex "in")))
+                       (np ((cat common) (lex "garden")))))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test adverb-ruth-opened-a-very-tired-nurse
+  "Ruth opened a very tired nurse."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (definite no)
+                       (lex "nurse")
+                       (describer ((cat ap) (lex "tired") (adverb ((lex "very")))))))))))
+
+(def-test adverb-ruth-opened-a-very-tired-nurse-describer-without-a-category
+  "Ruth opened a very tired nurse."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (definite no)
+                       (lex "nurse")
+                       (describer ((lex "tired") (modifier ((lex "very")))))))))))
+
+(def-test adverb-ruth-opened-an-older-nurse
+  "Ruth opened an older nurse."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (definite no)
+                       (lex "nurse")
+                       (describer ((lex "old") (comparative yes)))))))))
+
+(def-test adverb-ruth-opened-a-nurse-and-very-old-queen
+  "Ruth opened a nurse and very old queen."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (definite no)
+                       (head ((cat np-head)
+                              (complex conjunction)
+                              (distinct ~(((lex "nurse"))
+                                          ((lex "queen")
+                                           (describer ((lex "old")
+                                                       (modifier ((lex "very"))))))))))))))))
+
+(def-test adverb-refused-cat-adj-with-a-modifier
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (definite no)
+                       (lex "nurse")
+                       (describer ((cat adj) (lex "tired") (modifier ((lex "very")))))))))))
+
+(def-test adverb-refused-cat-adj-with-an-adverb
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (definite no)
+                       (lex "nurse")
+                       (describer ((cat adj) (lex "tired") (adverb ((lex "very")))))))))))
+
+(def-test adverb-refused-cat-adj-with-comparative
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (definite no)
+                       (lex "nurse")
+                       (describer ((cat adj) (lex "old") (comparative yes)))))))))
+
+(def-test adverb-refused-how-very-tired
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic attribute})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap)
+                        (lex "tired")
+                        (interrogative yes)
+                        (adverb ((lex "very")))))))))
+
+(def-test adverb-refused-how-more-tired
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic attribute})
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired") (interrogative yes) (comparative yes)))))))
+
+(def-test adverb-refused-how-very-quickly
+  "<fail>"
+  ((cat clause)
+   (mood wh)
+   (scope {^ circum manner})
+   (tense past)
+   (circum ((manner ((cat adv)
+                     (lex "quickly")
+                     (interrogative yes)
+                     (adverb ((lex "very")))))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test adverb-refused-an-adverb-in-the-pp-and-another-in-its-prep
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (circum ((time ((cat pp)
+                   (adverb ((lex "right")))
+                   (prep ((lex "after") (adverb ((lex "just")))))
+                   (np ((cat common) (lex "party")))))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test category-ruth-opened-only-the-letter
+  "Ruth opened only the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter") (focusing-adverb ((lex "only")))))))))
+
+(def-test category-only-ruth-opened-the-letter
+  "Only Ruth opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (lex "Ruth") (focusing-adverb ((lex "only")))))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test category-only-ruth-and-peter-opened-the-letter
+  "Only Ruth and Peter opened the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat common)
+                    (complex conjunction)
+                    (focusing-adverb ((lex "only")))
+                    (distinct ~(((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))
+                                ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test category-ruth-opened-the-letter-only-after-the-party
+  "Ruth opened the letter only after the party."
+  ((cat clause)
+   (tense past)
+   (circum ((time ((cat pp)
+                   (focusing-adverb ((lex "only")))
+                   (prep ((lex "after")))
+                   (np ((cat common) (lex "party")))))))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test category-ruth-is-only-tired
+  "Ruth is only tired."
+  ((cat clause)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired") (focusing-adverb ((lex "only")))))))))
+
+(def-test category-ruth-slept-only-because-peter-won
+  "Ruth slept only because Peter won."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (focusing-adverb ((lex "only")))
+                     (tense past)
+                     (binder ((lex "because")))
+                     (proc ((type material) (effective no) (lex "win")))
+                     (partic ((agent ((cat proper)
+                                      (animate yes)
+                                      (gender masculine)
+                                      (lex "Peter")))))))))))
+
+(def-test category-peter-sleeps
+  "Peter sleeps."
+  ((proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))))
+
+(def-test category-ruth-knows-that-peter-sleeps
+  "Ruth knows that Peter sleeps."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat clause)
+                         (proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))))))))))
+
+(def-test category-refused-only-a-word
+  "<fail>"
+  ((lex "letter")))
+
+(def-test category-refused-only-a-number
+  "<fail>"
+  ((number plural)))
+
+(def-test category-refused-a-clause-with-nothing-in-it
+  "<fail>"
+  ((cat clause) (tense past)))
+
+(def-test category-refused-what-is-left-out-has-no-verb
+  "<fail>"
+  ((cat clause) (verb-phrase-ellipsis yes)))
+
+(def-test category-refused-a-clause-as-phenomenon
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((proc ((type material) (effective no) (lex "sleep")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter")))))))))))
+
+(def-test category-refused-a-clause-as-affected
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((proc ((type material) (effective no) (lex "sleep")))
+                       (partic ((agent ((cat proper)
+                                        (animate yes)
+                                        (gender masculine)
+                                        (lex "Peter")))))))))))
+
+(def-test category-refused-a-clause-as-qualifier
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (qualifier ((proc ((type material) (effective no) (lex "sleep")))
+                                   (partic ((agent ((cat proper)
+                                                    (animate yes)
+                                                    (gender masculine)
+                                                    (lex "Peter")))))))))))))
+
+(def-test category-refused-a-conjunction-of-clauses
+  "<fail>"
+  ((complex conjunction)
+   (distinct ~(((cat clause)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth"))))))
+               ((cat clause)
+                (proc ((type material) (effective no) (lex "sleep")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter"))))))))))
+
+(def-test category-refused-give-without-a-possessor
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (possessed ((cat common) (lex "letter")))))))
+
+(def-test category-refused-an-element-of-a-list
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (describer ((cat list)
+                                   (distinct ~(((lex "old")) ((cat adj) (lex "red"))))))))))))
+
+(def-test category-refused-an-empty-list
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (describer ((cat list) (distinct none)))))))))
+
+(def-test category-refused-a-phrase-without-a-word
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat phrase)))))))
+
+(def-test category-refused-an-interjection-without-a-word
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (interjection ((position front)))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test category-refused-a-participle-without-a-word
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (definite no) (lex "nurse") (describer ((cat verb)))))))))
+
+(def-test category-refused-a-tag-without-a-word
+  "<fail>"
+  ((cat clause)
+   (tag ((cat phrase)))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+;; ============================================================
 ;; ADVERBIALS
 ;; ============================================================
 ;; time2 and location2: a second time or place.

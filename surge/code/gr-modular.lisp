@@ -35,10 +35,15 @@
 ;;;                           cleft-refused, topic-refused,
 ;;;                           inversion-refused, passive-refused,
 ;;;                           parenthetical-refused, modifier-refused,
-;;;                           correlation-refused and raising-refused;
+;;;                           correlation-refused, raising-refused and
+;;;                           category-refused;
 ;;;                           cat tag-question
 ;;;                         - an adjective, adverb or noun without a word does
 ;;;                           not unify (word-missing)
+;;;               30 Dec 26 - the same for a phrase, a number and an empty list;
+;;;                           a constituent without a category is not It is
+;;;                         - adverb in ap, adverb phrases and pp: very tired,
+;;;                           right in the garden; cat adj is one word
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -97,6 +102,10 @@
          (superlative {^ ^ superlative})
          (inflected {^ ^ inflected})
          (lex {^ ^ lex})))
+
+  ;; Before everything else: very tired, easily the tallest, also very tired
+  (focusing-adverb #(external adverb-by-default))
+  (adverb #(external adverb-by-default))
 
   ;; Superlative and comparative are mutually exclusive
   ;; Add intensifier (more / less / most / least)
@@ -234,10 +243,10 @@
                ((superlative yes)
                 (comparison ((cat pp)
                              (prep ((lex ((alt (given "of")))))))))))
-         (pattern (focusing-adverb modifier as the classifier intensifier
+         (pattern (focusing-adverb adverb modifier as the classifier intensifier
                             head post-modifier qualifier comparison)))
         ((comparison none)
-         (pattern (focusing-adverb modifier as the classifier intensifier
+         (pattern (focusing-adverb adverb modifier as the classifier intensifier
                             head post-modifier qualifier))))))
 
 
@@ -262,6 +271,7 @@
   (define-bk-class 'modifier-refused 'modifier-refused)	; see complex.lisp
   (define-bk-class 'correlation-refused 'correlation-refused) ; see correlation.lisp
   (define-bk-class 'raising-refused 'raising-refused)	; see raising.lisp
+  (define-bk-class 'category-refused 'category-refused)	; see types.lisp
 
   (setf *any-at-unification* nil)
 
@@ -369,6 +379,10 @@
        ;;==============================================================
        ;; If there is a gap in the constituent, don't do anything at all.
        ((cat #(under np))
+        ;; Not a clause without a category
+        (category-refused #(external clause-refused))
+        (category-refused none)
+        (focusing-adverb #(external adverb-by-default))
         (alt np-gap (:ignore-when gap)
              (;; Not (gap none): an ellipsis is only known at the end (see complex.lisp).
 	      ;; Which letter did Ruth open?  The question has all the parts of this phrase.
@@ -526,10 +540,14 @@
        ;; ==============================================================
        ((cat simple-pp)
         (complex none)
+        (category-refused #(external clause-refused))
+        (category-refused none)
         (generic-cat pp)
         ;; only on Monday
+        (focusing-adverb #(external adverb-by-default))
         (pattern (focusing-adverb prep np focusing-after))
-        (prep ((cat prep) (lex given)))
+        ;; right in the garden
+        (prep ((cat prep) (lex given) (adverb {^2 adverb})))
         ;; The object of a displaced phrase is not said either, so it needs no noun:
         ;; For how long did Ruth sleep in the garden?
         (alt pp-gap
@@ -572,11 +590,13 @@
        ;; Just recurse on all elements of the list with no additional
        ;; processing
        ((cat list)
+        (category-refused #(external list-refused))
+        (category-refused none)
         (elements {^ distinct}) ;; for compatibility with complex
         (cset ((- semr kind)))
         (alt list
              (:demo "How many elements are there in the list?")
-             (((elements none)) ;; 0 elements
+             (((elements none)) ;; 0 elements: only if it is not said (list-refused)
               ((elements ((car given) (cdr none))) ;; 1 elements
                (first {^  elements car})
                (cset (first)) ;; to eliminate any others
@@ -607,8 +627,10 @@
        ;; ==============================================================
        ;; 12 MISCELLANEOUS CATS REGOGNIZED BY THE GRAMMAR
        ;; ==============================================================
+       ;; One word.  The phrase is (cat ap): very tired
        ((cat adj)
-        (control (not (word-missing path))))
+        (category-refused #(external adjective-refused))
+        (category-refused none))
 
        ((cat prep)
         ;; I sit **exactly on** the edge.
@@ -655,12 +677,16 @@
                             ;; only recently
                             ((modifier none) (post-modifier none) (qualifier none)
                              (comparison none) (comparative no) (superlative no)
-                             (focusing-adverb given))))
+                             (focusing-adverb given))
+                            ;; very quickly
+                            ((modifier none) (post-modifier none) (qualifier none)
+                             (comparison none) (comparative no) (superlative no)
+                             (focusing-adverb none) (adverb given))))
                       (head ((cat adv) (synt-funct head)))
                       (:& degree-phrase))
                      ((modifier none) (post-modifier none) (qualifier none)
                       (comparison none) (comparative no) (superlative no)
-                      (focusing-adverb none)
+                      (focusing-adverb none) (adverb none)
                       (control (not (word-missing path))))))))))
 
        ;; ==============================================================
@@ -668,7 +694,9 @@
        ;; BY THE LINEARIZER.
        ;; ==============================================================
 
-       ((cat phrase))
+       ((cat phrase)
+        (category-refused #(external word-refused))
+        (category-refused none))
        ((cat article))
        ;; Only for a subject that is not said (to open the letter), if it does not
        ;; unify as an np.  Any other pronoun is an np, or the clause is wrong.
@@ -690,11 +718,15 @@
                              (/= #@{^ value} 1)))
 	       (number plural))
               ((number singular))))
-        (:! cardinal-value))
+        (:! cardinal-value)
+        (category-refused #(external number-refused))
+        (category-refused none))
 
        ((cat simple-ordinal)
         (complex none)
-        (:! ordinal-value))
+        (:! ordinal-value)
+        (category-refused #(external number-refused))
+        (category-refused none))
 
        ;; Compounds added on 4/24/93 to make "straight", "consecutive" and
        ;; "in a row" complements of cardinals & ordinals

@@ -66,6 +66,8 @@
 ;;;                            - I, who am tired, slept (noun-person)
 ;;;                            - No 's after a comma: Ruth, who is tired,'s sister
 ;;;                              (qualifier-before-s)
+;;;                            - A very tired nurse: a describer without a category can be
+;;;                              a phrase
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -251,7 +253,8 @@
   (alt own-describer
     (((control (not #@{^ describer})))
      ((control #@{^ describer})
-      (describer ((cat ((alt (given adj))))
+      (describer ((cat #(external describer-by-default))
+		  (cat ((alt (given adj))))
 		  (synt-funct describer))))))
   (alt own-classifier
     (((control (not #@{^ classifier})))
@@ -954,6 +957,7 @@
     ({^ pattern} (dots describer dots head dots))
     (describer
      ((synt-funct describer)
+      (cat #(external describer-by-default))
       (alt describer-cat (:index cat)
 	(((cat adj))    ;; either a single adj
 	 ((cat ap)      ;; or an ap with no modifiers @@check
@@ -961,9 +965,11 @@
 	  (qualifier none))
 	 ((cat list))   ;; no check on lists
 	 ((cat verb)
+	  (control (not (word-missing path)))
 	  (ending past-participle)
 	  (modifier-type objective))
 	 ((cat verb)
+	  (control (not (word-missing path)))
 	  (ending present-participle)
 	  (modifier-type subjective)))))))))
 
@@ -988,6 +994,7 @@
 
 	 ((cat #(under list)))  ;; no check on lists
 	 ((cat #(under verb))
+	  (control (not (word-missing path)))
 	  (ending present-participle)
 	  (modifier-type subjective)))))))))
 

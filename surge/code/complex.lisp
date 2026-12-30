@@ -46,6 +46,7 @@
 ;;;                            The more Ruth sleeps, the happier she is: two members,
 ;;;                            see correlation.lisp
 ;;;                            raising is in the members, not in the whole
+;;;                            focusing-adverb without a category: only Ruth and Peter
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -131,6 +132,7 @@
 (def-conj complex
   (cat #(under complex))
   (distinct given)    ;; fail if nothing specified
+  (focusing-adverb #(external adverb-by-default))
   (alt conj-type (:index complex)
       (((complex conjunction)
 	(conjunction ((cat conj)))

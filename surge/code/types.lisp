@@ -56,6 +56,10 @@
 ;;;                            Added has-location, role-missing and word-missing:
 ;;;                            they refuse Ruth is (what?) and the nil letter
 ;;;                            same-verb and tag-takes-do: Ruth seems to sleep
+;;;                            past-with-have, tense-possible: Ruth wants to have slept
+;;;                            category-refused, clause-refused, list-refused,
+;;;                            adverb-by-default, describer-by-default, how-refused,
+;;;                            number-refused: nothing without a category or a word is lost
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -166,6 +170,46 @@
   "Does a verb group with this ending have no finite verb?  To open, opening, (that Ruth) open.
    In spite of its ending the imperative is negated like a finite verb: do not open."
   (and ending (not (eq ending 'none)) (not (eq mood 'imperative))))
+
+(defun says-past (tense)
+  "Does what this tense says lie in the past?   slept, was sleeping, has slept, had slept, was going to sleep"
+  (some #'(lambda (name) (subsume name tense))
+	'(past present-perfect past-perfect past-progressive tense-10 tense-13 tense-16 tense-17 tense-19 tense-22
+	  tense-23 tense-25 tense-26 tense-28 tense-31 tense-32 tense-34 tense-35)))
+
+(defun in-past (place)
+  "Is this absolute path in a clause that is past?   sleep in: Ruth wanted to sleep, Ruth wanted to try to sleep
+   The nearest clause decides that has a finite verb, or an infinitive with a past of its own."
+  (unless (path-null place)
+    (let* ((outer (path-butlast place)) (tense (below outer 'tense)))
+      (cond ((not (consp (below outer 'process))) (in-past outer))
+	    ((says-past tense) t)
+	    ((subsume 'non-finite (below outer 'mood)) (in-past outer))))))
+
+(defun past-with-have (path)
+  "Must this verb group say its past with have, as after a modal?  It has no finite verb, and nothing around it is past.
+   Ruth wants to have slept.   Having slept, she opens the letter.
+   But in a clause that is past the same past is said already:   Ruth wanted to sleep.   For what was earlier
+   there is (tense past-perfect):   Ruth wanted to have slept.
+   (control (past-with-have path))"
+  (let* ((clause (path-butlast (leads-to '{^} path))) (mood (below clause 'mood)))
+    (and (or (subsume 'present-participle mood) (subsume 'infinitive mood))
+	 (not (in-past clause)))))
+
+(defun tense-possible (path)
+  "Can a clause without a finite verb have this tense?   *Ruth wants will sleep   *She likes being sleeping
+   (control (tense-possible path))"
+  (let* ((clause (leads-to '{^} path)) (mood (below clause 'mood)) (tense (below clause 'tense)))
+    (flet ((is (&rest names) (some #'(lambda (name) (subsume name tense)) names)))
+      (cond ((null tense) t)
+	    ;; Its will is another verb than that of the infinitive
+	    ((is 'future 'future-perfect 'future-progressive 'tense-12 'tense-15 'tense-18 'tense-21 'tense-24 'tense-27
+		 'tense-30 'tense-33 'tense-36)
+	     nil)
+	    ((eq mood 'imperative) (is 'present 'present-perfect 'present-progressive 'tense-17))
+	    ((eq mood 'present-participle)
+	     (is 'present 'past 'present-perfect 'past-perfect 'past-progressive 'tense-16 'tense-17))
+	    (t t)))))
 
 (defun starts-with-displaced (mood)
   "Does a clause with this mood start with a displaced constituent?
@@ -370,6 +414,92 @@
     (and (not (below word 'lex))
 	 (is-said word)
 	 (is-said (path-butlast word)))))
+
+(defun number-refused (path)
+  "Yes for a cardinal or ordinal that is said and has no number and no word.   It would be <unknown-number>.
+   For the feature (category-refused #(external number-refused))"
+  (let ((number (leads-to '{^} path)))
+    (if (or (numberp (below number 'value))
+	    (stringp (below number 'value))
+	    (stringp (below number 'lex))
+	    (not (is-said number)))
+	'none
+      'yes)))
+
+(defun category-refused (path)
+  "Yes for a constituent without a category, or with (cat clause), that has nothing of a clause.   The clause is the
+   first category that the grammar tries, and one with nothing in it is it is:  Ruth opened it's the letter.
+   For the feature (category-refused #(external category-refused))"
+  (let* ((constituent (leads-to (path-butlast path) nil)) (cat (below constituent 'cat)))
+    (if (and (or (null cat) (subsume cat 'simple-clause))
+	     (notany #'(lambda (feature) (below constituent feature))
+		     '(process proc verb participants partic lexical-roles lex-roles circumstances circum
+		       predicate-modifiers pred-modif oblique synt-roles complex))
+	     (is-said constituent))
+	'yes
+      'none)))
+
+(defun clause-refused (path)
+  "Yes for something with a process in the place of a noun phrase: its words would be lost.   It is a clause without a
+   category, for which the grammar takes a noun phrase:  Ruth knows it.
+   For the feature (category-refused #(external clause-refused))"
+  (let ((constituent (leads-to (path-butlast path) nil)))
+    (if (some #'(lambda (feature) (consp (below constituent feature))) '(process proc partic participants))
+	'yes
+      'none)))
+
+(defun list-refused (path)
+  "Yes for an empty list, and for a conjunction without a category:  as a list it would have no and, Ruth slept Peter
+   slept.   For the feature (category-refused #(external list-refused))"
+  (let ((list (leads-to (path-butlast path) nil)))
+    (if (or (below list 'complex)
+	    (and (not (below list 'distinct)) (not (below list 'elements)) (is-said list)))
+	'yes
+      'none)))
+
+(defun word-refused (path)
+  "Yes for a word or a phrase that is said and has no lex.   (category-refused #(external word-refused))"
+  (if (word-missing path) 'yes 'none))
+
+(defun adjective-refused (path)
+  "The same, and yes for an adjective with something of a phrase:  (cat adj) (modifier ((lex \"very\")))
+   For the feature (category-refused #(external adjective-refused))"
+  (if (or (word-missing path) (has-of-phrase (leads-to '{^} path))) 'yes 'none))
+
+(defun adverb-by-default (path)
+  "The category of an adverb that has none: only the letter, with (focusing-adverb ((lex \"only\")))
+   For a feature like (focusing-adverb #(external adverb-by-default)).  As a function it does not lengthen the search."
+  (let* ((adverb (leads-to path nil)) (value (gdp *input* adverb)))
+    (and (consp value) (null (below adverb 'cat)) (null (below adverb 'complex))
+	 '((cat adv)))))
+
+(defparameter *of-phrase*
+  '(modifier adverb focusing-adverb classifier intensifier post-modifier qualifier comparison)
+  "What an adjective phrase has, and an adjective, which is one word, has not")
+
+(defun has-of-phrase (word)
+  "Does the adjective at this absolute path have something of a phrase?   very tired, more tired, older
+   The head of a phrase has comparative and superlative from it."
+  (or (some #'(lambda (feature) (below word feature)) *of-phrase*)
+      (and (not (eq (car (path-last word)) 'head))
+	   (some #'(lambda (feature) (subsume 'yes (below word feature))) '(comparative superlative)))))
+
+(defun how-refused (path)
+  "Yes if how would take the place of another word: *How very tired is Ruth?
+   For the feature (modifier-refused #(external how-refused)) of a clause"
+  (let ((scoper (place-below (leads-to (path-butlast path) nil) 'scoper)))
+    (if (or (some #'(lambda (feature) (below scoper feature)) '(modifier adverb focusing-adverb post-modifier))
+	    (some #'(lambda (feature) (subsume 'yes (below scoper feature))) '(comparative superlative)))
+	'yes
+      'none)))
+
+(defun describer-by-default (path)
+  "The category of a describer that has none: a very tired nurse, with (describer ((lex \"tired\") (modifier ...)))
+   For the feature (cat #(external describer-by-default))"
+  (let ((describer (leads-to (path-butlast path) nil)))
+    (and (null (below describer 'cat))
+	 (has-of-phrase describer)
+	 'ap)))
 
 (defun one-or-mass (path)
   "Does a quantifier in this noun phrase measure one thing, and not count several?

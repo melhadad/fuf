@@ -32,6 +32,8 @@
 ;;;                           - Ruth seems to sleep (raising.lisp): event can be another
 ;;;                             verb than that of the process, with a voice of its own
 ;;;                             (event-voice)
+;;;                           - Ruth wants to have slept: the past without a finite verb
+;;;                             (past-with-have in types.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -228,7 +230,14 @@
 	       (:rt0 :none     :rt1)))
     (alt past-modality (:index modality)
       (((modality none)
+	(control (not (past-with-have path)))
 	(simple yes))
+       ;; Ruth wants to have taken the bus, having taken the bus
+       ((modality none)
+	(control (past-with-have path))
+	(simple no)
+	(first-verb {^ have-1})
+	(verb-aspect past-participle))
        ;; must have taken
        ((modality given)
 	(simple no)
@@ -316,7 +325,13 @@
 	       (:et :none :rt1)
 	       (:rt0 :none :rt1)))
     (aspect ((alt aspect-7 (event process))))
-    (first-verb {^ be-1})
+    (alt past-progressive-verb
+      (((control (not (past-with-have path)))
+	(first-verb {^ be-1}))
+       ;; to have been taking the bus
+       ((control (past-with-have path))
+	(first-verb {^ have-1})
+	(be-1 ((ending past-participle))))))
     (tensed-feature ((tense past)))
     (verb-aspect present-participle))
 
@@ -362,7 +377,7 @@
     (simple no)
     (:! aspect-choice)
     (verb-aspect root)
-    (first-verb {^ beg})
+    (:! going-to-in-past)
     (tensed-feature ((tense past))))
 
    ;; tense 11
@@ -404,7 +419,7 @@
 	       (:rt0 :none :rt3) (:rt1 :none :rt3)
 	       (:rt2 :none :rt3) (:et :none :rt3)))
     (:! aspect-choice)
-    (first-verb {^ beg})
+    (:! going-to-in-past)
     (tensed-feature ((tense past)))
     (have-2 ((ending root)))
     (verb-aspect past-participle))
@@ -495,7 +510,7 @@
 	       (:rt0 :none :rt2) (:rt1 :none :rt2)
 	       (:et :none :rt2)))
     (aspect ((alt aspect-19 (process event))))
-    (first-verb {^ beg})
+    (:! going-to-in-past)
     (tensed-feature ((tense past)))
     (be-1 ((ending root)))
     (verb-aspect present-participle))
@@ -631,7 +646,7 @@
     (tpattern ((:rt1 :precedes :st) (:rt1 :precedes :rt0)
 	       (:rt0 :precedes :rt2) (:rt0 :during :et)))
     (aspect ((alt aspect-28 (event process))))
-    (first-verb {^ beg})
+    (:! going-to-in-past)
     (tensed-feature ((tense past)))
     (have-2 ((ending root)))
     (be-1 ((ending past-participle)))
@@ -773,6 +788,14 @@
     (verb-aspect present-participle))
    ))
 
+
+;; I was going to take the bus, but: to have been going to take the bus
+(def-alt going-to-in-past
+  (((control (not (past-with-have path)))
+    (first-verb {^ beg}))
+   ((control (past-with-have path))
+    (first-verb {^ have-1})
+    (beg ((ending past-participle))))))
 
 (def-alt aspect-choice
   (((aspect event)

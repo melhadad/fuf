@@ -51,6 +51,7 @@
 ;;;               30 Dec 2026 What, however, did Ruth open? (after-question)
 ;;;                  - The letter wants to be looked at: controlled can lead to
 ;;;                    the prepositional phrase (see passive.lisp)
+;;;                  - How very tired is Ruth is refused (how-refused)
 ;;; -----------------------------------------------------------------------
 
 (in-package "FUG5")
@@ -506,6 +507,8 @@
    ((scope ((cat #(under ap))
 	    (interrogative #(under yes))))
     (cset ((+ question)))
+    (modifier-refused #(external how-refused))
+    (modifier-refused none)
     (question ((cat ap)
 	       (lex {^2 scoper lex})
 	       (head {^2 scoper head})
@@ -516,6 +519,8 @@
    ((scope ((cat #(under adv))
 	    (interrogative #(under yes))))
     (cset ((+ question)))
+    (modifier-refused #(external how-refused))
+    (modifier-refused none)
     (question ((cat adv)
 	       (lex {^2 scoper lex})
 	       (modifier ((cat adv) (lex "how")))

@@ -105,7 +105,21 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
   `time`, and composite processes such as "make" and "give" without the attribute, the location or what is possessed. In
   2.2: "Ruth is nil." Questions and relative clauses have it in `scope`, "How's Ruth?", and `(verb-phrase-ellipsis yes)`
   leaves it out: "Peter is."
-- **An adjective, adverb or noun without a word** (`lex`) does not unify. In 2.2: "the nil letter".
+- **An adjective, adverb, noun, phrase, tag or interjection without a word** (`lex`) does not unify, and neither does a
+  cardinal or an ordinal without a number, or an empty list. In 2.2: "the nil letter", "Nil, Ruth opened the letter."
+- **`(tense past)` in an infinitive or a clause with "-ing"** is said with "have" if the clause around it is not past:
+  "Ruth wants to have slept." In 2.2 it was lost: "Ruth wants to sleep." "Ruth wanted to sleep." is as before. A future
+  tense there, and `past` or a future in an imperative, do not unify. In 2.2: "Ruth wants will sleep." See
+  [Clauses](#clauses).
+- **`adverb` in an adjective phrase, an adverb phrase or a prepositional phrase** is said: "very tired", "right in the
+  garden". In 2.2 it was lost. See [Phrases](#phrases).
+- **`(cat adj)` is one word.** With `modifier`, `adverb`, `(comparative yes)` and other features of a phrase it does not
+  unify; use `(cat ap)`. In 2.2 they were lost: "an old nurse". A describer without a category can have them.
+- **"How" with another modifier**, "how very tired", does not unify. In 2.2: "How tired is Ruth?"
+- **A constituent without a category** no longer becomes "it is". `focusing-adverb` is an adverb by default: "only the
+  letter". In 2.2: "it's the letter". What has a `process` but no category in the place of a noun phrase does not unify,
+  and neither does an element of a `list` without a category, or a clause with nothing in it but a mood or a tense. In
+  2.2: "Ruth knows it.", "the it's red letter", "It is." At the top, a clause still needs no category.
 - **A number with `(comparative yes)`** is "two more letters", and does not unify with `(definite yes)`, a possessor or
   another determiner. A number with `superlative`, `evaluative`, or `orientation` alone does not unify. In 2.2 these were
   lost without a word: "two letters".
@@ -171,6 +185,17 @@ In FUF: [src/lexicon.lisp](../../src/lexicon.lisp), [src/linearize3.lisp](../../
   - With `(position front)` in it, and `(verb-fronted yes)` in the clause: "\`\`The letter is open,'' said Ruth."
   - `(cat utterance)` for "\`\`The letter,'' said Ruth, \`\`is open.''"
 - Modals with all 36 tenses: "Ruth must be sleeping". "Ruth must have been sleeping". "Could Ruth have slept?"
+- The past without a finite verb:
+
+  | Clause around it | Infinitive | Sentence |
+  |---|---|---|
+  | `(tense present)` | `(tense past)` | "Ruth wants to have slept." |
+  | `(tense present)` | `(tense past-progressive)` | "Ruth wants to have been sleeping." |
+  | `(tense past)` | `(tense past)` | "Ruth wanted to sleep." |
+  | `(tense past)` | `(tense past-perfect)` | "Ruth wanted to have slept." |
+
+  The same with "-ing": "Ruth likes having slept.", "Ruth slept after opening the letter." In the `complement` of a
+  [raising verb](#raising-verbs), `(tense past)` always means that it was earlier: "Ruth seemed to have slept."
 - Negation without a finite verb: "Ruth tried not to open the letter". "Not opening the letter, Ruth slept". "Peter
   demanded that Ruth not open the letter".
 - A clause after "by": "Peter was surprised by Ruth's opening the letter". "Peter was surprised by what Ruth opened."
@@ -641,6 +666,9 @@ always seems to be a problem." "There seems to be a problem, doesn't there?" Wha
 
 - Adverbs have the same modifiers, comparative, superlative and qualifiers as adjectives: "Ruth ran much faster than
   Peter."
+- `adverb`, before everything else: "very tired", "easily the tallest", "also very tired" with a `modifier` too. An
+  adverb phrase has it too, "very quickly", and a prepositional phrase, "right in the garden", where it is the same as
+  `adverb` in the `prep`.
 - Modifiers can be of any category: "three years old". `post-modifier`: "old enough to open the letter".
 - Qualifiers of adjectives: also `np`, adverb, `for-to-infinitive` and `wh-nominal`.
 - The object of a preposition: also a clause, an adverb or a `pp`: "without opening the letter", "until recently",
@@ -655,7 +683,7 @@ always seems to be a problem." "There seems to be a problem, doesn't there?" Wha
   `(definite no)` and `(determiner none)`: "the famous Shannon Hotel in Ireland", "a second Ruth".
   A relative clause after a name is not restrictive by default: "Ruth, who opened the letter, is tired."
 - `adverb`, before everything else: "only Ruth", "almost all the letters". See also
-  [Focusing adverbs](#focusing-adverbs). With a `pp` the adverb goes in the `prep`, as in 2.2: "only in Paris".
+  [Focusing adverbs](#focusing-adverbs). With a `pp` it can also be in the `prep`, as in 2.2: "only in Paris".
 - Qualifiers: also `np`, adverb, and clauses with "that", "when", "who": "five dollars a share", "the room upstairs",
   "the fact that Ruth slept".
 - Possessors: also date, measure and partitive; the "'s" is at the end of the phrase: "the king of England's car",
