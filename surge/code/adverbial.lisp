@@ -40,6 +40,8 @@
 ;;;                            - A role in focus goes to the end (usual-place)
 ;;;                            - After a header: Saturday -- It was the letter that
 ;;;                              the nurse opened (the capital)
+;;;               30 Dec 2026: This bed was slept in by Ruth: the phrase is not said
+;;;                              in its place (passive.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -219,7 +221,7 @@
 
 (defmacro make-map-pred-modif (sem-role)
   (let* ((path (make-path :l (list '^ 'pred-modif sem-role)))
-	 (place `(place-in-clause ',path path)))
+	 (place `(place-or-passive ',path path)))
     `(def-alt ,(read-from-string
 		(concatenate 'string "map-" (string sem-role) "-pred-adjunct"))
        (((pred-modif ((,sem-role ((gap #(under yes)))))))
@@ -249,7 +251,7 @@
 				  (:! ,cat-alt)
 				  ;; Last: a question about it (displaced-constituent) waits for
 				  ;; synt-funct, and needs the preposition.
-				  (synt-funct pred-adjunct)))))
+				  (synt-funct #(external pred-adjunct-in-active))))))
          (cset ((+ ,(make-path :l (list '^ 'pred-modif sem-role)))))
 	 (:! ,map-alt))))))
 
@@ -258,7 +260,7 @@
 (defmacro make-map-circum (sem-role synt-funct
 			   &optional (usual `(usual-place path ',(make-path :l (list '^ 'circum sem-role)))))
   (let* ((path (make-path :l (list '^ 'circum sem-role)))
-	 (place `(place-in-clause ',path path)))
+	 (place `(place-or-passive ',path path)))
     (flet ((role (&rest features) `(circum ((,sem-role ,features)))))
       (let ((fronted '(opt ((control (comma-in-front path)) (punctuation ((after ","))))))
 	    ;; Ruth slept, in contrast to Peter, in the garden.
@@ -271,6 +273,8 @@
 	    ((control (eq ,place 'front)) ,(role '(position front) fronted))
 	    ((control (eq ,place 'middle)) (complex none) ,(role aside))
 	    ((control (member ,place '(end final))) ,(role '(position end) aside))
+	    ;; This bed was slept in by Ruth.
+	    ((control (eq ,place 'passive)))
 	    ((control (eq ,place 'header)) ,(role '(position header) '(cat ((alt header-cat (address date))))))
 	    ((control (not ,place))
 	     (alt circum-place
@@ -307,7 +311,7 @@
 	((circum ((,sem-role given)
 		  (,sem-role ((:& ,qrel-conj)
 			      (:! ,cat-alt)
-			      (synt-funct sent-adjunct)))))
+			      (synt-funct #(external sent-adjunct-in-active))))))
 	 (:! ,map-alt))))))
 
 
@@ -329,7 +333,7 @@
 	((circum ((,sem-role given)
 		  ;; synt-funct is last, because a question waits for it and needs the preposition
 		  (,sem-role ((:! ,cat-alt)
-			      (synt-funct disjunct)))))
+			      (synt-funct #(external disjunct-in-active))))))
 	 (:! ,map-alt))))))
 
 
@@ -346,7 +350,21 @@
   (((animate #(under yes)))
    ((np ((animate #(under yes))))
     (animate {^ np animate}))
-   ((question-pronoun ((lex ((alt (given "where")))))))))
+   ((question-pronoun ((lex ((alt (given #(external where-in-active))))))))))
+
+;; The words of an adverbial.  If its noun phrase is the subject it has the words of that:
+;; When did Ruth sleep?   What was slept in by Ruth?   (see passive.lisp)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (defun word-in-active (word)
+    "The feature value for this word in make-qrel"
+    (cond ((equal word "where") '#(external where-in-active))
+	  ((equal word "when") '#(external when-in-active))
+	  ((equal word "how") '#(external how-in-active))
+	  ((equal word "why") '#(external why-in-active))
+	  ((equal word "how far") '#(external how-far-in-active))
+	  ((equal word "how long") '#(external how-long-in-active))
+	  ((equal word "how often") '#(external how-often-in-active))
+	  (t word))))
 
 ;; Macro to define stereotypical conjs grouping the features concerning
 ;; questions and relatives
@@ -373,18 +391,18 @@
 	 (person '((:! person-asked)))
 	 (place '((:! place-asked)))
 	 (thing nil)
-	 (t `((question-pronoun ((lex ((alt (given ,q-pron)))))))))
+	 (t `((question-pronoun ((lex ((alt (given ,(word-in-active q-pron))))))))))
      (question-embedded ((alt (given ,q-embedded))))
      ,@(cond (rel-for
 	      `((alt marker-for-preposition
-		  (((control (stands-for-preposition #@{^} ',rel-for))
-		    (relative-marker ((lex ((alt (given ,rel-mark))))))
+		  (((control (or (preposition-only (leads-to '{^} path)) (stands-for-preposition #@{^} ',rel-for)))
+		    (relative-marker ((lex ((alt (given ,(word-in-active rel-mark)))))))
 		    (relative-embedded ((alt (given ,rel-embedded)))))
-		   ((control (not (stands-for-preposition #@{^} ',rel-for)))
+		   ((control (not (or (preposition-only (leads-to '{^} path)) (stands-for-preposition #@{^} ',rel-for))))
 		    (relative-embedded yes))))))
 	     ((eq rel-mark 'thing)
 	      `((relative-embedded ((alt (given ,rel-embedded))))))
-	     (t `((relative-marker ((lex ((alt (given ,rel-mark))))))
+	     (t `((relative-marker ((lex ((alt (given ,(word-in-active rel-mark)))))))
 		  (relative-embedded ((alt (given ,rel-embedded)))))))))
 
 

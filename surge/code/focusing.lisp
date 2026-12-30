@@ -4,7 +4,7 @@
 ;;; Description:  Focusing adverbs: only, just, even, also, too, alone
 ;;; Author:       Michael Elhadad
 ;;; Created:      29 Dec 2026  SURGE 2.4 VERSION
-;;; Modified:
+;;; Modified:     30 Dec 2026: The subject of a passive with a preposition (said-part)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -112,8 +112,9 @@
 			  '(scope controlled))
 		    (and (eq (below place 'verb-phrase-ellipsis) 'yes)
 			 (not (in-topic constituent place))	; This letter, Ruth didn't.
+			 (not (in-subject constituent place))	; This bed was, for: slept in.
 			 (some #'(lambda (part) (inside constituent (apply #'place-below place part)))
-			       '((process) (pred-modif) (particle) (internal-adverb) (post-adverb)
+			       '((process) (pred-modif) (particle) (preposition-after-verb) (internal-adverb) (post-adverb)
 				 (synt-roles object) (synt-roles iobject) (synt-roles subj-comp)
 				 (synt-roles obj-comp) (synt-roles dative) (synt-roles by-obj))))))))
 
@@ -155,6 +156,9 @@
 		 ((not (eq (name list) 'cdr))
 		  (if (eq (name list) 'distinct) (up list) '{})))))
     (cond ((path-null constituent) nil)
+	  ;; the subject: Even this letter was looked at.
+	  ((preposition-only constituent) (place-below constituent 'np))
+	  ((preposition-only (up constituent)) constituent)
 	  ((and (eq (name constituent) 'np) (consp (below (up constituent) 'prep)))
 	   (up constituent))
 	  ((phrase constituent) constituent)
@@ -163,7 +167,8 @@
 (defun prepositional-phrase-of (constituent clause)
   "The phrase in which the clause says a participant or an old role of circum with a preposition: by Ruth, to Ruth,
    in the garden for in-loc"
-  (find-if #'(lambda (phrase) (path-equal constituent (place-below phrase 'np)))
+  (find-if #'(lambda (phrase)
+	       (and (path-equal constituent (place-below phrase 'np)) (not (preposition-only phrase))))
 	   (append (mapcar #'(lambda (role) (place-below clause 'synt-roles role))
 			   '(by-obj dative obj-comp subj-comp iobject object))
 		   (mapcar #'(lambda (role) (place-below clause 'circumstances role))
@@ -256,7 +261,7 @@
   (let* ((adverb (path-extend clause name))
 	 (word (below adverb 'lex))
 	 (type (and (stringp word) (focusing-type word)))
-	 (focus (place-below adverb 'on))
+	 (focus (said-part (place-below adverb 'on)))
 	 (given (below adverb 'place)))
     (if (and type
 	     (every #'(lambda (pair)

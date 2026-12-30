@@ -17846,6 +17846,1593 @@
             (affected ((cat common) (lex "letter")))))))
 
 ;; ============================================================
+;; PREPOSITIONAL PASSIVES
+;; ============================================================
+;; The participant is a pp in both voices.  (voice passive), or focus on the phrase or its np, makes the noun phrase the
+;; subject, and the preposition stays after the verb: The letter was looked at by Ruth.  See code/passive.lisp.  In "<fail>"
+;; the clause has no such passive.
+
+(def-test passive-ruth-looked-at-the-letter
+  "Ruth looked at the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-looked-at-by-ruth
+  "The letter was looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-looked-at-by-ruth-2
+  "The letter was looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles target})
+   (proc ((type lexical)
+          (lex "look")
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-looked-at-by-ruth-3
+  "The letter was looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles target np})
+   (proc ((type lexical)
+          (lex "look")
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-looked-at
+  "The letter was looked at."
+  ((cat clause)
+   (tense past)
+   (agentless yes)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-ruth-looked-at-the-letter-2
+  "Ruth looked at the letter."
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles looker})
+   (proc ((type lexical)
+          (lex "look")
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-what-did-ruth-look-at
+  "What did Ruth look at?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ lex-roles target np})
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-what-was-looked-at-by-ruth
+  "What was looked at by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ lex-roles target})
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-what-was-looked-at-by-ruth-2
+  "What was looked at by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ lex-roles target np})
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-who-was-looked-at-by-ruth
+  "Who was looked at by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ lex-roles target})
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp)
+                        (prep ((lex "at")))
+                        (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))))))
+
+(def-test passive-was-the-letter-looked-at-by-ruth
+  "Was the letter looked at by Ruth?"
+  ((cat clause)
+   (mood yes-no)
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-by-whom-was-the-letter-looked-at
+  "By whom was the letter looked at?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ lex-roles looker})
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-sam-was-talked-to-about-the-letter-by-ruth
+  "Sam was talked to about the letter by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "talk")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles a}) (2 {^3 lex-roles b}) (3 {^3 lex-roles c})))))
+   (lex-roles ((a ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (b ((cat pp)
+                   (prep ((lex "to")))
+                   (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))
+               (c ((cat pp) (prep ((lex "about"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-care-was-taken-of-the-letter-by-ruth
+  "Care was taken of the letter by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "take")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles a}) (2 {^3 lex-roles b}) (3 {^3 lex-roles c})))))
+   (lex-roles ((a ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (b ((cat common) (determiner none) (lex "care")))
+               (c ((cat pp) (prep ((lex "of"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-taken-care-of-by-ruth
+  "The letter was taken care of by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles c})
+   (proc ((type lexical)
+          (lex "take")
+          (subcat ((1 {^3 lex-roles a}) (2 {^3 lex-roles b}) (3 {^3 lex-roles c})))))
+   (lex-roles ((a ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (b ((cat common) (determiner none) (lex "care")))
+               (c ((cat pp) (prep ((lex "of"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-taken-care-of-by-ruth-2
+  "The letter was taken care of by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles c np})
+   (proc ((type lexical)
+          (lex "take")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles a}) (2 {^3 lex-roles b}) (3 {^3 lex-roles c})))))
+   (lex-roles ((a ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (b ((cat common) (determiner none) (lex "care")))
+               (c ((cat pp) (prep ((lex "of"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-sam-was-asked-about-the-letter-by-ruth
+  "Sam was asked about the letter by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "ask")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles a}) (2 {^3 lex-roles b}) (3 {^3 lex-roles c})))))
+   (lex-roles ((a ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (b ((cat proper) (animate yes) (gender masculine) (lex "Sam")))
+               (c ((cat pp) (prep ((lex "about"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-put-up-with-by-ruth
+  "The letter was put up with by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "put")
+          (particle "up")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "with"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-ruth-put-up-with-the-letter
+  "Ruth put up with the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "put")
+          (particle "up")
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "with"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-ruth-put-up-with-it
+  "Ruth put up with it."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "put")
+          (particle "up")
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "with"))) (np ((cat personal-pronoun)))))))))
+
+(def-test passive-this-bed-was-slept-in-by-ruth
+  "This bed was slept in by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ circum location})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-this-bed-was-slept-in-by-ruth-2
+  "This bed was slept in by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ circum location np})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-this-bed-was-slept-in-by-ruth-3
+  "This bed was slept in by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ pred-modif location})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (pred-modif ((location ((cat pp)
+                           (prep ((lex "in")))
+                           (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-what-was-slept-in-by-ruth
+  "What was slept in by Ruth?"
+  ((cat clause)
+   (tense past)
+   (focus {^ circum location})
+   (mood wh)
+   (scope {^ circum location})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-refused-
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ circum location})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-ruth-thought-of-the-letter
+  "Ruth thought of the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat pp) (prep ((lex "of"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-thought-of-by-ruth
+  "The letter was thought of by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (lex "think") (voice passive)))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat pp) (prep ((lex "of"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-thought-of-by-ruth-2
+  "The letter was thought of by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic phenomenon})
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (phenomenon ((cat pp) (prep ((lex "of"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-ruth-spoke-to-sam
+  "Ruth spoke to Sam."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "speak")))
+   (partic ((sayer ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (addressee ((cat pp)
+                        (prep ((lex "to")))
+                        (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))))))
+
+(def-test passive-sam-was-spoken-to-by-ruth
+  "Sam was spoken to by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "speak") (voice passive)))
+   (partic ((sayer ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (addressee ((cat pp)
+                        (prep ((lex "to")))
+                        (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))))))
+
+(def-test passive-who-was-spoken-to-by-ruth
+  "Who was spoken to by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic addressee})
+   (tense past)
+   (proc ((type verbal) (lex "speak") (voice passive)))
+   (partic ((sayer ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (addressee ((cat pp)
+                        (prep ((lex "to")))
+                        (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))))))
+
+(def-test passive-to-whom-did-ruth-speak
+  "To whom did Ruth speak?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic addressee})
+   (tense past)
+   (proc ((type verbal) (lex "speak")))
+   (partic ((sayer ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (addressee ((cat pp)
+                        (prep ((lex "to")))
+                        (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))))))
+
+(def-test passive-ruth-lived-in-this-bed
+  "Ruth lived in this bed."
+  ((cat clause)
+   (tense past)
+   (proc ((type locative) (lex "live")))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-this-bed-was-lived-in-by-ruth
+  "This bed was lived in by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type locative) (lex "live") (voice passive)))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-this-bed-was-lived-in-by-ruth-2
+  "This bed was lived in by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ partic location})
+   (proc ((type locative) (lex "live")))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-what-was-lived-in-by-ruth
+  "What was lived in by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic location})
+   (tense past)
+   (proc ((type locative) (lex "live") (voice passive)))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-where-did-ruth-live
+  "Where did Ruth live?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic location})
+   (tense past)
+   (proc ((type locative) (lex "live")))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-refused-2
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep") (voice passive)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test passive-the-letter-was-looked-at-carefully-by-ruth
+  "The letter was looked at carefully by Ruth."
+  ((cat clause)
+   (tense past)
+   (post-adverb ((lex "carefully")))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-carefully-looked-at-by-ruth
+  "The letter was carefully looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (internal-adverb ((lex "carefully")))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-that-was-looked-at-by-ruth-was-open
+  "The letter that was looked at by Ruth was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ lex-roles target})
+                                  (tense past)
+                                  (proc ((type lexical)
+                                         (lex "look")
+                                         (voice passive)
+                                         (subcat ((1 {^3 lex-roles looker})
+                                                  (2 {^3 lex-roles target})))))
+                                  (lex-roles ((looker ((cat proper)
+                                                       (animate yes)
+                                                       (gender feminine)
+                                                       (lex "Ruth")))
+                                              (target ((cat pp)
+                                                       (prep ((lex "at")))
+                                                       (np ((cat common)))))))))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test passive-the-letter-that-was-looked-at-by-ruth-was-open-2
+  "The letter that was looked at by Ruth was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ lex-roles target np})
+                                  (tense past)
+                                  (proc ((type lexical)
+                                         (lex "look")
+                                         (voice passive)
+                                         (subcat ((1 {^3 lex-roles looker})
+                                                  (2 {^3 lex-roles target})))))
+                                  (lex-roles ((looker ((cat proper)
+                                                       (animate yes)
+                                                       (gender feminine)
+                                                       (lex "Ruth")))
+                                              (target ((cat pp)
+                                                       (prep ((lex "at")))
+                                                       (np ((cat common)))))))))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test passive-the-letter-that-was-looked-at-was-open
+  "The letter that was looked at was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ lex-roles target})
+                                  (tense past)
+                                  (agentless yes)
+                                  (proc ((type lexical)
+                                         (lex "look")
+                                         (voice passive)
+                                         (subcat ((1 {^3 lex-roles looker})
+                                                  (2 {^3 lex-roles target})))))
+                                  (lex-roles ((looker ((cat proper)
+                                                       (animate yes)
+                                                       (gender feminine)
+                                                       (lex "Ruth")))
+                                              (target ((cat pp)
+                                                       (prep ((lex "at")))
+                                                       (np ((cat common)))))))))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test passive-the-bed-that-was-slept-in-by-ruth-was-open
+  "The bed that was slept in by Ruth was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "bed")
+                      (qualifier ((cat clause)
+                                  (mood relative)
+                                  (restrictive yes)
+                                  (scope {^ circum location})
+                                  (tense past)
+                                  (focus {^ circum location})
+                                  (proc ((type material) (effective no) (lex "sleep")))
+                                  (partic ((agent ((cat proper)
+                                                   (animate yes)
+                                                   (gender feminine)
+                                                   (lex "Ruth")))))
+                                  (circum ((location ((cat pp)
+                                                      (prep ((lex "in")))
+                                                      (np ((cat common)))))))))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test passive-it-was-the-letter-that-was-looked-at-by-ruth
+  "It was the letter that was looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 lex-roles target})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-it-was-the-letter-that-was-looked-at-by-ruth-2
+  "It was the letter that was looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 lex-roles target np})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-it-was-sam-who-was-looked-at-by-ruth
+  "It was Sam who was looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 lex-roles target})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp)
+                        (prep ((lex "at")))
+                        (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))))))
+
+(def-test passive-it-was-by-ruth-that-the-letter-was-looked-at
+  "It was by Ruth that the letter was looked at."
+  ((cat clause)
+   (tense past)
+   (cleft ((on {^2 lex-roles looker})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-it-was-this-bed-that-was-slept-in-by-ruth
+  "It was this bed that was slept in by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ circum location})
+   (cleft ((on {^2 circum location})))
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-what-was-looked-at-by-ruth-was-the-letter
+  "What was looked at by Ruth was the letter."
+  ((cat clause)
+   (tense past)
+   (cleft ((type wh) (on {^2 lex-roles target})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-by-ruth-the-letter-was-looked-at
+  "By Ruth, the letter was looked at."
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 lex-roles looker})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-refused-3
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (topic ((on {^2 lex-roles target})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-only-the-letter-was-looked-at-by-ruth
+  "Only the letter was looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (focusing-1 ((lex "only") (on {^2 lex-roles target})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-even-the-letter-was-looked-at-by-ruth
+  "Even the letter was looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (focusing-1 ((lex "even") (on {^2 lex-roles target np})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-only-looked-at-by-ruth
+  "The letter was only looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (focusing-1 ((lex "only") (on {^2 lex-roles looker})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-looked-at-by-ruth-wasnt-it
+  "The letter was looked at by Ruth, wasn't it?"
+  ((cat clause)
+   (tense past)
+   (tag yes)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-wasnt-looked-at-by-ruth
+  "The letter wasn't looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (polarity negative)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-sam-wants-to-be-looked-at
+  "Sam wants to be looked at."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Sam")))
+            (phenomenon ((cat clause)
+                         (mood infinitive)
+                         (controlled {^ lex-roles target})
+                         (agentless yes)
+                         (proc ((type lexical)
+                                (lex "look")
+                                (subcat ((1 {^3 lex-roles looker})
+                                         (2 {^3 lex-roles target})))))
+                         (lex-roles ((looker ((cat proper)
+                                              (animate yes)
+                                              (gender feminine)
+                                              (lex "Ruth")))
+                                     (target ((cat pp)
+                                              (prep ((lex "at")))
+                                              (np ((cat common)))))))))))))
+
+(def-test passive-sam-wants-to-be-looked-at-2
+  "Sam wants to be looked at."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "want")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Sam")))
+            (phenomenon ((cat clause)
+                         (mood infinitive)
+                         (controlled {^ lex-roles target np})
+                         (agentless yes)
+                         (proc ((type lexical)
+                                (lex "look")
+                                (subcat ((1 {^3 lex-roles looker})
+                                         (2 {^3 lex-roles target})))))
+                         (lex-roles ((looker ((cat proper)
+                                              (animate yes)
+                                              (gender feminine)
+                                              (lex "Ruth")))
+                                     (target ((cat pp)
+                                              (prep ((lex "at")))
+                                              (np ((cat common)))))))))))))
+
+(def-test passive-sam-was-talked-to-by-ruth-and-peter
+  "Sam was talked to by Ruth and Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "talk")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat np)
+                        (complex conjunction)
+                        (distinct ~(((cat proper)
+                                     (animate yes)
+                                     (gender feminine)
+                                     (lex "Ruth"))
+                                    ((cat proper)
+                                     (animate yes)
+                                     (gender masculine)
+                                     (lex "Peter"))))))
+               (target ((cat pp)
+                        (prep ((lex "to")))
+                        (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))))))
+
+(def-test passive-sam-and-peter-were-talked-to-by-ruth
+  "Sam and Peter were talked to by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "talk")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp)
+                        (prep ((lex "to")))
+                        (np ((cat np)
+                             (complex conjunction)
+                             (distinct ~(((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Sam"))
+                                         ((cat proper)
+                                          (animate yes)
+                                          (gender masculine)
+                                          (lex "Peter"))))))))))))
+
+(def-test passive-the-letters-were-looked-at-by-ruth
+  "The letters were looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp)
+                        (prep ((lex "at")))
+                        (np ((cat common) (number plural) (lex "letter")))))))))
+
+(def-test passive-he-was-looked-at-by-her
+  "He was looked at by her."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat personal-pronoun) (animate yes) (gender feminine)))
+               (target ((cat pp)
+                        (prep ((lex "at")))
+                        (np ((cat personal-pronoun) (animate yes) (gender masculine)))))))))
+
+(def-test passive-the-letter-must-be-looked-at
+  "The letter must be looked at."
+  ((cat clause)
+   (tense present)
+   (deontic-modality "must")
+   (agentless yes)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-has-been-looked-at-by-ruth
+  "The letter has been looked at by Ruth."
+  ((cat clause)
+   (tense present-perfect)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-is-being-looked-at-by-ruth
+  "The letter is being looked at by Ruth."
+  ((cat clause)
+   (tense present-progressive)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-does-the-letter-have-to-be-looked-at
+  "Does the letter have to be looked at?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (agentless yes)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-which-letter-was-looked-at-by-ruth
+  "Which letter was looked at by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ lex-roles target})
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp)
+                        (prep ((lex "at")))
+                        (np ((cat common) (lex "letter") (interrogative yes)))))))))
+
+(def-test passive-which-letter-was-looked-at-by-ruth-2
+  "Which letter was looked at by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ lex-roles target np})
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp)
+                        (prep ((lex "at")))
+                        (np ((cat common) (lex "letter") (interrogative yes)))))))))
+
+(def-test passive-whose-letter-was-looked-at-by-ruth
+  "Whose letter was looked at by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ lex-roles target})
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp)
+                        (prep ((lex "at")))
+                        (np ((cat common)
+                             (lex "letter")
+                             (possessor ((cat question-pronoun)))))))))))
+
+(def-test passive-peter-knows-that-the-letter-was-looked-at-by-ruth
+  "Peter knows that the letter was looked at by Ruth."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal)
+                         (tense past)
+                         (proc ((type lexical)
+                                (lex "look")
+                                (voice passive)
+                                (subcat ((1 {^3 lex-roles looker})
+                                         (2 {^3 lex-roles target})))))
+                         (lex-roles ((looker ((cat proper)
+                                              (animate yes)
+                                              (gender feminine)
+                                              (lex "Ruth")))
+                                     (target ((cat pp)
+                                              (prep ((lex "at")))
+                                              (np ((cat common) (lex "letter")))))))))))))
+
+(def-test passive-peter-knows-whether-the-letter-was-looked-at-by-ruth
+  "Peter knows whether the letter was looked at by Ruth."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "whether")))
+                         (tense past)
+                         (proc ((type lexical)
+                                (lex "look")
+                                (voice passive)
+                                (subcat ((1 {^3 lex-roles looker})
+                                         (2 {^3 lex-roles target})))))
+                         (lex-roles ((looker ((cat proper)
+                                              (animate yes)
+                                              (gender feminine)
+                                              (lex "Ruth")))
+                                     (target ((cat pp)
+                                              (prep ((lex "at")))
+                                              (np ((cat common) (lex "letter")))))))))))))
+
+(def-test passive-peter-knows-what-was-looked-at-by-ruth
+  "Peter knows what was looked at by Ruth."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood wh-nominal)
+                         (scope {^ lex-roles target})
+                         (tense past)
+                         (proc ((type lexical)
+                                (lex "look")
+                                (voice passive)
+                                (subcat ((1 {^3 lex-roles looker})
+                                         (2 {^3 lex-roles target})))))
+                         (lex-roles ((looker ((cat proper)
+                                              (animate yes)
+                                              (gender feminine)
+                                              (lex "Ruth")))
+                                     (target ((cat pp)
+                                              (prep ((lex "at")))
+                                              (np ((cat common) (lex "letter")))))))))))))
+
+(def-test passive-what-does-peter-know-was-looked-at-by-ruth
+  "What does Peter know was looked at by Ruth?"
+  ((cat clause)
+   (tense present)
+   (mood wh)
+   (scope {^ partic phenomenon lex-roles target})
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type lexical)
+                                (lex "look")
+                                (voice passive)
+                                (subcat ((1 {^3 lex-roles looker})
+                                         (2 {^3 lex-roles target})))))
+                         (lex-roles ((looker ((cat proper)
+                                              (animate yes)
+                                              (gender feminine)
+                                              (lex "Ruth")))
+                                     (target ((cat pp)
+                                              (prep ((lex "at")))
+                                              (np ((cat common) (lex "letter")))))))))))))
+
+(def-test passive-what-does-peter-know-was-looked-at-by-ruth-2
+  "What does Peter know was looked at by Ruth?"
+  ((cat clause)
+   (tense present)
+   (mood wh)
+   (scope {^ partic phenomenon lex-roles target np})
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type lexical)
+                                (lex "look")
+                                (voice passive)
+                                (subcat ((1 {^3 lex-roles looker})
+                                         (2 {^3 lex-roles target})))))
+                         (lex-roles ((looker ((cat proper)
+                                              (animate yes)
+                                              (gender feminine)
+                                              (lex "Ruth")))
+                                     (target ((cat pp)
+                                              (prep ((lex "at")))
+                                              (np ((cat common) (lex "letter")))))))))))))
+
+(def-test passive-refused-4
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (cleft ((on {^2 partic phenomenon lex-roles target})))
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type lexical)
+                                (lex "look")
+                                (voice passive)
+                                (subcat ((1 {^3 lex-roles looker})
+                                         (2 {^3 lex-roles target})))))
+                         (lex-roles ((looker ((cat proper)
+                                              (animate yes)
+                                              (gender feminine)
+                                              (lex "Ruth")))
+                                     (target ((cat pp)
+                                              (prep ((lex "at")))
+                                              (np ((cat common) (lex "letter")))))))))))))
+
+(def-test passive-the-letter-was-looked-at-2
+  "The letter was looked at."
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles target})
+   (agentless yes)
+   (proc ((type lexical)
+          (lex "look")
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-looked-at-by-ruth-on-monday
+  "The letter was looked at by Ruth on Monday."
+  ((cat clause)
+   (tense past)
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat basic-proper) (lex "Monday")))))))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-on-monday-the-letter-was-looked-at-by-ruth
+  "On Monday, the letter was looked at by Ruth."
+  ((cat clause)
+   (tense past)
+   (circum ((time ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat basic-proper) (lex "Monday")))
+                   (position front)))))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-sleeping-was-thought-about-by-ruth
+  "Sleeping was thought about by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "think")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp)
+                        (prep ((lex "about")))
+                        (np ((cat clause)
+                             (mood present-participle)
+                             (controlled {^ partic agent})
+                             (proc ((type material) (effective no) (lex "sleep")))
+                             (partic ((agent ((cat proper)
+                                              (animate yes)
+                                              (gender feminine)
+                                              (lex "Ruth")))))))))))))
+
+(def-test passive-ruth-was-thought-about
+  "Ruth was thought about."
+  ((cat clause)
+   (tense past)
+   (agentless yes)
+   (proc ((type lexical)
+          (lex "think")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp)
+                        (prep ((lex "about")))
+                        (np ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))))
+
+(def-test passive-the-letter-looked-at-by-ruth-was-open
+  "The letter looked at by Ruth was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (qualifier ((cat clause)
+                                  (mood past-participle)
+                                  (controlled {^ lex-roles target np})
+                                  (proc ((type lexical)
+                                         (lex "look")
+                                         (voice passive)
+                                         (subcat ((1 {^3 lex-roles looker})
+                                                  (2 {^3 lex-roles target})))))
+                                  (lex-roles ((looker ((cat proper)
+                                                       (animate yes)
+                                                       (gender feminine)
+                                                       (lex "Ruth")))
+                                              (target ((cat pp)
+                                                       (prep ((lex "at")))
+                                                       (np ((cat common)))))))))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test passive-the-letter-looked-at-by-ruth-was-open-2
+  "The letter looked at by Ruth was open."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat common)
+                      (lex "letter")
+                      (qualifier ((cat clause)
+                                  (mood past-participle)
+                                  (controlled {^ lex-roles target})
+                                  (proc ((type lexical)
+                                         (lex "look")
+                                         (voice passive)
+                                         (subcat ((1 {^3 lex-roles looker})
+                                                  (2 {^3 lex-roles target})))))
+                                  (lex-roles ((looker ((cat proper)
+                                                       (animate yes)
+                                                       (gender feminine)
+                                                       (lex "Ruth")))
+                                              (target ((cat pp)
+                                                       (prep ((lex "at")))
+                                                       (np ((cat common)))))))))))
+            (attribute ((cat ap) (lex "open")))))))
+
+(def-test passive-the-letter-was-looked-at-by-ruth-and-the-door-by-peter
+  "The letter was looked at by Ruth and the door by Peter."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type lexical)
+                       (lex "look")
+                       (voice passive)
+                       (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+                (lex-roles ((looker ((cat proper)
+                                     (animate yes)
+                                     (gender feminine)
+                                     (lex "Ruth")))
+                            (target ((cat pp)
+                                     (prep ((lex "at")))
+                                     (np ((cat common) (lex "letter"))))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type lexical)
+                       (lex "look")
+                       (voice passive)
+                       (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+                (lex-roles ((looker ((cat proper)
+                                     (animate yes)
+                                     (gender masculine)
+                                     (lex "Peter")))
+                            (target ((cat pp)
+                                     (prep ((lex "at")))
+                                     (np ((cat common) (lex "door"))))))))))))
+
+(def-test passive-the-letter-was-looked-at-by-ruth-and-the-door-was-looked-for-by-peter
+  "The letter was looked at by Ruth and the door was looked for by Peter."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type lexical)
+                       (lex "look")
+                       (voice passive)
+                       (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+                (lex-roles ((looker ((cat proper)
+                                     (animate yes)
+                                     (gender feminine)
+                                     (lex "Ruth")))
+                            (target ((cat pp)
+                                     (prep ((lex "at")))
+                                     (np ((cat common) (lex "letter"))))))))
+               ((cat clause)
+                (tense past)
+                (proc ((type lexical)
+                       (lex "look")
+                       (voice passive)
+                       (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+                (lex-roles ((looker ((cat proper)
+                                     (animate yes)
+                                     (gender masculine)
+                                     (lex "Peter")))
+                            (target ((cat pp)
+                                     (prep ((lex "for")))
+                                     (np ((cat common) (lex "door"))))))))))))
+
+(def-test passive-the-letter-was-looked-at-and-was-thought-about
+  "The letter was looked at and was thought about."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (agentless yes)
+                (proc ((type lexical)
+                       (lex "look")
+                       (voice passive)
+                       (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+                (lex-roles ((looker ((cat proper)
+                                     (animate yes)
+                                     (gender feminine)
+                                     (lex "Ruth")))
+                            (target ((cat pp)
+                                     (prep ((lex "at")))
+                                     (np ((cat common)
+                                          (lex "letter")
+                                          (index ((concept l))))))))))
+               ((cat clause)
+                (tense past)
+                (agentless yes)
+                (proc ((type lexical)
+                       (lex "think")
+                       (voice passive)
+                       (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+                (lex-roles ((looker ((cat proper)
+                                     (animate yes)
+                                     (gender feminine)
+                                     (lex "Ruth")))
+                            (target ((cat pp)
+                                     (prep ((lex "about")))
+                                     (np ((cat common)
+                                          (lex "letter")
+                                          (index ((concept l))))))))))))))
+
+(def-test passive-the-letter-was
+  "The letter was."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-looked-at-by-ruth-and-the-door-was-too
+  "The letter was looked at by Ruth and the door was too."
+  ((cat clause)
+   (complex conjunction)
+   (distinct ~(((cat clause)
+                (tense past)
+                (proc ((type lexical)
+                       (lex "look")
+                       (voice passive)
+                       (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+                (lex-roles ((looker ((cat proper)
+                                     (animate yes)
+                                     (gender feminine)
+                                     (lex "Ruth")))
+                            (target ((cat pp)
+                                     (prep ((lex "at")))
+                                     (np ((cat common) (lex "letter"))))))))
+               ((cat clause)
+                (tense past)
+                (verb-phrase-ellipsis yes)
+                (focusing-1 ((lex "too") (on {^2 lex-roles target})))
+                (proc ((type lexical)
+                       (lex "look")
+                       (voice passive)
+                       (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+                (lex-roles ((looker ((cat proper)
+                                     (animate yes)
+                                     (gender feminine)
+                                     (lex "Ruth")))
+                            (target ((cat pp)
+                                     (prep ((lex "at")))
+                                     (np ((cat common) (lex "door"))))))))))))
+
+(def-test passive-so-was-the-letter
+  "So was the letter."
+  ((cat clause)
+   (tense past)
+   (verb-phrase-ellipsis yes)
+   (focusing-1 ((lex "so") (on {^2 lex-roles target})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-looked-at-too
+  "The letter was looked at too."
+  ((cat clause)
+   (tense past)
+   (agentless yes)
+   (focusing-1 ((lex "too") (on {^2 lex-roles target})))
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-sam-was-talked-to-about-the-letter-by-ruth-2
+  "Sam was talked to about the letter by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles b})
+   (proc ((type lexical)
+          (lex "talk")
+          (subcat ((1 {^3 lex-roles a}) (2 {^3 lex-roles b}) (3 {^3 lex-roles c})))))
+   (lex-roles ((a ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (b ((cat pp)
+                   (prep ((lex "to")))
+                   (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))
+               (c ((cat pp) (prep ((lex "about"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-refused-5
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles c})
+   (proc ((type lexical)
+          (lex "talk")
+          (subcat ((1 {^3 lex-roles a}) (2 {^3 lex-roles b}) (3 {^3 lex-roles c})))))
+   (lex-roles ((a ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (b ((cat pp)
+                   (prep ((lex "to")))
+                   (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))
+               (c ((cat pp) (prep ((lex "about"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-what-was-taken-care-of-by-ruth
+  "What was taken care of by Ruth?"
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles c})
+   (mood wh)
+   (scope {^ lex-roles c})
+   (proc ((type lexical)
+          (lex "take")
+          (subcat ((1 {^3 lex-roles a}) (2 {^3 lex-roles b}) (3 {^3 lex-roles c})))))
+   (lex-roles ((a ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (b ((cat common) (determiner none) (lex "care")))
+               (c ((cat pp) (prep ((lex "of"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-the-letter-was-looked-out-for-by-ruth
+  "The letter was looked out for by Ruth."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (particle "out")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "for"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-what-did-ruth-put-up-with
+  "What did Ruth put up with?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ lex-roles target np})
+   (tense past)
+   (proc ((type lexical)
+          (lex "put")
+          (particle "up")
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "with"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-what-was-put-up-with-by-ruth
+  "What was put up with by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ lex-roles target})
+   (tense past)
+   (proc ((type lexical)
+          (lex "put")
+          (particle "up")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "with"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-ruth-put-with-the-letter-up
+  "Ruth put with the letter up."
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "put")
+          (particle "up")
+          (particle-position end)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "with"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-sam-was-taken-it-out-on-by-ruth
+  "Sam was taken it out on by Ruth."
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles c})
+   (proc ((type lexical)
+          (lex "take")
+          (particle "out")
+          (subcat ((1 {^3 lex-roles a}) (2 {^3 lex-roles b}) (3 {^3 lex-roles c})))))
+   (lex-roles ((a ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (b ((cat personal-pronoun)))
+               (c ((cat pp)
+                   (prep ((lex "on")))
+                   (np ((cat proper) (animate yes) (gender masculine) (lex "Sam")))))))))
+
+(def-test passive-refused-6
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles target})
+   (proc ((type lexical)
+          (lex "look")
+          (voice active)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-refused-7
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ lex-roles target np})
+   (proc ((type lexical)
+          (lex "look")
+          (voice active)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-refused-8
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ circum location np})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-refused-9
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep") (voice passive)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-refused-10
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (focus {^ circum location})
+   (end-adverbial-1 {^ circum location})
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp)
+                       (prep ((lex "in")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+(def-test passive-refused-11
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical)
+          (lex "look")
+          (voice passive)
+          (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+   (lex-roles ((looker ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+               (target ((cat pp)
+                        (complex conjunction)
+                        (prep ((lex "at")))
+                        (np ((cat common) (lex "letter")))))))))
+
+(def-test passive-refused-12
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type mental) (transitive no) (lex "think") (voice passive)))
+   (partic ((processor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test passive-refused-13
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type verbal) (lex "speak") (voice passive)))
+   (partic ((sayer ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test passive-ruth-is-tired
+  "Ruth is tired."
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test passive-refused-14
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type lexical) (lex "sleep") (voice passive) (subcat ((1 {^3 lex-roles a})))))
+   (lex-roles ((a ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test passive-where-was-the-box-pushed
+  "Where was the box pushed?"
+  ((cat clause)
+   (tense past)
+   (mood wh)
+   (scope {^ partic location})
+   (agentless yes)
+   (proc ((type composite) (relation-type locative) (lex "push") (voice passive)))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "box")))
+            (location ((cat pp)
+                       (prep ((lex "to")))
+                       (np ((cat common) (distance near) (lex "bed")))))))))
+
+;; ============================================================
 ;; ADVERBIALS
 ;; ============================================================
 ;; time2 and location2: a second time or place.

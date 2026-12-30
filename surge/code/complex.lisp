@@ -35,6 +35,7 @@
 ;;;                            - A conjunction of clauses has no tag, cleft, topic or
 ;;;                              inversion of its own
 ;;;               30 Dec 2026: Does Ruth have to open the letter and close the door?
+;;;                            The letter was looked at by Ruth and the door by Peter
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -360,6 +361,7 @@
       (verbal-ellipsis yes)
       (distinct ((cdr ((car ((process ((gap yes)))
 			     (particle ((gap yes)))
+			     (preposition-after-verb ((gap yes)))
 			     (fronted-aux ((gap yes))))))))))
      ((verbal-ellipsis no))))
 

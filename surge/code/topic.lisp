@@ -4,7 +4,7 @@
 ;;; Description:  Topicalization: This letter, Ruth opened.
 ;;; Author:       Michael Elhadad
 ;;; Created:      29 Dec 2026  SURGE 2.4 VERSION
-;;; Modified:
+;;; Modified:     30 Dec 2026: The subject of a passive with a preposition (said-part)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -46,7 +46,7 @@
   "Is this constituent in the topic of this clause?  Both are absolute paths, as given by leads-to."
   (and (is-topicalized clause)
        (below clause 'topic 'on)
-       (let ((on (place-below clause 'topic 'on)))
+       (let ((on (said-part (place-below clause 'topic 'on))))
 	 (or (inside constituent on)
 	     (let ((phrase (prepositional-phrase-of on clause)))
 	       (and phrase (inside constituent phrase)))))))
@@ -61,13 +61,13 @@
 
 (defun topic-of (clause)
   "The absolute path of the phrase that is the topic, with its preposition, or nil if it cannot be said"
-  (let* ((on (place-below clause 'topic 'on))
+  (let* ((on (said-part (place-below clause 'topic 'on)))
 	 (role (and (consp (below clause 'topic))
 		    (every #'(lambda (pair) (eq (car pair) 'on)) (below clause 'topic))
 		    (below clause 'topic 'on)
 		    (cleft-role on clause)))
 	 (up (path-butlast on))
-	 (phrase (cond ((and (eq (car (path-last on)) 'np) (below up 'prep)) up)
+	 (phrase (cond ((and (eq (car (path-last on)) 'np) (below up 'prep) (not (preposition-only up))) up)
 		       (t (or (prepositional-phrase-of on clause) on)))))
     (and role
 	 (not (inside on (place-below clause 'circumstances)))

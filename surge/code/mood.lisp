@@ -48,6 +48,9 @@
 ;;;                  - Tag questions: Ruth slept, didn't she?
 ;;;                  - Was it Ruth who opened the letter?  No verb is fronted
 ;;;                    in the clause itself (see cleft.lisp)
+;;;               30 Dec 2026
+;;;                  - The letter wants to be looked at: controlled can lead to
+;;;                    the prepositional phrase (see passive.lisp)
 ;;; -----------------------------------------------------------------------
 
 (in-package "FUG5")
@@ -222,7 +225,10 @@
           ((synt-roles ((subject none))))
           ((synt-roles ((subject given)))
            (controlled {^ synt-roles subject})
-           (controlled ((gap yes)))))))
+           (controlled ((gap yes))))
+	  ;; the letter looked at by Ruth, with controlled on the prepositional phrase
+	  ((control (controls-passive-phrase path))
+	   (synt-roles ((subject ((gap yes)))))))))
 
    ((mood present-participle)
     (alt present-participle-subject
@@ -242,7 +248,9 @@
 
        ;; If subject absent it is controlled by embedding clause
        ((controlled ((gap yes)))
-	(controlled {^ synt-roles subject})))))
+	(controlled {^ synt-roles subject}))
+       ((control (controls-passive-phrase path))
+	(synt-roles ((subject ((gap yes)))))))))
 
    ((mood to-infinitive)
     ;; Allows only controlled subjects
@@ -250,7 +258,10 @@
 	(((synt-roles ((subject given)))
 	  (synt-roles ((subject ((gap yes)))))
 	  (controlled {^ synt-roles subject}))
-	 ((synt-roles ((subject none)))))))
+	 ((synt-roles ((subject none))))
+	 ;; The letter wants to be looked at, with controlled on the prepositional phrase
+	 ((control (controls-passive-phrase path))
+	  (synt-roles ((subject ((gap yes)))))))))
 
    ((mood bare-infinitive)
     ;; Allows only controlled subjects
@@ -258,7 +269,10 @@
 	(((synt-roles ((subject given)))
 	  (synt-roles ((subject ((gap yes)))))
 	  (controlled {^ synt-roles subject}))
-	 ((synt-roles ((subject none)))))))
+	 ((synt-roles ((subject none))))
+	 ;; The letter wants to be looked at, with controlled on the prepositional phrase
+	 ((control (controls-passive-phrase path))
+	  (synt-roles ((subject ((gap yes)))))))))
 
    ((mood for-to-infinitive)
     ;; Requires present and ungaped subject (in objective case)

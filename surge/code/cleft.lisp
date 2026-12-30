@@ -4,7 +4,7 @@
 ;;; Description:  Clefts: It was Ruth who opened the letter.  What Ruth opened was the letter.
 ;;; Author:       Michael Elhadad
 ;;; Created:      29 Dec 2026  SURGE 2.4 VERSION
-;;; Modified:
+;;; Modified:     30 Dec 2026: The subject of a passive with a preposition (said-part)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -60,8 +60,10 @@
 		     ((or (member (first arcs) '(predicate-modifiers pred-modif))
 			  (and top (member (first arcs) '(circumstances circum))))
 		      (and (or (null rest) (equal rest '(np))) (second arcs)))))))
-    (and (inside on clause)
-	 (role (nthcdr (length (path-l clause)) (path-l on)) clause t))))
+    (if (and (preposition-only (path-butlast on)) (inside on clause))
+	'participant		; It was this bed that was slept in.
+      (and (inside on clause)
+	 (role (nthcdr (length (path-l clause)) (path-l on)) clause t)))))
 
 (defun own-or-shared (np feature)
   "Gender, person or number of a noun phrase: its own, that of its index, or that of the phrase that shares it"
@@ -111,10 +113,10 @@
 
 (defun moved-phrase (clause)
   "The absolute path of the phrase that the cleft moves, with its preposition, or nil if the cleft cannot be said"
-  (let* ((on (place-below clause 'cleft 'on))
+  (let* ((on (said-part (place-below clause 'cleft 'on)))
 	 (role (and (gdp *input* on) (not (eq (gdp *input* on) 'none)) (cleft-role on clause)))
 	 (up (path-butlast on))
-	 (phrase (cond ((and (eq (car (path-last on)) 'np) (below up 'prep)) up)
+	 (phrase (cond ((and (eq (car (path-last on)) 'np) (below up 'prep) (not (preposition-only up))) up)
 		       (t (or (prepositional-phrase-of on clause) on))))
 	 (cat (below phrase 'cat))
 	 (mood (below clause 'mood))
@@ -162,7 +164,7 @@
 	  for above = (make-path :l (subseq arcs 0 n))
 	  append (loop for feature in features
 		       for arcs-to = (if (eq feature 'scope) '(scope) (list feature 'on))
-		       for moved = (apply #'place-below above arcs-to)
+		       for moved = (said-part (apply #'place-below above arcs-to))
 		       when (and (apply #'below above arcs-to)
 				 (inside moved clause)
 				 (not (path-equal moved clause)))
@@ -185,7 +187,8 @@
    leave it out: This letter, Ruth didn't.   It's this letter that Peter knows that Ruth didn't.
    (control (still-said '{^ synt-roles object} path))"
   (let ((clause (leads-to '{^} path)) (place (leads-to role path)))
-    (or (in-topic place clause)
+    (or (preposition-only place)		; This bed was, for: slept in.
+	(in-topic place clause)
 	(some #'(lambda (moved) (inside place moved)) (taken-from clause 'cleft 'topic)))))
 
 (defun cleft-possible (path)
@@ -203,7 +206,7 @@
 (defun moves-subject (clause)
   "Does the cleft move the subject of the clause itself?"
   (and (is-cleft clause)
-       (path-equal (place-below clause 'cleft 'on) (place-below clause 'synt-roles 'subject))))
+       (path-equal (said-part (place-below clause 'cleft 'on)) (place-below clause 'synt-roles 'subject))))
 
 (defun moves-recipient (path)
   "It was to Sam that Ruth gave the letter.   To Sam, Ruth gave the letter.   But not: It was Sam who was given
@@ -252,7 +255,7 @@
 
 (defun cleft-question-word (path)
   "For (cleft-question ((lex #(external cleft-question-word))))"
-  (let* ((clause (leads-to (path-butlast path 2) nil)) (on (place-below clause 'cleft 'on)))
+  (let* ((clause (leads-to (path-butlast path 2) nil)) (on (said-part (place-below clause 'cleft 'on))))
     (question-word-for (moved-phrase clause) (cleft-role on clause))))
 
 ;; ------------------------------------------------------------

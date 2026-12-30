@@ -5,6 +5,7 @@
 ;;; Author:       Michael Elhadad
 ;;; Created:      29 Dec 2026  SURGE 2.4 VERSION
 ;;; Modified:     30 Dec 2026: Never does Ruth have to open the letter
+;;;                            So was this bed, for: slept in
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -165,7 +166,7 @@
 	 (not (is-topicalized clause))
 	 (eq (below clause 'verb-phrase-ellipsis) 'yes)
 	 (below clause name 'on)
-	 (path-equal (place-below clause name 'on) (place-below clause 'synt-roles 'subject))
+	 (path-equal (said-part (place-below clause name 'on)) (place-below clause 'synt-roles 'subject))
 	 (notany #'(lambda (phrase) (inverts phrase clause)) (adverbials-in-front clause))
 	 (or (equalp (below clause name 'lex) "so")
 	     (subsume 'negative (below clause 'polarity))))))

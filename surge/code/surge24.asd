@@ -12,6 +12,7 @@
 	       (:file "cleft")
 	       (:file "topic")
 	       (:file "inversion")
+	       (:file "passive")
 	       (:file "transitivity")
 	       (:file "voice")
 	       (:file "adverbial")

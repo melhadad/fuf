@@ -41,6 +41,7 @@
 ;;;                            - An agent with a focusing adverb is not left out
 ;;;                            - It was to Sam that Ruth gave the letter (cleft)
 ;;;                            - To Sam, Ruth gave the letter (topic)
+;;;               30 Dec 2026: The letter was looked at by Ruth (passive.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -107,7 +108,13 @@
 
    ;; ANY OTHER PROCESS
    ((dummy-constituent none)
-    (:! voice-normal))))
+    (control (not (or (asks-passive path) (passive-without-subject path))))
+    (:! voice-normal))
+
+   ;; The letter was looked at by Ruth.   Refused: *Ruth was slept.   (see passive.lisp)
+   ((dummy-constituent none)
+    (control (or (asks-passive path) (passive-without-subject path)))
+    (:! prepositional-passive))))
 
 ;; ===============================
 ;; 7 possible synt-roles

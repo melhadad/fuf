@@ -47,6 +47,9 @@
 ;;;                         - Tag questions (tag in mood.lisp)
 ;;;                         - Clefts (cleft.lisp), topicalization (topic.lisp),
 ;;;                           inversion (inversion.lisp)
+;;;               30 Dec 26 - The letter was looked at by Ruth: focus on the phrase or
+;;;                           on its np (passive.lisp)
+;;;                         - Ruth put up with the letter (particle-position)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -266,8 +269,11 @@
 	      (focus {^ synt-roles subject}))
 	     ((focus ((realization head)))
 	      (focus {^ synt-roles subject}))
-	     ((focus ((synt-funct none)
-		      (realization {^2 synt-roles subject})))))))))
+	     ((control (not (focus-not-subject path)))
+	      (focus ((synt-funct none)
+		      (realization {^2 synt-roles subject}))))
+	     ;; The letter was looked at by Ruth, with the focus on the prepositional phrase
+	     ((control (focus-on-passive-phrase path))))))))
 
   ;; Number and person agreement (verb is process)
   (verb ((cat verb-group)
@@ -484,6 +490,11 @@
    ;; Ruth picked it up.
    ((synt-roles ((object ((cat #(under pronoun))))))
     (pattern (dots {^ synt-roles object} dots particle dots {^ synt-roles subj-comp} dots stop-kernel dots)))
+   ;; Ruth put up with the letter.   The letter was put up with by Ruth.
+   ((control (and (not #@{^ process particle-position})
+		  (or (and #@{^ preposition-after-verb} (not (third-in-passive path)))
+		      (subsume 'pp #@{^ synt-roles object cat}) (subsume 'pp #@{^ synt-roles iobject cat}))))
+    (pattern (dots process particle dots {^ synt-roles iobject} dots {^ synt-roles object} dots stop-kernel dots)))
    ;; Ruth picked up the letter.
    ((process ((particle-position #(under front))))
     (pattern (dots process dots particle dots {^ synt-roles object} dots stop-kernel dots)))
@@ -520,7 +531,7 @@
 (def-left-out verb-phrase-left-out
   {^ synt-roles object} {^ synt-roles iobject} {^ synt-roles subj-comp} {^ synt-roles obj-comp}
   {^ synt-roles dative} {^ synt-roles by-obj}
-  {^ particle} {^ internal-adverb} {^ post-adverb}
+  {^ particle} {^ preposition-after-verb} {^ internal-adverb} {^ post-adverb}
   {^ pred-modif score} {^ pred-modif manner} {^ pred-modif means} {^ pred-modif instrument}
   {^ pred-modif comparison} {^ pred-modif matter} {^ pred-modif direction} {^ pred-modif distance}
   {^ pred-modif location} {^ pred-modif path} {^ pred-modif origin} {^ pred-modif destination}

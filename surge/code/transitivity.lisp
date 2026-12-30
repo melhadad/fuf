@@ -23,6 +23,8 @@
 ;;;                              is now chosen in voice.lisp (recipient-embedded)
 ;;;               29 Dec 2026: - The recipient has question-prep for prep, which
 ;;;                              was the wrong word in: to two of my nurses
+;;;               30 Dec 2026: This house was lived in by Ruth.  Who was spoken to?
+;;;                              (passive.lisp)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -139,9 +141,10 @@
        ;; The addressee is a pp.  To whom did Peter speak?
        ;; (Next to a verbalization it is like the location in "push the box to the left".)
        ((participants ((addressee ((cat #(under pp))
-				   (question-pronoun ((lex ((alt (given "whom"))))))
-				   (question-embedded yes)
-				   (relative-embedded yes)))))
+				   (question-pronoun ((lex ((alt (given #(external whom-in-active)))))))
+				   ;; but: Who was spoken to?
+				   (question-embedded #(external yes-in-active))
+				   (relative-embedded #(external yes-in-active))))))
 	(alt verbalization-addressee-pp
 	  (;; Peter spoke to Ruth.
 	   ((participants ((verbalization none)))
@@ -174,7 +177,7 @@
     ;; General things on Mode
     (alt mode (:index (process mode))
       (((process ((mode attributive)
-		  (voice active)))
+		  (voice #(external attributive-voice))))
 	(oblique ((1 {^ ^ participants carrier}))))
        ((process ((mode equative)))
 	(oblique ((1 {^ ^ participants identified}))))))
@@ -339,8 +342,8 @@
 		((location
                   ((question-embedded no)
                    (relative-embedded no)
-                   (question-pronoun ((lex ((alt (given "where"))))))
-                   (relative-marker ((lex ((alt (given "where")))))))))))
+                   (question-pronoun ((lex ((alt (given #(external where-in-active)))))))
+                   (relative-marker ((lex ((alt (given #(external where-in-active))))))))))))
 	      ((process ((circumstance-as process))))))
 	(oblique ((fset (1 4))
 		  (4 {^ ^ participants location})))))))
@@ -477,8 +480,8 @@
        ((process ((relation-type locative)
 		  (mode attributive)))
 	(participants
-	 ((location ((question-pronoun ((lex ((alt (given "where"))))))
-		     (relative-marker ((lex ((alt (given "where"))))))
+	 ((location ((question-pronoun ((lex ((alt (given #(external where-in-active)))))))
+		     (relative-marker ((lex ((alt (given #(external where-in-active)))))))
 		     (question-embedded no)
 		     (relative-embedded no)))
 	  (located {^ carrier})
@@ -547,10 +550,10 @@
    ((process ((relation-type locative)
 	      (mode attributive)))
     (participants
-     ((location ((question-pronoun ((lex ((alt (given "where"))))))
+     ((location ((question-pronoun ((lex ((alt (given #(external where-in-active)))))))
 		 (question-embedded no)
 		 (relative-embedded no)
-		 (relative-marker ((lex ((alt (given "where"))))))))
+		 (relative-marker ((lex ((alt (given #(external where-in-active)))))))))
       (carrier ((function carrier)))
       (located {^ carrier})
       (location {^ attribute})
@@ -628,8 +631,8 @@
       (attribute given)
       (location ((question-embedded no)
 		 (relative-embedded no)
-		 (question-pronoun ((lex ((alt (given "where"))))))
-		 (relative-marker ((lex ((alt (given "where"))))))))
+		 (question-pronoun ((lex ((alt (given #(external where-in-active)))))))
+		 (relative-marker ((lex ((alt (given #(external where-in-active)))))))))
       (attribute ((question-pronoun ((lex ((alt (given "how"))))))))
       (carrier {^ located})
       (carrier {^ agent})
@@ -648,8 +651,8 @@
     (participants
      ((location ((question-embedded no)
 		 (relative-embedded no)
-		 (question-pronoun ((lex ((alt (given "where"))))))
-		 (relative-marker ((lex ((alt (given "where"))))))))
+		 (question-pronoun ((lex ((alt (given #(external where-in-active)))))))
+		 (relative-marker ((lex ((alt (given #(external where-in-active)))))))))
       (attribute {^ location})
       (carrier {^ located})
       (carrier {^ agent})
@@ -699,11 +702,11 @@
 	(participants
 	 ((location ((alt location-q-pronouns (:index question-embedded)
 		       (((question-embedded no)
-			 (question-pronoun ((lex ((alt (given "where")))))))
+			 (question-pronoun ((lex ((alt (given #(external where-in-active))))))))
 			((question-embedded yes))))
 		     (alt location-r-pronouns (:index relative-embedded)
 		       (((relative-embedded no)
-			 (relative-marker ((lex ((alt (given "where")))))))
+			 (relative-marker ((lex ((alt (given #(external where-in-active))))))))
 			((relative-embedded yes))))))
 	  (location {^ attribute})
 	  (located {^ carrier})
@@ -746,11 +749,11 @@
     (participants
      ((location ((alt location-q-pronouns (:index question-embedded)
 		   (((question-embedded no)
-		     (question-pronoun ((lex ((alt (given "where")))))))
+		     (question-pronoun ((lex ((alt (given #(external where-in-active))))))))
 		    ((question-embedded yes))))
 		 (alt location-r-pronouns (:index relative-embedded)
 		   (((relative-embedded no)
-		     (relative-marker ((lex ((alt (given "where")))))))
+		     (relative-marker ((lex ((alt (given #(external where-in-active))))))))
 		    ((relative-embedded yes))))))
       (location {^ attribute})
       (located {^ carrier})

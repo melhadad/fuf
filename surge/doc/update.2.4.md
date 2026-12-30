@@ -23,6 +23,7 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - [Clefts](#clefts)
 - [Topicalization](#topicalization)
 - [Inversion](#inversion)
+- [Prepositional passives](#prepositional-passives)
 - [Phrases](#phrases)
 - [Noun phrases](#noun-phrases)
 - [Coordination and ellipsis](#coordination-and-ellipsis)
@@ -64,6 +65,9 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - **Pronouns agree** with what they refer to (see [Noun phrases](#noun-phrases)).
 - **A passive leaves out an agent** that is given only with `(agentless yes)`. When the agent cannot follow "by", as a
   clause with "that", it does not unify. In 2.2 the agent was lost without a word: "Peter was surprised."
+- **The passive of a verb with only one participant** does not unify. In 2.2: "Ruth was slept."
+- **`focus` on the noun phrase in a prepositional phrase** makes the clause passive, "The letter was looked at by Ruth", or
+  it does not unify. In 2.2 it was ignored. See [Prepositional passives](#prepositional-passives).
 - **A question with "ask" or "tell"** has the same order as the statement: "Who asked Peter to open the letter?" "What
   did Peter tell Ruth?" In 2.2: "Who asked to open the letter to Peter?"
   Questions with "give" are as in 2.2, "Who gave the book to Peter?", and `(dative-move yes)` is now possible in them:
@@ -126,7 +130,8 @@ In FUF: [src/lexicon.lisp](../../src/lexicon.lisp), [src/linearize3.lisp](../../
   `(position end)` in the addressee: "Open the letter, Ruth".
 - `pre-adverb`, `internal-adverb`, `post-adverb` next to `adverb`: "Ruth probably has already carefully opened the
   letter".
-- `(particle-position front)` in the process: "Ruth picked up the letter".
+- `(particle-position front)` in the process: "Ruth picked up the letter". Before a prepositional phrase the particle is
+  in front by default: "Ruth put up with the letter." In 2.2: "Ruth put with the letter up."
 - `(reflexive yes)` in the process: "Ruth hurt herself."
 - Clauses as `carrier`, `attribute`, `identified` and `identifier`: "The problem is that the letter is open". "Opening
   the letter was a mistake".
@@ -415,6 +420,44 @@ For all three:
   cleft, a conjunction of clauses as a whole, or a clause out of which something is moved.
 
 
+## Prepositional passives
+
+The input is the same in both voices: the participant is a `pp`. In the passive its noun phrase is the subject, and the
+preposition stays after the verb.
+
+```lisp
+((cat clause)
+ (tense past)
+ (proc ((type lexical)
+        (lex "look")
+        (voice passive)
+        (subcat ((1 {^3 lex-roles looker}) (2 {^3 lex-roles target})))))
+ (lex-roles ((looker ((cat proper) (lex "Ruth")))
+             (target ((cat pp) (prep ((lex "at"))) (np ((cat common) (lex "letter"))))))))
+```
+
+"The letter was looked at by Ruth." Without `(voice passive)`: "Ruth looked at the letter."
+
+`(focus {^ lex-roles target})` makes it passive too, and so does the focus on its `np`. For the second participant
+`(voice passive)` is enough. The others are the subject only if `focus` names them:
+
+| The subject is | |
+| --- | --- |
+| the second participant, in any type of process | "The letter was thought of by Ruth." "Sam was spoken to by Ruth." "This bed was lived in by Ruth." |
+| the second of two phrases after the verb | "Sam was talked to about the letter by Ruth." |
+| the third participant of a lexical process, with `focus` | "The letter was taken care of by Ruth." (without it: "Care was taken of the letter by Ruth.") |
+| a role of `circum` or `pred-modif`, with `focus` | "This bed was slept in by Ruth." |
+
+- With `(agentless yes)`: "The letter was looked at."
+- The preposition is right after the verb and its particle: "The letter was put up with by Ruth." "The letter was looked
+  at carefully by Ruth."
+- `scope`, `cleft`, `controlled` and a focusing adverb can be on the phrase or on its `np`: "What was looked at by Ruth?"
+  "The letter that was looked at was open." "It was the letter that was looked at by Ruth." "Sam wants to be looked at."
+  "Only the letter was looked at by Ruth."
+- Not unified are: an adverbial when the verb has another complement ("This bed was read a letter in"), one that the input
+  puts in a place, a conjunction of prepositional phrases, and `focus` on the `np` of a phrase that cannot be the subject.
+
+
 ## Phrases
 
 - Adverbs have the same modifiers, comparative, superlative and qualifiers as adjectives: "Ruth ran much faster than
@@ -671,7 +714,6 @@ A clause does not unify if an adverb cannot be said as the input asks:
   [inputs/surge24.lisp](../inputs/surge24.lisp): "Bo often runs home this way now."
 - "This letter, Ruth opened it."
 - "Had Ruth opened the letter, Peter would have slept."
-- "The letter was looked at."
 - "Ruth, however, slept."
 - "The more Ruth sleeps, the happier she is."
 - "There seems to be a problem."

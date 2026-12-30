@@ -49,6 +49,7 @@
 ;;;                            Ruth doesn't have to open it (not-inside-modal)
 ;;;                            same-subject compares the verb in front: Must Ruth open the
 ;;;                            letter and does she close the door?
+;;;                            Added place-or-passive: This bed was slept in
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -456,6 +457,10 @@
 	       (some #'(lambda (place) (same-place place role path)) (places kind)))
 	   '(header front middle end final)))
 
+(defun place-or-passive (role path)
+  "Like place-in-clause, but passive for an adverbial whose noun phrase is the subject: This bed was slept in."
+  (if (is-passive-phrase role path) 'passive (place-in-clause role path)))
+
 (defun free (place path)
   "Is nothing in this place of the clause yet, not even a path?   (control (free '{^ front-adverbial-2} path))"
   (and (null (gdp *input* (absolute-path place path)))
@@ -776,6 +781,8 @@
        (every #'(lambda (feature)
 		  (equal (below clause1 'process feature) (below clause2 'process feature)))
 	      '(lex particle voice tense epistemic-modality deontic-modality))
+       ;; *The letter was looked at by Ruth and for by Peter.
+       (equal (below clause1 'preposition-after-verb 'lex) (below clause2 'preposition-after-verb 'lex))
        (bare-verb clause1)
        (bare-verb clause2)
        (not (fronted-constituent clause1))
