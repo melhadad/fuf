@@ -4,7 +4,7 @@
 ;;; Description:  Inversion: On the table was a letter.  Only on Monday did Ruth sleep.  So did Peter.
 ;;; Author:       Michael Elhadad
 ;;; Created:      29 Dec 2026  SURGE 2.4 VERSION
-;;; Modified:
+;;; Modified:     30 Dec 2026: Never does Ruth have to open the letter
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -128,10 +128,14 @@
        (null (taken-from clause 'scope 'cleft 'topic))))
 
 (defun auxiliary-possible (clause)
-  "Can one word be put before the subject?   *Never has to Ruth open the letter.   *Never had better Ruth open it."
+  "Can one word be put before the subject?   Never does Ruth have to open the letter.   Not yet with a modal of
+   several words in the negative, but: Neither does Peter."
   (and (can-be-inverted clause)
-       (notany #'(lambda (modality) (several-words (below clause modality)))
-	       '(epistemic-modality deontic-modality))))
+       (or (notany #'(lambda (modality) (several-words (below clause modality)))
+		   '(epistemic-modality deontic-modality))
+	   (so-word clause)
+	   (not (or (subsume 'negative (below clause 'polarity))
+		    (subsume 'negative (below clause 'process 'polarity)))))))
 
 (defun place-possible (phrase clause)
   "Can the verb group stand between this phrase, the last one in front, and the subject?   Only be, and verbs without

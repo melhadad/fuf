@@ -196,6 +196,9 @@ Without `(interrogative yes)` the question is as in 2.2: "What did Ruth open?"
 - The noun phrase under scope can have a `cat` without a noun or a name: "What did Ruth open?", with
   `(affected ((cat common) (animate no)))`.
 - `(agentless yes)` and a question about the agent contradict each other.
+- With a modal of several words only the auxiliary is before the subject: "Does Ruth have to open the letter?", with
+  `(deontic-modality "has to")`. "Isn't Ruth going to open it?" "What did Ruth have to open?" "Had Ruth better sleep?"
+  But: "Who has to open the letter?"
 
 ### Questions inside a clause
 
@@ -386,7 +389,8 @@ subject, "do" if there is none:
 - `(inversion no)` prevents it after an adverbial: "At no time, Ruth opened the letter." There is none in "With no key,
   Ruth slept.", "For no reason, Ruth slept." and "In no time, Ruth opened the letter.", nor in a command: "Never open
   the letter."
-- After such a phrase, and with "so", the clause does not unify with a modal of several words: "has to", "is going to".
+- With a modal of several words only the auxiliary is before the subject: "Never does Ruth have to open the letter."
+  "So does Peter." In the negative such a clause does not unify, except with "so" and "neither".
 
 **"So" and "neither"**, as a focusing adverb on the subject, with `(verb-phrase-ellipsis yes)`:
 
@@ -481,7 +485,9 @@ For all three:
 - `pre-conj`: "both Ruth and Peter", "either Ruth or Peter".
 - `(joint yes)` in a complex possessor: "Ruth and Peter's car".
 - Adverbs, dates, measures, partitives and addresses can be conjoined.
-- Questions: "Did Ruth open the letter and close the door?" "What did Ruth open and what did Peter close?"
+- Questions: "Did Ruth open the letter and close the door?" "What did Ruth open and what did Peter close?" "Does Ruth
+  have to open the letter and close the door?" Another verb in front is said: "Must Ruth open the letter and does she
+  close the door?"
 
 ### Ellipsis in conjoined clauses
 
@@ -629,6 +635,7 @@ A clause does not unify if an adverb cannot be said as the input asks:
 - "Peter told Ruth a story." "Peter said a word to Ruth." "To whom did Peter tell a story?" (`addressee` and
   `verbalization`)
 - "Has Ruth already opened the letter?" "Ruth is always tired."
+- "Does Ruth have to open the letter?" "Is Ruth going to open the letter?" In 2.2: "Has to Ruth open the letter?"
 - "What did Ruth become?" "For whom did Ruth open the letter?"
 - "Peter hurt himself." "Her opening the letter surprised Peter."
 - "Ruth, my sister, opened the letter."
@@ -660,7 +667,6 @@ A clause does not unify if an adverb cannot be said as the input asks:
   [inputs/surge24.lisp](../inputs/surge24.lisp): "Bo often runs home this way now."
 - "This letter, Ruth opened it."
 - "Had Ruth opened the letter, Peter would have slept."
-- A question with a modal of several words: "Has to Ruth open the letter?"
 - "The letter was looked at."
 - "Ruth, however, slept."
 - "The more Ruth sleeps, the happier she is."

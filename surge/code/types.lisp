@@ -45,6 +45,9 @@
 ;;;                            Those for focusing adverbs are in focusing.lisp
 ;;;                            Added ellipsis-verb, for verb phrase ellipsis,
 ;;;                            and functions for tag questions
+;;;               30 Dec 2026: Added divided-modal: Does Ruth have to open the letter?
+;;;                            same-subject compares the verb in front: Must Ruth open the
+;;;                            letter and does she close the door?
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -651,24 +654,58 @@
 (defun several-words (word)
   (and (stringp word) (find #\space word)))
 
+(defun divided-modal (words)
+  "Two values for a modal of several words: the auxiliary that can stand before the subject, and the rest.
+   is going to: is, going to   will have to: will, have to   had better: had, better   ought to: ought, to
+   has to: does, have to       had to: did, have to          used to: did, use to      needs to: does, need to"
+  (let* ((space (position #\space words))
+	 (first (string-downcase (subseq words 0 space)))
+	 (rest (string-left-trim " " (subseq words space))))
+    (flet ((ends (end) (let ((start (- (length first) (length end))))
+			 (and (plusp start) (string= first end :start1 start))))
+	   (with (verb) (concatenate 'string verb " " rest)))
+      (cond ((or (member first '("am" "is" "are" "was" "were" "can" "could" "may" "might" "must" "shall" "should"
+				 "will" "would" "ought")
+			 :test #'string=)
+		 (member rest '("better" "best" "got to") :test #'string-equal))
+	     (values first rest))
+	    ((string= first "had") (values "did" (with "have")))
+	    ((string= first "has") (values "does" (with "have")))
+	    ((string= first "used") (values "did" (with "use")))
+	    ((ends "ed") (values "did" (with (subseq first 0 (- (length first) 2)))))
+	    ((ends "s") (values "does" (with (subseq first 0 (1- (length first))))))
+	    (t (values "do" (with first)))))))
+
 (defun tag-auxiliary (path)
   "For (tag-aux ((lex #(external tag-auxiliary)))): the auxiliary for a modal of several words, as it is given.
    is going to: isn't she   has to: doesn't she   ought to: shouldn't she   had better: hadn't she"
-  (let* ((words (below (path-butlast path 2) 'aux 'lex))
-	 (space (position #\space words))
-	 (first (string-downcase (subseq words 0 space)))
-	 (second (subseq words (1+ space))))
-    (flet ((ends (end) (let ((start (- (length first) (length end))))
-			 (and (plusp start) (string= first end :start1 start)))))
-      (cond ((string= first "ought") "should")
-	    ((or (member first '("am" "is" "are" "was" "were" "can" "could" "may" "might" "must" "shall" "should"
-				 "will" "would")
-			 :test #'string=)
-		 (member second '("better" "best" "got to") :test #'string-equal))
-	     first)
-	    ((or (string= first "had") (ends "ed")) "did")
-	    ((ends "s") "does")
-	    (t "do")))))
+  (let ((first (divided-modal (below (path-butlast path 2) 'aux 'lex))))
+    (if (string= first "ought") "should" first)))
+
+(defun modal-of (verb)
+  (let ((epistemic (below verb 'epistemic-modality)))
+    (if (stringp epistemic) epistemic (below verb 'deontic-modality))))
+
+(defun modal-is-divided (path)
+  "Is it a modal of several words, in a question or with inversion?   (control (modal-is-divided path))"
+  (let ((verb (leads-to '{^} path)))
+    (and (divided verb) t)))
+
+(defun divided (verb)
+  (and (several-words (modal-of verb))
+       (not (member (below verb 'interrogative) '(nil none)))))
+
+(defun modal-given (path)
+  "For (aux ((lex #(external modal-given)))): Who has to open the letter?"
+  (modal-of (path-butlast path 2)))
+
+(defun modal-in-front (path)
+  "For (aux ((lex #(external modal-in-front)))): Does Ruth have to open the letter?   Is Ruth going to open it?"
+  (values (divided-modal (modal-of (path-butlast path 2)))))
+
+(defun modal-after-subject (path)
+  "For (modal-rest ((lex #(external modal-after-subject)))): Does Ruth have to open the letter?"
+  (nth-value 1 (divided-modal (modal-of (path-butlast path 2)))))
 
 (defun informal (place)
   "Is the constituent at this absolute path informal?  It, or the nearest one around it that has a formality, says so."
@@ -728,6 +765,23 @@
        (or (not (below clause2 'synt-roles 'iobject))
 	   (same-subject clause1 clause2))))
 
+(defun front-verb (clause)
+  "Two values: the verb that a question has before its subject, and the rest of a modal of several words.  When
+   ellipsis is decided, fronted-aux does not have the word yet.
+   Must Ruth open the letter and does she close the door?   Not: Must Ruth open the letter and close the door?"
+  (let ((verb (path-append clause '{process})))
+    (cond ((divided verb) (divided-modal (modal-of verb)))
+	  ((below verb 'aux 'lex))
+	  ((below verb 'have-1 'lex))
+	  ((some #'(lambda (be) (below verb be 'lex)) '(beg be-1 be-2)))
+	  ((equal (below verb 'event 'lex) "be") "be")
+	  (t "do"))))
+
+(defun same-modal-rest (clause1 clause2)
+  "Does Ruth have to open the letter and close the door?   But: Does Ruth have to open it and need to close it?"
+  (let ((rest (nth-value 1 (front-verb clause1))))
+    (and rest (equal rest (nth-value 1 (front-verb clause2))))))
+
 (defun same-subject (clause1 clause2)
   "Can the subject of clause2 be left out, because it is the one of clause1?
    Ruth opened the letter and closed the door."
@@ -756,7 +810,11 @@
 	     (and (every #'(lambda (feature)
 			     (equal (below clause1 'fronted-aux feature)
 				    (below clause2 'fronted-aux feature)))
-			 '(lex tense person number))
+			 '(tense person number))
+		  (equal (front-verb clause1) (front-verb clause2))
+		  ;; Does Ruth have to open the letter and does she close the door?   Not: and close the door
+		  (or (null (nth-value 1 (front-verb clause1)))
+		      (nth-value 1 (front-verb clause2)))
 		  (not (eq (below clause1 'process 'polarity) 'negative))
 		  (not (eq (below clause2 'process 'polarity) 'negative)))))))
 

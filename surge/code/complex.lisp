@@ -34,6 +34,7 @@
 ;;;                            - Only the letter and the book (focusing-adverb)
 ;;;                            - A conjunction of clauses has no tag, cleft, topic or
 ;;;                              inversion of its own
+;;;               30 Dec 2026: Does Ruth have to open the letter and close the door?
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -366,7 +367,12 @@
     (((control (every-conjunct 'same-subject '{^} path))
       (subject-ellipsis yes)
       (distinct ((cdr ((car ((synt-roles ((subject ((gap yes)))))
-			     (fronted-aux ((gap yes))))))))))
+			     (fronted-aux ((gap yes)))))))))
+      ;; Does Ruth have to open the letter and close the door?
+      (alt modal-ellipsis
+	(((control (every-conjunct 'same-modal-rest '{^} path))
+	  (distinct ((cdr ((car ((process ((modal-rest ((gap yes))))))))))))
+	 ((control (not (every-conjunct 'same-modal-rest '{^} path)))))))
      ((subject-ellipsis no)))))
 
 (def-alt clause-ellipsis

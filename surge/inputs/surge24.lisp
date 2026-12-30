@@ -15864,8 +15864,8 @@
    (partic ((located ((cat common) (definite no) (lex "letter")))
             (location ((cat pp) (prep ((lex "on"))) (np ((cat common) (lex "table")))))))))
 
-(def-test inversion-refused-never-has-to
-  "<fail>"
+(def-test inversion-never-does-ruth-have-to-open-this-letter
+  "Never does Ruth have to open this letter."
   ((cat clause)
    (tense present)
    (deontic-modality "has to")
@@ -15874,8 +15874,8 @@
             (affected ((cat common) (distance near) (lex "letter")))))
    (front-adverbial-1 ((cat adv) (lex "never")))))
 
-(def-test inversion-refused-so-has-to
-  "<fail>"
+(def-test inversion-so-does-peter-has-to
+  "So does Peter."
   ((cat clause)
    (tense present)
    (deontic-modality "has to")
@@ -16117,6 +16117,1073 @@
    (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
    (focusing-1 ((lex "so") (on {^2 partic nosuch})))
    (verb-phrase-ellipsis yes)))
+
+;; ============================================================
+;; MODALS OF SEVERAL WORDS
+;; ============================================================
+;; In a question and with inversion only the auxiliary is before the subject: Does Ruth have to open the letter?  Is Ruth
+;; going to open the letter?  See modal-around-subject in code/verb-group.lisp.
+
+(def-test modal-does-ruth-have-to-open-the-letter
+  "Does Ruth have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-does-ruth-have-to-open-the-letter-epistemic
+  "Does Ruth have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (epistemic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-is-ruth-going-to-open-the-letter
+  "Is Ruth going to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (epistemic-modality "is going to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-do-you-have-to-open-the-letter
+  "Do you have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "have to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat personal-pronoun) (person second)))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-did-ruth-have-to-open-the-letter
+  "Did Ruth have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "had to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-has-ruth-got-to-open-the-letter
+  "Has Ruth got to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has got to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-ought-ruth-to-open-the-letter
+  "Ought Ruth to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "ought to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-had-ruth-better-open-the-letter
+  "Had Ruth better open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "had better")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-did-ruth-use-to-open-the-letter
+  "Did Ruth use to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (epistemic-modality "used to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-would-ruth-rather-open-the-letter
+  "Would Ruth rather open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (epistemic-modality "would rather")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-does-ruth-need-to-open-the-letter
+  "Does Ruth need to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "needs to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-will-ruth-have-to-open-the-letter
+  "Will Ruth have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "will have to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-is-ruth-able-to-open-the-letter
+  "Is Ruth able to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (epistemic-modality "is able to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-must-ruth-open-the-letter
+  "Must Ruth open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "must")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-doesnt-ruth-have-to-open-the-letter
+  "Doesn't Ruth have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-does-not-ruth-have-to-open-the-letter
+  "Does not Ruth have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (polarity negative)
+   (formality formal)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-isnt-ruth-going-to-open-the-letter
+  "Isn't Ruth going to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (epistemic-modality "is going to")
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-what-does-ruth-have-to-open
+  "What does Ruth have to open?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-whats-ruth-going-to-open
+  "What's Ruth going to open?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (tense present)
+   (epistemic-modality "is going to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-what-isnt-ruth-going-to-open
+  "What isn't Ruth going to open?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (tense present)
+   (epistemic-modality "is going to")
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-who-has-to-open-the-letter
+  "Who has to open the letter?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic agent})
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-who-is-going-to-open-the-letter
+  "Who is going to open the letter?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic agent})
+   (tense present)
+   (epistemic-modality "is going to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-who-has-to-always-open-the-letter
+  "Who has to always open the letter?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic agent})
+   (tense present)
+   (deontic-modality "has to")
+   (adverb ((lex "always")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-when-does-ruth-have-to-open-the-letter
+  "When does Ruth have to open the letter?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ circum time})
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((time ((cat pp) (prep ((lex "on"))) (np ((cat proper) (lex "Monday")))))))))
+
+(def-test modal-why-does-ruth-have-to-open-the-letter
+  "Why does Ruth have to open the letter?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ circum reason})
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (circum ((reason ((cat clause)
+                     (mood bound-adverbial)
+                     (tense past)
+                     (binder ((lex "because")))
+                     (proc ((type ascriptive)))
+                     (partic ((carrier ((cat common) (lex "letter")))
+                              (attribute ((cat ap) (lex "open")))))))))))
+
+(def-test modal-does-ruth-always-have-to-open-the-letter
+  "Does Ruth always have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (adverb ((lex "always")))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-does-only-ruth-have-to-open-the-letter
+  "Does only Ruth have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (focusing-1 ((lex "only") (on {^2 partic agent})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-does-ruth-just-have-to-open-the-letter
+  "Does Ruth just have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (focusing-1 ((lex "just") (on {^2 proc})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-does-ruth-only-have-to-open-the-letter
+  "Does Ruth only have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (focusing-1 ((lex "only") (on {^2 partic affected})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-does-ruth-have-to-have-opened-the-letter
+  "Does Ruth have to have opened the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense past)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-does-ruth-have-to-be-opening-the-letter
+  "Does Ruth have to be opening the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present-progressive)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-is-the-letter-going-to-be-opened-by-ruth
+  "Is the letter going to be opened by Ruth?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (epistemic-modality "is going to")
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-does-the-letter-have-to-have-been-opened-by-ruth
+  "Does the letter have to have been opened by Ruth?"
+  ((cat clause)
+   (mood yes-no)
+   (tense past)
+   (focus {^ partic affected})
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-what-does-ruth-have-to-be-opening
+  "What does Ruth have to be opening?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (tense present-progressive)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-what-is-going-to-be-opened-by-ruth
+  "What is going to be opened by Ruth?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic affected})
+   (tense present)
+   (epistemic-modality "is going to")
+   (focus {^ partic affected})
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-is-ruth-going-to-be-tired
+  "Is Ruth going to be tired?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (epistemic-modality "is going to")
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test modal-does-ruth-have-to-be-tired
+  "Does Ruth have to be tired?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (attribute ((cat ap) (lex "tired")))))))
+
+(def-test modal-is-there-going-to-be-a-letter
+  "Is there going to be a letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (epistemic-modality "is going to")
+   (proc ((type existential)))
+   (partic ((located ((cat common) (definite no) (lex "letter")))))))
+
+(def-test modal-does-ruth-have-to-have-a-letter
+  "Does Ruth have to have a letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type possessive)))
+   (partic ((possessor ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (possessed ((cat common) (definite no) (lex "letter")))))))
+
+(def-test modal-does-ruth-have-to
+  "Does Ruth have to?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-is-ruth-going-to
+  "Is Ruth going to?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (epistemic-modality "is going to")
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-who-has-to
+  "Who has to?"
+  ((cat clause)
+   (mood wh)
+   (scope {^ partic agent})
+   (tense present)
+   (deontic-modality "has to")
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-so-does-peter
+  "So does Peter."
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test modal-so-is-peter
+  "So is Peter."
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "is going to")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test modal-neither-does-peter
+  "Neither does Peter."
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test modal-neither-is-peter
+  "Neither is Peter."
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "is going to")
+   (polarity negative)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test modal-so-had-peter
+  "So had Peter."
+  ((cat clause)
+   (tense present)
+   (deontic-modality "had better")
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (focusing-1 ((lex "so") (on {^2 partic agent})))
+   (verb-phrase-ellipsis yes)))
+
+(def-test modal-ruth-has-to-open-the-letter-and-so-does-peter
+  "Ruth has to open the letter and so does Peter."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter")))))
+                (verb-phrase-ellipsis yes)
+                (focusing-1 ((lex "so") (on {^2 partic agent}))))))))
+
+(def-test modal-ruth-is-going-to-open-the-letter-and-so-is-peter
+  "Ruth is going to open the letter and so is Peter."
+  ((cat clause)
+   (complex conjunction)
+   (conjunction ((lex "and")))
+   (distinct ~(((cat clause)
+                (tense present)
+                (epistemic-modality "is going to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (tense present)
+                (epistemic-modality "is going to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "letter")))))
+                (verb-phrase-ellipsis yes)
+                (focusing-1 ((lex "so") (on {^2 partic agent}))))))))
+
+(def-test modal-never-does-ruth-have-to-open-the-letter
+  "Never does Ruth have to open the letter."
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))))
+
+(def-test modal-never-is-ruth-going-to-open-the-letter
+  "Never is Ruth going to open the letter."
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "is going to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))))
+
+(def-test modal-only-this-letter-does-ruth-have-to-open
+  "Only this letter does Ruth have to open."
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test modal-only-this-letter-does-ruth-have-to
+  "Only this letter does Ruth have to."
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (verb-phrase-ellipsis yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test modal-never-does-ruth-have-to-open-the-letter-does-she
+  "Never does Ruth have to open the letter, does she?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))
+   (front-adverbial-1 ((cat adv) (lex "never")))
+   (tag yes)))
+
+(def-test modal-refused-inversion-negative
+  "<fail>"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (polarity negative)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (distance near) (lex "letter")))))
+   (topic ((on {^2 partic affected})))
+   (focusing-1 ((lex "only") (on {^2 partic affected})))))
+
+(def-test modal-peter-knows-that-never-does-ruth-have-to-open-the-letter
+  "Peter knows that never does Ruth have to open the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense present)
+                         (deontic-modality "has to")
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))
+                         (front-adverbial-1 ((cat adv) (lex "never")))))))))
+
+(def-test modal-peter-knows-whether-ruth-has-to-open-the-letter
+  "Peter knows whether Ruth has to open the letter."
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "whether")))
+                         (tense present)
+                         (deontic-modality "has to")
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test modal-does-ruth-have-to-open-the-letter-and-does-peter-have-to-open-it
+  "Does Ruth have to open the letter and does Peter have to open it?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat personal-pronoun) (gender neuter))))))))))
+
+(def-test modal-does-ruth-have-to-pick-the-letter-up
+  "Does Ruth have to pick the letter up?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (proc ((type material) (lex "pick") (particle "up")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-does-ruth-have-to-open-the-letter-insistence
+  "Does Ruth have to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (insistence yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-ruth-has-to-open-the-letter-doesnt-she
+  "Ruth has to open the letter, doesn't she?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-ruth-is-going-to-open-the-letter-isnt-she
+  "Ruth is going to open the letter, isn't she?"
+  ((cat clause)
+   (tense present)
+   (epistemic-modality "is going to")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-ruth-ought-to-open-the-letter-shouldnt-she
+  "Ruth ought to open the letter, shouldn't she?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "ought to")
+   (tag yes)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-is-it-ruth-who-has-to-open-the-letter
+  "Is it Ruth who has to open the letter?"
+  ((cat clause)
+   (mood yes-no)
+   (tense present)
+   (deontic-modality "has to")
+   (cleft ((on {^2 partic agent})))
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))))))
+
+(def-test modal-what-does-peter-have-to-know-ruth-opened
+  "What does Peter have to know Ruth opened?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (mood wh)
+   (scope {^ partic phenomenon partic affected})
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test modal-who-does-peter-have-to-know-opened-the-letter
+  "Who does Peter have to know opened the letter?"
+  ((cat clause)
+   (tense present)
+   (deontic-modality "has to")
+   (mood wh)
+   (scope {^ partic phenomenon partic agent})
+   (proc ((type mental) (lex "know")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (mood bound-nominal-declarative)
+                         (binder ((lex "")))
+                         (tense past)
+                         (proc ((type material) (lex "open")))
+                         (partic ((agent ((cat proper)
+                                          (animate yes)
+                                          (gender feminine)
+                                          (lex "Ruth")))
+                                  (affected ((cat common) (lex "letter")))))))))))
+
+(def-test modal-does-ruth-have-to-open-the-letter-and-close-the-door
+  "Does Ruth have to open the letter and close the door?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test modal-must-ruth-open-the-letter-and-close-the-door
+  "Must Ruth open the letter and close the door?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "must")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "must")
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test modal-is-ruth-going-to-open-the-letter-and-close-the-door
+  "Is Ruth going to open the letter and close the door?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (epistemic-modality "is going to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (epistemic-modality "is going to")
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test modal-does-ruth-have-to-open-the-letter-and-need-to-close-the-door
+  "Does Ruth have to open the letter and need to close the door?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "needs to")
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test modal-does-ruth-have-to-open-the-letter-and-does-ruth-close-the-door
+  "Does Ruth have to open the letter and does Ruth close the door?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test modal-does-ruth-open-the-letter-and-does-ruth-have-to-close-the-door
+  "Does Ruth open the letter and does Ruth have to close the door?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test modal-must-ruth-open-the-letter-and-does-ruth-close-the-door
+  "Must Ruth open the letter and does Ruth close the door?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "must")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test modal-does-ruth-have-to-open-the-letter-and-is-ruth-going-to-close-the-door
+  "Does Ruth have to open the letter and is Ruth going to close the door?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (epistemic-modality "is going to")
+                (proc ((type material) (lex "close")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test modal-does-ruth-have-to-open-the-letter-and-the-door
+  "Does Ruth have to open the letter and the door?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "door"))))))))))
+
+(def-test modal-does-ruth-have-to-open-the-letter-and-peter-the-door
+  "Does Ruth have to open the letter and Peter the door?"
+  ((cat clause)
+   (complex conjunction)
+   (mood yes-no)
+   (distinct ~(((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender feminine)
+                                 (lex "Ruth")
+                                 (index ((concept r)))))
+                         (affected ((cat common) (lex "letter"))))))
+               ((cat clause)
+                (mood yes-no)
+                (tense present)
+                (deontic-modality "has to")
+                (proc ((type material) (lex "open")))
+                (partic ((agent ((cat proper)
+                                 (animate yes)
+                                 (gender masculine)
+                                 (lex "Peter")))
+                         (affected ((cat common) (lex "door"))))))))))
 
 ;; ============================================================
 ;; ADVERBIALS

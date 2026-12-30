@@ -25,6 +25,8 @@
 ;;;                           - Verb phrase ellipsis: Peter did.  Peter wants to.
 ;;;                             (verb-left-out)
 ;;;                           - The auxiliary of tag questions (tag-of-verb)
+;;;               30 Dec 2026 - Does Ruth have to open the letter?
+;;;                             (modal-around-subject)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -808,20 +810,47 @@
 	  (aux ((lex "could") (cat modal)))))))
    ((epistemic-modality given)
     (:! verb-after-modal)
-    (aux ((cat modal)
-	  (lex {^ ^ epistemic-modality}))))
+    (aux ((cat modal)))
+    (alt whole-epistemic-modality
+      (((control (not (modal-is-divided path)))
+	(aux ((lex {^ ^ epistemic-modality}))))
+       ((control (modal-is-divided path))
+	(:! modal-around-subject)))))
    ((deontic-modality duty)
     (:! verb-after-modal)
     (aux ((lex "must") (cat modal))))
    ((deontic-modality given)
     (:! verb-after-modal)
-    (aux ((cat modal)
-	  (lex {^ ^ deontic-modality}))))
+    (aux ((cat modal)))
+    (alt whole-deontic-modality
+      (((control (not (modal-is-divided path)))
+	(aux ((lex {^ ^ deontic-modality}))))
+       ((control (modal-is-divided path))
+	(:! modal-around-subject)))))
    ((modality given)
     (:! verb-after-modal)
     (aux ((cat modal)
 	  (lex {^ ^ modality}))))
    ))
+
+;; A modal of several words: only the auxiliary is before the subject
+;; Does Ruth have to open the letter?   Is Ruth going to open the letter?   Had Ruth better open the letter?
+(def-alt modal-around-subject (:index interrogative)
+  (:wait {^ scope synt-funct})
+  (;; Who has to open the letter?   (See simple-interrogative)
+   ((interrogative wh)
+    ({^ scope} ((synt-funct #(under subject))
+		(clause-level ((embedded no)))))
+    (aux ((lex #(external modal-given)))))
+   ((aux ((lex #(external modal-in-front))))
+    (modal-rest ((cat modal)
+		 (lex #(external modal-after-subject))))
+    (alt modal-rest
+      (;; Ruth is going to sleep and so is Peter.
+       ((control (so-word (leads-to '{^2} path)))
+	(modal-rest ((gap yes))))
+       ((control (not (so-word (leads-to '{^2} path)))))))
+    (pattern (dots aux dots modal-rest dots have-1 dots be-1 dots be-2 dots event dots)))))
 
 (def-alt verb-after-modal
   (;; must take, must be taking, must have taken
