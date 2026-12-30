@@ -26242,6 +26242,463 @@
                                                        (comparative yes))))))))))))))
 
 ;; ============================================================
+;; PARTICIPANTS AND NUMBERS THAT WERE LOST
+;; ============================================================
+;; "There was" and "It rained" do not unify with a participant that they do not have, and "be", "become", "make" and "give" do
+;; not without the one that they need; that was: Ruth is nil.  A word that is not there makes its phrase fail too.
+;; A number and (comparative yes): two more letters, and with (orientation -) two fewer letters.
+
+(def-test lost-there-was-the-letter
+  "There was the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (lex "letter")))))))
+
+(def-test lost-there-was-the-letter-carrier-for-located
+  "There was the letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type existential)))
+   (partic ((carrier ((cat common) (lex "letter")))))))
+
+(def-test lost-refused-there-attribute
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (lex "letter")))
+            (attribute ((cat common) (lex "king")))))))
+
+(def-test lost-refused-there-identifier
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (lex "letter")))
+            (identifier ((cat common) (lex "king")))))))
+
+(def-test lost-refused-there-location-as-participant
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (lex "letter")))
+            (location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test lost-refused-there-only-attribute
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type existential)))
+   (partic ((attribute ((cat common) (lex "king")))))))
+
+(def-test lost-there-was-the-letter-in-the-garden
+  "There was the letter in the garden."
+  ((cat clause)
+   (tense past)
+   (proc ((type existential)))
+   (partic ((located ((cat common) (lex "letter")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test lost-it-rained
+  "It rained."
+  ((cat clause) (tense past) (proc ((type natural-phenom) (lex "rain")))))
+
+(def-test lost-refused-rain-carrier
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type natural-phenom) (lex "rain")))
+   (partic ((carrier ((cat common) (lex "king")))))))
+
+(def-test lost-refused-rain-attribute
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type natural-phenom) (lex "rain")))
+   (partic ((attribute ((cat common) (lex "king")))))))
+
+(def-test lost-refused-rain-located
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type natural-phenom) (lex "rain")))
+   (partic ((located ((cat common) (lex "king")))))))
+
+(def-test lost-it-rained-in-the-garden
+  "It rained in the garden."
+  ((cat clause)
+   (tense past)
+   (proc ((type natural-phenom) (lex "rain")))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test lost-refused-be-without-attribute
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test lost-refused-become-without-attribute
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive) (lex "become")))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test lost-refused-be-without-identifier
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive) (mode equative)))
+   (partic ((identified ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test lost-refused-be-without-location
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type locative)))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test lost-refused-location-none
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type locative)))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (location none)))))
+
+(def-test lost-refused-be-without-time
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type temporal)))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))))
+
+(def-test lost-refused-location-in-circum
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type locative)))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((location ((cat pp) (prep ((lex "in"))) (np ((cat common) (lex "garden")))))))))
+
+(def-test lost-refused-make-without-attribute
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type ascriptive) (lex "make")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (carrier {^ affected})))))
+
+(def-test lost-refused-give-without-possessed
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type possessive) (lex "give")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (possessor {^ affected})))))
+
+(def-test lost-refused-push-without-location
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type composite) (relation-type locative) (lex "push")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common) (lex "letter")))
+            (located {^ affected})))))
+
+(def-test lost-hows-ruth
+  "How's Ruth?"
+  ((cat clause)
+   (tense present)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (mood wh)
+   (scope {^ partic attribute})))
+
+(def-test lost-wheres-ruth
+  "Where's Ruth?"
+  ((cat clause)
+   (tense present)
+   (proc ((type locative)))
+   (partic ((located ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (mood wh)
+   (scope {^ partic location})))
+
+(def-test lost-where-does-peter-think-ruth-is
+  "Where does Peter think Ruth is?"
+  ((cat clause)
+   (tense present)
+   (proc ((type mental) (lex "think")))
+   (partic ((processor ((cat proper) (animate yes) (gender masculine) (lex "Peter")))
+            (phenomenon ((cat clause)
+                         (tense present)
+                         (proc ((type locative)))
+                         (partic ((located ((cat proper)
+                                            (animate yes)
+                                            (gender feminine)
+                                            (lex "Ruth")))))))))
+   (mood wh)
+   (scope {^ partic phenomenon partic location})))
+
+(def-test lost-the-garden-where-ruth-is
+  "The garden where Ruth is."
+  ((cat common)
+   (lex "garden")
+   (qualifier ((cat clause)
+               (tense present)
+               (proc ((type locative)))
+               (partic ((located ((cat proper)
+                                  (animate yes)
+                                  (gender feminine)
+                                  (lex "Ruth")))))
+               (scope {^ partic location})))))
+
+(def-test lost-peter-was-ellipsis
+  "Peter was."
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (verb-phrase-ellipsis yes)))
+
+(def-test lost-peter-was-wasnt-he-ellipsis
+  "Peter was, wasn't he?"
+  ((cat clause)
+   (tense past)
+   (proc ((type ascriptive)))
+   (partic ((carrier ((cat proper) (animate yes) (gender masculine) (lex "Peter")))))
+   (verb-phrase-ellipsis yes)
+   (tag yes)))
+
+(def-test lost-refused-adjective-without-word
+  "<fail>"
+  ((cat ap)))
+
+(def-test lost-refused-only-an-adverb
+  "<fail>"
+  ((cat ap) (adverb ((lex "very")))))
+
+(def-test lost-refused-describer-without-word
+  "<fail>"
+  ((cat common) (lex "letter") (describer ((cat adj)))))
+
+(def-test lost-refused-classifier-without-word
+  "<fail>"
+  ((cat common) (lex "letter") (classifier ((cat noun)))))
+
+(def-test lost-refused-adverb-without-word
+  "<fail>"
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))))
+   (circum ((manner ((cat adv)))))))
+
+(def-test lost-ruth-opened-two-more-letters
+  "Ruth opened two more letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (cardinal ((value 2)))
+                       (comparative yes)))))))
+
+(def-test lost-ruth-opened-two-more-letters-orientation
+  "Ruth opened two more letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (number plural)
+                       (orientation +)
+                       (comparative yes)
+                       (definite no)
+                       (cardinal ((value 2)))))))))
+
+(def-test lost-ruth-opened-two-fewer-letters
+  "Ruth opened two fewer letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (orientation -)
+                       (comparative yes)
+                       (cardinal ((value 2)))))))))
+
+(def-test lost-ruth-opened-one-more-letter
+  "Ruth opened one more letter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (cardinal ((value 1)))
+                       (comparative yes)))))))
+
+(def-test lost-ruth-opened-12-more-letters
+  "Ruth opened 12 more letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (cardinal ((value 12)))
+                       (comparative yes)))))))
+
+(def-test lost-ruth-opened-at-least-two-more-letters
+  "Ruth opened at least two more letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (cardinal ((cat compound-cardinal)
+                                  (comparative bound)
+                                  (orientation +)
+                                  (value 2)
+                                  (pre-comp ((lex "at least")))))
+                       (comparative yes)))))))
+
+(def-test lost-ruth-opened-two-more-old-letters
+  "Ruth opened two more old letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (cardinal ((value 2)))
+                       (comparative yes)
+                       (describer ((cat adj) (lex "old")))))))))
+
+(def-test lost-ruth-opened-two-older-letters
+  "Ruth opened two older letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (cardinal ((value 2)))
+                       (definite no)
+                       (describer ((cat ap) (lex "old") (comparative yes)))))))))
+
+(def-test lost-ruth-opened-two-more-letters-from-peter
+  "Ruth opened two more letters from Peter."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (lex "open")))
+   (partic ((agent ((cat proper) (animate yes) (gender feminine) (lex "Ruth")))
+            (affected ((cat common)
+                       (lex "letter")
+                       (cardinal ((value 2)))
+                       (comparative yes)
+                       (qualifier ((cat pp)
+                                   (prep ((lex "from")))
+                                   (np ((cat proper)
+                                        (animate yes)
+                                        (gender masculine)
+                                        (lex "Peter")))))))))))
+
+(def-test lost-two-more-nurses-slept
+  "Two more nurses slept."
+  ((cat clause)
+   (tense past)
+   (proc ((type material) (effective no) (lex "sleep")))
+   (partic ((agent ((cat common) (lex "nurse") (cardinal ((value 2))) (comparative yes)))))))
+
+(def-test lost-there-were-two-more-letters
+  "There were two more letters."
+  ((cat clause)
+   (tense past)
+   (proc ((type existential)))
+   (partic ((located ((cat common)
+                      (lex "letter")
+                      (cardinal ((value 2)))
+                      (comparative yes)))))))
+
+(def-test lost-two-more-letters-and-one-more-book
+  "Two more letters and one more book."
+  ((cat common)
+   (complex conjunction)
+   (distinct ~(((cat common) (lex "letter") (cardinal ((value 2))) (comparative yes))
+               ((cat common) (lex "book") (cardinal ((value 1))) (comparative yes))))))
+
+(def-test lost-refused-the-two-more
+  "<fail>"
+  ((cat common) (lex "letter") (cardinal ((value 2))) (definite yes) (comparative yes)))
+
+(def-test lost-refused-these-two-more
+  "<fail>"
+  ((cat common) (lex "letter") (cardinal ((value 2))) (distance near) (comparative yes)))
+
+(def-test lost-refused-no-two-more
+  "<fail>"
+  ((cat common) (lex "letter") (cardinal ((value 2))) (total -) (comparative yes)))
+
+(def-test lost-refused-all-two-more
+  "<fail>"
+  ((cat common) (lex "letter") (cardinal ((value 2))) (total +) (comparative yes)))
+
+(def-test lost-refused-which-two-more
+  "<fail>"
+  ((cat common)
+   (lex "letter")
+   (cardinal ((value 2)))
+   (interrogative yes)
+   (comparative yes)))
+
+(def-test lost-refused-two-more-other
+  "<fail>"
+  ((cat common)
+   (lex "letter")
+   (cardinal ((value 2)))
+   (status different)
+   (comparative yes)))
+
+(def-test lost-refused-first-two-more
+  "<fail>"
+  ((cat common)
+   (lex "letter")
+   (cardinal ((value 2)))
+   (ordinal ((value 1)))
+   (comparative yes)))
+
+(def-test lost-refused-two-more-butter
+  "<fail>"
+  ((cat common) (lex "letter") (cardinal ((value 2))) (countable no) (comparative yes)))
+
+(def-test lost-refused-two-most
+  "<fail>"
+  ((cat common) (lex "letter") (cardinal ((value 2))) (superlative yes)))
+
+(def-test lost-refused-two-enough
+  "<fail>"
+  ((cat common) (lex "letter") (cardinal ((value 2))) (evaluative yes) (evaluation +)))
+
+(def-test lost-refused-two-too-many
+  "<fail>"
+  ((cat common) (lex "letter") (cardinal ((value 2))) (evaluative yes) (evaluation -)))
+
+(def-test lost-refused-two-few
+  "<fail>"
+  ((cat common) (lex "letter") (cardinal ((value 2))) (orientation -)))
+
+;; ============================================================
 ;; ADVERBIALS
 ;; ============================================================
 ;; time2 and location2: a second time or place.

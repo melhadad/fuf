@@ -53,6 +53,8 @@
 ;;;                            Added only-persons, words-lost: Ruth and Peter, who are tired
 ;;;                            Added place-or-passive: This bed was slept in
 ;;;                            The adverbials of the more Ruth sleeps go to the end
+;;;                            Added has-location, role-missing and word-missing:
+;;;                            they refuse Ruth is (what?) and the nil letter
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -326,6 +328,47 @@
    (control (number-first path))"
   (let ((determiner (leads-to '{^} path)))
     (and (below determiner 'status) (eq (below determiner 'definite) 'no))))
+
+(defun has-location (path)
+  "Can this locative clause have a location?  Ruth is in the garden.   Not: There was a letter.  It rained.  The
+   party was on Monday (a time).   (control (has-location path))"
+  (let ((type (below (leads-to '{^} path) 'process-type)))
+    (notany #'(lambda (other) (subsume other type)) '(existential natural-phenom temporal))))
+
+(defun role-missing (path)
+  "Does the input of this relational clause leave out what the relation needs?  Ruth is (what?), Ruth made Peter
+   (what?), Ruth gave Peter (what?).   Not if it is the scope of a question or a relative clause, of this clause or
+   one around it, or controlled: How is Ruth?  Where does Dan think Ruth is?  What love is
+   Nor with (verb-phrase-ellipsis yes): Peter was too.   (control (not (role-missing path)))"
+  (let* ((clause (leads-to '{^} path))
+	 (type (below clause 'process-type))
+	 (composite (subsume 'composite type))
+	 (relation (if composite (below clause 'process 'relation-type) type)))
+    (labels ((scope-of (place)
+	       (some #'(lambda (n)
+			 (let ((around (path-butlast clause n)))
+			   (or (path-equal (place-below around 'scope) place)
+			       (path-equal (place-below around 'controlled) place))))
+		     (loop for n from 0 to (path-len clause) collect n)))
+	     (said (role)
+	       (or (below clause 'partic role)
+		   (scope-of (place-below clause 'partic role)))))
+      (cond ((or (null relation) (subsume 'existential relation) (subsume 'natural-phenom relation)
+		 (eq (below clause 'verb-phrase-ellipsis) 'yes))
+	     nil)
+	    ((or (subsume 'ascriptive relation) (subsume 'locative relation))
+	     (notany #'said '(attribute identifier location time)))
+	    ((and composite (subsume 'possessive relation))
+	     (notany #'said '(possessed attribute)))))))
+
+(defun word-missing (path)
+  "Is there no word (lex) for this constituent, although it is said?   The linearizer would say nil: the nil letter.
+   Not in a gap: How is Ruth?   For the control in the category of a word:
+   (control (not (word-missing path)))"
+  (let ((word (leads-to '{^} path)))
+    (and (not (below word 'lex))
+	 (is-said word)
+	 (is-said (path-butlast word)))))
 
 (defun one-or-mass (path)
   "Does a quantifier in this noun phrase measure one thing, and not count several?

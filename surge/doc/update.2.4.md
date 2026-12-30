@@ -98,6 +98,16 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
 - **A clause with "be" or "become"** whose attribute or carrier cannot be said does not unify, for example with an unknown
   category, or `(polarity -)` in the adjective. Nor does one with a participant of another process, such as `agent`. In 2.2
   all its words were lost: "It is."
+- **"There was" and "It rained"** with a participant that they do not have, such as `attribute` in an existential clause, do
+  not unify. In 2.2 it was left out without a word. A place is in `circum`: "There was a letter in the garden."
+- **A clause without what its verb needs** does not unify: "be" and "become" without `attribute`, `identifier`, `location` or
+  `time`, and composite processes such as "make" and "give" without the attribute, the location or what is possessed. In
+  2.2: "Ruth is nil." Questions and relative clauses have it in `scope`, "How's Ruth?", and `(verb-phrase-ellipsis yes)`
+  leaves it out: "Peter is."
+- **An adjective, adverb or noun without a word** (`lex`) does not unify. In 2.2: "the nil letter".
+- **A number with `(comparative yes)`** is "two more letters", and does not unify with `(definite yes)`, a possessor or
+  another determiner. A number with `superlative`, `evaluative`, or `orientation` alone does not unify. In 2.2 these were
+  lost without a word: "two letters".
 - **Conjoined clauses:** ellipsis is done in more cases, and no longer where a tense, a polarity or a modal would be
   lost. See [Coordination and ellipsis](#coordination-and-ellipsis).
 
@@ -603,6 +613,8 @@ In each member the phrase with `(comparative yes)` goes to the front, after "the
 - Classifiers: also date, `cardinal` and `absolute-time`: "a 5 p.m. meeting".
 - `(status "other")` and a number: "the other two letters", but "two other letters" with `(definite no)`. An ordinal
   and a number: "the second two letters".
+- A number and `(comparative yes)`: "two more letters", "at least two more letters", and with `(orientation -)` "two fewer
+  letters". It is indefinite.
 - `(total +) (number singular)` is "each letter"; "every letter" with `(reference-type collective)` or an adverb:
   "almost every letter", "not every letter".
 - Dates: `modifier`, `qualifier` and cardinal days: "early June", "June 13, 1999".

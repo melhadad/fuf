@@ -27,6 +27,11 @@
 ;;;                              (passive.lisp)
 ;;;                            - An attribute that cannot be said: the clause fails.
 ;;;                              It gave: It is  (ascriptive-mode)
+;;;                            - There was, it rained: no participant is lost
+;;;                              (has-location)
+;;;                            - "Be" without an attribute, a location, a time:
+;;;                              the clause fails.  It gave: Ruth is nil
+;;;                              (role-missing)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -63,6 +68,7 @@
     (:! simple-process))
 
    ((process-type composite)
+    (control (not (role-missing path)))
     (participants ((range none))) ;; don't want to mess with that
     (:! composite-process))))
 
@@ -237,9 +243,11 @@
   (
    ;; ASCRIPTIVE - sort of default
    ((process-type ascriptive)
+    (control (not (role-missing path)))
     (:! ascriptive-mode))
    ;; LOCATIVE
    ((process-type locative)
+    (control (not (role-missing path)))
     (:! locative-mode)
     ;; default verb locative (both equative and attrib)
     (process ((alt (((lex "be")
@@ -329,7 +337,9 @@
 		  (4 {^ ^ participants time}))))
 
        ;; ANY OTHER LOCATIVE
+       ;; Not a way out for the three above: "There was a letter" and "It rained" lost what they cannot say
        ((process-type locative)
+	(control (has-location path))
 	(participants
 	 ((fset (carrier attribute located location))
 	  (located {^ carrier})
@@ -359,6 +369,7 @@
 	    ((fset (identifier identified located location time))
 	     (time {^ location}))))
 	  ((process-type locative)
+	   (control (has-location path))
 	   (participants
 	    ((fset (identifier identified located location)))))))
     (participants ((located {^ identified})

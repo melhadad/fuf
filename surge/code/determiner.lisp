@@ -34,6 +34,8 @@
 ;;;                          Without a noun: none, all, mine, hers
 ;;;                          (possessive-without-noun)
 ;;;                          focusing-adverb before them all
+;;;               30 Dec 26: Two more letters, two fewer letters
+;;;                          (more-with-number)
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -211,13 +213,14 @@
 	  (((partitive no))
 	   ((partitive #(under yes))
 	    (pre-det given))))
+	(:! more-with-number)
         (alt cardinal-position
 	  (;; two other letters
 	   ((control (number-first path))
 	    (pattern (dots det dots cardinal dots deictic2 ordinal dots)))
 	   ;; the other two letters
 	   ((control (not (number-first path)))
-	    (pattern (dots det dots cardinal)))))
+	    (pattern (dots det dots cardinal more-or-fewer)))))
         (cardinal ((cat ((alt (cardinal compound-cardinal))))))
 	;; Two or 2?  The number itself can be unified too late for this:
 	;; In which two of my gardens does Dan think Peter slept?
@@ -232,6 +235,38 @@
   ;; The determiner itself
   (:! det-type))
 
+
+
+;; Two more letters, one more letter, at least two fewer letters
+;; What says how many letters without a number contradicts one: not two too many letters, two most letters.
+(def-alt more-with-number (:index comparative)
+  (((comparative no)
+    (superlative no)
+    (evaluative no)
+    (evaluation none)
+    (orientation none)
+    (more-or-fewer none))
+   ((comparative #(under yes))
+    (superlative no)
+    (evaluative no)
+    (evaluation none)
+    (countable yes)
+    (definite no)
+    (partitive no)
+    (total none)
+    (selective none)
+    (distance none)
+    (interrogative no)
+    (possessive no)
+    (status none)
+    (ordinal none)
+    (pre-det none)
+    (more-or-fewer ((cat phrase)))
+    (alt two-more (:index orientation)
+      (((orientation +)
+	(more-or-fewer ((lex "more"))))
+       ((orientation #(under -))
+	(more-or-fewer ((lex "fewer")))))))))
 
 
 ;; The cat fraction has features num, det and digit

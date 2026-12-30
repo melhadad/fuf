@@ -37,6 +37,8 @@
 ;;;                           parenthetical-refused, modifier-refused and
 ;;;                           correlation-refused;
 ;;;                           cat tag-question
+;;;                         - an adjective, adverb or noun without a word does
+;;;                           not unify (word-missing)
 ;;; ============================================================
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -409,9 +411,11 @@
        ((cat np-head)
         (complex none)
         (alt np-head (((cat noun) (generic-cat noun)
+		       (control (not (word-missing path)))
 		       (control (not (or #@{^ describer} #@{^ classifier}))))
 		      ;; the king and old queen: a noun with its own describer
 		      ((cat noun) (generic-cat noun)
+		       (control (not (word-missing path)))
 		       (:& described-noun))
                       ((:& noun-compound))
                       ((:& measure))
@@ -602,7 +606,8 @@
        ;; ==============================================================
        ;; 12 MISCELLANEOUS CATS REGOGNIZED BY THE GRAMMAR
        ;; ==============================================================
-       ((cat adj))
+       ((cat adj)
+        (control (not (word-missing path))))
 
        ((cat prep)
         ;; I sit **exactly on** the edge.
@@ -634,7 +639,8 @@
                ;; very slowly, more slowly than Peter, quickly enough
                (alt adv-structure
                     (;; the word inside a phrase
-                     ((synt-funct #(under head)))
+                     ((synt-funct #(under head))
+                      (control (not (word-missing path))))
                      ((alt adv-phrase
                            (((modifier given))
                             ((modifier none) (post-modifier given))
@@ -653,7 +659,8 @@
                       (:& degree-phrase))
                      ((modifier none) (post-modifier none) (qualifier none)
                       (comparison none) (comparative no) (superlative no)
-                      (focusing-adverb none))))))))
+                      (focusing-adverb none)
+                      (control (not (word-missing path))))))))))
 
        ;; ==============================================================
        ;; 13 MISCELLANEOUS CATEGORIES IGNORED BY THE GRAMMAR AND RECOGNIZED
