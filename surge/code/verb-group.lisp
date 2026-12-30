@@ -27,6 +27,7 @@
 ;;;                           - The auxiliary of tag questions (tag-of-verb)
 ;;;               30 Dec 2026 - Does Ruth have to open the letter?
 ;;;                             (modal-around-subject)
+;;;                           - Ruth doesn't have to open the letter
 ;;; -----------------------------------------------------------------------
 ;;; FUF - a functional unification-based text generation system. (Ver. 5.4)
 ;;;
@@ -833,24 +834,32 @@
 	  (lex {^ ^ modality}))))
    ))
 
-;; A modal of several words: only the auxiliary is before the subject
+;; A modal of several words: only the auxiliary is before the subject and before "not"
 ;; Does Ruth have to open the letter?   Is Ruth going to open the letter?   Had Ruth better open the letter?
-(def-alt modal-around-subject (:index interrogative)
-  (:wait {^ scope synt-funct})
-  (;; Who has to open the letter?   (See simple-interrogative)
-   ((interrogative wh)
-    ({^ scope} ((synt-funct #(under subject))
-		(clause-level ((embedded no)))))
-    (aux ((lex #(external modal-given)))))
-   ((aux ((lex #(external modal-in-front))))
-    (modal-rest ((cat modal)
-		 (lex #(external modal-after-subject))))
-    (alt modal-rest
-      (;; Ruth is going to sleep and so is Peter.
-       ((control (so-word (leads-to '{^2} path)))
-	(modal-rest ((gap yes))))
-       ((control (not (so-word (leads-to '{^2} path)))))))
-    (pattern (dots aux dots modal-rest dots have-1 dots be-1 dots be-2 dots event dots)))))
+;; Ruth doesn't have to open the letter.
+(def-alt modal-around-subject
+  (((control (not (modal-waits path)))
+    (:& modal-in-two))
+   ((control (modal-waits path))
+    (alt modal-of-subject (:index interrogative)
+	 (:wait {^ scope synt-funct})
+      (;; Who has to open the letter?   (See simple-interrogative)
+       ((interrogative wh)
+	({^ scope} ((synt-funct #(under subject))
+		    (clause-level ((embedded no)))))
+	(aux ((lex #(external modal-given)))))
+       ((:& modal-in-two)))))))
+
+(def-conj modal-in-two
+  (aux ((lex #(external modal-in-front))))
+  (modal-rest ((cat modal)
+	       (lex #(external modal-after-subject))))
+  (alt modal-rest
+    (;; Ruth is going to sleep and so is Peter.
+     ((control (so-word (leads-to '{^2} path)))
+      (modal-rest ((gap yes))))
+     ((control (not (so-word (leads-to '{^2} path)))))))
+  (pattern (dots aux dots modal-rest dots have-1 dots be-1 dots be-2 dots event dots)))
 
 (def-alt verb-after-modal
   (;; must take, must be taking, must have taken
@@ -1005,10 +1014,10 @@
 		  (cat verb)
 		  (:& tag-tense))))
        ;; Ruth is going to sleep, isn't she?   Ruth has to sleep, doesn't she?
-       ((control (several-words #@{^ aux lex}))
+       ((control (several-words (modal-of (leads-to '{^} path))))
 	(tag-aux ((cat modal)
 		  (lex #(external tag-auxiliary)))))
-       ((control (and (stringp #@{^ aux lex}) (not (several-words #@{^ aux lex}))))
+       ((control (and (stringp #@{^ aux lex}) (not (several-words (modal-of (leads-to '{^} path))))))
 	(tag-aux ((lex {^2 aux lex})
 		  (cat {^2 aux cat})
 		  (:& tag-tense))))

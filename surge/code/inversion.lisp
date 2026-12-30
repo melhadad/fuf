@@ -128,14 +128,14 @@
        (null (taken-from clause 'scope 'cleft 'topic))))
 
 (defun auxiliary-possible (clause)
-  "Can one word be put before the subject?   Never does Ruth have to open the letter.   Not yet with a modal of
-   several words in the negative, but: Neither does Peter."
-  (and (can-be-inverted clause)
-       (or (notany #'(lambda (modality) (several-words (below clause modality)))
-		   '(epistemic-modality deontic-modality))
-	   (so-word clause)
-	   (not (or (subsume 'negative (below clause 'polarity))
-		    (subsume 'negative (below clause 'process 'polarity)))))))
+  "Can one word be put before the subject?   Only this letter does Ruth not have to open.   Neither had Peter.
+   Not where not would come between had and better: *Only this letter had Ruth not better open."
+  (let ((verb (path-append clause '{process})))
+    (and (can-be-inverted clause)
+	 (or (so-word clause)
+	     (not (several-words (modal-of verb)))
+	     (not (subsume 'negative (below verb 'polarity)))
+	     (not-inside-modal verb)))))
 
 (defun place-possible (phrase clause)
   "Can the verb group stand between this phrase, the last one in front, and the subject?   Only be, and verbs without

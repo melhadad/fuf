@@ -70,6 +70,9 @@ The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `
   "Who gave Peter the book?"
 - **A modal with `(tense past)`** is followed by "have" and the participle: "Ruth must have slept". In 2.2: "Ruth
   must've sleeps".
+- **"Not" with a modal of several words** that ends in "to" follows the auxiliary: "Ruth doesn't have to open the letter."
+  "Ruth isn't going to open the letter." "Ruth ought not to open the letter." In 2.2: "Ruth has to not open the letter",
+  which means that she must not; for that, use "must". As before: "Ruth had better not open the letter."
 - **A noun phrase whose determiner cannot say all that the input asks for** does not unify, for example `(total -)`
   with a possessor, "no letter of mine". In 2.2 a part was left out silently: "My letter".
   With `(partitive yes)` as well it is "none of my letters", and for "no letter of mine" see
@@ -390,7 +393,8 @@ subject, "do" if there is none:
   Ruth slept.", "For no reason, Ruth slept." and "In no time, Ruth opened the letter.", nor in a command: "Never open
   the letter."
 - With a modal of several words only the auxiliary is before the subject: "Never does Ruth have to open the letter."
-  "So does Peter." In the negative such a clause does not unify, except with "so" and "neither".
+  "So does Peter." "Only this letter does Ruth not have to open." In the negative "had better" and "would rather" do not
+  unify there.
 
 **"So" and "neither"**, as a focusing adverb on the subject, with `(verb-phrase-ellipsis yes)`:
 

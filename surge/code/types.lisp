@@ -46,6 +46,7 @@
 ;;;                            Added ellipsis-verb, for verb phrase ellipsis,
 ;;;                            and functions for tag questions
 ;;;               30 Dec 2026: Added divided-modal: Does Ruth have to open the letter?
+;;;                            Ruth doesn't have to open it (not-inside-modal)
 ;;;                            same-subject compares the verb in front: Must Ruth open the
 ;;;                            letter and does she close the door?
 ;;; -----------------------------------------------------------------------
@@ -679,7 +680,7 @@
 (defun tag-auxiliary (path)
   "For (tag-aux ((lex #(external tag-auxiliary)))): the auxiliary for a modal of several words, as it is given.
    is going to: isn't she   has to: doesn't she   ought to: shouldn't she   had better: hadn't she"
-  (let ((first (divided-modal (below (path-butlast path 2) 'aux 'lex))))
+  (let ((first (divided-modal (modal-of (path-butlast path 2)))))
     (if (string= first "ought") "should" first)))
 
 (defun modal-of (verb)
@@ -687,13 +688,32 @@
     (if (stringp epistemic) epistemic (below verb 'deontic-modality))))
 
 (defun modal-is-divided (path)
-  "Is it a modal of several words, in a question or with inversion?   (control (modal-is-divided path))"
+  "Is it a modal of several words, in a question, with inversion or in the negative?
+   (control (modal-is-divided path))"
   (let ((verb (leads-to '{^} path)))
     (and (divided verb) t)))
 
 (defun divided (verb)
   (and (several-words (modal-of verb))
-       (not (member (below verb 'interrogative) '(nil none)))))
+       (or (not (member (below verb 'interrogative) '(nil none)))
+	   (not-inside-modal verb))))
+
+(defun not-inside-modal (verb)
+  "Ruth doesn't have to open the letter.   Ruth isn't going to open it.   Ruth ought not to open it.
+   But after the whole modal: Ruth had better not open it.   Ruth would rather not open it."
+  (let* ((modal (modal-of verb))
+	 (start (and (several-words modal) (- (length modal) 3))))
+    (and start
+	 (plusp start)
+	 (subsume 'negative (below verb 'polarity))
+	 (string-equal " to" modal :start2 start))))
+
+(defun modal-waits (path)
+  "Does it depend on the scope if the modal is divided?   Does Ruth have to open the letter?   Who has to open it?
+   But: Who doesn't have to open it?   (control (modal-waits path))"
+  (let ((verb (leads-to '{^} path)))
+    (and (subsume 'wh (below verb 'interrogative))
+	 (not (not-inside-modal verb)))))
 
 (defun modal-given (path)
   "For (aux ((lex #(external modal-given)))): Who has to open the letter?"
@@ -780,7 +800,9 @@
 (defun same-modal-rest (clause1 clause2)
   "Does Ruth have to open the letter and close the door?   But: Does Ruth have to open it and need to close it?"
   (let ((rest (nth-value 1 (front-verb clause1))))
-    (and rest (equal rest (nth-value 1 (front-verb clause2))))))
+    (and rest
+	 (eq (below clause2 'mood) 'yes-no)
+	 (equal rest (nth-value 1 (front-verb clause2))))))
 
 (defun same-subject (clause1 clause2)
   "Can the subject of clause2 be left out, because it is the one of clause1?
