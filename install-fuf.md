@@ -8,19 +8,17 @@ This is the quickest way to try FUF and SURGE. Each download is a single program
 
 | System | Download | Requires |
 |---|---|---|
-| Mac | [surge-mac-arm64](https://bgunlp.github.io/fuf/surge-mac-arm64-2026-12-27.zip) (12 MB) | Apple silicon (M1 or later), macOS 12 or later |
-| Windows | [surge-windows-x64](https://bgunlp.github.io/fuf/surge-windows-x64-2026-12-27.zip) (13 MB) | 64-bit Windows 10 or later |
-| Linux | [surge-linux-x64](https://bgunlp.github.io/fuf/surge-linux-x64-2026-12-27.zip) (13 MB) | 64-bit Intel or AMD processor, glibc 2.35 or later (such as Ubuntu 22.04) |
+| Mac | [surge-mac-arm64](https://bgunlp.github.io/fuf/surge-mac-arm64-2026-12-30.zip) (12 MB) | Apple silicon (M1 or later), macOS 12 or later |
+| Windows | [surge-windows-x64](https://bgunlp.github.io/fuf/surge-windows-x64-2026-12-30.zip) (13 MB) | 64-bit Windows 10 or later |
+| Linux | [surge-linux-x64](https://bgunlp.github.io/fuf/surge-linux-x64-2026-12-30.zip) (13 MB) | 64-bit Intel or AMD processor, glibc 2.35 or later (such as Ubuntu 22.04) |
 
-All three were built on December 27, 2026, with SBCL 2.6.11 (released November 29, 2026). They contain FUF 5.4, SURGE 2.2, the SURGE test inputs and a notebook.
-
-**SURGE 2.4 is newer than these downloads.** For 2.4, use [Docker](#docker) or [install from source](#install-from-source).
+All three were built on December 30, 2026, with SBCL 2.6.11 (released November 29, 2026). They contain FUF 5.4, SURGE 2.4, the SURGE test inputs and a notebook.
 
 **Mac.** In Terminal, enter:
 
 ```
-curl -LO https://bgunlp.github.io/fuf/surge-mac-arm64-2026-12-27.zip
-unzip surge-mac-arm64-2026-12-27.zip
+curl -LO https://bgunlp.github.io/fuf/surge-mac-arm64-2026-12-30.zip
+unzip surge-mac-arm64-2026-12-30.zip
 cd surge-mac
 ./surge
 ```
@@ -32,8 +30,8 @@ If you download the file with a browser instead, macOS may refuse to open the pr
 **Linux.** In a terminal, enter:
 
 ```
-curl -LO https://bgunlp.github.io/fuf/surge-linux-x64-2026-12-27.zip
-unzip surge-linux-x64-2026-12-27.zip
+curl -LO https://bgunlp.github.io/fuf/surge-linux-x64-2026-12-30.zip
+unzip surge-linux-x64-2026-12-30.zip
 cd surge-linux
 ./surge
 ```
@@ -86,7 +84,7 @@ To use the Lisp prompt instead of the notebook, run `docker run --rm -it fuf sur
 ## Install from source
 
 1. Install [SBCL](https://www.sbcl.org/platform-table.html), a Common Lisp compiler. On macOS with Homebrew, use `brew install sbcl`.
-2. Get the source, which is on [GitHub](https://github.com/melhadad/fuf). Run `git clone https://github.com/melhadad/fuf.git` in your home folder. This creates a folder called `fuf`. (The older [fuf54.zip](https://bgunlp.github.io/fuf/fuf54.zip) contains SURGE 2.2.)
+2. Get the source, which is on [GitHub](https://github.com/melhadad/fuf). Either unzip [fuf54-surge24.zip](https://bgunlp.github.io/fuf/fuf54-surge24.zip) in your home folder, or run `git clone https://github.com/melhadad/fuf.git` there. Both create a folder called `fuf`. (The older version, with SURGE 2.2, is [fuf54.zip](https://bgunlp.github.io/fuf/fuf54.zip), and the tag `surge-2.2` on GitHub.)
 3. Start `sbcl` and enter:
 
 ```lisp
@@ -144,7 +142,7 @@ If you keep tests in a file, start it with `(in-package :fug5)`. A successful te
 
 ```
 MY-TEST --> "This car is expensive."
-[Used 149 backtracking points - 47 wrong branches - 11 undos]
+[Used 173 backtracking points - 51 wrong branches - 11 undos]
 OK
 1 test run - 1 correct.
 ```
