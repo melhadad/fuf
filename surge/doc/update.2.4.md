@@ -9,7 +9,9 @@ SURGE 2.4 is dated December 30, 2026. It starts from SURGE 2.2, and has
 
 Inputs for SURGE 2.2 can be used as they are, but see [Changed defaults](#changed-defaults). Examples of everything
 below are in [inputs/surge24.lisp](../inputs/surge24.lisp), those of
-[temporal patterns](#temporal-patterns) in [inputs/tpattern.lisp](../inputs/tpattern.lisp). `(test-words)` in
+[temporal patterns](#temporal-patterns) in [inputs/tpattern.lisp](../inputs/tpattern.lisp).
+[inputs/new-in-24.lisp](../inputs/new-in-24.lisp) has a few examples of each new construction, with what 2.2 did, and
+[inputs/fixed-in-24.lisp](../inputs/fixed-in-24.lisp) of each bug of 2.2 that is fixed, with its cause. `(test-words)` in
 [inputs/words.lisp](../inputs/words.lisp) checks the morphology.
 
 The ASDF systems are now `surge24` and `surge24-test`. They were `surge22` and `surge22-test`.
@@ -1014,6 +1016,13 @@ A clause does not unify if an adverb cannot be said as the input asks:
 - "Ruth is happier the more she sleeps." Workaround: "She's happier as Ruth sleeps more."
 - "The stronger the wind, the higher the waves.", without "be".
 - "There seems to me to be a problem." "There seems to be likely to be a problem."
+- "They met each other." Workaround: `(cat quantified-pronoun) (lex "each other")`.
+- Two adverbials with the same role, other than time and location: "with care in silence". Workaround: constituents in the
+  places themselves, as above.
+- "These king and queen are tired", with `(distance near)`, `(number plural)` and two nouns in the `head`. Workaround for
+  "this king and queen": a conjunction of noun phrases, the second with `(determiner none)`.
+- A raising verb with a very long subject and an adverbial at the end can run out of backtracking: "The bear, which bites
+  people and whose claws are sharp, seems to be big in Paris." Workaround: the adverbial in front.
 - The participant under scope must be in `partic`, if only as `((cat common))`.
 - A focusing adverb next to a date or an address.
   Workaround: put it in the `prep`, or in a place that is not adjacent.

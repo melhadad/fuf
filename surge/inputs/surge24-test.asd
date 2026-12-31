@@ -13,6 +13,8 @@
                (:file "inputex")
                (:file "t")
                (:file "surge24")
+               (:file "new-in-24")
+               (:file "fixed-in-24")
                (:file "tpattern")
                (:file "words")
                (:file "test")))

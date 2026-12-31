@@ -34,7 +34,9 @@ SURGE 2.4 (December 2026):
 - It has most of the improvements of SURGE 2.3, the version of Charles Callaway
   (2005, with changes by Yael Netzer), programmed again.
 
-- inputs/surge24.lisp and inputs/tpattern.lisp have tests of what is new, and
+- inputs/new-in-24.lisp shows each construction that is new, with a few
+  examples, and inputs/fixed-in-24.lisp each bug of 2.2 that is fixed.
+  inputs/surge24.lisp and inputs/tpattern.lisp have more tests of both, and
   inputs/words.lisp checks the morphology.
 
 SURGE 2.2:
