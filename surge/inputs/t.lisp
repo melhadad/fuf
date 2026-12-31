@@ -4,7 +4,7 @@
 ;;; Description:  A few more examples
 ;;; Author:       Michael Elhadad
 ;;; Created:      15 Dec 1996
-;;; Modified:
+;;; Modified:     31 Dec 2026 be-deleted-1 without be-deleted-relative
 ;;; Package:      FUG5
 ;;; -----------------------------------------------------------------------
 
@@ -52,36 +52,41 @@
 	     (lex "control")))
    (partic ((affected ((cat np) (head === "TPR") (countable no)))))))
 
-;; be-deleted -- should be reworked
+;; Three clauses joined after a noun.  Ignored: the sentence is right, but takes about 14,000
+;; backtracking points, and *test-limit* is 2,000.
 #+ignore(def-test be-deleted-1
   "The man crushed by love, now knowing what love is and happy about it."
-  ((cat np)
+  ((cat common)
    (lex "man")
+   (animate yes)
+   (definite yes)
    (qualifier ((cat clause)
 	       (complex conjunction)
-	       (common ((mood be-deleted-relative)))
-	       (distinct ~((
-			    (proc ((type material)
-				   (lex "crush")
-				   (agentless no)
-				   (voice passive)))
-                            (controlled {^ partic affected})
-			    (partic ((agent ((lex "love"))))))
-			   ((proc ((type mental)
-				   (lex "know")
-				   (voice active)))
-			    (partic ((phenomenon ((cat phrase)
-						  (lex "what love is")))))
-			    (circum ((time ((cat adv)
-					    (lex "now")
-					    (position front))))))
-			   ((proc ((type ascriptive)
-				   (mode attributive)))
-			    (partic ((attribute ((cat phrase)
-						 (lex "about it"))))))))))))
-
-
-
-
-
-
+	       (distinct ~(((cat clause)
+			    (mood past-participle)
+			    (proc ((type material) (lex "crush") (voice passive)))
+			    (controlled {^ partic affected})
+			    (partic ((agent ((cat common) (lex "love") (countable no) (definite no)))
+				     (affected ((animate yes))))))
+			   ((cat clause)
+			    (mood present-participle)
+			    (proc ((type mental) (lex "know")))
+			    (controlled {^ partic processor})
+			    (adverb ((lex "now")))
+			    (partic ((phenomenon ((cat clause)
+						  (mood wh-nominal)
+						  (scope {^ partic attribute})
+						  (proc ((type ascriptive)))
+						  (partic ((carrier ((cat common) (lex "love") (countable no) (definite no)))
+							   (attribute ((cat common) (animate no))))))))))
+			   ((cat clause)
+			    (mood verbless)
+			    (proc ((type ascriptive)))
+			    (controlled {^ partic carrier})
+			    (partic ((carrier ((animate yes)))
+				     (attribute ((cat ap)
+						 (lex "happy")
+						 (qualifier ((cat pp)
+							     (prep ((lex "about")))
+							     (np ((cat personal-pronoun)
+								  (gender neuter))))))))))))))))

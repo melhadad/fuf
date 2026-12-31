@@ -9,6 +9,7 @@
 ;;;               01 Dec 95 Added HTML examples
 ;;;               31 Mar 97 Added Comparative/Superlative examples (Yael)
 ;;;               28 Dec 2026 t404: ellipsis inside a clause
+;;;               31 Dec 2026 t330 is no longer ignored
 ;;; Language    : Common Lisp
 ;;; ------------------------------------------------------------
 
@@ -4196,7 +4197,7 @@
 		     (ordinal ((value 1) (digit no)))
 		     (head ((lex "half")))))))))
 
-#+ignore(def-test t330
+(def-test t330
   "Six assignments is a lot."
   ((cat clause)
    (process ((type ascriptive) (mode equative)))

@@ -5,6 +5,7 @@
 ;;; Author:       Yael Dahan
 ;;; Created:      June 99
 ;;; Modified:     Sep 14
+;;;               31 Dec 2026 np-card-1a and np-card-2a are partitives
 ;;; Package:      FUG5
 ;;; -----------------------------------------------------------------------
 
@@ -539,12 +540,12 @@
    (definite no)))
 
 ;;;np-card-1a: one of the ships
-#+ignore(def-test np-card-1a
+(def-test np-card-1a
   "One of the ships."
-  ((cat common)
-   (cardinal ((value 1))) ;; *which of the two?
-   ;(selective yes)
-   (ref-set ((lex "ship")
+  ((cat partitive)
+   (part ((value 1) (digit no)))
+   (part-of ((cat common)
+	     (lex "ship")
 	     (number plural)))))
 
 
@@ -555,12 +556,14 @@
    (cardinal ((value 2)))
    (definite no)))
 
-#+ignore(def-test np-card-2a
+;;;np-card-2a: two of the ships
+(def-test np-card-2a
   "Two of the ships."
-  ((cat common)
-   (cardinal ((value 2)))
-   (ref-set ((lex "ship")
-	     (definite yes)))))
+  ((cat partitive)
+   (part ((value 2) (digit no)))
+   (part-of ((cat common)
+	     (lex "ship")
+	     (number plural)))))
 
 (def-test np-q-1
   ("Many ships."
@@ -776,6 +779,7 @@
 
 ;;;np-pro-09: each other
 ;;***this can be done with binding (in a context)
+;; Ignored: SURGE has no reciprocals.  It says "They met them."
 #+ignore(def-test b7 ;; try reciprocal
   "They met each other"
   ((cat clause)
